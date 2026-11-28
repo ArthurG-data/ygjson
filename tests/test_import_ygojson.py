@@ -1,4 +1,5 @@
 import copy
+import json
 
 import import_ygojson as imp
 import ygjson
@@ -278,6 +279,26 @@ def test_applying_everything_twice_changes_nothing():
     assert card == once
 
 
+def test_a_set_no_longer_matched_loses_its_ygojson_id_and_its_other_releases():
+    en, fr = {"language": "en", "name": "Pack"}, {"language": "fr", "name": "Paquet"}
+    gone = our_set("gone", "Pack", "PAK", identifiers={"ygojsonId": "old", "yugipediaId": 5}, releases=[en, fr])
+    bare = our_set("bare", "Other", "OTH", identifiers={"ygojsonId": "old2"}, releases=[en, fr])
+    kept = our_set("kept", "Kept", "KEP", identifiers={"ygojsonId": "g"}, releases=[en, fr])
+    minted = our_set("minted", "Minted", "MIN", source="tcgplayer", releases=[en, fr])
+    imp.unmatch_sets([gone, bare, kept, minted], {"kept": (their_set("g", "Kept"), "exact_name")})
+    assert (gone["identifiers"], gone["releases"]) == ({"yugipediaId": 5}, [en])
+    assert ("identifiers" not in bare, bare["releases"]) == (True, [en])
+    assert (kept["identifiers"], kept["releases"]) == ({"ygojsonId": "g"}, [en, fr])
+    assert minted["releases"] == [en, fr]  # import_ygojson matches YGOPRODeck's sets only
+
+
+def test_a_card_no_longer_matched_loses_its_ygojson_id():
+    gone, kept = our_card("1", ygojsonId="old", konamiId=9), our_card("2", ygojsonId="c")
+    imp.unmatch_cards([gone, kept], {"2": their_card("c")})
+    assert gone["identifiers"] == {"ygoprodeckId": 1, "konamiId": 9}
+    assert kept["identifiers"] == {"ygoprodeckId": 2, "ygojsonId": "c"}
+
+
 def test_results_validate_against_the_schemas():
     s = our_set("lob", "Legend of Blue Eyes", "LOB", era="dm")  # import_yugipedia gives the era of the date
     imp.apply_set(s, their_set("u", "Legend of Blue Eyes", "LOB-EN", yugipedia="Legend of Blue Eyes",
@@ -435,3 +456,303 @@ def test_apply_set_drops_a_language_ygojson_no_longer_gives():
     s["releases"].append({"language": "de", "name": "x"})  # another stage's release goes too
     imp.apply_set(s, g)
     assert [r["language"] for r in s["releases"]] == ["en", "es"]
+
+
+# --- English placement and the other languages --------------------------------------------------------------------
+
+DM = "46986414"
+
+
+def ygo_set(locales, contents, name="Legend of Blue Eyes White Dragon"):
+    """A YGOJSON set: `locales` is {code: prefix or None}, `contents` is [(locale code, editions, entries)] with
+    entries {"id", "suffix", "rarity"} for Dark Magician (YGOJSON card "dm") unless an entry names its own card."""
+    language = {"en": "en", "na": "en", "eu": "en", "ae": "en", "oc": "en", "sp": "es"}
+    return {"id": "g", "name": {"en": name},
+            "locales": {code: {"language": language.get(code, code), **({"prefix": prefix} if prefix else {})}
+                        for code, prefix in locales.items()},
+            "contents": [{"locales": [code], "editions": list(editions), "cards": [{"card": "dm", **e} for e in entries]}
+                         for code, editions, entries in contents]}
+
+
+def our_print(number, rarity, **over):
+    p = {"id": ygjson.print_id("lob", DM, number, rarity, over.get("variant")), "set": "lob", "number": number,
+         "rarity": rarity}
+    region = ygjson.region_of(number)
+    return {**p, **({"region": region} if region else {}), **over}
+
+
+def lang_world(g, prints):
+    card = {**our_card(DM), "prints": prints}
+    return {"lob": (g, "exact_name")}, {DM: {"id": "dm"}}, [card]
+
+
+def languages_of(g, prints):
+    found, card_found, cards = lang_world(g, prints)
+    return imp.match_languages(found, imp.place_english(found, card_found, cards), card_found, cards)
+
+
+def test_place_english_reads_a_locale_without_prefix_as_the_whole_number():
+    g = ygo_set({"en": None}, [("en", ["unlimited"], [{"id": "p1", "suffix": "LOB-EN005", "rarity": "ultra"}])])
+    found, card_found, cards = lang_world(g, [our_print("LOB-EN005", "ultra_rare")])
+    assert imp.place_english(found, card_found, cards) == {"p1": [cards[0]["prints"][0]]}
+
+
+def test_place_english_places_a_colour_rarity_on_its_colour_variant():
+    g = ygo_set({"en": "LOB-EN"}, [("en", ["unlimited"], [{"id": "p1", "suffix": "005", "rarity": "rare"},
+                                                          {"id": "p2", "suffix": "005", "rarity": "rare-blue"}])])
+    plain = our_print("LOB-EN005", "rare")
+    blue = our_print("LOB-EN005", "rare", variant="blue", source="tcgplayer")
+    found, card_found, cards = lang_world(g, [plain, blue])
+    assert imp.place_english(found, card_found, cards) == {"p1": [plain], "p2": [blue]}
+
+
+def test_match_scans_is_unchanged_by_place_english():
+    # The three scan fixtures above, and what match_scans gave for them before place_english took over its placement.
+    worlds = [
+        ([{"id": "p1", "suffix": "005", "rarity": "ultra"}, {"id": "p2", "suffix": "005", "rarity": "secret"}],
+         {"1st": {"p1": "https://y/1st.png", "p2": "https://y/s.png"}, "unlimited": {"p1": "https://y/unl.png"}},
+         [{"id": "u", "rarity": "ultra_rare"}, {"id": "s", "rarity": "secret_rare"}],
+         {"u": {"first": "https://y/1st.png", "unlimited": "https://y/unl.png"}, "s": {"first": "https://y/s.png"}}, []),
+        ([{"id": "p1", "suffix": "005", "rarity": "ultra"}], {"1st": {"p1": "https://y/1.png"}},
+         [{"id": "u", "rarity": "unknown"}], {"u": {"first": "https://y/1.png"}}, []),
+        ([{"id": "p1", "suffix": "005", "rarity": "ultra"}, {"id": "p2", "suffix": "005", "rarity": "super"},
+          {"id": "p3", "suffix": "005", "rarity": "rare-blue"}, {"id": "p4", "suffix": "099", "rarity": "rare"}],
+         {"1st": {"p1": "https://y/1.png", "p2": "https://y/2.png", "p3": "https://y/3.png", "p4": "https://y/4.png"}},
+         [{"id": "a", "rarity": "rare"}, {"id": "b", "rarity": "common"},
+          {"id": "v", "rarity": "rare", "variant": "blue", "source": "tcgplayer"}],
+         {}, [("p1", "LOB-EN005"), ("p2", "LOB-EN005")]),
+    ]
+    for entries, images, prints, scans, unplaced in worlds:
+        found, card_found, cards = scan_world(entries, images, prints)
+        got, left = imp.match_scans(found, card_found, cards)
+        assert got == scans
+        assert [(u["ygojsonId"], u["number"]) for u in left] == unplaced
+        placed = imp.place_english(found, card_found, cards)
+        assert {p["id"] for e in entries if e["id"] in placed for p in placed[e["id"]]} >= set(scans)
+
+
+FR = {"number": "LOB-FR001", "editions": ["unlimited"], "ygojsonId": "p1",
+      "scans": {"unlimited": "https://y/fr.png"}, "source": "ygojson"}
+
+
+def test_a_twin_becomes_the_prints_language_entry():
+    g = ygo_set({"en": "LOB-EN", "fr": "LOB-FR"}, [("en", ["unlimited"], [{"id": "p1", "suffix": "001", "rarity": "ultra"}]),
+                                                  ("fr", ["unlimited"], [{"id": "p1", "suffix": "001", "rarity": "ultra"}])])
+    g["locales"]["fr"]["cardImages"] = {"unlimited": {"p1": "https://y/fr.png"}}
+    p = our_print("LOB-EN001", "ultra_rare")
+    assert languages_of(g, [p]) == ({p["id"]: {"fr": FR}}, [], [])
+
+
+def test_a_language_entry_takes_its_own_editions_and_has_none_when_ygojson_gives_none():
+    g = ygo_set({"en": "LOB-EN", "de": "LOB-DE", "sp": "LOB-SP"},
+                [("en", ["unlimited"], [{"id": "p1", "suffix": "001", "rarity": "ultra"}]),
+                 ("de", ["unlimited", "1st"], [{"id": "p1", "suffix": "001", "rarity": "ultra"}]),
+                 ("sp", [], [{"id": "p1", "suffix": "001", "rarity": "ultra"}])])
+    p = our_print("LOB-EN001", "ultra_rare")
+    entries = languages_of(g, [p])[0][p["id"]]
+    assert entries == {"de": {"number": "LOB-DE001", "editions": ["first", "unlimited"], "ygojsonId": "p1",
+                              "source": "ygojson"},
+                       "es": {"number": "LOB-SP001", "ygojsonId": "p1", "source": "ygojson"}}  # sp is es
+
+
+OLD = [our_print("LOB-001", "ultra_rare"), our_print("LOB-EN001", "ultra_rare"), our_print("LOB-E001", "ultra_rare")]
+
+
+def test_pick_print_takes_the_one_print_and_none_of_no_print():
+    assert imp.pick_print([OLD[0]], "LDD-F001") is OLD[0]
+    assert imp.pick_print([], "LOB-FR001") is None
+
+
+def test_a_two_letter_region_goes_to_the_en_print():
+    assert imp.pick_print(OLD, "LOB-FR001") is OLD[1]
+    assert imp.pick_print([OLD[0], OLD[2]], "LOB-DE001") is None  # no EN print
+    g = ygo_set({"en": "LOB-EN", "na": "LOB-", "eu": "LOB-E", "it": "LOB-IT"},
+                [(code, ["unlimited"], [{"id": "p1", "suffix": "001", "rarity": "ultra"}])
+                 for code in ("en", "na", "eu", "it")])
+    assert languages_of(g, OLD)[0] == {OLD[1]["id"]: {"it": {"number": "LOB-IT001", "editions": ["unlimited"],
+                                                             "ygojsonId": "p1", "source": "ygojson"}}}
+
+
+def test_a_one_letter_region_goes_to_the_e_print_else_the_unregioned_one():
+    assert imp.pick_print(OLD, "LDD-F001") is OLD[2]
+    assert imp.pick_print(OLD, "PMT-015") is OLD[2]  # a prefix of letters only reads as a one-letter region
+    assert imp.pick_print(OLD[:2], "LDD-S002") is OLD[0]  # no E print: the one with no region
+    assert imp.pick_print([OLD[1], our_print("LOB-A001", "ultra_rare")], "LOB-G001") is None
+
+
+def test_an_id_reaching_several_prints_with_no_rule_goes_to_review():
+    assert imp.pick_print(OLD, "SR04-DETKN") is None  # no region, and not letters only
+    prints = [our_print("LOB-001", "ultra_rare"), our_print("LOB-A001", "ultra_rare")]
+    g = ygo_set({"na": "LOB-", "oc": "LOB-A", "fr": "LOB-FR"},
+                [(code, ["1st"], [{"id": "p1", "suffix": "001", "rarity": "ultra"}]) for code in ("na", "oc", "fr")])
+    assert languages_of(g, prints) == ({}, [], [{"set": "lob", "card": DM, "language": "fr", "number": "LOB-FR001",
+                                                 "rarity": "ultra", "ygojsonId": "p1", "reason": "ambiguous"}])
+
+
+def test_a_printing_only_one_language_has_becomes_its_own_print():
+    g = ygo_set({"en": "LOB-EN", "pt": "LOB-PT"},
+                [("en", ["1st"], [{"id": "p1", "suffix": "001", "rarity": "ultra"}]),
+                 ("pt", ["1st"], [{"id": "p1", "suffix": "001", "rarity": "ultra"},
+                                  {"id": "p9", "suffix": "001", "rarity": "super"}])])
+    english = our_print("LOB-EN001", "ultra_rare")
+    entries, new, review = languages_of(g, [english])
+    assert set(entries) == {english["id"]} and review == []
+    assert new == [{"id": f"lob:{DM}:LOB-PT001:super_rare", "set": "lob", "number": "LOB-PT001", "region": "PT",
+                    "rarity": "super_rare", "source": "ygojson",
+                    "languages": {"pt": {"number": "LOB-PT001", "editions": ["first"], "ygojsonId": "p9",
+                                         "source": "ygojson"}}}]
+    sets = [our_set("lob", "Legend of Blue Eyes White Dragon", "LOB", editions=["first"])]
+    card = {**our_card(DM), "kind": "monster", "frame": "normal", "hasEffect": False, "isTuner": False,
+            "prints": [english, *new]}
+    printings = ygjson.flatten(sets, {"046": {"cards": [card]}}, {"archetypes": []})["printings"]
+    assert sorted(printings) == [f"lob:{DM}:LOB-EN001:ultra_rare:en:first",
+                                 f"lob:{DM}:LOB-PT001:super_rare:pt:first"]  # no English printing of the new print
+
+
+def test_a_new_print_takes_the_number_of_its_first_language():
+    g = ygo_set({"en": "LOB-EN", "pt": "LOB-PT", "sp": "LOB-SP", "it": "LOB-IT"},
+                [("en", ["1st"], []), *[(code, ["1st"], [{"id": "p9", "suffix": "001", "rarity": "super"}])
+                                        for code in ("pt", "sp", "it")]])
+    _, new, _ = languages_of(g, [])
+    assert [(p["id"], p["number"], sorted(p["languages"])) for p in new] == [
+        (f"lob:{DM}:LOB-SP001:super_rare", "LOB-SP001", ["es", "it", "pt"])]  # es before it and pt
+
+
+def test_a_colour_rarity_with_no_colour_variant_print_goes_to_review():
+    g = ygo_set({"en": "LOB-EN", "fr": "LOB-FR"},
+                [(code, ["1st"], [{"id": "p2", "suffix": "005", "rarity": "rare-blue"}]) for code in ("en", "fr")])
+    entries, new, review = languages_of(g, [our_print("LOB-EN005", "rare")])
+    assert (entries, new) == ({}, [])
+    assert [(r["ygojsonId"], r["language"], r["reason"]) for r in review] == [("p2", "fr", "no-print")]
+
+
+def test_the_other_review_reasons():
+    g = ygo_set({"en": "LOB-EN", "de": "LOB-DE"},
+                [("en", ["1st"], [{"id": "p1", "suffix": "001", "rarity": "ultra"},
+                                  {"id": "p2", "suffix": "002", "rarity": "rare", "card": "stranger"}]),
+                 ("de", ["1st"], [{"id": "p1", "suffix": "001", "rarity": "ultra"},
+                                  {"id": "p2", "suffix": "002", "rarity": "rare", "card": "stranger"},
+                                  {"id": "p3", "suffix": "003", "rarity": "kcultra"}])])
+    entries, new, review = languages_of(g, [])  # no print of ours at LOB-EN001
+    assert (entries, new) == ({}, [])
+    assert [(r["ygojsonId"], r["card"], r["reason"]) for r in review] == [
+        ("p1", DM, "no-print"), ("p2", None, "card-unmatched"), ("p3", DM, "rarity-unknown")]
+
+
+def test_a_set_with_no_english_locale_goes_to_review():
+    lone = ygo_set({"fr": "BAN-FR"}, [("fr", ["1st"], [{"id": "p1", "suffix": "001", "rarity": "ultra"}])],
+                   name="Banzai!")
+    lone["id"] = "banzai"
+    found, card_found, cards = lang_world(ygo_set({"en": "LOB-EN"}, []), [])
+    entries, new, review = imp.match_languages(found, {}, card_found, cards, no_english=[lone])
+    assert (entries, new) == ({}, [])
+    assert review == [{"ygojsonSet": "banzai", "setName": "Banzai!", "card": DM, "language": "fr",
+                       "number": "BAN-FR001", "rarity": "ultra", "ygojsonId": "p1", "reason": "no-english-locale"}]
+
+
+def test_no_english_sets_are_the_ones_with_a_western_language_and_no_english_one():
+    sets = [ygo_set({"fr": "A-FR"}, []), ygo_set({"en": "B-EN", "fr": "B-FR"}, []), ygo_set({"jp": None}, [])]
+    assert imp.no_english_sets(sets) == [sets[0]]
+
+
+def test_a_rerun_rewrites_ygojsons_languages_and_keeps_yugipedias():
+    yugi = {"number": "LOB-IT001", "source": "yugipedia"}
+    kept = our_print("LOB-EN001", "ultra_rare", languages={"fr": {**FR, "number": "OLD-FR001"}, "it": yugi})
+    gone = our_print("LOB-EN002", "rare", languages={"fr": FR})
+    minted = our_print("LOB-PT009", "rare", source="ygojson", languages={"pt": FR})
+    theirs = our_print("LOB-SP009", "rare", source="yugipedia", languages={"es": yugi})
+    cards = [{**our_card(DM), "prints": [kept, gone, minted, theirs]}]
+    new = our_print("LOB-PT008", "rare", source="ygojson", languages={"pt": FR})
+    imp.apply_languages(cards, {kept["id"]: {"fr": FR}}, [new])
+    by_id = {p["id"]: p for p in cards[0]["prints"]}
+    assert sorted(by_id) == sorted([kept["id"], gone["id"], theirs["id"], new["id"]])
+    assert by_id[kept["id"]]["languages"] == {"fr": FR, "it": yugi}
+    assert "languages" not in by_id[gone["id"]]
+    assert by_id[theirs["id"]]["languages"] == {"es": yugi}
+    assert [p["id"] for p in cards[0]["prints"]] == sorted(by_id)
+
+
+def test_languages_validate_against_the_schema():
+    g = ygo_set({"en": "LOB-EN", "fr": "LOB-FR", "pt": "LOB-PT"},
+                [("en", ["1st"], [{"id": "p1", "suffix": "001", "rarity": "ultra"}]),
+                 ("fr", ["1st"], [{"id": "p1", "suffix": "001", "rarity": "ultra"}]),
+                 ("pt", ["1st"], [{"id": "p9", "suffix": "001", "rarity": "super"}])])
+    g["locales"]["fr"]["cardImages"] = {"1st": {"p1": "https://y/fr.png"}}
+    found, card_found, cards = lang_world(g, [our_print("LOB-EN001", "ultra_rare")])
+    entries, new, _ = imp.match_languages(found, imp.place_english(found, card_found, cards), card_found, cards)
+    imp.apply_languages(cards, entries, new)
+    card = {**cards[0], "kind": "monster", "frame": "normal", "hasEffect": False, "isTuner": False}
+    eras = [{"code": "dm", "name": "Duel Monsters", "mechanic": "Fusion", "from": "2002-03-08"}]
+    sets = [our_set("lob", "Legend of Blue Eyes White Dragon", "LOB", editions=["first"])]
+    assert ygjson.validate(sets, eras, {"046": {"cards": [card]}}, {"archetypes": []}) == []
+
+
+def test_the_review_file_keeps_what_another_stage_wrote(tmp_path):
+    path = tmp_path / "languages.json"
+    ygjson.save_json(path, {"ygojson": [{"old": 1}], "yugipedia": [{"row": 1}, {"row": 2}],
+                            "ignored": {"yugipedia": [{"row": 3}]}})
+    imp.save_language_review(path, [{"new": 1}], ignore={"languages": {"yugipedia": [{"match": {"row": 3}, "why": "x"}]}})
+    assert json.loads(path.read_text(encoding="utf-8")) == {"ygojson": [{"new": 1}], "yugipedia": [{"row": 1}, {"row": 2}],
+                                      "ignored": {"yugipedia": [{"row": 3}]}}
+
+
+def test_running_the_languages_twice_changes_nothing():
+    g = ygo_set({"en": "LOB-EN", "fr": "LOB-FR", "pt": "LOB-PT"},
+                [("en", ["1st"], [{"id": "p1", "suffix": "001", "rarity": "ultra"}]),
+                 ("fr", ["1st"], [{"id": "p1", "suffix": "001", "rarity": "ultra"}]),
+                 ("pt", ["1st"], [{"id": "p9", "suffix": "001", "rarity": "super"}])])
+    found, card_found, cards = lang_world(g, [our_print("LOB-EN001", "ultra_rare")])
+    runs = []
+    for _ in range(2):  # the second run meets the print the first one added
+        entries, new, review = imp.match_languages(found, imp.place_english(found, card_found, cards), card_found,
+                                                   cards)
+        imp.apply_languages(cards, entries, new)
+        assert review == []
+        runs.append(copy.deepcopy(cards))
+    assert runs[0] == runs[1]
+    assert [p["id"] for p in cards[0]["prints"]] == [f"lob:{DM}:LOB-EN001:ultra_rare", f"lob:{DM}:LOB-PT001:super_rare"]
+
+
+def test_a_number_the_card_holds_in_another_set_goes_to_review():
+    g = ygo_set({"en": "OP19-EN", "pt": "OP19-PT", "de": "OP19-DE"},
+                [(code, ["unlimited"], [{"id": "p1", "suffix": "001", "rarity": "common"},
+                                        {"id": "p9", "suffix": "002", "rarity": "rare"}]) for code in ("en", "pt", "de")])
+    g["contents"][0]["cards"].pop()  # p9 only in pt and de: a print of its own
+    english = our_print("OP19-EN001", "common")
+    por = {"id": f"lob-por:{DM}:OP19-PT001:common", "set": "lob-por", "number": "OP19-PT001", "region": "PT",
+           "rarity": "common"}  # YGOPRODeck's Portuguese set holds the Portuguese number as a print of its own
+    por2 = {**por, "id": f"lob-por:{DM}:OP19-PT002:rare", "number": "OP19-PT002", "rarity": "rare"}
+    entries, new, review = languages_of(g, [english, por, por2])
+    assert set(entries[english["id"]]) == {"de"}
+    assert [(p["number"], sorted(p["languages"])) for p in new] == [("OP19-DE002", ["de"])]
+    assert [(r["ygojsonId"], r["language"], r["number"], r["reason"]) for r in review] == [
+        ("p1", "pt", "OP19-PT001", "number-taken"), ("p9", "pt", "OP19-PT002", "number-taken")]
+
+
+def test_a_number_shared_with_its_own_print_or_another_card_is_not_taken():
+    g = ygo_set({"na": "LOB-", "de": "LOB-"}, [(code, ["1st"], [{"id": "p1", "suffix": "001", "rarity": "ultra"}])
+                                                for code in ("na", "de")])
+    p = our_print("LOB-001", "ultra_rare")
+    other = {"id": "lob-por:89631139:LOB-001:ultra_rare", "set": "lob-por", "number": "LOB-001", "rarity": "ultra_rare"}
+    found, card_found, cards = lang_world(g, [p])
+    cards.append({**our_card("89631139", "Blue-Eyes White Dragon"), "prints": [other]})
+    entries, _, review = imp.match_languages(found, imp.place_english(found, card_found, cards), card_found, cards)
+    assert entries == {p["id"]: {"de": {"number": "LOB-001", "editions": ["first"], "ygojsonId": "p1",
+                                        "source": "ygojson"}}} and review == []
+
+
+def test_an_entry_numbered_in_english_keeps_the_number_ygojson_gives():
+    # YGOJSON and Yugipedia's Spanish list agree: the Spanish Power of the Duelist cards carry POTD-EN.
+    g = ygo_set({"en": "POTD-EN", "sp": "POTD-EN", "it": "POTD-IT"},
+                [(code, ["1st"], [{"id": "p1", "suffix": "042", "rarity": "ultra"}]) for code in ("en", "sp", "it")])
+    p = our_print("POTD-EN042", "ultra_rare")
+    found, card_found, cards = lang_world(g, [p])
+    entries, new, review = imp.match_languages(found, imp.place_english(found, card_found, cards), card_found, cards)
+    assert entries[p["id"]]["es"] == {"number": "POTD-EN042", "editions": ["first"], "ygojsonId": "p1",
+                                      "source": "ygojson"}
+    assert (set(entries[p["id"]]), new, review) == ({"es", "it"}, [], [])
+    imp.apply_languages(cards, entries, new)
+    card = {**cards[0], "kind": "monster", "frame": "normal", "hasEffect": False, "isTuner": False}
+    sets = [our_set("lob", "Power of the Duelist", "POTD", editions=["first"])]
+    spanish = ygjson.flatten(sets, {"046": {"cards": [card]}}, {"archetypes": []})["printings"][f"{p['id']}:es:first"]
+    assert (spanish["number"], spanish["region"], spanish["language"]) == ("POTD-EN042", "EN", "es")

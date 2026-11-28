@@ -18,7 +18,35 @@ def test_counts_on_the_small_fixture():
     assert c["type.booster"] == 1 and c["region.EN"] == 2 and "match.number+rarity" not in c  # no tcgplayer field
     assert c["archetypes.ygoprodeck"] == 1 and c["archetypes.no_member"] == 0  # Dark Magician has its card
     assert c["sealed.booster_pack"] == 1 and c["sealed.status.partial"] == 1 and c["sealed.no_set"] == 1
+    assert c["review.languages.ygojson"] == 0 and c["review.languages.yugipedia"] == 0
     assert c["events.tcg"] == 1 and c["events.limited"] == 1 and c["events.ygojson"] == 1
+
+
+def test_printings_count_english_ones_and_a_print_with_no_english_printing_adds_none():
+    cards = json.loads(json.dumps(CARDS))
+    cards["046"]["cards"][0]["prints"].append({
+        "id": "lob:46986414:LOB-PT005:common", "set": SETS[0]["id"], "number": "LOB-PT005", "rarity": "common",
+        "source": "ygojson", "languages": {"pt": {"number": "LOB-PT005", "source": "ygojson"}}})
+    c = stats.counts({**DATA, "cards": cards}, {})
+    assert (c["prints"], c["printings"]) == (3, 3)
+
+
+def test_prints_no_product_leaves_out_prints_with_no_english_printing():
+    cards = json.loads(json.dumps(CARDS))
+    cards["046"]["cards"][0]["prints"].append({
+        "id": "lob:46986414:LOB-PT005:common", "set": SETS[0]["id"], "number": "LOB-PT005", "rarity": "common",
+        "source": "ygojson", "languages": {"pt": {"number": "LOB-PT005", "source": "ygojson"}}})
+    c = stats.counts({**DATA, "cards": cards}, {})
+    assert c["prints"] == 3 and c["prints_no_product"] == 1
+    assert c["prints_no_english"] == 1 and c["languages.ygojson"] == 1 and c["languages.yugipedia"] == 0
+    assert c["printings.pt"] == len(SETS[0]["editions"]) and c["printings.fr"] == 0
+
+def test_review_counts_for_languages_are_split_by_source_and_reason():
+    rows = {"languages": {"ygojson": [{"reason": "no-print"}, {"reason": "no-print"}, {"reason": "ambiguous"}],
+                          "yugipedia": [{"reason": "ambiguous"}]}}
+    c = stats.counts(DATA, rows)
+    assert c["review.languages.ygojson"] == 3 and c["review.languages.ygojson.no-print"] == 2
+    assert c["review.languages.yugipedia.ambiguous"] == 1
 
 
 def test_render_rewrites_each_marker_and_reports_what_changed():

@@ -362,6 +362,23 @@ def test_printings_of_uses_the_edition_rule_and_sorts():
         ("s:5:A-1:rare", "en", "limited"), ("s:5:B-1:rare", "en", "first"), ("s:5:B-1:rare", "en", "unlimited")]
 
 
+
+def test_printings_of_emits_each_language_and_no_english_for_a_ygojson_print():
+    sets = [{"id": "s", "editions": ["first", "unlimited"]}]
+    fr = {"number": "S-FR001", "editions": ["first"], "source": "ygojson"}
+    files = {"a.json": {"cards": [{"id": "5", "prints": [
+        {"id": "s:5:S-EN001:rare", "set": "s", "editions": ["unlimited"],
+         "languages": {"fr": fr, "de": {"number": "S-DE001", "source": "ygojson"}}},
+        {"id": "s:5:S-PT001:rare", "set": "s", "source": "ygojson",
+         "languages": {"pt": {"number": "S-PT001", "editions": ["limited"], "source": "ygojson"}}},
+        {"id": "s:5:S-SP001:rare", "set": "s", "source": "yugipedia",
+         "languages": {"es": {"number": "S-SP001", "source": "yugipedia"}}}]}]}}
+    assert reconcile.printings_of(sets, files) == [
+        ("s:5:S-EN001:rare", "de", "first"), ("s:5:S-EN001:rare", "de", "unlimited"),  # the set's editions
+        ("s:5:S-EN001:rare", "en", "unlimited"), ("s:5:S-EN001:rare", "fr", "first"),
+        ("s:5:S-PT001:rare", "pt", "limited"),
+        ("s:5:S-SP001:rare", "es", "first"), ("s:5:S-SP001:rare", "es", "unlimited")]
+
 def pg(key, id_, former=()):
     return {"id": id_, "key": key, "formerIds": list(former), "status": "live", "successors": []}
 

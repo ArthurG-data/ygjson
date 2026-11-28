@@ -54,7 +54,9 @@ def _totals(d: dict) -> dict[str, int]:
     editions = {s["id"]: s.get("editions", []) for s in d["sets"]}
     prints = [p for body in d["cards"].values() for c in body["cards"] for p in c["prints"]]
     return {"sets": len(d["sets"]), "cards": sum(len(b["cards"]) for b in d["cards"].values()), "prints": len(prints),
-            "printings": sum(len(ygjson.print_editions(p, editions.get(p["set"], []))) for p in prints),
+            # English printings: a print minted for its other languages has none (ygjson.has_english).
+            "printings": sum(len(ygjson.print_editions(p, editions.get(p["set"], []))) for p in prints
+                             if ygjson.has_english(p)),
             "archetypes": len(d["archetypes"]), "sealed": len(d["sealed"]), "events": len(d["events"]),
             "prints_with_product": sum(1 for p in prints if p.get("identifiers", {}).get("tcgplayerProductIds"))}
 
@@ -107,7 +109,17 @@ def counts(d: dict, reviews: Mapping[str, dict]) -> dict[str, int]:
         out[f"match.{m}"] = n
     out["prints_several_products"] = sum(1 for p in prints
                                          if len(p.get("identifiers", {}).get("tcgplayerProductIds", [])) > 1)
-    out["prints_no_product"] = out["prints"] - out["prints_with_product"]
+    # A print with no English printing can never have a product, so it is not one to bring down.
+    out["prints_no_product"] = sum(1 for p in prints if ygjson.has_english(p)
+                                   and not p.get("identifiers", {}).get("tcgplayerProductIds"))
+    out["prints_no_english"] = sum(1 for p in prints if not ygjson.has_english(p))
+    for lang in ygjson.LANGUAGES:
+        entries = [(p, p["languages"][lang]) for p in prints if lang in p.get("languages", {})]
+        out[f"printings.{lang}"] = sum(len(ygjson.language_editions(e, by_id[p["set"]].get("editions", [])))
+                                       for p, e in entries)
+    for src in sorted(ygjson.NO_ENGLISH):
+        out[f"languages.{src}"] = sum(1 for p in prints for e in p.get("languages", {}).values()
+                                      if e["source"] == src)
     out["prints_with_scan"] = sum(1 for p in prints if p.get("scans"))
     out["printings_with_scan"] = sum(len(p.get("scans", {}).keys() & set(ygjson.print_editions(
         p, by_id[p["set"]].get("editions", [])))) for p in prints)
@@ -124,6 +136,11 @@ def counts(d: dict, reviews: Mapping[str, dict]) -> dict[str, int]:
         out[f"sealed.status.{s}"] = n
     out["sealed.ygojson"] = sum(1 for p in sealed if p.get("identifiers", {}).get("ygojsonId"))
     out["sealed.no_set"] = len(reviews.get("sealed", {}).get("noSet", []))
+    for source in ("ygojson", "yugipedia"):
+        rows = reviews.get("languages", {}).get(source, [])
+        out[f"review.languages.{source}"] = len(rows)
+        for reason, n in collections.Counter(r["reason"] for r in rows).items():
+            out[f"review.languages.{source}.{reason}"] = n
 
     out["events.ygojson"] = sum(1 for e in events if e["source"] == "ygojson" and "effective" in e)
     out["events.yugipedia"] = sum(1 for e in events if e["source"] == "yugipedia")

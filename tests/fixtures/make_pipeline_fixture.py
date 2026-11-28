@@ -5,7 +5,8 @@
 Keeps one set, Legend of Blue Eyes White Dragon, and three of its cards (Blue-Eyes White Dragon, Dark Magician, Exodia
 the Forbidden One), with only their LOB prints: YGOPRODeck's records of them, the YGOJSON sets, cards, series and
 sealed products that name them, TCGplayer group 330 with the products for those cards and its sealed products, and the
-set infobox of each YGOJSON set's Yugipedia page. Writes tests/fixtures/pipeline/cache/<source>/, replacing what was there.
+set infobox of each YGOJSON set's Yugipedia page. The cards' own Yugipedia pages are cached as missing, so that the
+card text step runs offline and finds nothing. Writes tests/fixtures/pipeline/cache/<source>/, replacing what was there.
 """
 from __future__ import annotations
 
@@ -100,6 +101,12 @@ def main(cache: Path) -> None:
             assert start is not None and body is not None, path
             slot["content"] = slot["content"][start.start():start.end() + len(body) + 2]
             write(OUT / "yugipedia" / path.name, page)
+    for g in theirs:  # import_languages reads a card's page by its first Yugipedia id, else by its English name
+        ids = [e["id"] for e in (g.get("externalIDs") or {}).get("yugipedia") or [] if e.get("id") is not None]
+        if ids:
+            write(OUT / "yugipedia" / f"page_{ids[0]}.json", {"missing": True, "pageid": ids[0]})
+    for c in cards:
+        write(yugipedia.title_path(c["name"], OUT / "yugipedia"), {"missing": True, "title": c["name"]})
     print(f"{len(cards)} cards, {len(sets)} YGOJSON sets, {len(kept)} TCGplayer products written to {OUT}")
 
 

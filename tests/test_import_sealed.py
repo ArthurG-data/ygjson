@@ -225,6 +225,18 @@ def test_a_treatment_does_not_make_a_cards_print_in_a_set_ambiguous():
     assert ctx.card_prints[("100", "sd")] == [base["id"]]
 
 
+def test_a_print_with_no_english_printing_is_in_no_english_product():
+    base = mkprint("sd", "100", "SD-EN001")
+    portuguese = {**mkprint("sd", "100", "SD-PT001"), "source": "ygojson",
+                  "languages": {"pt": {"number": "SD-PT001", "source": "ygojson"}}}
+    products = {1: [prod(1, "Some Structure Deck")]}
+    out = build(products, [mkset("sd", "Some Structure Deck", "structure_deck", groups=[1])],
+                [mkcard("100", "A", [base, portuguese])])
+    assert out["by_name"]["Some Structure Deck"]["contents"] == {"cards": [{"print": base["id"]}]}
+    ctx = imp.Context([], [mkset("sd", "Some Structure Deck", "structure_deck")],
+                      {"000": {"cards": [mkcard("100", "A", [base, portuguese])]}})
+    assert ctx.card_prints[("100", "sd")] == [base["id"]]
+
 def test_a_deck_in_a_booster_set_is_unknown():
     products = {1: [prod(1, "Legend Structure Deck")]}
     out = build(products, [mkset("lob", "Legend", groups=[1])], [mkcard("100", "A", [mkprint("lob", "100", "LOB-EN001")])])

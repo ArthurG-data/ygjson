@@ -18,7 +18,9 @@ mappings/tcgplayer_products.json (see rule 4 below), and rewrites the first two 
   prints  identifiers.tcgplayerProductIds, tcgplayer {name, match}, editions (when a print's own products are priced
           in other editions than its set, or, for a print with no product in a set mixing Limited with others, the
           editions most of the set's priced prints have), and the prints of a reprint set (copies of the parent's prints
-          that the group's singles name). A print whose YGOPRODeck rarity was unknown takes TCGplayer's.
+          that the group's singles name). A print whose YGOPRODeck rarity was unknown takes TCGplayer's. A print
+          with no English printing (one import_languages made for another language) is not one TCGplayer sells: no
+          product lands on it and it gets no editions here.
 
 A group is matched to a set by five rules, each over the groups and sets still free: exact name; normalised name;
 normalised name after dropping " (Worldwide English)"; the hand-kept mapping; the abbreviation before its hyphen
@@ -289,7 +291,10 @@ class Catalog:
                 self.cards[card["id"]] = card
                 self.by_name[normalise(card["name"].removesuffix(_SKILL_CARD))].append(card)
                 for p in card["prints"]:
-                    self.add(card, p)
+                    # TCGplayer sells English singles: a print with no English printing is out of its reach, so a run
+                    # that meets one (--from import_tcgcsv) ties every product as a whole run does.
+                    if ygjson.has_english(p):
+                        self.add(card, p)
         for body in files.values():
             for card in body["cards"]:
                 for alias in card.get("aliases", []):
@@ -1011,7 +1016,7 @@ class Importer:
             if counts and (len(counts) == 1 or counts[0][1] > counts[1][1]):
                 common = list(counts[0][0])
         for p in prints:
-            if _product_ids(p):
+            if _product_ids(p) or not ygjson.has_english(p):  # editions of English printings only
                 continue
             if common and common != set_editions:
                 p["editions"] = common

@@ -173,6 +173,38 @@ def test_page_by_title_refresh_replaces_a_cached_page(api, tmp_path):
     assert [c["titles"] for c in api] == ["Dark Crisis", "Dark Crisis"]
 
 
+def test_pages_by_title_batches_and_caches_missing_pages(monkeypatch, tmp_path):
+    calls = []
+
+    def fake(params):
+        asked = params["titles"].split("|")
+        calls.append(asked)
+        query: dict = {"normalized": [{"from": t, "to": t.replace("_", " ")} for t in asked if "_" in t],
+                       "redirects": [{"from": "Old", "to": "Target"}] if "Old" in asked else [], "pages": []}
+        for t in (t.replace("_", " ") for t in asked):
+            if t == "Old":
+                query["pages"].append({"pageid": 999, "title": "Target", "revisions": []})
+            elif t.startswith("T") and int(t[1:]) % 2 == 0:
+                query["pages"].append({"pageid": int(t[1:]) + 1, "title": t, "revisions": []})
+            else:
+                query["pages"].append({"title": t, "missing": True})
+        return {"query": query}
+
+    monkeypatch.setattr(y, "_query", fake)
+    titles = [f"T{i}" for i in range(118)] + ["Old", "Under_score"]
+    got = y.pages_by_title(titles, tmp_path)
+    assert [len(c) for c in calls] == [50, 50, 20]
+    assert got["T2"]["pageid"] == 3 and got["T3"] is None
+    assert got["Old"]["title"] == "Target"  # a redirect is followed
+    assert got["Under_score"] is None  # normalised to "Under score", which is missing
+    assert json.loads(y.title_path("T3", tmp_path).read_text()) == {"missing": True, "title": "T3"}
+    assert y.title_path("T2", tmp_path).exists()
+    assert y.pages_by_title(titles, tmp_path) == got
+    assert len(calls) == 3  # every title cached, the missing ones too
+    assert y.pages_by_title(["T2", "T4"], tmp_path, refresh={"T2"}) == {"T2": got["T2"], "T4": got["T4"]}
+    assert calls[3:] == [["T2"]]
+
+
 # --- limitation lists -------------------------------------------------------------------------------------------
 
 def list_page(start="October 19, 2026", following="", forbidden="Abyss Dweller", limited="Monster Reborn", semi="",

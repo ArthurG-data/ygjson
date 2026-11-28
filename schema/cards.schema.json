@@ -73,6 +73,22 @@
     }
   },
   "$defs": {
+    "language": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["number", "source"],
+      "description": "A print in one language other than English.",
+      "properties": {
+        "number": {"type": "string", "minLength": 1, "description": "The set number printed on the card in this language (LOB-FR001, LDD-F001): never derived from the English one."},
+        "editions": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["first", "unlimited", "limited"]},
+                     "description": "The editions it was printed in, in this language. Absent when the source gives none: the set's editions apply."},
+        "ygojsonId": {"type": "string", "minLength": 1, "description": "YGOJSON's printing id, shared by every language that prints it."},
+        "scans": {"type": "object", "minProperties": 1, "propertyNames": {"enum": ["first", "unlimited", "limited"]},
+                  "additionalProperties": {"type": "string", "format": "uri"},
+                  "description": "A link to Yugipedia's scan of it in each edition, from YGOJSON; none is copied."},
+        "source": {"enum": ["ygojson", "yugipedia"], "description": "Where this language came from: YGOJSON, else Yugipedia's set card lists."}
+      }
+    },
     "print": {
       "type": "object",
       "additionalProperties": false,
@@ -84,8 +100,8 @@
                "description": "<set id>:<card id>:<set number or empty>:<rarity code>[:<variant>]. The same card in the same set at a different rarity is another print, and so is a version with its own TCGplayer product."},
         "variant": {"type": "string", "pattern": "^[a-z0-9-]+$",
                     "description": "A version of the print that shares its number and rarity and has its own TCGplayer product: a foil colour (blue), an art letter (b), a numbered art (version-1), or a treatment such as a stamp, art or misprint (judge-stamp, extended-art). The print without one is the unmarked product."},
-        "source": {"enum": ["tcgplayer"],
-                   "description": "Present on a print YGOPRODeck does not list: minted from a TCGplayer product."},
+        "source": {"enum": ["tcgplayer", "ygojson", "yugipedia"],
+                   "description": "Present on a print YGOPRODeck does not list: tcgplayer when minted from a TCGplayer product; ygojson or yugipedia when printed only in other languages than English, from YGOJSON or Yugipedia's set lists. Such a print has no English printing: its printings are its languages', and its number is the number of its first language in the order de, es, fr, it, pt."},
         "set": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
         "number": {"type": "string", "minLength": 1, "description": "The set number printed on the card (LOB-EN005). Absent on the few prints YGOPRODeck gives none."},
         "region": {"type": "string", "pattern": "^[A-Z]{1,2}$", "description": "The region or language letters after the hyphen of the number (EN, E, PT); the letters a special edition or promo adds after them (TDIL-ENSE3) are not part of it. Absent when the number has none (LOB-001)."},
@@ -114,6 +130,9 @@
                                     "description": "One TCGplayer product serves every edition of a print; the edition is a price subtype."}
           }
         },
+        "languages": {"type": "object", "minProperties": 1, "propertyNames": {"enum": ["de", "es", "fr", "it", "pt"]},
+                      "additionalProperties": {"$ref": "#/$defs/language"},
+                      "description": "The print in each language other than English that it was printed in: the same card, set and rarity. English stays in the print's own fields."},
         "tcgplayer": {
           "type": "object",
           "additionalProperties": false,

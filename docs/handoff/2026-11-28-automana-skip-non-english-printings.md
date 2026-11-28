@@ -13,6 +13,10 @@ whole `ingest_printings` step, and so the whole ygjson run, on the day 0.5.0 shi
 importer skip those printings instead. Deploy it before ygjson's pull request that adds these printings is merged. Once that merges, ygjson's weekly
 refresh releases it with no further step, and AutoMana reads `releases/latest`.
 
+**This is not the only prerequisite of 0.5.0.** ygjson 0.3.0, already `releases/latest`, changed the printing ids and
+breaks AutoMana's run on its own (a shrink-guard failure and a sealed-contents failure), whatever this change does. The
+fix is in `2026-11-28-automana-read-0.3.0.md`. Both must be deployed before ygjson's pull request 42 (0.5.0) merges.
+
 ## The change
 
 File: `src/automana/core/services/yugioh_catalog/ygjson_build.py`, function `build_printing_rows` (the check is
@@ -28,7 +32,10 @@ if printing.get("language") != LANGUAGE:
 Change it so that a printing whose `language` is not `en` is skipped, and counted:
 
 1. Put the check at the top of the loop body, before the card lookup and the other checks. A skipped printing
-   needs no validation.
+   needs no validation. It must also come before the print is written: `build_printing_rows` writes a print from the
+   first printing (in key order) that names it, at `if printing["print"] not in seen_prints:` and
+   `seen_prints.add(...)` (`ygjson_build.py:305-306`). 144 prints in 0.5.0 have no English printing, and a
+   skip placed after that block would still write their print rows, with a French or German number.
 2. On a mismatch, add one to a count for that language and `continue`. Nothing is written for it: no print row, no
    printing row, no finish, no external id, no picture. It must not add its card to `printed_cards` either, so a
    card whose only printings are non-English gets no illustration rows from this function.
@@ -72,22 +79,24 @@ The importer already writes one set translation per release language (`build_set
 
 File: `tests/unit/core/services/yugioh_catalog/test_ygjson_build.py`, class `TestPrintings`.
 
-Add a test: take the `dist` fixture's `AllPrintings`, deep-copy one printing, set its `language` to `fr` (give it a
-new key), and call `build_printing_rows` with the copy. Assert that:
+Add a test: take the `dist` fixture's `AllPrintings`, deep-copy one printing, set its `language` to `de` (give it a
+new key; `de` sorts before `en`, so a skip placed after the print is written would be caught, where `fr`, which sorts after, would not), and call `build_printing_rows` with the copy. Assert that:
 
 - it returns without error;
-- no row in `rows.prints` or `rows.printings` comes from the `fr` printing (compare with the `printing_id` of its
+- no row in `rows.prints` or `rows.printings` comes from the `de` printing (compare with the `printing_id` of its
   key), and the other printings are unchanged;
-- `rows.skipped_languages == {"fr": 1}`.
+- the print row of the copied printing keeps the English number: give the copy its own `number` (`LOB-DE001`) and assert
+  `rows.prints` holds the English one, which fails if the skip comes after the print is written;
+- `rows.skipped_languages == {"de": 1}`.
 
-Also test the all-skipped case: an `AllPrintings` holding only that one `fr` printing gives empty `prints` and
+Also test the all-skipped case: an `AllPrintings` holding only that one `de` printing gives empty `prints` and
 `printings`.
 
 The existing test `test_a_language_or_edition_the_catalog_lacks_is_refused` has `("language", "ja")` as a
 parameter. That case now skips instead of raising. Remove the `language` parameter and keep the `edition` one.
 
 Add a test for `print_editions` as well (next to `test_print_editions_lists_the_editions_each_print_exists_in`):
-copy one English printing, set its `language` to `fr` and its `edition` to one the print has no English printing
+copy one English printing, set its `language` to `de` and its `edition` to one the print has no English printing
 in, and assert `print_editions` returns the same editions as before.
 
 Run `pytest tests/unit/core/services/yugioh_catalog` and confirm it passes. The integration tests under
@@ -99,4 +108,4 @@ your environment can.
 - The change, the log counts and the tests are merged.
 - It is deployed.
 - The owner has told the ygjson session so. ygjson's pull request adding non-English printings will not be
-  merged until the owner confirms the AutoMana change is deployed.
+  merged until the owner confirms this change and the one in `2026-11-28-automana-read-0.3.0.md` are deployed.
