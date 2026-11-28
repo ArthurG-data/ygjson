@@ -691,3 +691,45 @@ def test_running_the_languages_twice_changes_nothing():
         runs.append(copy.deepcopy(cards))
     assert runs[0] == runs[1]
     assert [p["id"] for p in cards[0]["prints"]] == [f"lob:{DM}:LOB-EN001:ultra_rare", f"lob:{DM}:LOB-PT001:super_rare"]
+
+
+def test_a_number_the_card_holds_in_another_set_goes_to_review():
+    g = ygo_set({"en": "OP19-EN", "pt": "OP19-PT", "de": "OP19-DE"},
+                [(code, ["unlimited"], [{"id": "p1", "suffix": "001", "rarity": "common"},
+                                        {"id": "p9", "suffix": "002", "rarity": "rare"}]) for code in ("en", "pt", "de")])
+    g["contents"][0]["cards"].pop()  # p9 only in pt and de: a print of its own
+    english = our_print("OP19-EN001", "common")
+    por = {"id": f"lob-por:{DM}:OP19-PT001:common", "set": "lob-por", "number": "OP19-PT001", "region": "PT",
+           "rarity": "common"}  # YGOPRODeck's Portuguese set holds the Portuguese number as a print of its own
+    por2 = {**por, "id": f"lob-por:{DM}:OP19-PT002:rare", "number": "OP19-PT002", "rarity": "rare"}
+    entries, new, review = languages_of(g, [english, por, por2])
+    assert set(entries[english["id"]]) == {"de"}
+    assert [(p["number"], sorted(p["languages"])) for p in new] == [("OP19-DE002", ["de"])]
+    assert [(r["ygojsonId"], r["language"], r["number"], r["reason"]) for r in review] == [
+        ("p1", "pt", "OP19-PT001", "number-taken"), ("p9", "pt", "OP19-PT002", "number-taken")]
+
+
+def test_a_number_shared_with_its_own_print_or_another_card_is_not_taken():
+    g = ygo_set({"na": "LOB-", "de": "LOB-"}, [(code, ["1st"], [{"id": "p1", "suffix": "001", "rarity": "ultra"}])
+                                                for code in ("na", "de")])
+    p = our_print("LOB-001", "ultra_rare")
+    other = {"id": "lob-por:89631139:LOB-001:ultra_rare", "set": "lob-por", "number": "LOB-001", "rarity": "ultra_rare"}
+    found, card_found, cards = lang_world(g, [p])
+    cards.append({**our_card("89631139", "Blue-Eyes White Dragon"), "prints": [other]})
+    entries, _, review = imp.match_languages(found, imp.place_english(found, card_found, cards), card_found, cards)
+    assert entries == {p["id"]: {"de": {"number": "LOB-001", "editions": ["first"], "ygojsonId": "p1",
+                                        "source": "ygojson"}}} and review == []
+
+
+def test_an_entry_numbered_in_english_goes_to_review():
+    g = ygo_set({"en": "POTD-EN", "sp": "POTD-EN", "fr": "POTD-E", "it": "POTD-IT"},
+                [(code, ["1st"], [{"id": "p1", "suffix": "042", "rarity": "ultra"},
+                                  {"id": "p9", "suffix": "043", "rarity": "rare"}]) for code in ("en", "sp", "fr", "it")])
+    g["contents"][0]["cards"].pop()  # p9 has no English printing
+    p = our_print("POTD-EN042", "ultra_rare")
+    entries, new, review = languages_of(g, [p])
+    assert set(entries[p["id"]]) == {"it"}
+    assert [(n["number"], sorted(n["languages"])) for n in new] == [("POTD-IT043", ["it"])]
+    assert sorted((r["ygojsonId"], r["language"], r["number"], r["reason"]) for r in review) == [
+        ("p1", "es", "POTD-EN042", "english-number"), ("p1", "fr", "POTD-E042", "english-number"),
+        ("p9", "es", "POTD-EN043", "english-number"), ("p9", "fr", "POTD-E043", "english-number")]

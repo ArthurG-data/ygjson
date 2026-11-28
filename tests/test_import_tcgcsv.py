@@ -790,19 +790,19 @@ def test_colour_products_get_their_own_prints_and_anything_else_is_a_conflict():
     assert prints["lob:100:LOB-EN001:rare"]["source"] == "tcgplayer"
 
 
-def test_a_colour_print_minted_again_keeps_the_languages_another_stage_gave_it():
-    french = {"fr": {"number": "LOB-FR001", "ygojsonId": "y", "source": "ygojson"}}
-    blue = mkprint("lob", "100", "LOB-EN001", "common", variant="blue", source="tcgplayer", languages=french)
-    blue["id"] += ":blue"
-    gone = mkprint("lob", "100", "LOB-EN001", "common", variant="red", source="tcgplayer", languages=french)
-    gone["id"] += ":red"
-    w = world([mkprint("lob", "100", "LOB-EN001", "common"), blue, gone])
-    out = go(products={1: [single(1, "Alpha", "LOB-EN001", "Common", 6), single(1, "Alpha (Blue)", "LOB-EN001",
-                                                                                "Common", 8)]}, **w)
+def test_a_product_never_lands_on_a_print_with_no_english_printing():
+    # The print import_languages made for a printing only another language has is not one TCGplayer sells, so a run
+    # that meets it (--from import_tcgcsv) ties the product as a run that does not (the whole pipeline) does.
+    portuguese = mkprint("lob", "100", "LOB-001", "rare", source="ygojson",
+                         languages={"pt": {"number": "LOB-001", "source": "ygojson"}})
+    w = world([mkprint("lob", "100", "LOB-EN001", "common")])
+    without = go(products={1: [single(1, "Alpha", "LOB-001", "Common", 7)]}, **w)
+    w["cards"][0]["prints"].append(portuguese)
+    out = go(products={1: [single(1, "Alpha", "LOB-001", "Common", 7)]}, **w)
     prints = prints_of(out, "100")
-    assert prints["lob:100:LOB-EN001:common:blue"]["languages"] == french
-    assert prints["lob:100:LOB-EN001:common:blue"]["identifiers"]["tcgplayerProductIds"] == [8]
-    assert "lob:100:LOB-EN001:common:red" not in prints  # no product names the red one any more
+    assert "identifiers" not in prints[portuguese["id"]]
+    assert {k: v for k, v in prints.items() if k != portuguese["id"]} == prints_of(without, "100")
+    assert prints["lob:100:LOB-001:common"]["identifiers"]["tcgplayerProductIds"] == [7]
 
 
 def test_a_print_with_no_english_printing_gets_no_voted_editions():
