@@ -7,7 +7,7 @@ and stored one JSON object per page: `page_<pageid>.json` for a page asked for b
 punctuation apart; an older `title_<slug>.json` is still read when it holds this exact title, or the page a redirect in
 LEGACY_REDIRECTS leads to). A page that does not exist is cached as a marker (`{"missing": true, ...}`), so it is asked
 for once. A cached file is never fetched again unless it is refreshed (refresh=True, or the title in pages_by_title's
-`refresh`).
+`refresh`), or holds neither a marker nor a page with its wikitext (not valid JSON, or a page without its revisions).
 Requests go through fetch.get_json, one second apart, with the project's User-Agent and maxlag=MAXLAG_S, as Yugipedia
 asks; a maxlag reply is asked again after its Retry-After, and any other API error raises fetch.FetchError.
 
@@ -67,8 +67,19 @@ def _query(params: dict[str, str]) -> dict:
 
 
 def _cached(path: Path) -> bool:
-    """Whether `path` holds a page or a missing marker; a file that is not valid JSON is fetched again."""
-    return isinstance(fetch.read_json(path), dict)
+    """Whether `path` holds a missing marker or a page with its wikitext. Anything else is fetched again: a file that
+    is not valid JSON, or a page a reply gave without its revisions, which wikitext() could never read (the cache
+    outlives a failed run, so such a page would fail every later one)."""
+    page = fetch.read_json(path)
+    if not isinstance(page, dict):
+        return False
+    if page.get("missing"):
+        return True
+    try:
+        wikitext(page)
+    except (KeyError, IndexError, TypeError):
+        return False
+    return True
 
 
 def _read(path: Path) -> dict | None:

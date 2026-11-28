@@ -392,6 +392,16 @@ def test_apply_card_never_writes_unofficial_or_empty_text():
     assert "text" not in card
 
 
+def test_a_null_language_entry_gives_no_text_or_name():
+    # import_languages.cards_to_read reads every YGOJSON card's text, so one null entry must not fail the stage.
+    g = their_card("g", text={"fr": None, "de": {"name": "Name", "effect": "Effekt.", "official": True}})
+    assert imp.ygojson_text(g) == {"de": {"effect": "Effekt."}}
+    assert imp.ygojson_names(g) == {"de": "Name"}
+    card = our_card("1")
+    imp.apply_card(card, g)
+    assert card["text"] == {"de": {"effect": "Effekt."}}
+
+
 def test_apply_card_never_overwrites_english_text():
     card = {**our_card("1"), "text": {"en": {"effect": "Ours."}}}
     imp.apply_card(card, their_card("g", text={"en": {"effect": "Theirs.", "official": True}}))
@@ -727,6 +737,64 @@ def test_a_number_the_card_holds_in_another_set_goes_to_review():
     assert [(p["number"], sorted(p["languages"])) for p in new] == [("OP19-DE002", ["de"])]
     assert [(r["ygojsonId"], r["language"], r["number"], r["reason"]) for r in review] == [
         ("p1", "pt", "OP19-PT001", "number-taken"), ("p9", "pt", "OP19-PT002", "number-taken")]
+
+
+def two_sets_languages(sets, prints):
+    """match_languages over our sets {set id: YGOJSON set} (each given its own YGOJSON id) and Dark Magician's
+    `prints`."""
+    found = {sid: ({**g, "id": f"g-{sid}"}, "exact_name") for sid, g in sets.items()}
+    card_found = {DM: {"id": "dm"}}
+    cards = [{**our_card(DM), "prints": prints}]
+    return imp.match_languages(found, imp.place_english(found, card_found, cards), card_found, cards)
+
+
+def set_print(sid, number, rarity):
+    return {"id": ygjson.print_id(sid, DM, number, rarity), "set": sid, "number": number,
+            "region": ygjson.region_of(number), "rarity": rarity}
+
+
+def test_an_entry_on_an_english_print_wins_over_a_new_print_of_its_number_in_another_set():
+    # Exchange in Italian, TSC-I001, unlimited: YGOJSON lists it on the Sacred Cards promo print TSC-E001, and again as
+    # an Italian-only printing of the Double Pack promos. One physical card: the entry stays, the new print goes to
+    # review, whichever of the two sets is settled first.
+    double = ygo_set({"en": "DP-EN", "it": "TSC-I"},
+                     [("en", ["unlimited"], []), ("it", ["unlimited"], [{"id": "x1", "suffix": "001", "rarity": "ultra"}])])
+    sacred = ygo_set({"eu": "TSC-E", "it": "TSC-I"},
+                     [(code, ["unlimited"], [{"id": "x2", "suffix": "001", "rarity": "ultra"}]) for code in ("eu", "it")])
+    for double_id, sacred_id in (("a-double", "b-sacred"), ("b-double", "a-sacred")):
+        english = set_print(sacred_id, "TSC-E001", "ultra_rare")
+        entries, new, review = two_sets_languages({double_id: double, sacred_id: sacred}, [english])
+        assert entries == {english["id"]: {"it": {"number": "TSC-I001", "editions": ["unlimited"], "ygojsonId": "x2",
+                                                  "source": "ygojson"}}}
+        assert new == []
+        assert review == [{"set": double_id, "card": DM, "language": "it", "number": "TSC-I001", "rarity": "ultra",
+                           "ygojsonId": "x1", "reason": "number-taken"}]
+
+
+def test_a_new_print_loses_a_language_whose_number_an_earlier_new_print_took_in_another_set():
+    first = ygo_set({"en": "A-EN", "it": "TSC-I", "de": "TSC-G"},
+                    [("en", ["unlimited"], []),
+                     *[(code, ["unlimited"], [{"id": "x1", "suffix": "001", "rarity": "ultra"}]) for code in ("it", "de")]])
+    second = ygo_set({"en": "B-EN", "de": "TSC-G", "fr": "TSC-F"},
+                     [("en", ["unlimited"], []),
+                      *[(code, ["unlimited"], [{"id": "x2", "suffix": "001", "rarity": "ultra"}]) for code in ("de", "fr")]])
+    entries, new, review = two_sets_languages({"a": first, "b": second}, [])
+    assert entries == {}
+    assert [(p["id"], sorted(p["languages"])) for p in new] == [
+        (f"a:{DM}:TSC-G001:ultra_rare", ["de", "it"]), (f"b:{DM}:TSC-F001:ultra_rare", ["fr"])]
+    assert [(r["set"], r["language"], r["number"], r["reason"]) for r in review] == [
+        ("b", "de", "TSC-G001", "number-taken")]
+
+
+def test_entries_on_english_prints_of_two_sets_may_share_a_number():
+    # Dark Crisis and its 25th Anniversary Edition: two English prints numbered DCR-EN065, each with its German
+    # printing DCR-DE065. An entry is refused only by a print's own number, never by another entry.
+    dcr = ygo_set({"en": "DCR-EN", "de": "DCR-DE"},
+                  [(code, ["unlimited"], [{"id": "x1", "suffix": "065", "rarity": "ultra"}]) for code in ("en", "de")])
+    prints = [set_print(sid, "DCR-EN065", "ultra_rare") for sid in ("dark-crisis", "dark-crisis-25th")]
+    entries, new, review = two_sets_languages({"dark-crisis": dcr, "dark-crisis-25th": dcr}, prints)
+    assert {pid: by_lang["de"]["number"] for pid, by_lang in entries.items()} == {p["id"]: "DCR-DE065" for p in prints}
+    assert (new, review) == ([], [])
 
 
 def test_a_number_shared_with_its_own_print_or_another_card_is_not_taken():

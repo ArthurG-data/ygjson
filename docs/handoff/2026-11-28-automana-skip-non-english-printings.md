@@ -10,12 +10,13 @@ so it will see these printings as soon as 0.5.0 is released.
 
 AutoMana's catalog has English printings only, and today the importer refuses anything else. That would fail the
 whole `ingest_printings` step, and so the whole ygjson run, on the day 0.5.0 ships. The change below makes the
-importer skip those printings instead. Deploy it before ygjson's pull request that adds these printings is merged. Once that merges, ygjson's weekly
-refresh releases it with no further step, and AutoMana reads `releases/latest`.
+importer skip those printings instead. Deploy it before ygjson v0.5.0 is released (main already holds it; the weekly
+refresh releases it). The refresh releases it with no further step, and AutoMana reads `releases/latest`.
 
 **This is not the only prerequisite of 0.5.0.** ygjson 0.3.0, already `releases/latest`, changed the printing ids and
 breaks AutoMana's run on its own (a shrink-guard failure and a sealed-contents failure), whatever this change does. The
-fix is in `2026-11-28-automana-read-0.3.0.md`. Both must be deployed before ygjson's pull request 42 (0.5.0) merges.
+fix is in `2026-11-28-automana-read-0.3.0.md`. Both must be deployed before ygjson v0.5.0 is released (main already
+holds it; the weekly refresh releases it).
 
 ## The change
 
@@ -34,7 +35,7 @@ Change it so that a printing whose `language` is not `en` is skipped, and counte
 1. Put the check at the top of the loop body, before the card lookup and the other checks. A skipped printing
    needs no validation. It must also come before the print is written: `build_printing_rows` writes a print from the
    first printing (in key order) that names it, at `if printing["print"] not in seen_prints:` and
-   `seen_prints.add(...)` (`ygjson_build.py:305-306`). 144 prints in 0.5.0 have no English printing, and a
+   `seen_prints.add(...)` (`ygjson_build.py:305-306`). 141 prints in 0.5.0 have no English printing, and a
    skip placed after that block would still write their print rows, with a French or German number.
 2. On a mismatch, add one to a count for that language and `continue`. Nothing is written for it: no print row, no
    printing row, no finish, no external id, no picture. It must not add its card to `printed_cards` either, so a
@@ -106,6 +107,7 @@ your environment can.
 ## What done means
 
 - The change, the log counts and the tests are merged.
-- It is deployed.
-- The owner has told the ygjson session so. ygjson's pull request adding non-English printings will not be
-  merged until the owner confirms this change and the one in `2026-11-28-automana-read-0.3.0.md` are deployed.
+- It is deployed, with the one in `2026-11-28-automana-read-0.3.0.md`, before ygjson v0.5.0 is released (main
+  already holds it; the weekly refresh releases it).
+- The owner has told the ygjson session so. ygjson's pull request adding non-English printings (42) is already
+  merged, so nothing in ygjson waits for this: deploy before the refresh releases 0.5.0.

@@ -321,6 +321,68 @@ def test_a_pt_only_ygojson_print_that_gains_a_de_entry_keeps_its_number_key_and_
     assert ygjson._no_english_errors(p, []) == []
 
 
+def reprint_set(sid):
+    """A set of ours with no Yugipedia page and no YGOJSON match, holding a reprint of Burst Protocol's numbers."""
+    return {"id": sid, "code": "BPRO", "name": sid, "type": "booster", "editions": ["first"], "source": "ygoprodeck",
+            "identifiers": {}, "releases": [{"language": "en", "name": sid, "releaseDate": "2026-02-05"}]}
+
+
+def no_english_print(sid, number, **languages):
+    """A YGOJSON print of Rokket Loader with no English printing, numbered `number` (its first language's)."""
+    return {"id": ygjson.print_id(sid, ROKKET, number, "ultra_rare"), "set": sid, "number": number,
+            "region": ygjson.region_of(number), "rarity": "ultra_rare", "source": "ygojson",
+            "languages": {lang: {"number": n, "source": "ygojson"} for lang, n in languages.items()}}
+
+
+DE001 = set_list("DE", "Ultra Rare", "BPRO-DE001; Rokket Loader")
+
+
+def test_a_yugipedia_entry_never_takes_a_number_a_ygojson_print_with_no_english_printing_holds():
+    # The YGOJSON step's prints are settled first and this step never changes one (R15), so its German BPRO-DE001
+    # keeps the number, though only as a language of a print numbered in Portuguese.
+    sets, cards, ygo_sets = bpro_world()
+    lone = no_english_print("bpro-promo", "BPRO-PT001", pt="BPRO-PT001", de="BPRO-DE001")
+    cards[0]["prints"].append(lone)
+    entries, review = lang.yugipedia_languages(sets, cards, ygo_sets, SET_PAGES, {(BPRO, "de"): DE001})
+    assert entries == {}
+    assert [(r["set"], r["number"], r["reason"]) for r in review] == [(BPRO, "BPRO-DE001", "number-taken")]
+
+
+def test_an_entry_on_an_english_print_wins_over_one_on_a_print_with_no_english_printing():
+    # BPRO-DE001 is the reprint's English print's in German, from YGOJSON or from the reprint's own Yugipedia list
+    # (which this step reads after Burst Protocol's): the entry Burst Protocol's list would put on its Portuguese-only
+    # print goes to review instead.
+    for source in ("ygojson", "yugipedia"):
+        sets, _, ygo_sets = bpro_world()
+        sets.append(reprint_set("zz-reprint"))
+        lone = no_english_print(BPRO, "BPRO-PT001", pt="BPRO-PT001")
+        reprint = {**bpro_print(ROKKET, "BPRO-EN001", "ultra_rare"), "set": "zz-reprint",
+                   "id": ygjson.print_id("zz-reprint", ROKKET, "BPRO-EN001", "ultra_rare")}
+        lists = {(BPRO, "de"): DE001}
+        if source == "ygojson":
+            reprint["languages"] = {"de": {"number": "BPRO-DE001", "ygojsonId": "y1", "source": "ygojson"}}
+        else:
+            lists[("zz-reprint", "de")] = DE001
+        cards = [card(ROKKET, "Rokket Loader", lone, reprint)]
+        entries, review = lang.yugipedia_languages(sets, cards, ygo_sets, SET_PAGES, lists)
+        assert entries == ({} if source == "ygojson" else
+                           {reprint["id"]: {"de": {"number": "BPRO-DE001", "source": "yugipedia"}}})
+        assert [(r["set"], r["number"], r["reason"]) for r in review] == [(BPRO, "BPRO-DE001", "number-taken")]
+        assert "de" not in cards[0]["prints"][0]["languages"]
+
+
+def test_yugipedia_entries_on_english_prints_of_two_sets_may_share_a_number():
+    # The Lost Art promotions: two English prints numbered alike in two sets, each with its own German printing.
+    sets, cards, ygo_sets = bpro_world()
+    sets.append(reprint_set("zz-reprint"))
+    reprint = {**bpro_print(ROKKET, "BPRO-EN001", "ultra_rare"), "set": "zz-reprint",
+               "id": ygjson.print_id("zz-reprint", ROKKET, "BPRO-EN001", "ultra_rare")}
+    cards[0]["prints"].append(reprint)
+    entries, review = lang.yugipedia_languages(sets, cards, ygo_sets, SET_PAGES,
+                                               {(BPRO, "de"): DE001, ("zz-reprint", "de"): DE001})
+    assert sorted(entries) == sorted([cards[0]["prints"][1]["id"], reprint["id"]]) and review == []
+
+
 def test_the_review_file_lists_yugipedias_rows_beside_ygojsons(tmp_path):
     path = tmp_path / "languages.json"
     imp.save_language_review(path, [{"a": 1}], ignore={})
@@ -484,7 +546,7 @@ def test_a_recent_cards_page_is_fetched_again(monkeypatch, tmp_path):
         if "pageids" in params:
             ids = params["pageids"].split("|")
             by_id.append(sorted(ids))
-            return {"query": {"pages": [{"pageid": int(i), "title": f"T{i}", "revisions": []} for i in ids]}}
+            return {"query": {"pages": [{"pageid": int(i), "title": f"T{i}", "revisions": [{"slots": {"main": {"content": ""}}}]} for i in ids]}}
         titles = params["titles"].split("|")
         by_title.append(sorted(titles))
         return {"query": {"pages": [{"title": t, "missing": True} for t in titles]}}
