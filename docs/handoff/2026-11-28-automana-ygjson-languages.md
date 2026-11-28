@@ -30,9 +30,9 @@ UUIDs as AutoMana's own ids, and migrating the ids AutoMana stored from 0.2.0, i
 
 ## The order
 
-0. **Before this handoff:** the read-0.3.0 handoff and 3670 are both deployed, which is the condition for ygjson's pull
-   request 42 (0.5.0) to merge and be released. Everything below assumes AutoMana already reads UUID-keyed printings and
-   skips the non-English ones.
+0. **Before this handoff:** the read-0.3.0 handoff and 3670 are both deployed, before ygjson v0.5.0 is released (pull
+   request 42 has merged, main already holds 0.5.0, and the weekly refresh releases it). Everything below assumes
+   AutoMana already reads UUID-keyed printings and skips the non-English ones.
 1. **Importer.** It comes first. It stores languages only when a setting is on (see below), so it can be merged and
    deployed with the setting off, which behaves as 3670's skip does.
 2. **View**, then **API**, then **UI**, each deployed in turn. All three work on English-only data, so they can ship

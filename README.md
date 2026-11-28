@@ -439,14 +439,14 @@ says `tcgplayer`, so `source` on a non-English printing never says who gave the 
 Today <!--n:printings.fr-->53,993<!--/n--> printings are French, <!--n:printings.de-->55,256<!--/n--> German, <!--n:printings.it-->54,199<!--/n--> Italian, <!--n:printings.es-->51,542<!--/n--> Spanish and <!--n:printings.pt-->39,014<!--/n--> Portuguese.
 
 **Prints with no English printing.** <!--n:prints_no_english-->141<!--/n--> prints have no English printing. Each is in a set with an English
-release (most in the OTS Tournament Packs 20 to 29, the others in Collectible Tins 2006 Wave 1 and promotional sets),
-but is a printing the set's English list lacks: a card it does not list, or a rarity of a card it does not give.
-YGOJSON lists the printing in the set's other locales under an id no English locale shares, so it gets a print of its
-own. Such a print has `source: "ygojson"`, a `languages` and no English printing, and its `number` is the number of
-its first language, in the order `de`, `es`, `fr`, `it`, `pt`, among the languages its own source gave it.
-Yugipedia's set card lists never mint such a print: they add languages to the prints we have, and a language added
-later never renumbers a print, so its ids stay. It carries no TCGplayer product, which is why `prints_no_product`
-leaves it out. A set with no English release is no set of ours: YGOJSON's printings in it go to review as
+release (most in the OTS Tournament Packs 20 to 29, the others in Collectible Tins 2006 Wave 1, promotional sets and
+a few other sets), but is a printing the set's English list lacks: a card it does not list, or a rarity of a card it
+does not give. YGOJSON lists the printing in the set's other locales under an id no English locale shares, so it gets
+a print of its own. Such a print has `source: "ygojson"`, a `languages` and no English printing, and its `number` is
+the number of its first language, in the order `de`, `es`, `fr`, `it`, `pt`, among the languages its own source gave
+it. Yugipedia's set card lists never mint such a print: they add languages to the prints we have, and a language
+another source adds later never renumbers it, so its ids stay. It carries no TCGplayer product, which is why
+`prints_no_product` leaves it out. A set with no English release is no set of ours: YGOJSON's printings in it go to review as
 `no-english-locale`.
 
 **The ledger.** `ids/printings/en.json` is the English printings' ledger. `ids/printings/de.json`, `es.json`, `fr.json`,
