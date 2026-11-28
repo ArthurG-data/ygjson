@@ -1,4 +1,5 @@
-"""Add YGOJSON's identifiers, editions, names and series to the YGOPRODeck-led files, and write review/ygojson.json.
+"""Add YGOJSON's identifiers, editions, names, series and other languages to the YGOPRODeck-led files, and write
+review/ygojson.json and review/languages.json.
 
     uv run python tools/import_ygojson.py [--update | --commit SHA]
 
@@ -21,6 +22,11 @@ sources.json records the commit read. It adds only:
               names.<lang> for every language but en. A card matches by YGOJSON's YGOPRODeck id, else by a password.
   prints      scans: {edition: url}, the Yugipedia scan of the print in each edition, from the English locales'
               cardImages of the print's matched set (see match_scans). Written afresh on every run.
+              languages: {language: {number, editions, ygojsonId, scans, source}}, the print in fr, de, it, es
+              (YGOJSON's sp) and pt, from those locales of its matched set; and a print of its own (source ygojson)
+              for a printing only other languages have (see match_languages). Written afresh on every run: the
+              entries and prints an earlier run took from YGOJSON go first, those another stage wrote (source
+              yugipedia) stay. The printings no rule places go to review/languages.json, under ygojson.
   archetypes  each YGOJSON series is matched to one of our archetypes by name; a match gets names, isArchetype and
               identifiers. Archetypes with no series get isArchetype true. A series flagged archetype that we lack
               is added (source ygojson) and its members' cards gain its slug.
@@ -33,7 +39,9 @@ import argparse
 import collections
 import json
 import re
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterator, Mapping, Sequence
+from pathlib import Path
+from typing import NamedTuple
 
 import decisions
 import rarities
@@ -170,15 +178,15 @@ def apply_set(s: dict, g: dict) -> None:
     s["releases"][1:] = western_releases(g, en_name=release["name"], page=yugipedia.get("name"))
 
 
-# YGOJSON's locale -> our release language
-_RELEASE_LOCALES = {"fr": "fr", "de": "de", "it": "it", "sp": "es", "pt": "pt"}
+# YGOJSON's Western locale other than English -> our language
+WESTERN_LOCALES = {"fr": "fr", "de": "de", "it": "it", "sp": "es", "pt": "pt"}
 
 
 def western_releases(g: dict, en_name: str, page: str | None) -> list[dict]:
     """One release per Western locale YGOJSON gives the set: the name in that language (else the English one), the
     date, the prefix and the art (sourced to the Yugipedia page)."""
     out = []
-    for locale, lang in _RELEASE_LOCALES.items():
+    for locale, lang in WESTERN_LOCALES.items():
         body = (g.get("locales") or {}).get(locale)
         if not body:
             continue
@@ -349,55 +357,291 @@ def add_memberships(cards: list[dict], archetypes: list[dict], matched: dict[str
     return count
 
 
-def match_scans(found: Mapping[str, tuple[dict, str]], card_found: Mapping[str, dict],
-                cards: list[dict]) -> tuple[dict[str, dict[str, str]], list[dict]]:
-    """{print id: {edition: scan url}} from the cardImages of each matched set's English locales (`found`, from
-    match_sets; `card_found` from match_cards), and the printings
-    with a scan that could not be placed. A YGOJSON printing is the locale's prefix plus its suffix (LOB-EN + 005) for
-    one card. Its print is the one YGOPRODeck print of that set, card and number at its rarity, else the only
-    YGOPRODeck print of that number when YGOJSON has only one printing of it there (a rarity the two disagree on, or
-    one still unknown). A number we have no print of is another region's printing (AGOV-AE001) and is passed over; a
-    colour version (rare-blue) is a print import_tcgcsv mints, so it is passed over too, as are the prints it mints."""
+class _Place(NamedTuple):
+    """Where one English printing of a matched set goes: on `target`, or nowhere when the rules leave it unsettled."""
+    set: str
+    code: str  # the English locale
+    locale: dict
+    entry: dict  # the YGOJSON printing: {"id", "card", "suffix", "rarity"}
+    card: str  # our card
+    number: str
+    target: dict | None
+    prints: int  # our prints of the number
+    printings: int  # the locale's printings of the number, colour versions left out
+
+
+def number_of(locale: dict, entry: dict) -> str:
+    """A YGOJSON printing's number: the locale's prefix plus its suffix, the suffix alone when the locale has none."""
+    return (locale.get("prefix") or "") + entry["suffix"]
+
+
+def _is_colour(entry: dict) -> bool:
+    """A colour version (rare-blue): YGOJSON writes the colour after a hyphen, the slug our variant prints use."""
+    return "-" in (entry.get("rarity") or "")
+
+
+def _english_places(found: Mapping[str, tuple[dict, str]], card_found: Mapping[str, dict],
+                    cards: list[dict]) -> list[_Place]:
+    """The English printings of each matched set that have a print of ours at their number, in set, locale and number
+    order. A printing goes on the one print of that set, card and number at its rarity (when no other printing of the
+    number has it), else on the only print of the number when the locale has only one printing of it there (a rarity
+    the two disagree on, or one still unknown). Those prints are YGOPRODeck's: neither a version nor a print
+    import_tcgcsv minted. A colour version (rare-blue) goes instead on the print whose variant is that colour at the
+    number, whoever minted it, at its rarity when there are several. A number we have no print of is another region's
+    printing (AGOV-AE001) and is passed over."""
     card_of = {g["id"]: cid for cid, g in card_found.items()}
     ours: dict[tuple, list[dict]] = collections.defaultdict(list)
+    versions: dict[tuple, list[dict]] = collections.defaultdict(list)
     for c in cards:
         for p in c["prints"]:
-            if p.get("source") != "tcgplayer" and not p.get("variant"):
-                ours[(p["set"], c["id"], p.get("number"))].append(p)
-    scans: dict[str, dict[str, str]] = collections.defaultdict(dict)
-    unplaced = []
+            key = (p["set"], c["id"], p.get("number"))
+            if p.get("variant"):
+                versions[key].append(p)
+            elif p.get("source") != "tcgplayer" and ygjson.has_english(p):
+                ours[key].append(p)
+    out = []
     for sid, (g, _) in sorted(found.items()):
         for code, locale in sorted((g.get("locales") or {}).items()):
-            if code not in ENGLISH_LOCALES or not locale.get("prefix"):
+            if code not in ENGLISH_LOCALES:
                 continue
-            images = locale.get("cardImages") or {}
             printings: dict[tuple, list[dict]] = collections.defaultdict(list)
             for content in g.get("contents", []):
                 for e in content.get("cards", []) if code in content.get("locales", []) else ():
-                    if e.get("card") in card_of and e.get("suffix") and "-" not in (e.get("rarity") or ""):
-                        printings[(sid, card_of[e["card"]], locale["prefix"] + e["suffix"])].append(e)
+                    if e.get("card") in card_of and e.get("suffix"):
+                        printings[(sid, card_of[e["card"]], number_of(locale, e))].append(e)
             for key, entries in sorted(printings.items()):
+                plain = [e for e in entries if not _is_colour(e)]
                 prints = ours.get(key, [])
-                for e in entries if prints else ():
-                    scanned = {_EDITIONS[ed]: urls[e["id"]] for ed, urls in images.items() if e["id"] in urls}
-                    if not scanned:
+                for e in entries:
+                    if _is_colour(e):
+                        base, colour = e["rarity"].split("-", 1)
+                        found_ = [p for p in versions.get(key, []) if p["variant"] == colour]
+                        if len(found_) > 1:
+                            found_ = [p for p in found_ if p["rarity"] == rarities.YGOJSON.get(base)]
+                        if found_:
+                            out.append(_Place(sid, code, locale, e, key[1], key[2],
+                                              found_[0] if len(found_) == 1 else None, len(found_), 1))
+                        continue
+                    if not prints:
                         continue
                     rarity = rarities.YGOJSON.get(e.get("rarity") or "")
                     exact = [p for p in prints if p["rarity"] == rarity]
-                    twins = [x for x in entries if rarities.YGOJSON.get(x.get("rarity") or "") == rarity]
+                    twins = [x for x in plain if rarities.YGOJSON.get(x.get("rarity") or "") == rarity]
                     if rarity and len(exact) == 1 and len(twins) == 1:
                         target = exact[0]
-                    elif len(prints) == 1 and len(entries) == 1:
+                    elif len(prints) == 1 and len(plain) == 1:
                         target = prints[0]
                     else:
-                        unplaced.append({"set": sid, "card": key[1], "number": key[2], "rarity": e.get("rarity"),
-                                         "ygojsonId": e["id"],
-                                         "reason": f"{_n(len(prints), 'print')} of the number, "
-                                                   f"{_n(len(entries), 'YGOJSON printing')}, none settled by rarity"})
-                        continue
-                    for edition, url in scanned.items():
-                        scans[target["id"]].setdefault(edition, url)
+                        target = None
+                    out.append(_Place(sid, code, locale, e, key[1], key[2], target, len(prints), len(plain)))
+    return out
+
+
+def place_english(found: Mapping[str, tuple[dict, str]], card_found: Mapping[str, dict],
+                  cards: list[dict]) -> dict[str, list[dict]]:
+    """{YGOJSON printing id: our prints it reaches}, from the English placement of `_english_places` (`found` from
+    match_sets, `card_found` from match_cards), whether or not the printing has a scan. One id reaches several prints
+    when YGOJSON gives the printing of several English locales one id (LOB-, LOB-E and LOB-EN in the oldest sets);
+    each print is listed once, in locale order."""
+    placed: dict[str, list[dict]] = collections.defaultdict(list)
+    for at in _english_places(found, card_found, cards):
+        if at.target is not None and not any(p is at.target for p in placed[at.entry["id"]]):
+            placed[at.entry["id"]].append(at.target)
+    return dict(placed)
+
+
+def match_scans(found: Mapping[str, tuple[dict, str]], card_found: Mapping[str, dict],
+                cards: list[dict]) -> tuple[dict[str, dict[str, str]], list[dict]]:
+    """{print id: {edition: scan url}} from the cardImages of each matched set's English locales, on the print
+    `_english_places` puts each printing on, and the printings with a scan that could not be placed. A colour version
+    is passed over: its print is a version import_tcgcsv mints, and the scans are YGOPRODeck's prints'."""
+    scans: dict[str, dict[str, str]] = collections.defaultdict(dict)
+    unplaced = []
+    for at in _english_places(found, card_found, cards):
+        if _is_colour(at.entry):
+            continue
+        images = at.locale.get("cardImages") or {}
+        scanned = {_EDITIONS[ed]: urls[at.entry["id"]] for ed, urls in images.items() if at.entry["id"] in urls}
+        if not scanned:
+            continue
+        if at.target is None:
+            unplaced.append({"set": at.set, "card": at.card, "number": at.number, "rarity": at.entry.get("rarity"),
+                             "ygojsonId": at.entry["id"],
+                             "reason": f"{_n(at.prints, 'print')} of the number, "
+                                       f"{_n(at.printings, 'YGOJSON printing')}, none settled by rarity"})
+            continue
+        for edition, url in scanned.items():
+            scans[at.target["id"]].setdefault(edition, url)
     return dict(scans), unplaced
+
+
+# A number with no region whose prefix is letters only (PMT-015): an old European printing, read as a one-letter region.
+_LETTERS_ONLY = re.compile(r"^[A-Za-z]+-?[0-9]+$")
+
+
+def pick_print(prints: list[dict], number: str) -> dict | None:
+    """The print, of the English `prints` one printing reaches, that its printing in another language numbered
+    `number` (LOB-FR001, LDD-F001) goes on; None when the rule settles none, for review.
+
+    `prints` are the prints of one set, card and rarity that one YGOJSON printing id reaches through the English
+    match (place_english), or that one Yugipedia set list row reaches. A single print is the answer. Of several, the
+    number's region picks (ygjson.region_of):
+      - two letters (LOB-FR001, IOC-DE001) are the modern numbering, which the language shares with the print whose
+        region is EN;
+      - one letter (LDD-F001, LOB-G001, PMT-I001), or no region after a prefix of letters only (PMT-015), is the
+        European release the language was printed with: the print whose region is E, else the one print with none.
+    Anything else, or no such print, or two, is None."""
+    if len(prints) == 1:
+        return prints[0]
+    region = ygjson.region_of(number)
+
+    def only(found: list[dict]) -> dict | None:
+        return found[0] if len(found) == 1 else None
+
+    if region is not None and len(region) == 2:
+        return only([p for p in prints if p.get("region") == "EN"])
+    if (region is not None and len(region) == 1) or (region is None and _LETTERS_ONLY.match(number)):
+        european = [p for p in prints if p.get("region") == "E"]
+        return only(european) if european else only([p for p in prints if not p.get("region")])
+    return None
+
+
+def no_english_sets(ygo_sets: list[dict]) -> list[dict]:
+    """The YGOJSON sets with a release in a Western language other than English and none in English: no set of ours
+    is one of them (match_sets reads the English release), so their printings go to review."""
+    return [s for s in ygo_sets if any(c in (s.get("locales") or {}) for c in WESTERN_LOCALES)
+            and not any(c in (s.get("locales") or {}) for c in ENGLISH_LOCALES)]
+
+
+def _language_entry(locale: dict, content: dict, e: dict) -> dict:
+    """A print's entry in one language: the locale's number, the editions of its contents entry (none when YGOJSON
+    gives none: the set's apply) and the locale's scans of the printing."""
+    editions = {_EDITIONS[ed] for ed in content.get("editions") or [] if ed in _EDITIONS}
+    images = locale.get("cardImages") or {}
+    scans = {_EDITIONS[ed]: urls[e["id"]] for ed, urls in images.items() if ed in _EDITIONS and e["id"] in urls}
+    return {"number": number_of(locale, e),
+            **({"editions": [ed for ed in _EDITION_ORDER if ed in editions]} if editions else {}),
+            "ygojsonId": e["id"],
+            **({"scans": {ed: scans[ed] for ed in _EDITION_ORDER if ed in scans}} if scans else {}),
+            "source": SOURCE}
+
+
+def _western(g: dict) -> Iterator[tuple[str, dict, dict, dict]]:
+    """(language, locale, contents entry, printing) of each printing a Western locale of the set lists, in
+    WESTERN_LOCALES order."""
+    for code, lang in WESTERN_LOCALES.items():
+        locale = (g.get("locales") or {}).get(code)
+        if not locale:
+            continue
+        for content in g.get("contents", []):
+            if code in content.get("locales", []):
+                for e in content.get("cards", []):
+                    yield lang, locale, content, e
+
+
+def match_languages(found: Mapping[str, tuple[dict, str]], placed: Mapping[str, list[dict]],
+                    card_found: Mapping[str, dict], cards: list[dict],
+                    no_english: Sequence[dict] = ()) -> tuple[dict[str, dict], list[dict], list[dict]]:
+    """({print id: {language: entry}}, new prints, review rows) for the printings each matched set (`found`) lists in
+    its fr, de, it, sp (es) and pt locales. `placed` is place_english's, `no_english` the YGOJSON sets no_english_sets
+    gives.
+
+    A printing whose id reaches our English prints becomes the language entry (`_language_entry`) of the one
+    pick_print chooses. One whose id reaches none and no English locale of the set lists becomes, given its card is
+    matched and its rarity maps, a print of its own (source ygojson) holding each language that lists the id; its
+    number is its first language's (ygjson.LANGUAGES order). The rest goes to review, one row per printing and
+    language, with a reason: card-unmatched, no-print (an English printing we hold no print for, or a printing with no
+    suffix), ambiguous (pick_print chose none, or the print already has the language, or the new print's id is
+    taken), rarity-unknown, no-english-locale."""
+    card_of = {g["id"]: cid for cid, g in card_found.items()}
+    taken = {p["id"] for c in cards for p in c["prints"] if p.get("source") != SOURCE}  # an earlier run's go
+    entries: dict[str, dict] = collections.defaultdict(dict)
+    new: list[dict] = []
+    rows: list[dict] = []
+
+    def row(where: dict, lang: str, number: str, e: dict, reason: str) -> dict:
+        return {**where, "card": card_of.get(e.get("card")), "language": lang, "number": number,
+                "rarity": e.get("rarity"), "ygojsonId": e["id"], "reason": reason}
+
+    for sid, (g, _) in sorted(found.items()):
+        english = {e["id"] for content in g.get("contents", [])
+                   if any(code in ENGLISH_LOCALES for code in content.get("locales", []))
+                   for e in content.get("cards", [])}
+        alone: dict[str, list[tuple[str, dict, dict]]] = collections.defaultdict(list)
+        for lang, locale, content, e in _western(g):
+            number = number_of(locale, e) if e.get("suffix") else ""
+            if e.get("card") not in card_of:
+                rows.append(row({"set": sid}, lang, number, e, "card-unmatched"))
+                continue
+            if not number:
+                rows.append(row({"set": sid}, lang, number, e, "no-print"))
+                continue
+            prints = [p for p in placed.get(e["id"], []) if p["set"] == sid]
+            if prints:
+                target = pick_print(prints, number)
+                if target is None or lang in entries[target["id"]]:
+                    rows.append(row({"set": sid}, lang, number, e, "ambiguous"))
+                else:
+                    entries[target["id"]][lang] = _language_entry(locale, content, e)
+            elif e["id"] in english:
+                rows.append(row({"set": sid}, lang, number, e, "no-print"))
+            else:
+                alone[e["id"]].append((lang, e, _language_entry(locale, content, e)))
+        for listed in alone.values():
+            languages = {lang: entry for lang, _, entry in reversed(listed)}  # the first a language lists
+            first = next(lang for lang in ygjson.LANGUAGES if lang in languages)
+            e, number = next(x for lang, x, _ in listed if lang == first), languages[first]["number"]
+            rarity = rarities.YGOJSON.get(e.get("rarity") or "")
+            pid = ygjson.print_id(sid, card_of[e["card"]], number, rarity) if rarity else ""
+            if not rarity or pid in taken:
+                reason = "ambiguous" if rarity else "rarity-unknown"
+                rows += [row({"set": sid}, lang, entry["number"], x, reason) for lang, x, entry in listed]
+                continue
+            taken.add(pid)
+            region = ygjson.region_of(number)
+            new.append({"id": pid, "set": sid, "number": number, **({"region": region} if region else {}),
+                        "rarity": rarity, "source": SOURCE, "languages": dict(sorted(languages.items()))})
+    for g in sorted(no_english, key=lambda g: g["id"]):
+        name = (g.get("name") or {}).get("en") or next(iter((g.get("name") or {}).values()), None)
+        for lang, locale, _, e in _western(g):
+            number = number_of(locale, e) if e.get("suffix") else ""
+            rows.append(row({"ygojsonSet": g["id"], "setName": name}, lang, number, e, "no-english-locale"))
+    rows.sort(key=lambda r: (r.get("set") or "", r.get("ygojsonSet") or "", r["number"], r["language"],
+                             r["ygojsonId"]))
+    return dict(entries), sorted(new, key=lambda p: p["id"]), rows
+
+
+def apply_languages(cards: list[dict], entries: Mapping[str, dict], new: list[dict]) -> None:
+    """Write the languages afresh, in place: drop the prints and the language entries an earlier run took from
+    YGOJSON (source ygojson), keep those another stage wrote (source yugipedia), then add `entries`
+    ({print id: {language: entry}}, which win over a kept entry in the same language) and the `new` prints, each on
+    the card its id names."""
+    by_card = {c["id"]: c for c in cards}
+    for c in cards:
+        c["prints"] = [p for p in c["prints"] if p.get("source") != SOURCE]
+        for p in c["prints"]:
+            kept = {lang: e for lang, e in (p.get("languages") or {}).items() if e.get("source") != SOURCE}
+            kept.update(entries.get(p["id"], {}))
+            if kept:
+                p["languages"] = dict(sorted(kept.items()))
+            else:
+                p.pop("languages", None)
+    for p in new:
+        by_card[p["id"].split(":", 2)[1]]["prints"].append(p)
+    for c in cards:
+        c["prints"].sort(key=lambda p: p["id"])
+
+
+LANGUAGE_REVIEW = ygjson.ROOT / "review" / "languages.json"
+
+
+def save_language_review(path: Path, rows: list[dict], ignore: Mapping | None = None) -> None:
+    """Write `rows` as the file's `ygojson` list, keeping the lists another stage wrote there (`yugipedia`) with the
+    items ignore.json had moved out of them, which decisions.save_review moves again."""
+    old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    ignored = old.get(decisions.IGNORED, {})
+    body = {k: [*v, *ignored.get(k, [])] for k, v in old.items() if k not in (SOURCE, decisions.IGNORED)}
+    decisions.save_review(path, {**body, SOURCE: rows}, ignore)
 
 
 def _n(count: int, noun: str) -> str:
@@ -468,7 +712,8 @@ def main() -> None:
     archetypes = ygjson.load_archetypes()
     cards = [c for body in files.values() for c in body["cards"]]
 
-    theirs = en_sets(_read("sets.json"))
+    ygo_sets = _read("sets.json")
+    theirs = en_sets(ygo_sets)
     found = match_sets(sets, theirs)
     by_id = {s["id"]: s for s in sets}
     for sid, (g, _) in found.items():
@@ -481,6 +726,9 @@ def main() -> None:
 
     scans, unplaced = match_scans(found, card_found, cards)
     with_scans = apply_scans(cards, scans)
+    entries, new, language_rows = match_languages(found, place_english(found, card_found, cards), card_found, cards,
+                                                  no_english_sets(ygo_sets))
+    apply_languages(cards, entries, new)
 
     series = _read("series.json")
     matched, added, skipped = sync_archetypes(archetypes["archetypes"], series)
@@ -492,6 +740,7 @@ def main() -> None:
     ygjson.save_json(ygjson.ARCHETYPES, archetypes)
     review = review_body(sets, found, theirs, cards, card_found, skipped, unplaced)
     decisions.save_review(REVIEW, review)
+    save_language_review(LANGUAGE_REVIEW, language_rows)
     sources.record("ygojson", sources.ygojson(commit, json.loads((CACHE / "meta.json").read_text(encoding="utf-8"))))
 
     ours = sum(1 for s in sets if s["source"] == "ygoprodeck")
@@ -501,6 +750,13 @@ def main() -> None:
           f"{len(theirs)} YGOJSON sets with an English release unclaimed")
     print(f"cards: {len(card_found)} of {len(cards)} matched, {len(review['cardsUnmatched'])} unmatched")
     print(f"prints: {with_scans} with a Yugipedia scan, {len(review['scansUnplaced'])} scans unplaced")
+    by_language = collections.Counter(lang for c in cards for p in c["prints"]
+                                      for lang, e in (p.get("languages") or {}).items() if e["source"] == SOURCE)
+    by_reason = collections.Counter(r["reason"] for r in language_rows)
+    print(f"languages: {sum(by_language.values())} entries from YGOJSON "
+          f"({', '.join(f'{lang} {by_language[lang]}' for lang in ygjson.LANGUAGES)}), {len(new)} prints in other "
+          f"languages only; {len(language_rows)} printings to review "
+          f"({', '.join(f'{r} {n}' for r, n in sorted(by_reason.items()))})")
     own = [a for a in archetypes["archetypes"] if a["source"] != SOURCE]
     print(f"archetypes: {sum(1 for a in own if a['slug'] in matched)} of {len(own)} matched, "
           f"{len(added)} added from {len(series)} series, {len(skipped)} skipped, "

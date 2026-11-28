@@ -155,7 +155,9 @@ class Context:
                 if uuid := card.get("identifiers", {}).get("ygojsonId"):
                     self.card_of_uuid[uuid] = card["id"]
                 for p in card["prints"]:
-                    if ygjson.is_treatment(p):  # a deck holds the plain card, not its stamp or misprint
+                    # A deck holds the plain card, not its stamp or misprint; and TCGplayer's products are English,
+                    # so none holds a print with no English printing.
+                    if ygjson.is_treatment(p) or not ygjson.has_english(p):
                         continue
                     self.prints[p["set"]].append(p["id"])
                     self.card_prints[(card["id"], p["set"])].append(p["id"])

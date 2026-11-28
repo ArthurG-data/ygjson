@@ -33,6 +33,10 @@ YGJSON_NAMESPACE = uuid.UUID("7d674373-b170-5fd8-ab33-29bacad29ffa")  # uuid5(NA
 
 # TCGplayer prices a single in one subtype per edition, named so in TCGCSV's prices (subTypeName).
 PRICE_SUBTYPES = {"first": "1st Edition", "unlimited": "Unlimited", "limited": "Limited"}
+# The languages a print's `languages` holds, in the order that picks the number of a print with no English printing.
+LANGUAGES = ("de", "es", "fr", "it", "pt")
+# The sources of a print that has no English printing: it was printed only in its `languages`.
+NO_ENGLISH = frozenset({"ygojson", "yugipedia"})
 
 _REGION = re.compile(r"^[^-]+-([A-Z]+)\d")
 _COLOUR_OR_ART_VARIANT = re.compile(r"^(blue|green|purple|red|silver|bronze|[a-g]|version-\d+)$")
@@ -286,6 +290,8 @@ def _check_cards(sets: list[dict], files: dict[str, dict], archetype_slugs: set[
                 if p["set"] not in set_ids:
                     errors.append(f"print {pid}: set {p['set']} is not in sets.json")
                 held = p.get("identifiers", {}).get("tcgplayerProductIds", [])
+                if not has_english(p):
+                    errors += _no_english_errors(p, held)
                 for edition, product_id in p.get("tcgplayer", {}).get("editionProducts", {}).items():
                     if product_id not in held or edition not in print_editions(p, set_editions.get(p["set"], [])):
                         errors.append(f"print {pid}: editionProducts names {edition} {product_id}, which is not one "
@@ -296,6 +302,22 @@ def _check_cards(sets: list[dict], files: dict[str, dict], archetype_slugs: set[
                     product_owner[product_id] = pid
     errors += [f"card {c} is listed {n} times" for c, n in card_ids.items() if n > 1]
     return errors, set(card_ids), set(print_ids)
+
+
+def _no_english_errors(p: dict, held: list[int]) -> list[str]:
+    """What is wrong with a print that has no English printing: it needs a language, its number is its first
+    language's, and TCGplayer, which sells English singles, holds none of it. The schema already refuses a language
+    outside LANGUAGES and an empty number."""
+    first = first_language(p)
+    if first is None:
+        return [f"print {p['id']}: has no English printing, so it needs a language"]
+    errors = []
+    number = p["languages"][first]["number"]
+    if p.get("number") != number:
+        errors.append(f"print {p['id']}: its number must be {number}, the number of its first language")
+    if held or "tcgplayer" in p:
+        errors.append(f"print {p['id']}: has no English printing, so TCGplayer sells none of it")
+    return errors
 
 
 def _check_sealed(sets: list[dict], sealed: dict[str, dict], print_ids: set[str],
@@ -380,6 +402,21 @@ def print_editions(p: dict, set_editions: list[str]) -> list[str]:
     return p.get("editions", set_editions)
 
 
+def has_english(p: dict) -> bool:
+    """Whether the print has English printings: every print but one minted for its other languages (NO_ENGLISH)."""
+    return p.get("source") not in NO_ENGLISH
+
+
+def language_editions(entry: dict, set_editions: list[str]) -> list[str]:
+    """The editions of a print in one of its `languages`: the entry's own, else its set's."""
+    return entry.get("editions", set_editions)
+
+
+def first_language(p: dict) -> str | None:
+    """The first of the print's `languages` in LANGUAGES order: its number is a print with no English printing's."""
+    return next((lang for lang in LANGUAGES if lang in p.get("languages", {})), None)
+
+
 def price_of(p: dict, edition: str) -> dict | None:
     """Where TCGplayer prices the print in `edition`: {"productId", "subTypeName"}, the pair a TCGCSV price row is
     keyed by. The print's one product, else the one its `tcgplayer.editionProducts` names for the edition. None when
@@ -398,9 +435,11 @@ def flatten(sets: list[dict], files: dict[str, dict], archetypes: dict,
     `<print uuid>:<language>:<edition>` and keeps the readable id as `key` and the print's key as `printKey`, and a
     sealed product's cards point at print UUIDs. Without one the readable ids are used throughout.
 
-    A printing is a print in one edition: the print's editions when it has them, else its set's. It carries the
-    print's product ids, `tcgplayerPrice` (see price_of) names the product and price subtype of its edition, and
-    `scan` links the print's scan in its edition, when the print has one.
+    A printing is a print in one language and edition. In English (every print but one with no English printing,
+    see has_english) it is the print's editions when it has them, else its set's; it carries the print's product ids,
+    `tcgplayerPrice` (see price_of) names the product and price subtype of its edition, and `scan` links the print's
+    scan in its edition, when the print has one. In each of the print's `languages` it is that language's editions,
+    else the set's; its number, region and scan are the language's, and it has no TCGplayer data, which is English.
     archetype members are card ids in numeric order."""
     by_set = {s["id"]: s for s in sets}
     uuids = {e["key"]: e["id"] for e in ledger["prints"].values() if e["status"] == "live"} if ledger else None
@@ -433,25 +472,42 @@ def flatten(sets: list[dict], files: dict[str, dict], archetypes: dict,
             for p in card["prints"]:
                 rarity_tier = tier(p["rarity"])
                 finish = is_foil(p["rarity"])
-                for edition in print_editions(p, by_set[p["set"]]["editions"]):
-                    key = printing_id(p["id"], "en", edition)
-                    pid = key if uuids is None else printing_id(uuids[p["id"]], "en", edition)
+                set_editions = by_set[p["set"]]["editions"]
+                # (language, edition, the language's entry): English from the print's own fields, the others from
+                # `languages`, which hold their number, editions and scans and no TCGplayer data.
+                each = [("en", edition, None) for edition in print_editions(p, set_editions) if has_english(p)]
+                each += [(lang, edition, entry) for lang, entry in sorted(p.get("languages", {}).items())
+                         for edition in language_editions(entry, set_editions)]
+                for language, edition, entry in each:
+                    key = printing_id(p["id"], language, edition)
+                    pid = key if uuids is None else printing_id(uuids[p["id"]], language, edition)
+                    if entry is None:
+                        where = {k: p[k] for k in ("number", "region") if k in p}
+                        sold = {**({"tcgplayer": {k: v for k, v in p["tcgplayer"].items() if k != "editionProducts"}}
+                                   if "tcgplayer" in p else {}),
+                                **({"tcgplayerPrice": price} if (price := price_of(p, edition)) else {})}
+                        identifiers = p.get("identifiers", {})
+                        scan = p.get("scans", {}).get(edition)
+                    else:
+                        region = region_of(entry["number"])
+                        where = {"number": entry["number"], **({"region": region} if region else {})}
+                        sold = {}
+                        identifiers = {k: v for k, v in p.get("identifiers", {}).items()
+                                       if k != "tcgplayerProductIds"}
+                        scan = entry.get("scans", {}).get(edition)
                     out["printings"][pid] = {
                         "id": pid, **({} if uuids is None else {"key": key}),
                         **({} if uuids is None else {"uuid": printing_uuid(pid),
                                                      "oracleId": oracle_of[cid]}),
                         "print": p["id"] if uuids is None else uuids[p["id"]],
                         **({} if uuids is None else {"printKey": p["id"]}), "card": cid, "set": p["set"],
-                        **{k: p[k] for k in ("number", "region", "variant", "source") if k in p},
+                        **where, **{k: p[k] for k in ("variant", "source") if k in p},
                         "rarity": p["rarity"],
                         **({"rarityTier": rarity_tier} if rarity_tier is not None else {}),
-                        "language": "en", "edition": edition,
+                        "language": language, "edition": edition,
                         "finish": None if finish is None else "foil" if finish else "nonfoil",
-                        "identifiers": p.get("identifiers", {}),
-                        **({"tcgplayer": {k: v for k, v in p["tcgplayer"].items() if k != "editionProducts"}}
-                           if "tcgplayer" in p else {}),
-                        **({"tcgplayerPrice": price} if (price := price_of(p, edition)) else {}),
-                        **({"scan": p["scans"][edition]} if edition in p.get("scans", {}) else {}),
+                        "identifiers": identifiers, **sold,
+                        **({"scan": scan} if scan else {}),
                     }
     for a in archetypes["archetypes"]:
         out["archetypes"][a["slug"]] = {

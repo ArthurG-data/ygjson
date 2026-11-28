@@ -104,10 +104,19 @@ def reconcile_prints(entries: dict[str, dict], current: list[PrintFacts], card_s
 
 
 def printings_of(sets: list[dict], files: dict[str, dict]) -> list[tuple[str, str, str]]:
-    """(print key, language, edition) of every printing `ygjson.flatten` emits, sorted."""
+    """(print key, language, edition) of every printing `ygjson.flatten` emits, sorted: each print in English, unless
+    it has none (ygjson.has_english), and in each of its `languages`. The key stays the print's whatever the
+    language's number."""
     editions = {s["id"]: s["editions"] for s in sets}
-    return sorted((p["id"], "en", edition) for body in files.values() for card in body.get("cards", [])
-                  for p in card.get("prints", []) for edition in ygjson.print_editions(p, editions[p["set"]]))
+    out = []
+    for body in files.values():
+        for card in body.get("cards", []):
+            for p in card.get("prints", []):
+                if ygjson.has_english(p):
+                    out += [(p["id"], "en", edition) for edition in ygjson.print_editions(p, editions[p["set"]])]
+                out += [(p["id"], lang, edition) for lang, entry in p.get("languages", {}).items()
+                        for edition in ygjson.language_editions(entry, editions[p["set"]])]
+    return sorted(out)
 
 
 def reconcile_printings(entries: dict[str, dict], printings: list[tuple[str, str, str]], print_ids: Mapping[str, str],

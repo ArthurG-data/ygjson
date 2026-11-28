@@ -334,6 +334,97 @@ def test_flatten_archetype_members_and_products():
     assert ygjson.flatten(SETS, CARDS, ARCHETYPES)["products"] == {}
 
 
+
+FRENCH = {"number": "LOB-FR005", "editions": ["unlimited"], "ygojsonId": "y1",
+          "scans": {"unlimited": "https://ms.yugipedia.com/fr.png", "first": "https://ms.yugipedia.com/x.png"},
+          "source": "ygojson"}
+
+
+def _with_french(print_fields=None):
+    cards = copy.deepcopy(CARDS)
+    p = cards["046"]["cards"][0]["prints"][0]
+    p["tcgplayer"] = {"name": "Dark Magician", "match": "number+rarity"}
+    p["languages"] = {"fr": dict(FRENCH)}
+    p.update(print_fields or {})
+    return cards
+
+
+def test_flatten_gives_a_french_printing_no_tcgplayer_data_and_its_own_number():
+    cards = _with_french()
+    assert errors(cards=cards) == []
+    printings = ygjson.flatten(SETS, cards, ARCHETYPES)["printings"]
+    assert sorted(printings) == sorted([f"{PRINT_A}:en:first", f"{PRINT_A}:en:unlimited", f"{PRINT_A}:fr:unlimited",
+                                        f"{PRINT_B}:en:unlimited"])
+    assert printings[f"{PRINT_A}:fr:unlimited"] == {
+        "id": f"{PRINT_A}:fr:unlimited", "print": PRINT_A, "card": "46986414", "set": SET, "number": "LOB-FR005",
+        "region": "FR", "rarity": "ultra_rare", "rarityTier": 4, "language": "fr", "edition": "unlimited",
+        "finish": "foil", "identifiers": {}, "scan": "https://ms.yugipedia.com/fr.png"}
+    english = printings[f"{PRINT_A}:en:unlimited"]
+    assert english["number"] == "LOB-EN005" and "tcgplayer" in english and "tcgplayerPrice" in english
+    ledger = _ledger_for(cards=cards)
+    uuids = {e["key"]: e["id"] for e in ledger["prints"].values()}
+    pid = f"{uuids[PRINT_A]}:fr:unlimited"
+    french = ygjson.flatten(SETS, cards, ARCHETYPES, ledger=ledger)["printings"][pid]
+    assert french["key"] == f"{PRINT_A}:fr:unlimited" and french["printKey"] == PRINT_A
+    assert french["uuid"] == ygjson.printing_uuid(pid)
+    assert french["oracleId"] == next(i for i, o in ledger["oracles"].items() if "46986414" in o["cards"])
+
+
+def test_flatten_gives_a_print_with_no_english_printing_its_languages_only():
+    cards = _with_french({"id": f"{SET}:46986414:LOB-FR005:ultra_rare", "number": "LOB-FR005", "region": "FR",
+                          "source": "ygojson", "identifiers": {}})
+    del cards["046"]["cards"][0]["prints"][0]["tcgplayer"], cards["046"]["cards"][0]["prints"][0]["identifiers"]
+    assert errors(cards=cards) == []
+    printings = ygjson.flatten(SETS, cards, ARCHETYPES)["printings"]
+    assert sorted(printings) == sorted([f"{SET}:46986414:LOB-FR005:ultra_rare:fr:unlimited", f"{PRINT_B}:en:unlimited"])
+    assert printings[f"{SET}:46986414:LOB-FR005:ultra_rare:fr:unlimited"]["source"] == "ygojson"
+
+
+def _french(entry_fields=None, languages=None):
+    def change(c):
+        p = c["046"]["cards"][0]["prints"][0]
+        p["languages"] = languages if languages is not None else {"fr": {**FRENCH, **(entry_fields or {})}}
+    return change
+
+
+def test_validate_refuses_an_unknown_language_or_an_empty_number():
+    assert errors(**edit(cards=_french())) == []
+    for change in (_french(languages={"en": FRENCH}), _french(languages={"ja": FRENCH}),
+                   _french(languages={"sp": FRENCH}), _french({"number": ""}), _french(languages={})):
+        found = errors(**edit(cards=change))
+        assert found and all(e.startswith("cards/046.json: ") for e in found), found
+    no_number = _french(languages={"fr": {k: v for k, v in FRENCH.items() if k != "number"}})
+    assert errors(**edit(cards=no_number))
+    assert errors(**edit(cards=_french({"source": "tcgplayer"})))
+    assert errors(**edit(cards=_french({"editions": ["second"]})))
+
+
+def _no_english(print_fields=None, languages=None):
+    def change(c):
+        p = c["046"]["cards"][0]["prints"][1]
+        number = "LOB-FR005"
+        p.update(id=f"{SET}:46986414:{number}:common", number=number, region="FR", source="ygojson",
+                 languages=languages if languages is not None else {"fr": {**FRENCH, "number": number}})
+        p.update(print_fields or {})
+    return change
+
+
+def test_a_print_with_no_english_printing_needs_a_language_and_its_first_languages_number():
+    assert errors(**edit(cards=_no_english())) == []
+    assert errors(**edit(cards=lambda c: _no_english()(c) or c["046"]["cards"][0]["prints"][1].pop("languages"))) == [
+        f"print {SET}:46986414:LOB-FR005:common: has no English printing, so it needs a language"]
+    two = {"fr": {**FRENCH, "number": "LOB-FR005"}, "de": {**FRENCH, "number": "LOB-DE005"}}
+    assert errors(**edit(cards=_no_english(languages=two))) == [
+        f"print {SET}:46986414:LOB-FR005:common: its number must be LOB-DE005, the number of its first language"]
+    yugipedia = _no_english({"source": "yugipedia"})
+    assert errors(**edit(cards=yugipedia)) == []
+
+
+def test_a_print_with_no_english_printing_holds_no_tcgplayer_product():
+    sold = _no_english({"identifiers": {"tcgplayerProductIds": [99]}, "tcgplayer": {"name": "x", "match": "number"}})
+    assert errors(**edit(cards=sold)) == [
+        f"print {SET}:46986414:LOB-FR005:common: has no English printing, so TCGplayer sells none of it"]
+
 def _ledger_for(sealed=SEALED, cards=CARDS):
     import ids
     return ids.run({k: {} for k in ids.KINDS}, SETS, cards, ARCHETYPES, sealed, ({}, {}), {})[0]

@@ -18,7 +18,9 @@ mappings/tcgplayer_products.json (see rule 4 below), and rewrites the first two 
   prints  identifiers.tcgplayerProductIds, tcgplayer {name, match}, editions (when a print's own products are priced
           in other editions than its set, or, for a print with no product in a set mixing Limited with others, the
           editions most of the set's priced prints have), and the prints of a reprint set (copies of the parent's prints
-          that the group's singles name). A print whose YGOPRODeck rarity was unknown takes TCGplayer's.
+          that the group's singles name). A print whose YGOPRODeck rarity was unknown takes TCGplayer's. A print
+          this tool mints again keeps the other languages (`languages`) import_ygojson gave it; a print with no English
+          printing gets no editions here.
 
 A group is matched to a set by five rules, each over the groups and sets still free: exact name; normalised name;
 normalised name after dropping " (Worldwide English)"; the hand-kept mapping; the abbreviation before its hyphen
@@ -374,6 +376,21 @@ def _remove_minted(files: dict[str, dict], undecided: Callable[[int], bool]) -> 
         for card in body["cards"]:
             card["prints"] = [p for p in card["prints"]
                               if p.get("source") != SOURCE or any(undecided(i) for i in _product_ids(p))]
+
+
+def _minted_languages(files: dict[str, dict]) -> dict[str, dict]:
+    """{print id: languages} of the prints an earlier run minted. import_ygojson gives a colour version (:blue) its
+    printings in other languages, which this tool does not own: a version minted again at the same id keeps them."""
+    return {p["id"]: p["languages"] for body in files.values() for card in body["cards"] for p in card["prints"]
+            if p.get("source") == SOURCE and p.get("languages")}
+
+
+def _restore_languages(files: dict[str, dict], languages: Mapping[str, dict]) -> None:
+    for body in files.values():
+        for card in body["cards"]:
+            for p in card["prints"]:
+                if p.get("source") == SOURCE and p["id"] in languages:
+                    p["languages"] = languages[p["id"]]
 
 
 def _start_aliases(files: dict[str, dict]) -> None:
@@ -1011,7 +1028,7 @@ class Importer:
             if counts and (len(counts) == 1 or counts[0][1] > counts[1][1]):
                 common = list(counts[0][0])
         for p in prints:
-            if _product_ids(p):
+            if _product_ids(p) or not ygjson.has_english(p):  # editions of English printings only
                 continue
             if common and common != set_editions:
                 p["editions"] = common
@@ -1024,12 +1041,14 @@ def run(groups, products, prices, sets, files, mapping, eras=None, held: Mapping
     """Everything the tool does, on in-memory data: {"sets", "files", "review", "stats"}. ``held`` and ``reserved`` are
     the set ledger's {name: slug} and slugs, for the sets this tool mints."""
     _start_aliases(files)
+    languages = _minted_languages(files)
     _remove_minted(files, _undecided(products, _complete(groups, products, sets, mapping)))
     imp = Importer(sets, files, groups, products, prices, mapping, eras, held, reserved, product_mapping)
     unmatched_groups = imp.match_groups()
     imp.match_singles()
     imp.settle_shared_editions()
     _drop_empty_minted_prints(imp.catalog.files)
+    _restore_languages(imp.catalog.files, languages)
     editions_changed = imp.merge_editions()
     imp.record_edition_products()
     cards_with_aliases = imp.merge_aliases()

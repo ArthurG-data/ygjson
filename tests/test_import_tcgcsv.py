@@ -790,6 +790,36 @@ def test_colour_products_get_their_own_prints_and_anything_else_is_a_conflict():
     assert prints["lob:100:LOB-EN001:rare"]["source"] == "tcgplayer"
 
 
+def test_a_colour_print_minted_again_keeps_the_languages_another_stage_gave_it():
+    french = {"fr": {"number": "LOB-FR001", "ygojsonId": "y", "source": "ygojson"}}
+    blue = mkprint("lob", "100", "LOB-EN001", "common", variant="blue", source="tcgplayer", languages=french)
+    blue["id"] += ":blue"
+    gone = mkprint("lob", "100", "LOB-EN001", "common", variant="red", source="tcgplayer", languages=french)
+    gone["id"] += ":red"
+    w = world([mkprint("lob", "100", "LOB-EN001", "common"), blue, gone])
+    out = go(products={1: [single(1, "Alpha", "LOB-EN001", "Common", 6), single(1, "Alpha (Blue)", "LOB-EN001",
+                                                                                "Common", 8)]}, **w)
+    prints = prints_of(out, "100")
+    assert prints["lob:100:LOB-EN001:common:blue"]["languages"] == french
+    assert prints["lob:100:LOB-EN001:common:blue"]["identifiers"]["tcgplayerProductIds"] == [8]
+    assert "lob:100:LOB-EN001:common:red" not in prints  # no product names the red one any more
+
+
+def test_a_print_with_no_english_printing_gets_no_voted_editions():
+    s = mkset("ygld", "Yugi's Legendary Decks", "YGLD", editions=("first", "limited"), tcgplayerGroupIds=[])
+    priced = [mkprint("ygld", str(100 + i), f"YGLD-EN00{i}", "common") for i in range(3)]
+    portuguese = {**mkprint("ygld", "200", "YGLD-PT001", "common"), "source": "ygojson",
+                  "languages": {"pt": {"number": "YGLD-PT001", "source": "ygojson"}}}
+    english = mkprint("ygld", "200", "YGLD-EN009", "common")
+    cards = [mkcard(str(100 + i), f"Card {i}", [p]) for i, p in enumerate(priced)]
+    cards.append(mkcard("200", "Other", [english, portuguese]))
+    products = {1: [single(1, f"Card {i}", f"YGLD-EN00{i}", "Common", 10 + i) for i in range(3)]}
+    prices = {1: [{"productId": 10 + i, "subTypeName": "1st Edition"} for i in range(3)]}
+    out = go([mkgroup(1, "Yugi's Legendary Decks", "YGLD")], products, prices, [s], cards)
+    prints = prints_of(out, "200")
+    assert prints[english["id"]]["editions"] == ["first"]  # voted: what most of the set's priced prints have
+    assert "editions" not in prints[portuguese["id"]]
+
 def test_a_print_holding_another_rarity_at_its_own_rarity_goes_to_conflicts_and_does_not_recurse():
     # Both products come from a group whose set lacks the number, so they are tried in lob in product order: 6 takes
     # the ultra rare print by number alone, and 7 then finds it holding a secret rare.
