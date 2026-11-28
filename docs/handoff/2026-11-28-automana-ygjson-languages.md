@@ -57,7 +57,7 @@ order inside it is the same.
   own `number` and `region` are the English ones. A non-English printing has its own `number` (`LOB-FR001`) and `region`,
   and no TCGplayer ids or price. Region codes are not the language codes: French is `FR` (and the older `F`), Spanish `SP`
   (and `S`; 85 Spanish printings say `EN`), German `DE` (older `G`), Italian `IT` (older `I`), Portuguese `PT` (older `P`),
-  and three have none. Store the code as given; do not derive the language from it.
+  and 16 printings of 4 prints have none (three token cards in each of the five languages, and `PMT-015` in `pt`). Store the code as given; do not derive the language from it.
 - **A print can have no English printing** (144 do). Its printings' `source` is `ygojson` (206 printings; the README allows
   `yugipedia` too). Its print number is the number of its first language in the order `de`, `es`, `fr`, `it`, `pt` **when it
   is born**; it does not change when another source later adds a language. The authoritative print number is the third
@@ -74,9 +74,9 @@ order inside it is the same.
 
 1. **Ids.** Done by the read-0.3.0 handoff: a print's id is its UUID, a printing's is `uuid5(NS, "printing:<id>")`, which
    is the printing's `uuid` (checked on 0.5.0's files for every English printing; sets, cards and archetypes hash their
-   unchanged slug or card id to their `uuid`). Prefer each record's `uuid` over a recomputation for sets, cards and
-   archetypes: ygjson mints it once and keeps it through a rename, whereas `uuid5("set:<new slug>")` would fork the set.
-   Keep a check that fails the load when they differ. `NAMESPACE` stays for `illustration_id` (line 101).
+   unchanged slug or card id to their `uuid`). Keep the derivations. A set or archetype's `uuid` is minted once and kept through a rename, so after a rename it
+   would differ from `uuid5("set:<new slug>")`; the check below then fails the load, rather than letting a second set appear.
+   Keep a check that fails the load when they differ, only where the record has a `uuid` (0.4.0 and later; 0.3.0 has none). `NAMESPACE` stays for `illustration_id` (line 101).
 2. **The new `source` values.** The 206 printings of the 144 prints with no English printing have `source: "ygojson"`
    (the README allows `"yugipedia"` too). `PRINT_SOURCES` (`ygjson_build.py:60`) maps `ygoprodeck` and `tcgplayer` only, so
    the load raises at lines 299-301, and `print.source` and `printing.source` are `CHECK (source IN ('ygjson', 'tcgplayer'))`
@@ -95,11 +95,12 @@ order inside it is the same.
    that names it" (`ygjson_build.py:305-309`) with that printing's `number` and `region`. Key order puts
    `<uuid>:de:first` before `<uuid>:en:first`, so with languages on, the print would take the German number. (3670 skips
    the other languages before that block, so it cannot happen until the skip is lifted.) Write the print from its English
-   printing when it has one. A print with none takes its number from the third segment of its printings' `printKey`, its
-   `region` and `source` from its first printing in the order `de`, `es`, `fr`, `it`, `pt`. Add `set_number` and `region_code` columns to `yugioh_catalog.printing` (null for an English
+   printing when it has one. A print with none takes its number from the third segment of its printings' `printKey` (all of its printings agree on
+   it), its `region` from the printing whose own `number` equals that number (the number's region: `ROD-DE003` is `DE`), and
+   its `source` from that same printing (`ygojson` for all 144 today). If no printing carries that number (another source
+   later added an earlier language), leave `region` null rather than guess. Add `set_number` and `region_code` columns to `yugioh_catalog.printing` (null for an English
    printing, whose number is the print's) and write them for the other languages. The view then reads
-   `COALESCE(pr.set_number, p.set_number)`. A print with no English printing still needs a `print` row: take its
-   `number`, `region` and `source` from that first language.
+   `COALESCE(pr.set_number, p.set_number)`. A print with no English printing still needs a `print` row, written as just described.
 5. **Card text.** `build_card_rows` (line 221) says "No effect text" and `ingest_repository.py:222` leaves the effect
    columns "to the text loader", which does not exist. `yugioh_catalog.card_translation` already has `effect` and
    `pendulum_effect` (migration `V20261028003059__yugioh_catalog.sql:184-185`). Add them to the `tmp_card_translation`
@@ -138,7 +139,7 @@ French printing has no price. Nothing else needs to change for that; the grid sh
 - `tests/unit/core/services/yugioh_catalog/test_ygjson_build.py`: with languages on, a `fr` printing of an English
   print gives a printing row with `language_code` `fr`, its own number and region, and no new print row; the print row
   keeps the English number (key order puts `de` first, so test that case); a print with no English printing is
-  written from its first language; every id equals the record's `uuid`; a mismatched `uuid` raises; `source` `ygojson` loads. With languages
+  written from its first language; every id equals the record's `uuid` when it has one (0.4.0 and later) and a mismatch raises; `source` `ygojson` loads. With languages
   off, 3670's tests still pass.
 - Card text: a card with `text` in two languages gives two `card_translation` rows with their effects; a Pendulum
   card gives `pendulum_effect`; a language with a name and no text gives a null effect.
