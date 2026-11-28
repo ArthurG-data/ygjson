@@ -124,10 +124,11 @@ def reconcile_printings(entries: dict[str, dict], printings: list[tuple[str, str
     """Update the printing ledger, keyed by printing id (`<print id>:<language>:<edition>`).
 
     A printing in `printings` is live: it keeps its entry's id, its `key` is refreshed and a changed key goes to
-    `formerIds`. A live entry not in `printings` is retired. Its successors are, when its print is retired, the same
-    language and edition on each successor print if that printing is live, else all of that print's live printings; when
-    its print is live (the edition was dropped), the print's other live printings. An entry already retired and not
-    emitted is left as it is.
+    `formerIds`. A live entry not in `printings` is retired. Its successors stay in its language, as a reader holding
+    a French printing wants a French one: when its print is retired, the same language and edition on each successor
+    print if that printing is live, else that print's live printings in the language; when its print is live (the
+    edition, or the language, was dropped), the print's other live printings in the language. None when there are
+    none in the language. An entry already retired and not emitted is left as it is.
     `entries` is not modified.
     """
     out = {i: {k: list(v) if isinstance(v, list) else v for k, v in e.items()} for i, e in sorted(entries.items())}
@@ -142,9 +143,10 @@ def reconcile_printings(entries: dict[str, dict], printings: list[tuple[str, str
                 entry["formerIds"].append(entry["key"])
             entry["key"] = readable
         entry["status"], entry["successors"] = "live", []
-    by_print: dict[str, list[str]] = defaultdict(list)
+    in_language: dict[tuple[str, str], list[str]] = defaultdict(list)  # (print id, language): its live printings
     for pid in live_ids:
-        by_print[pid.split(":", 2)[0]].append(pid)
+        print_id, language, _ = pid.split(":", 2)
+        in_language[(print_id, language)].append(pid)
     for pid, entry in out.items():
         if pid in live_ids or entry["status"] == "retired":
             continue
@@ -154,12 +156,12 @@ def reconcile_printings(entries: dict[str, dict], printings: list[tuple[str, str
         if owner is None:
             entry["successors"] = []
         elif owner["status"] == "retired":
-            # The successor print's printing in the same language and edition, else all of its live printings.
+            # The successor print's printing in the same language and edition, else its live ones in the language.
             tail = f":{language}:{edition}"
-            entry["successors"] = sorted({i for s in owner["successors"]
-                                          for i in ([s + tail] if s + tail in live_ids else by_print.get(s, []))})
+            entry["successors"] = sorted({i for s in owner["successors"] for i in
+                                          ([s + tail] if s + tail in live_ids else in_language.get((s, language), []))})
         else:
-            entry["successors"] = sorted(by_print.get(print_id, []))
+            entry["successors"] = sorted(in_language.get((print_id, language), []))
     return dict(sorted(out.items()))
 
 

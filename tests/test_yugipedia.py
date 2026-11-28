@@ -91,6 +91,8 @@ def test_page_urls():
 
 # --- cache ---------------------------------------------------------------------------------------------------
 
+REV = [{"slots": {"main": {"content": "text"}}}]  # a page's revisions, as the API gives them with its wikitext
+
 @pytest.fixture
 def api(monkeypatch):
     calls = []
@@ -99,12 +101,12 @@ def api(monkeypatch):
         calls.append(params)
         if "pageids" in params:
             ids = [int(i) for i in params["pageids"].split("|")]
-            return {"query": {"pages": [{"pageid": i, "title": f"T{i}", "revisions": []} if i < 1000 else
+            return {"query": {"pages": [{"pageid": i, "title": f"T{i}", "revisions": REV} if i < 1000 else
                                         {"pageid": i, "missing": True} for i in ids]}}
         title = params["titles"]
         if title == "Nope":
             return {"query": {"pages": [{"title": "Nope", "missing": True}]}}
-        return {"query": {"pages": [{"pageid": 5, "title": title, "revisions": []}]}}
+        return {"query": {"pages": [{"pageid": 5, "title": title, "revisions": REV}]}}
 
     monkeypatch.setattr(y, "_query", fake)
     return calls
@@ -124,6 +126,19 @@ def test_missing_page_is_cached_and_returns_none(api, tmp_path):
     assert y.page_by_id(2000, tmp_path) is None
     assert len(api) == 1
     assert json.loads((tmp_path / "page_2000.json").read_text())["missing"] is True
+
+
+def test_a_cached_page_without_its_wikitext_is_fetched_again(api, tmp_path):
+    # A reply can name a page without its revisions; cached as it came, it would fail every later run.
+    for broken in ({"pageid": 7, "title": "T7"}, {"pageid": 8, "title": "T8", "revisions": []}):
+        (tmp_path / f"page_{broken['pageid']}.json").write_text(json.dumps(broken))
+    y.title_path("Dark Crisis", tmp_path).write_text(json.dumps({"pageid": 5, "title": "Dark Crisis"}))
+    assert [y.wikitext(p) for p in y.pages_by_id([7, 8], tmp_path).values()] == ["text", "text"]
+    assert y.wikitext(y.page_by_title("Dark Crisis", tmp_path)) == "text"
+    assert y.wikitext(y.pages_by_title(["Dark Crisis"], tmp_path)["Dark Crisis"]) == "text"
+    assert [c.get("pageids") or c["titles"] for c in api] == ["7|8", "Dark Crisis"]  # fetched once, then cached
+    y.pages_by_id([7, 8], tmp_path)
+    assert len(api) == 2
 
 
 def test_refresh_fetches_again(api, tmp_path):
@@ -150,7 +165,7 @@ def test_titles_that_differ_only_in_case_get_their_own_cache_files(api, tmp_path
 
 
 def test_an_older_slug_only_cache_file_is_read_for_its_own_title_only(api, tmp_path):
-    (tmp_path / "title_dark-crisis.json").write_text(json.dumps({"pageid": 9, "title": "Dark Crisis", "revisions": []}))
+    (tmp_path / "title_dark-crisis.json").write_text(json.dumps({"pageid": 9, "title": "Dark Crisis", "revisions": REV}))
     assert y.page_by_title("Dark Crisis", tmp_path)["pageid"] == 9
     assert api == []
     assert y.page_by_title("Dark crisis", tmp_path)["pageid"] == 5  # not the other title's page: fetched
@@ -159,7 +174,7 @@ def test_an_older_slug_only_cache_file_is_read_for_its_own_title_only(api, tmp_p
 
 
 def test_an_older_slug_only_cache_file_holding_a_redirects_target_is_read_only_for_a_known_redirect(api, tmp_path):
-    (tmp_path / "title_magic-ruler.json").write_text(json.dumps({"pageid": 9, "title": "Spell Ruler", "revisions": []}))
+    (tmp_path / "title_magic-ruler.json").write_text(json.dumps({"pageid": 9, "title": "Spell Ruler", "revisions": REV}))
     assert y.page_by_title("Magic ruler", tmp_path)["pageid"] == 5  # a title alike, but no known redirect: fetched
     assert [c["titles"] for c in api] == ["Magic ruler"]
     assert y.page_by_title("Magic Ruler", tmp_path)["pageid"] == 9  # Yugipedia redirects it to Spell Ruler
@@ -183,9 +198,9 @@ def test_pages_by_title_batches_and_caches_missing_pages(monkeypatch, tmp_path):
                        "redirects": [{"from": "Old", "to": "Target"}] if "Old" in asked else [], "pages": []}
         for t in (t.replace("_", " ") for t in asked):
             if t == "Old":
-                query["pages"].append({"pageid": 999, "title": "Target", "revisions": []})
+                query["pages"].append({"pageid": 999, "title": "Target", "revisions": REV})
             elif t.startswith("T") and int(t[1:]) % 2 == 0:
-                query["pages"].append({"pageid": int(t[1:]) + 1, "title": t, "revisions": []})
+                query["pages"].append({"pageid": int(t[1:]) + 1, "title": t, "revisions": REV})
             else:
                 query["pages"].append({"title": t, "missing": True})
         return {"query": query}

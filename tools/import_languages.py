@@ -152,10 +152,11 @@ def unregioned(number: str) -> str:
 
 
 def place_rows(set_id: str, lang: str, rows: Sequence[tuple[str, str, list[str]]], cards: Mapping[str, list[str]],
-               prints: Iterable[dict],
-               held: Mapping[tuple[str, str], set[str]] | None = None) -> tuple[dict[str, dict], list[dict]]:
+               prints: Iterable[dict], held: Mapping[tuple[str, str], set[str]] | None = None,
+               alone: Mapping[tuple[str, str], set[str]] | None = None) -> tuple[dict[str, dict], list[dict]]:
     """({print id: language entry}, review rows) for one set card list of the set `set_id` in `lang`. `cards` is
-    names_to_cards', `prints` the set's prints and `held` import_ygojson.held_numbers' over all of ours.
+    names_to_cards', `prints` the set's prints and `held` import_ygojson.held_numbers' over all of ours; `alone`, the
+    numbers an entry on a print with no English printing is refused by instead (`held` when None).
 
     A row's card is the one card its name names, or of several, the one card of them with a print of the set at the
     row's number. Each of its rarities (rarities.canonical) is one printing, which goes on our print of the set with
@@ -193,7 +194,8 @@ def place_rows(set_id: str, lang: str, rows: Sequence[tuple[str, str, list[str]]
             elif target is None or lang in target.get("languages", {}) or target["id"] in entries:
                 reason = "ambiguous"
             else:
-                reason = imp.refusal(held or {}, card, set_id, number)
+                claims = held if ygjson.has_english(target) or alone is None else alone
+                reason = imp.refusal(claims or {}, card, set_id, number)
             if reason:
                 review.append({"set": set_id, "card": card, "name": name, "language": lang, "number": number,
                                "rarity": raw, "reason": reason})
@@ -325,7 +327,18 @@ def yugipedia_languages(sets: list[dict], cards: list[dict], ygo_sets: list[dict
     """Give `cards` their languages from Yugipedia's set card lists (`lists`, from set_card_lists; None for a page that
     does not exist), and `sets` their releases in those languages (write_releases), in place, afresh: the entries and
     prints an earlier run took from Yugipedia go first. `pages` are the sets' own pages (set_pages). Returns
-    ({print id: {language: entry}}, review rows)."""
+    ({print id: {language: entry}}, review rows).
+
+    So that one physical card gets one printing id, an entry goes to review as number-taken (import_ygojson.refusal)
+    when the same card in another set holds its number:
+      - an entry on an English print is refused by a print's own number, and by every number a print with no English
+        printing holds in any language: the YGOJSON step settled those prints, and this step never changes one (it
+        never renumbers a print or takes a language from it). Another entry on an English print, YGOJSON's or this
+        step's, is no obstacle: English prints of different sets share a number (the Lost Art promotions), and so do
+        their printings in each language;
+      - an entry on a print with no English printing is refused by those numbers, by every entry on an English print
+        (YGOJSON's, and this step's from every list, which are settled first, so they win whatever the sets' order),
+        and by such entries this step wrote before it, in (set, language) order."""
     for c in cards:
         c["prints"] = [p for p in c["prints"] if p.get("source") != YUGIPEDIA]
         for p in c["prints"]:
@@ -339,15 +352,25 @@ def yugipedia_languages(sets: list[dict], cards: list[dict], ygo_sets: list[dict
     for c in cards:
         for p in c["prints"]:
             in_set[p["set"]].append(p)
-    held = imp.held_numbers((c["id"], p) for c in cards for p in c["prints"])
+    ours = [(c["id"], p) for c in cards for p in c["prints"]]
+    english = {p["id"] for _, p in ours if ygjson.has_english(p)}
+    held = imp.held_numbers(ours, languages=lambda p: not ygjson.has_english(p))
+    claimed = imp.held_numbers(ours, languages=lambda p: True)
+    listed = {key: set_list_rows(yugipedia.wikitext(page)) for key, page in sorted(lists.items()) if page is not None}
+    for (sid, lang), set_rows in listed.items():  # the entries on English prints, which no other entry refuses
+        for pid, entry in place_rows(sid, lang, set_rows, names, in_set[sid], held)[0].items():
+            if pid in english:
+                imp.hold(claimed, pid.split(":", 2)[1], sid, entry["number"])
     entries: dict[str, dict] = collections.defaultdict(dict)
     placed: dict[tuple[str, str], list[str]] = {}
     rows: list[dict] = []
     for (sid, lang), page in sorted(lists.items()):
         found, review = ({}, []) if page is None else place_rows(
-            sid, lang, set_list_rows(yugipedia.wikitext(page)), names, in_set[sid], held)
+            sid, lang, listed[(sid, lang)], names, in_set[sid], held, claimed)
         for pid, entry in found.items():
             entries[pid][lang] = entry
+            if pid not in english:
+                imp.hold(claimed, pid.split(":", 2)[1], sid, entry["number"])
         placed[(sid, lang)] = [entry["number"] for entry in found.values()]
         rows += review
     for c in cards:

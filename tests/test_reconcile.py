@@ -444,6 +444,50 @@ def test_printing_of_a_retired_print_falls_back_to_the_successors_live_printings
     assert got["u1:en:first"]["successors"] == ["u2:en:unlimited"]
 
 
+def test_dropped_edition_of_a_language_keeps_its_successors_in_that_language():
+    entries = {f"u1:{lang}:{ed}": pg(f"{KEY}:{lang}:{ed}", f"u1:{lang}:{ed}")
+               for lang in ("en", "fr") for ed in ("first", "unlimited")}
+    got = reconcile.reconcile_printings(entries, [(KEY, "en", "first"), (KEY, "fr", "unlimited")], {KEY: "u1"},
+                                        {"u1": live(KEY, "u1")})
+    assert got["u1:fr:first"]["successors"] == ["u1:fr:unlimited"]
+    assert got["u1:en:unlimited"]["successors"] == ["u1:en:first"]
+
+
+def test_a_language_moved_off_a_live_print_has_no_successor_in_another_language():
+    # A French row moves from the Ultra print to the Secret print: u1 keeps only its English printing.
+    entries = {"u1:en:first": pg(f"{KEY}:en:first", "u1:en:first"), "u1:fr:first": pg(f"{KEY}:fr:first", "u1:fr:first")}
+    got = reconcile.reconcile_printings(entries, [(KEY, "en", "first")], {KEY: "u1"}, {"u1": live(KEY, "u1")})
+    assert got["u1:fr:first"] == pgr(f"{KEY}:fr:first", "u1:fr:first", successors=[])
+
+
+def test_printing_of_a_retired_print_falls_back_to_the_successors_printings_in_its_language():
+    entries = {"u1:fr:first": pg(f"{KEY}:fr:first", "u1:fr:first"), "u1:en:first": pg(f"{KEY}:en:first", "u1:en:first")}
+    new = "s:5:A-2:rare"
+    got = reconcile.reconcile_printings(entries, [(new, "en", "unlimited"), (new, "fr", "unlimited")], {new: "u2"},
+                                        {"u1": retired(KEY, "u1", successors=["u2"]), "u2": live(new, "u2")})
+    assert got["u1:fr:first"]["successors"] == ["u2:fr:unlimited"]
+    assert got["u1:en:first"]["successors"] == ["u2:en:unlimited"]
+
+
+def test_printing_of_a_retired_print_has_no_successor_when_the_successor_lacks_its_language():
+    entries = {"u1:fr:first": pg(f"{KEY}:fr:first", "u1:fr:first")}
+    new = "s:5:A-2:rare"
+    got = reconcile.reconcile_printings(entries, [(new, "en", "first")], {new: "u2"},
+                                        {"u1": retired(KEY, "u1", successors=["u2"]), "u2": live(new, "u2")})
+    assert got["u1:fr:first"] == pgr(f"{KEY}:fr:first", "u1:fr:first", successors=[])
+
+
+def test_an_english_printing_never_takes_a_successor_in_another_language():
+    entries = {"u1:en:first": pg(f"{KEY}:en:first", "u1:en:first")}
+    got = reconcile.reconcile_printings(entries, [(KEY, "en", "unlimited"), (KEY, "fr", "first")], {KEY: "u1"},
+                                        {"u1": live(KEY, "u1")})
+    assert got["u1:en:first"]["successors"] == ["u1:en:unlimited"]
+    new = "s:5:A-2:rare"
+    got = reconcile.reconcile_printings(entries, [(new, "en", "unlimited"), (new, "de", "first")], {new: "u2"},
+                                        {"u1": retired(KEY, "u1", successors=["u2"]), "u2": live(new, "u2")})
+    assert got["u1:en:first"]["successors"] == ["u2:en:unlimited"]
+
+
 def _set(sid, name, code="AAA", date="2020-01-01", **identifiers):
     return {"id": sid, "name": name, "code": code, "releases": [{"language": "en", "name": name, "releaseDate": date}],
             "identifiers": identifiers}
