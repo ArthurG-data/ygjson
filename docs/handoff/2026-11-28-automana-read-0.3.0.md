@@ -45,7 +45,8 @@ SELECT value FROM card_catalog.card_external_identifier WHERE card_identifier_re
 (`legend-of-blue-eyes-white-dragon:...`) is a 0.2.0 id: do all of this handoff. A value that starts with a UUID
 (`0000cab0-...:en:first`) means a 0.3.0 or later load already ran: the printing migration below is not needed. The sealed contents fix and the
 fixtures still apply, and so does the print-id rewrite (a print's stored id is `uuid5(NS, "print:<uuid>")` and must become
-the UUID itself, see item 3; it is a plain one-to-one rename, none of the many-to-one cases below arise). Pin the release while you work: set the loader's
+the UUID itself, see item 3; it is a plain one-to-one rename, none of the many-to-one cases below arise), and so does
+"A print that moves to another card", which ships with it. Pin the release while you work: set the loader's
 release tag (the `YGJSON_RELEASE_BASE_URL` setting, `ygjson_api_repository.py:21`) to a tag that is not `latest`, or
 pause the pipeline, until the migration is deployed.
 
@@ -118,8 +119,8 @@ first load of a 0.3.0 or later release.
    comment "A print's card and set are part of its id and never change" (`ingest_repository.py:356`) no longer holds:
    ygjson keeps a print's UUID when it moves the print to another set or card. The print upsert (lines 357-368) never
    rewrites `set_id`, so make it rewrite `set_id`, or a moved print stays under its old set. A move to another card
-   fails the load at `tr_printing_card_matches_print` (item 4, rule 1). No live print of 0.3.0 changed set or card by
-   0.5.0, so nothing breaks today.
+   would fail every daily run from then on, so this item ships only together with "A print that moves to another
+   card" below. No live print of 0.3.0 changed set or card by 0.5.0, so neither move occurs in a load of 0.5.0.
 4. **The mapping is many-to-one, and the rename must respect that.** Checked by resolving all 63,155 printing ids of
    0.2.0 through 0.3.0's `Ids.json` and, separately, through 0.5.0's; every count in this item is the same for both
    releases unless it says otherwise. Every stored id resolves to exactly one live id (none to none, none to several),
@@ -255,13 +256,82 @@ first load of a 0.3.0 or later release.
    (several or no successor), left alone because their print's card changed (counted in stored prints, 3, and in
    printings, 5), and user rows touched per table.
 
+### A print that moves to another card (ships with item 3)
+
+ygjson keeps a print's UUID when it moves the print to another card. When a card is retired with one successor,
+`rekey_card` (`tools/reconcile.py:44-50` in the ygjson repository) gives its prints the successor card and keeps their
+ids. It has happened before. `706d6a75...` (`DR3-EN049` common) and `9a3cbbac...` (`SOD-EN049` short print) moved
+from `90740329` to `90740330` between 0.2.0 and 0.3.0, and 0.5.0's ledger lists 97 retired cards, 96 of them with one
+successor. While AutoMana's print ids were hashes of the readable key, a move produced new ids and went down the
+retire path. Once item 3 makes them UUIDs, the next move stops every daily run:
+- the print upsert leaves `print.card_id` as it was (`ingest_repository.py:357-368`);
+- the printing upsert writes the new `card_id`;
+- `tr_printing_card_matches_print` refuses it.
+
+So this ships with item 3, not after it.
+
+**The required outcome.** A release in which a print's card changes under the same UUID loads without failing.
+Afterwards, the print, every printing of it, and their `printing_ref` rows name the new card. Every id stays as it was:
+the print's, its printings', and those in every row that holds them.
+
+**The constraints** (on `origin/main`):
+- `tr_print_card_immutable` (`V20261028003059__yugioh_catalog.sql:227-239`) is a `BEFORE UPDATE OF card_id` trigger
+  that raises without comparing values. So it refuses any UPDATE that names `print.card_id`, even one that sets it to
+  its own value. Adding `card_id` to the upsert's SET list with the trigger as it stands would fail every load that
+  updates any print, not only a move.
+- `tr_printing_card_matches_print` (lines 287-302) refuses a printing whose `card_id` is not its print's, on insert
+  and on an update of `print_id` or `card_id`. The print's card must change before its printings' cards do.
+- `print_natural_key` (`set_id, card_id, set_number, rarity_id, variant`) must be free at the new card. A stored print
+  left absent at that place (item 4) blocks the move.
+- `card_catalog.printing_ref.card_id` (`02_card_schema.sql:955-957`) is written for a Yu-Gi-Oh printing by the insert
+  trigger only (`V20261028003059...sql:372-374`; there is no UPDATE trigger), so the same step must move it.
+- A printing's Konami (ref 98) and YGOPRODeck (ref 99) identifiers are its card's (`ygjson_build.py:315-319`), and the
+  load only adds them (`ingest_repository.py:398-402, 429`). After a move, the printings would hold both cards'
+  values, so remove the old card's.
+- On `origin/main`, no user, listing or price table holds a Yu-Gi-Oh card id. They hold the printing id
+  (`card_version_id`, `printing_id`), which a move does not change. Confirm this with item 5's two searches, run for
+  `card_id` and `unique_card_id` columns.
+
+**The options.** The AutoMana owner chooses.
+- **A controlled card move (recommended).** Before the print upsert, one step finds each staged print whose stored card
+  differs. For each, it changes `card_id` on the print, its printings and their `printing_ref` rows together, and
+  replaces the ref 98 and 99 values. A migration changes `tr_print_card_immutable` so that this step can pass. One
+  way keeps a guard: the trigger raises only when the card really changes and a transaction-local setting that the
+  step sets is absent. Another drops the guard, as Pokemon does: its `print.card_id` can change, and
+  `tr_print_card_move` keeps `printing_ref.card_id` in step (`22_pokemon_catalog.sql:370-372, 566-604`). Unlike item 6,
+  this step touches no user table. The worker already holds UPDATE on `print` and `printing`
+  (`V20261028003059...sql:441-443`) and on `printing_ref.card_id` (`22_pokemon_catalog.sql:673`). So the step can run
+  in the load itself, or in a `SECURITY DEFINER` function if the owner wants it in one place.
+- **Retire and re-mint, keyed by the old card.** Before the load, rename the stored print and its printings to ids
+  derived from the old card, for instance `uuid5(NS, "print:<uuid>:<old card id>")`. The load then creates the print
+  and printings fresh under the new card, and the old rows go down the retire path. But a new printing's id equals the
+  old one's (`uuid5` of `<print uuid>:<language>:<edition>`), so the rename moves every holder (item 5) away from the
+  ids that collections, alerts, listings, prices and API clients store. Those rows then either come back through item
+  4's machinery, under item 6's privilege rules, or stay on retired rows. This repeats on every move, and it gives two
+  prints where ygjson has one.
+
+The recommendation is the controlled move. It keeps every id meaning what ygjson says it means: one print, now of
+another card. It needs no rename, no user-table access and no owner-run data step; the trigger change is an ordinary
+migration.
+
+**The test** (integration, on the fixtures of Part 3):
+- Set up two releases with the same print UUID. The print has printings in two editions, on card A in the first release
+  and on card B in the second, where A is retired with B as its successor. Seed a collection row and a price on one of
+  its printings.
+- The second load succeeds. The print, both printings and their `printing_ref` rows are on card B, and the print and
+  printing ids are unchanged. The collection row and the price still point at the same printing. The printings hold
+  B's Konami and YGOPRODeck values and no longer A's.
+- A load that changes another fact of a print, such as its rarity, still succeeds. This catches a trigger that fires
+  on any UPDATE naming `card_id`.
+- If the trigger keeps a guard, a direct UPDATE of `print.card_id` outside the step still raises.
+
 ### When to run it and the shrink guard
 
-Run it as a separate pipeline step, or a command, before the first load of a release whose printings are keyed by UUID,
-and only when Step 0 says the database holds 0.2.0 ids. After it runs, a 0.3.0 load finds every renamed printing
-present, so `_STAGE_ABSENT` holds only the printings left alone by the rules in item 4 (102 on 0.3.0's ledger and on
-0.5.0's: 97 shared-target losers and 5 printings of the 3 prints that moved card) and what the release really dropped,
-which is under `MAX_REMOVED`. Do not raise `MAX_REMOVED` to get through the first load: before the migration the guard
+Run the migration of items 1 to 7 as a separate pipeline step, or a command, before the first load of a release whose
+printings are keyed by UUID, and only when Step 0 says the database holds 0.2.0 ids. After it runs, a 0.3.0 load finds
+every renamed printing present, so `_STAGE_ABSENT` holds only the printings left alone by the rules in item 4 (102 on
+0.3.0's ledger and on 0.5.0's: 97 shared-target losers and 5 printings of the 3 prints that moved card) and what the
+release really dropped, which is under `MAX_REMOVED`. Do not raise `MAX_REMOVED` to get through the first load: before the migration the guard
 is doing its job (it stops 63,000 printings from being retired by mistake), and after the migration it is not near its
 limit. If a release does legitimately retire more than 500, raise it for that run, with a note.
 
@@ -273,6 +343,7 @@ limit. If a release does legitimately retire more than 500, raise it for that ru
   `src/automana/core/repositories/app_integration/ygjson/ygjson_api_repository.py` (fetch `Ids.json` on demand)
 - `src/automana/core/repositories/yugioh_catalog/ingest_repository.py` (a repository method for the rewrite; the
   `RETIRE_KEEPERS` and tier code at 276-343 and 596-609 are the models)
+- a migration that changes `tr_print_card_immutable` for the card move ("A print that moves to another card")
 - a new migration if the rename ships as one, or a `SECURITY DEFINER` function (item 6). Give it a fresh timestamp, after
   `V20261126120259__retire_unused_tables.sql`, the newest on `origin/main`: dev runs Flyway with `outOfOrder=false`
   (`CHANGELOG.md:5201`), so a lower one is never applied
@@ -307,6 +378,7 @@ limit. If a release does legitimately retire more than 500, raise it for that ru
   set under the same UUID, and assert the print's `set_id` follows (item 3). Run the rename as `app_celery` once
   (item 6). Add a check that fails when a column that holds a printing id, with or without a foreign key (item 5), is
   neither handled by the rename nor by `RETIRE_KEEPERS`.
+- The card move: the test in "A print that moves to another card".
 - A rehearsal on a production copy: counts before and after, and the time of the run.
 
 ## Part 2: sealed contents resolve by print UUID
@@ -353,7 +425,8 @@ key, sealed `cards` entries by readable key, no `key`/`printKey`. With it neithe
 `print_id = printing["print"]` (Part 1, item 3) would stage a readable string into a `uuid` column. Rekey it to the
 0.3.0 shape: UUID print ids (`id` is `<print uuid>:en:<edition>`, `print` the print's UUID, `key` the readable id,
 `printKey` the print's readable key), sealed `cards` entries by print UUID, and a small `Ids.json` (a live printing, one
-with `formerIds`, a retired one with a successor, a retired one with none, and the many-to-one cases of Part 1 item 4).
+with `formerIds`, a retired one with a successor, a retired one with none, and the many-to-one cases of Part 1 item 4),
+and a second release in which one print moves to another card under the same UUID (the card-move test of Part 1).
 Provide **both shapes**: the 0.3.0 one (no `uuid`) and the 0.4.0 one (a `uuid` on every set, card, archetype, sealed
 product and printing, and an `oracleId`), because `latest` may be either and a load must pass on both. A test that loads
 the 0.4.0 fixture with one wrong `uuid` expects the failure; the same wrong value cannot exist in the 0.3.0 one. Keep the
@@ -393,5 +466,6 @@ ygjson's owner. Do not work around it in AutoMana. The languages handoff refers 
 - A load of the latest release succeeds: no `ReleaseShrankError`, no `YgjsonMappingError` in `ingest_contents`, no
   printing or user row lost.
 - The fixtures have both shapes of Part 3 (0.3.0, and 0.4.0 with `uuid`) and the tests above pass.
+- The card move ("A print that moves to another card") is deployed with item 3's UUID print ids, not after them.
 - It is deployed, with 3670, and the owner has told the ygjson session so. ygjson's pull request 42 will not be merged
   until the owner confirms both are deployed.
