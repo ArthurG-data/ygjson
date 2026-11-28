@@ -1,17 +1,21 @@
 # Handoff to AutoMana: ygjson's languages, card text, oracles and UUIDs
 
-For the session working in the AutoMana repository. It is the second handoff. The first one,
-`2026-11-28-automana-skip-non-english-printings.md` (AutoMana issue 3670, still open), makes the importer skip printings
-that are not English. This one makes AutoMana use them. It has four parts: the importer, the API, the view and the UI.
-Read it all before you start. Each part says what to change, the files, and how to test it. The owner decides whether
-each part becomes an AutoMana issue.
+For the session working in the AutoMana repository. It is the third of three handoffs, and it builds on the other two:
+
+1. `2026-11-28-automana-read-0.3.0.md`: read ygjson 0.3.0 and later (the id migration, sealed contents, the fixtures);
+2. `2026-11-28-automana-skip-non-english-printings.md` (AutoMana issue 3670, still open): skip printings that are not
+   English.
+
+This one makes AutoMana use the languages. It has four parts: the importer, the API, the view and the UI. Read it all
+before you start. Each part says what to change, the files, and how to test it. The owner decides whether each part
+becomes an AutoMana issue.
 
 Every AutoMana path and line below is on `origin/main` at commit `55e9f1ffe`. Read it with
 `git show origin/main:<path>`; a line number may have moved.
 
 ## Why
 
-ygjson 0.5.0 (pull request 42 in the ygjson repository, held until 3670 is deployed) adds:
+ygjson 0.5.0 (pull request 42 in the ygjson repository, held until 3670 and the read-0.3.0 change are deployed) adds:
 
 - printings in French, German, Italian, Spanish and Portuguese (`fr`, `de`, `it`, `es`, `pt`), 254,007 of them next to
   63,307 English ones;
@@ -19,22 +23,24 @@ ygjson 0.5.0 (pull request 42 in the ygjson repository, held until 3670 is deplo
 - a `uuid` on every set, card, archetype, sealed product and printing, and an `oracleId` on every card and printing;
 - `Ids.json`, which lists every UUID and every id the data has ever used.
 
-After 3670, AutoMana ignores all of it. The goal here is that AutoMana shows a printing's language, lets a visitor
-filter by it, stores ygjson's UUIDs as its own ids, and accepts them on its API.
+After 3670, AutoMana ignores the languages and the text. The goal here is that AutoMana shows a printing's language,
+lets a visitor filter by it, stores the card text and oracle, and accepts ygjson's UUIDs on its API. (Storing ygjson's
+UUIDs as AutoMana's own ids, and migrating the ids AutoMana stored from 0.2.0, is the read-0.3.0 handoff.)
 
 ## The order
 
-1. 3670's skip is deployed. ygjson's 0.5.0 stays unmerged until the owner says so.
-2. **Importer.** It comes first. It stores languages only when a setting is on (see below), so it can be merged and
+0. **Before this handoff:** the read-0.3.0 handoff and 3670 are both deployed, which is the condition for ygjson's pull
+   request 42 (0.5.0) to merge and be released. Everything below assumes AutoMana already reads UUID-keyed printings and
+   skips the non-English ones.
+1. **Importer.** It comes first. It stores languages only when a setting is on (see below), so it can be merged and
    deployed with the setting off, which behaves as 3670's skip does.
-3. **View**, then **API**, then **UI**, each deployed in turn. All three work on English-only data, so they can ship
+2. **View**, then **API**, then **UI**, each deployed in turn. All three work on English-only data, so they can ship
    before any French printing is stored.
-4. Turn the setting on. This is the moment 3670's skip is lifted: it is lifted only once the importer stores
+3. Turn the setting on. This is the moment 3670's skip is lifted: it is lifted only once the importer stores
    languages, the view ranks English first and the API and UI can show them. Lifting it earlier shows a French
    printing as a card's tile (the view's `rep` picks it), counts it in coverage metrics (`is_default_lang`), and gives
    the print table rows nobody can filter.
-5. Tell the ygjson session when step 4 is done. After that, ygjson's pull request 42 can merge and its weekly refresh
-   releases 0.5.0.
+4. Tell the ygjson session when step 3 is done, for its records. Nothing in ygjson waits for it.
 
 Suggested setting: `YGJSON_IMPORT_LANGUAGES`, read by `ingest_printings`; off keeps 3670's skip and its
 `skipped_languages` count, on writes every printing whose language the catalogue has in `card_catalog.language_ref`.
@@ -48,45 +54,49 @@ order inside it is the same.
   `uuid5(NAMESPACE_URL, "https://github.com/ArthurG-data/ygjson")`, the namespace AutoMana already uses
   (`ygjson_build.py:26`).
 - **A print is shared by its languages.** All six languages' printings of a print carry the same `print` UUID. The print's
-  own `number` and `region` are the English ones. A French printing has its own `number` (`LOB-FR001`) and `region`
-  (`FR`) and no TCGplayer ids or price. A print can have no English printing at all (144 do); then its `source` is
-  `ygojson` or `yugipedia` and its `number` is its first language's.
-- **`Ids.json`** is `{"meta", "data"}`, and `data` has one object per kind: `prints`, `printings`, `cards`, `sets`,
-  `archetypes`, `sealed`, `oracles`. An entry is `{"id", "key", "status", "successors", ...}`; a print has
-  `formerKeys`, a printing `formerIds`, and a printing's entry also has its `uuid`.
+  own `number` and `region` are the English ones. A non-English printing has its own `number` (`LOB-FR001`) and `region`,
+  and no TCGplayer ids or price. Region codes are not the language codes: French is `FR` (and the older `F`), Spanish `SP`
+  (and `S`; 85 Spanish printings say `EN`), German `DE` (older `G`), Italian `IT` (older `I`), Portuguese `PT` (older `P`),
+  and three have none. Store the code as given; do not derive the language from it.
+- **A print can have no English printing** (144 do). Its printings' `source` is `ygojson` (206 printings; the README allows
+  `yugipedia` too). Its print number is the number of its first language in the order `de`, `es`, `fr`, `it`, `pt` **when it
+  is born**; it does not change when another source later adds a language. The authoritative print number is the third
+  segment of any printing's `printKey` (`<set>:<card>:<number>:<rarity>`), so read it from there, not from the first
+  language's `number` and not from the order.
+- **`Ids.json`** is described in the read-0.3.0 handoff (its shape, its size, how to resolve an id). This handoff needs it
+  only for the retired-id fallback in Part 2.
 - **`oracleId`** is a UUID on each card and printing. One oracle holds one card today (`oracles` lists the card ids).
 - **Card `text`:** `{"en": {"effect", "pendulumEffect"?}, "fr": {...}, ...}`, never an empty string. An entry may carry
   `"source": "yugipedia"`.
-- The ids AutoMana computes today already equal ygjson's UUIDs. Checked on the 0.3.0 files: `uuid5(NS, "set:<slug>")`
-  equals every set's `uuid` (1,066 of 1,066), `uuid5(NS, "card:<id>")` every card's (14,708 of 14,708),
-  `uuid5(NS, "archetype:<slug>")` every archetype's (913 of 913), and `uuid5(NS, "printing:<printing id>")` every
-  printing's (63,307 of 63,307). **A print is the exception:** AutoMana's `print_id` is `uuid5(NS, "print:<print uuid>")`
-  (`ygjson_build.py:86-89`), which is not the print's UUID.
-
 ## Part 1: the importer
 
 ### What to change
 
-1. **Read the UUID, do not compute it.** In `ygjson_build.py` the id helpers (`set_id`, `card_id`, `print_id`,
-   `printing_id`, `archetype_id`, lines 78-98) hash the id string. Make the build functions take each record's `uuid`
-   instead (`entry["uuid"]` for sets, cards and archetypes; the print's own id for a print, since a print's `id` is its
-   UUID; `printing["uuid"]` for a printing). Why: a ygjson set or archetype that is renamed keeps its `uuid`, but
-   `uuid5("set:<new slug>")` would be a different id and fork the set. Keep a check that fails the load when a
-   printing's `uuid` is not the uuid5 of its id (it is today, for every record), so a mistake in either project shows at once.
-   Keep `NAMESPACE` for the illustration ids (`illustration_id`, line 101), which ygjson does not give a UUID.
-2. **Stop hashing prints.** `print_id` becomes the print's UUID (`printing["print"]`), `ygjson_build.py:304`. This
-   changes a stored id, so it needs the migration in "Migrating the stored ids" below.
-3. **Lift the skip** (3670's `if printing.get("language") != LANGUAGE` check, `ygjson_build.py:290`, and the matching
-   ones in `print_editions`, line 165, and `card_art_wants`, `ygjson_service.py:508`) when the setting is on. Map
+1. **Ids.** Done by the read-0.3.0 handoff: a print's id is its UUID, a printing's is `uuid5(NS, "printing:<id>")`, which
+   is the printing's `uuid` (checked on 0.5.0's files for every English printing; sets, cards and archetypes hash their
+   unchanged slug or card id to their `uuid`). Prefer each record's `uuid` over a recomputation for sets, cards and
+   archetypes: ygjson mints it once and keeps it through a rename, whereas `uuid5("set:<new slug>")` would fork the set.
+   Keep a check that fails the load when they differ. `NAMESPACE` stays for `illustration_id` (line 101).
+2. **The new `source` values.** The 206 printings of the 144 prints with no English printing have `source: "ygojson"`
+   (the README allows `"yugipedia"` too). `PRINT_SOURCES` (`ygjson_build.py:60`) maps `ygoprodeck` and `tcgplayer` only, so
+   the load raises at lines 299-301, and `print.source` and `printing.source` are `CHECK (source IN ('ygjson', 'tcgplayer'))`
+   (`V20261028003059__yugioh_catalog.sql:221, 279`), which would refuse them. Map `ygojson` and `yugipedia` (to `ygjson` and
+   `yugipedia`) and widen both CHECKs in the migration. A printing with no `source` field comes from YGOPRODeck, as today.
+3. **Lift the skip** (3670's `if printing.get("language") != LANGUAGE` check, `ygjson_build.py:290`, and the one in
+   `card_art_wants`, `ygjson_service.py:508`) when the setting is on. **Keep the skip in `print_editions`** (line 165):
+   `_card_printing` always names the English printing (`:{LANGUAGE}:`, `ygjson_sealed.py:95`), so counting a French
+   printing's edition would change the default edition of 367 prints (22 of them named by sealed products), and their contents
+   edges would point at English printings that do not exist. Map
    `printing["language"]` through `language_code` (line 105) into `rows.printings` (line 311, which writes the constant
    `LANGUAGE` today). The language must have a row in `card_catalog.language_ref`; the staging step already fails with
    `missing_language_sql("tmp_printing")` (`ingest_repository.py:102`) when a code is not seeded, so seed `fr`, `de`,
    `it`, `es` and `pt` first. Check that they are.
 4. **A printing's own number and region.** `build_printing_rows` writes a print "from the first printing (in key order)
    that names it" (`ygjson_build.py:305-309`) with that printing's `number` and `region`. Key order puts
-   `<uuid>:de:first` before `<uuid>:en:first`, so with languages on, the print would take the German number. Write the
-   print from its English printing when it has one, else from its first language in the order `de`, `es`, `fr`, `it`,
-   `pt`, as ygjson does. Add `set_number` and `region_code` columns to `yugioh_catalog.printing` (null for an English
+   `<uuid>:de:first` before `<uuid>:en:first`, so with languages on, the print would take the German number. (3670 skips
+   the other languages before that block, so it cannot happen until the skip is lifted.) Write the print from its English
+   printing when it has one. A print with none takes its number from the third segment of its printings' `printKey`, its
+   `region` and `source` from its first printing in the order `de`, `es`, `fr`, `it`, `pt`. Add `set_number` and `region_code` columns to `yugioh_catalog.printing` (null for an English
    printing, whose number is the print's) and write them for the other languages. The view then reads
    `COALESCE(pr.set_number, p.set_number)`. A print with no English printing still needs a `print` row: take its
    `number`, `region` and `source` from that first language.
@@ -94,70 +104,32 @@ order inside it is the same.
    columns "to the text loader", which does not exist. `yugioh_catalog.card_translation` already has `effect` and
    `pendulum_effect` (migration `V20261028003059__yugioh_catalog.sql:184-185`). Add them to the `tmp_card_translation`
    staging (`ingest_repository.py:62`) from `card["text"][lang]`, and to the upsert at lines 223-229 (its `WHERE ... IS
-   DISTINCT FROM` must compare them). A language with a name and no text keeps a null effect. Do not write the
-   `source` flag unless you want to show where a text came from.
+   DISTINCT FROM` must compare them). A language with a name and no text keeps a null effect. **A text in a language with
+   no name:** `card_translation.name` is `NOT NULL` (`V20261028003059__yugioh_catalog.sql:183`), and three cards have text
+   in a language `names` lacks (10476868 `pt`, 22419772 `es`, 47658965 `pt`). Skip that text and count it in the log; do
+   not invent a name. Do not write the `source` flag unless you want to show where a text came from.
 6. **Oracle.** Add `oracle_id uuid` to `yugioh_catalog.card` and write `card["oracleId"]` in `build_card_rows`
    (line 232). Index it (not unique: two cards can share an oracle later). A printing's `oracleId` is its card's; do not
    store it twice.
-7. **Download `Ids.json`.** `ygjson_release.py:12-31` lists six stems and `ygjson_api_repository.py` fetches them. Add
-   `IDS_STEM = "Ids"`, put it in `RELEASE_STEMS` and `CATALOG_STEMS` (its `data` is an object of objects) and in the
-   `key_names`. The migration step below reads it.
+7. **`Ids.json`** is fetched by the read-0.3.0 handoff's migration step; nothing to add here.
 8. **Log it.** Extend `ingest_printings`' `logger.info("ygjson_printings_ingested", ...)` (`ygjson_service.py:303`) with
    the number of printings per language.
-9. **Mind the guards.** `MAX_REMOVED = 500` (`ingest_repository.py:343`) fails a release that retires more printings
-   or product links than that. The first load with languages retires nothing, so it should not trip; the id migration
-   below must not either.
+9. **Mind the guard.** `MAX_REMOVED = 500` (`ingest_repository.py:343`) fails a release that retires more printings
+   or product links than that. The first load with languages adds printings and retires none, so it should not trip.
 
 Prices: TCGplayer sells English only, so `tmp_external_id` rows with ref 4 exist for English printings only, and a
 French printing has no price. Nothing else needs to change for that; the grid shows no price for it (Part 4).
-
-### Migrating the stored ids
-
-What AutoMana stored from 0.3.0 is: `yugioh_catalog.printing.printing_id`, which equals the 0.5.0 UUID, and a
-`card_external_identifier` row with ref 97 (`YGJSON_PRINTING_ID_REF`, line 35) holding the printing id string
-`<print uuid>:en:<edition>`. So:
-
-- **Printings, cards, sets, archetypes need no rewrite.** Their stored ids equal the UUIDs. The importer's new check
-  proves it on the first load. A set or archetype whose `uuid` is not `uuid5(NS, "<kind>:<slug>")` (none today, but a
-  rename makes one) is the only case that needs a rewrite, and the load should fail with the slug and both ids
-  rather than create a second row.
-- **Prints do.** Each stored `print_id` is `uuid5(NS, "print:<print uuid>")` and must become `<print uuid>`. The
-  print's UUID is already stored: it is the first segment of the ref 97 value of any of its printings
-  (`split_part(value, ':', 1)::uuid`). Write one migration that, in one transaction, for each print inserts the new
-  row (copying the others' columns), repoints its printings (`UPDATE yugioh_catalog.printing SET print_id`), and
-  deletes the old row. Order matters: `printing.print_id` has a plain foreign key (`V20261028003059__yugioh_catalog.sql:275`)
-  and there is a trigger on `printing` (line 301) that checks the card. Find every other holder of a print id with
-  `pg_constraint`, as `tests/integration/services/yugioh_catalog/test_ygjson_retire.py` does for printings, and the
-  views and routes that take one (`/prints/{print_id}/prices`, `card_repository.py:158-165`; the
-  `copy_for_sale` view, `V20261106173325__copy_for_sale_yugioh_riftbound.sql:83`). A print id a visitor bookmarked
-  changes, so say so in the release notes, or keep a small `old_print_id -> print_id` table the route consults for a
-  release.
-- **The ledger, for ids that are not live.** A 0.3.0 id can be retired since: ygjson never reuses one, and `Ids.json`
-  says what replaced it. This is what `formerKeys` and `formerIds` are for, and what `ingest_repository.py:297-322`
-  (`_STAGE_PRICE_MERGE`) approximates today by matching print and language. Replace that heuristic with the ledger.
-  For each stored printing, take its ref 97 value `v` and resolve it in `Ids.json` `data.printings` as ygjson's README
-  says: the entry whose `id` is `v`, else whose `key` is `v`, else whose `formerIds` holds `v`; of several, the `live`
-  one; if the entry is `retired`, follow `successors`, through retired ones too, to the live ids. Exactly one live id:
-  that printing is what it became, so move the stored printing's history, products, user rows and listings to the
-  printing whose id is that entry's `uuid` (the existing price-merge and `printing_reroll_queue` steps do the move; they
-  only need the target from the ledger). Several or none: the data cannot tell which printing it was, so keep the
-  stored one, count it, and log it for the owner, which is what the retire step does today for a held printing. Do
-  the same for prints with `data.prints` and `formerKeys`, using the print UUID from the same ref 97 value.
-  A ref 97 value that is a pre-0.3.0 readable key resolves the same way (it is a `key` or a `formerIds` entry).
-- Run the ledger step before `_STAGE_ABSENT` (`ingest_repository.py:268`) so a printing that moved is not counted as
-  absent and retired.
 
 ### Files
 
 - `src/automana/core/services/yugioh_catalog/ygjson_build.py` (ids 74-98, `build_card_rows` 221, `build_printing_rows` 273)
 - `src/automana/core/services/yugioh_catalog/ygjson_service.py` (`ingest_cards` 241, `ingest_printings` 276,
   `ingest_contents` 355-385, `card_art_wants` 499)
-- `src/automana/core/services/yugioh_catalog/ygjson_release.py` (stems, 12-31)
-- `src/automana/core/repositories/app_integration/ygjson/ygjson_api_repository.py` (nothing but the stem list, if the
-  base class fetches by stem)
 - `src/automana/core/repositories/yugioh_catalog/ingest_repository.py` (staging 46-76, card text 222-229, retire and
   merge 268-343, identifier check 469-480, `upsert_printings` 573)
-- a new migration: `card.oracle_id`, `printing.set_number` and `region_code`, the print id rewrite
+- a new migration: `card.oracle_id`, `printing.set_number` and `region_code`, the `source` CHECKs (item 2). Give it a fresh
+  timestamp: the newest migration on `origin/main` is `V20261126120259__retire_unused_tables.sql`, and dev runs Flyway
+  with `outOfOrder=false` (`CHANGELOG.md:5201`), so a lower one is never applied
 - `src/automana/database/SQL/schemas/core/` mirror of the tables, as the migrations say they are mirrored
 - `docs/pipelines/YGJSON_PIPELINE.md`
 
@@ -166,20 +138,15 @@ What AutoMana stored from 0.3.0 is: `yugioh_catalog.printing.printing_id`, which
 - `tests/unit/core/services/yugioh_catalog/test_ygjson_build.py`: with languages on, a `fr` printing of an English
   print gives a printing row with `language_code` `fr`, its own number and region, and no new print row; the print row
   keeps the English number (key order puts `de` first, so test that case); a print with no English printing is
-  written from its first language; every id equals the record's `uuid`; a mismatched `uuid` raises. With languages
+  written from its first language; every id equals the record's `uuid`; a mismatched `uuid` raises; `source` `ygojson` loads. With languages
   off, 3670's tests still pass.
 - Card text: a card with `text` in two languages gives two `card_translation` rows with their effects; a Pendulum
   card gives `pendulum_effect`; a language with a name and no text gives a null effect.
-- The ledger step: a pure function that takes `Ids.json` data and the stored `(printing_id, ref 97 value)` pairs and
-  returns the moves. Cases: live id (no move), `formerIds` hit, retired with one live successor (move), retired with
-  two (no move, counted), retired with none (no move, counted), a successor chain through a retired id.
-- `tests/fixtures/ygjson/dist/` holds English files only: add a `uuid` and `oracleId` to each record, one `fr` printing
-  with its own number, card `text`, one retired printing and an `Ids.json`.
-- `tests/integration/services/yugioh_catalog/test_ygjson_load.py` and `test_ygjson_retire.py`: load the fixture twice
-  (the second run writes nothing), then a release in which a printing is retired with a successor, and assert its
-  price rows moved. A migration test: seed a database with `uuid5("print:...")` print ids, run the rewrite, assert
-  every printing still joins to a print, no print id is left that is not a UUID of a ref 97 value, and
-  `test_yugioh_catalog_spine.py` passes.
+- `tests/fixtures/ygjson/dist/` (rekeyed to the 0.3.0 shape by the read-0.3.0 handoff): add one `fr` and one `de`
+  printing with their own numbers, a print with no English printing (`source: "ygojson"`), card `text`, and a text with no
+  name.
+- `tests/integration/services/yugioh_catalog/test_ygjson_load.py`: load the fixture twice (the second run writes nothing),
+  with the setting off (3670's result) and on (the languages appear, the print keeps its English number).
 - Run `pytest tests/unit/core/services/yugioh_catalog` and, if your environment can, the integration tests under
   `tests/integration/services/yugioh_catalog/`.
 
@@ -190,8 +157,8 @@ What AutoMana stored from 0.3.0 is: `yugioh_catalog.printing.printing_id`, which
 1. **Accept a ygjson UUID.** Most lookups already take a UUID, and a ygjson card UUID is already AutoMana's card id, so
    `GET /ygo/card-reference/{id}` (`api/routers/ygo/card_reference.py:215-238`, which reads a printing id or a card id
    through `uuid_or_404`) already works with a ygjson printing or card UUID. What is missing:
-   - a **print** UUID on `/{id}`: today only `/prints/{print_id}/prices` takes one (line 159). After the id rewrite in
-     Part 1, make `get_card_detail` (`card_repository.py:391`, SQL at 132-137) match a print id as a third case, after
+   - a **print** UUID on `/{id}`: today only `/prints/{print_id}/prices` takes one (line 159). A print's id is its UUID after
+     the read-0.3.0 handoff. Make `get_card_detail` (`card_repository.py:391`, SQL at 132-137) match a print id as a third case, after
      the printing and the card, and open the print's English printing, else its first;
    - an **oracle** UUID: the same lookup by `card.oracle_id` (Part 1). It resolves to the card's representative
      printing;
@@ -200,8 +167,9 @@ What AutoMana stored from 0.3.0 is: `yugioh_catalog.printing.printing_id`, which
      parses as a UUID reads the set by `set_id`, else by slug (`_GET_SET_SQL`, `card_repository.py:84-86`). The same for
      an archetype UUID on `/archetypes/{slug}` (`archetype_reference.py:53-71`, `archetype_repository.py`);
    - a **ledger fallback** for a retired id: if the id is not live, look it up in a stored copy of `Ids.json`'s
-     `successors` and answer with a redirect or the successor's data. Without it, a UUID a client stored from 0.3.0
-     that has since been retired is a 404. Optional for the first release; say so in the issue.
+     `successors` (the shape and size are in the read-0.3.0 handoff) and answer with a redirect or the successor's data.
+     Without it, a UUID a client stored that has since been retired is a 404. Optional for the first release; say so in
+     the issue.
 2. **Return the new ids.** Add `uuid` (the id, so a client can see it equals ygjson's) and `oracle_id` to the card and
    print models (`core/models/yugioh_catalog/card.py`, `YugiohFacts` line 24, `YugiohPrint` line 59 and the mapping
    at 128-155), `language` to the printing (Part 3 supplies it), and the effect and pendulum effect of the printing's
@@ -213,11 +181,19 @@ What AutoMana stored from 0.3.0 is: `yugioh_catalog.printing.printing_id`, which
    (line 277): `cs.language_code = $n::text`, next to the `edition` clause (line 305). Add `language` to the counted
    facets (`_FACETS`, line 269, and `fetch_search_facets`, line 474) so the toolbar can show a count per language.
    An unset `language` must keep today's result: one row per card, its English representative.
-4. **Per-language reads.** The repository docstring says "Every read is English" (`card_repository.py:4`). The card
-   page's print table (`_CARD_PRINTINGS_SQL`, lines 141-151) and a set's prints (`_SET_PRINTS_SQL`, lines 91-115) read
-   every printing, so they will start returning French rows. Return `language` on each row and an optional `language`
-   query parameter on `/{id}` and `/sets/{slug}/cards` that keeps one language; with none, the print table returns every
-   language and the set page returns English only (see Part 3). Name autocomplete (`_LIST_NAME_SUGGESTIONS_SQL`,
+4. **Per-language reads.** The repository docstring says "Every read is English" (`card_repository.py:4`). Three reads
+   take every printing of a print, so each starts returning other languages' rows when the setting is on:
+   - the card page's print table (`_CARD_PRINTINGS_SQL`, lines 141-151). `prints_of` groups its rows by `print_id` alone
+     (`models/yugioh_catalog/card.py:194-199`), so a print's French editions would fold into its English `editions`, and
+     the front end's `editions.find((x) => x.edition === c.edition)` (`YugiohPrintTable.tsx:85`) would pick an arbitrary
+     language. Group by `(print_id, language_code)`, so a row is one print in one language, and return `language` on the
+     print and on each edition;
+   - a set's prints (`_SET_PRINTS_SQL`, lines 91-115), which folds `editions` per `print_id` the same way;
+   - the print prices route `/prints/{print_id}/prices` (`_PRINT_PRINTINGS_SQL`, lines 160-165, `list_print_printings`
+     at 410-413). It returns one series per priced edition; with other languages it would return a French series with no
+     price. Keep it to English (`cs.language_code = 'en'`, since only English is priced), or take an optional `language`.
+   Add an optional `language` query parameter on `/{id}` and `/sets/{slug}/cards` that keeps one language; with none, the
+   print table returns every language (one row per print and language) and the set page returns English only. Name autocomplete (`_LIST_NAME_SUGGESTIONS_SQL`,
    330-345) reads `rep` rows, so it stays English once `rep` does.
 
 ### Files
@@ -263,8 +239,11 @@ Three things change in `yugioh_catalog.card_search` and `card_catalog.v_printing
      in French (144 of them) would count; count English-bearing prints only, or count them all and say so on the card page.
    - `first_released_at` and `is_reprint` (lines 129, 151): `released_at` uses the printing's language set release
      (`COALESCE(st.release_date, st_en.release_date, ...)`, line 99), so a French printing released a year after the
-     English one is a "reprint" by MTG's rule. Compute both over English printings (`WHERE language_code = 'en'`
-     inside `per_card`), or the French rows will all be reprints.
+     English one is a "reprint" by MTG's rule. Compute `first_released_at` per card **and language** (`GROUP BY card_id,
+     language_code` in `per_card`, joined on both), so `is_reprint` means "released after the first release of this card
+     in this language". Then the first French printing is not a reprint, and a later French reprint is. (Computing it over
+     English printings only would still mark every French row a reprint, because line 151 compares the row's own
+     `released_at` with it.) `print_count` and `set_count` stay per card.
    - `set_number` and `number_sort` come from the print (lines 75-76): read the printing's own, `COALESCE(pr.set_number,
      p.set_number)` (Part 1), or a French row shows the English number. `region_code` the same.
    - `effect` and `pendulum_effect` (line 93, and `v_card_detail` lines 270, 289-292): the rule is "English, else the
@@ -275,10 +254,14 @@ Three things change in `yugioh_catalog.card_search` and `card_catalog.v_printing
    - `v_joined_set_materialized` (lines 172-204) counts `printing_count` and `print_count` over `card_search`: a set's
      `printing_count` will be six times larger; filter to English or add a column per language, whichever the set page
      wants. Its `card_key_art_uri` picks the best `image_url` over all printings, which stay the card's picture.
-4. **Rebuild order.** `v_joined_set_materialized`, `v_card_detail` and `archetype_search` read `card_search` ("drop them
-   first to change it", line 38). The migration drops the three and the matview, recreates all four in order with their
-   indexes, grants and `refresh_card_search()` (lines 367-390), and refreshes. Name it with the next timestamp after
-   `V20261106173325`. Mirror it into `schemas/core/23_yugioh_catalog_views.sql`.
+4. **Rebuild order.** `v_joined_set_materialized` (172), `v_set_browse` (216), `v_card_detail` (267) and `archetype_search`
+   read `card_search`, directly or through each other: `v_set_browse` reads `v_joined_set_materialized` (242) and
+   `v_card_detail` reads `v_set_browse` (293). "Drop them first to change it" (line 38) therefore means all four, in
+   dependency order: `v_card_detail`, `archetype_search`, `v_set_browse`, `v_joined_set_materialized`, then `card_search`.
+   `DROP ... CASCADE` would drop them silently without recreating them, so do not use it. Recreate all five with their
+   indexes, grants and `refresh_card_search()` (lines 367-390), and refresh. Give the migration a fresh timestamp, after
+   `V20261126120259__retire_unused_tables.sql`, the newest on `origin/main`: dev runs Flyway with `outOfOrder=false`
+   (`CHANGELOG.md:5201`), so a lower one is never applied. Mirror it into `schemas/core/23_yugioh_catalog_views.sql`.
 5. **`v_printing_lang`.** Its Yu-Gi-Oh! arm marks every printing `is_default_lang = true`. The current definition is not
    the one `V20261028003102__yugioh_views.sql:163-182` makes: `V20261102135451__riftbound_views.sql:188-212` replaced
    it with five arms (mirrored in `schemas/core/23_cross_game_views.sql:517-541`), so the new migration must
@@ -304,7 +287,7 @@ Three things change in `yugioh_catalog.card_search` and `card_catalog.v_printing
 
 - `tests/integration/services/yugioh_catalog/test_catalogue_views.py` and `test_card_search_fold.py`: seed a card with
   an English printing and a later French printing; assert `rep` is on the English row, the French row has
-  `language_code = 'fr'`, `is_reprint` is false for both, `print_count` counts the print once, the French row has its own
+  `language_code = 'fr'`, `is_reprint` is false for both (the French one is the first French release), a later French printing is a reprint, `print_count` counts the print once, the French row has its own
   number and its own text, and `names` still finds the card by its French name. Seed a card with only a French printing:
   its French row is `rep`.
 - `tests/integration/database/test_yugioh_catalog_spine.py` and `tests/unit/core/repositories/test_metric_language_denominators.py`:
@@ -321,20 +304,21 @@ Three things change in `yugioh_catalog.card_search` and `card_catalog.v_printing
    `YugiohFacts` around lines 34-37, `YugiohEditionPrice` 60-70, `YugiohPrint` 72-87, the set page row 146-167). Show it:
    - on the card page's print table (`components/YugiohPrintTable.tsx`): a language column after the number, or a flag
      chip in the number cell. `editionColumns` (line 22) builds one column per edition across all prints; with six
-     languages group the rows by language first (one table per language, or a language filter above one table), so a
-     row is still one print;
+     languages the API (Part 2 item 4) returns one row per print and language, so show them as one table with a language
+     filter above it, or one table per language, and make sure a row's cells read that row's own editions;
    - on a grid tile and a list row (`YugiohCardTile.tsx`, `YugiohSearchResultsList.tsx`) only when the search is filtered
      to a language other than English, as the tile shows the card's English representative otherwise;
-   - a French printing has no price: show a dash, as a print with no edition does (`YugiohPrintTable.tsx` line 57-70),
-     not zero.
+   - a French printing has no price: show what a null price already shows (`ts('tile.noPrice')`, `YugiohPrintTable.tsx:87`), not zero;
+     a print with no such edition shows the dash (line 86).
    The word "language" already means the interface language in this code (`i18n/french.ts`, `YugiohFrench.test.tsx`,
    `t.ts`); call the new field `printing language` or `card language` in code and copy so the two are not mixed up.
 2. **Filter by language.** Add a `language` facet:
    - the URL's `YugiohUrlSearch` and `yugiohParams` (`features/yugioh/searchFacets.tsx:71-112`) get
      `language?: string`, validated against `en|fr|de|it|es|pt`, as `edition` is (`EDITION_PICKS`, lines 63-64, 109);
-   - the facet groups (lines 153-185), `clearAll` (230) and `case` (220) get an entry, with a count from the meta
-     endpoint (`YugiohSearchMeta`, `types.ts:226`);
-   - `YugiohSearchParams` (`types.ts:263`) and `fetchYugiohCardSearch`/`yugiohSearchMetaQueryOptions` (`api.ts:39-62`)
+   - the facet groups (lines 153-185), `yugiohCleared` (`searchFacets.tsx:228`) and `yugiohPatch` (line 207; add a `case 'language'`) get an
+     entry, with a count from the meta endpoint (`YugiohSearchMeta`, `types.ts:235`, whose `facets` is
+     `YugiohSearchFacets`, line 223);
+   - `YugiohSearchParams` (`types.ts:263`) and `yugiohCardSearchQueryOptions` and `yugiohSearchMetaQueryOptions` (`api.ts:39, 54`)
      pass it to Part 2's parameter;
    - the Filters sheet in `YugiohSearchView.tsx` shows it next to Edition; the default is "any language", which is the
      English-representative grid;
@@ -360,17 +344,16 @@ Three things change in `yugioh_catalog.card_search` and `card_catalog.v_printing
 - Unit: `features/yugioh/__tests__/searchFacets.test.ts` and `searchFacetCounts.test.ts` (the `language` param is
   parsed, a bad value is dropped, the counts are read); `api.test.ts` (the parameter is sent).
 - Component: `YugiohSearchView.test.tsx` (picking a language changes the request and the grid),
-  `YugiohCardDetailView.test.tsx` (the print table shows a language and a dash for a French price, and its filter hides
+  `YugiohCardDetailView.test.tsx` (the print table shows a language and the no-price text for a French price, and its filter hides
   other languages), `YugiohFrench.test.tsx` (the new strings exist in French).
 - `src/frontend/src/routes/__tests__/search.yugioh.test.tsx`: a `?language=fr` URL round-trips.
 - By hand, against a database that holds languages: the grid with no filter looks as it does now; `language=fr` shows
-  French tiles; a card page shows its French printings; nothing shows a French price.
+  French tiles; a card page shows its French printings; nothing shows a French price, only the no-price text.
 
 ## What done means
 
-- Part 1 is merged and deployed with the setting off, and a database that was loaded with 0.3.0 migrates cleanly: the
-  prints carry their UUIDs, the ledger step reports its moves, no stored printing is retired by mistake.
-- Parts 3, 2 and 4 are deployed.
-- The setting is on, the first load with 0.5.0 stored the languages (the log line from item 8 shows the counts), and
+- The read-0.3.0 handoff and 3670 are deployed (the condition for ygjson's pull request 42), and 0.5.0 is released.
+- Part 1 is merged and deployed with the setting off; the view (Part 3), the API (Part 2) and the UI (Part 4) are deployed.
+- The setting is on, the first load with 0.5.0 stored the languages (the log line from item 8 shows the counts per language), and
   the grid, search, card page and set page behave as above.
-- The owner has told the ygjson session, which then merges pull request 42.
+- The owner has told the ygjson session, for its records.
