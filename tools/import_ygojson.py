@@ -571,12 +571,11 @@ def held_numbers(prints: Iterable[tuple[str, dict]]) -> dict[tuple[str, str], se
 
 def refusal(held: Mapping[tuple[str, str], set[str]], card: str, set_id: str, number: str) -> str | None:
     """Why a printing in another language numbered `number`, of `card` in `set_id`, that would be written is not:
-    english-number when its number's region is EN or E (YGOJSON gives POTD-EN to the Spanish Power of the Duelist),
     number-taken when a print of the same card in another set holds its number (`held`, from held_numbers: the OTS
     Tournament Packs' Portuguese printings, which YGOPRODeck lists as sets of their own). A number a print of its own
-    set holds, or another card's, is no obstacle. None when it may be written."""
-    if ygjson.region_of(number) in ("EN", "E"):
-        return "english-number"
+    set holds, or another card's, is no obstacle, and so is the English region: the number is the one its source
+    gives (the Spanish Power of the Duelist cards carry POTD-EN, as YGOJSON and Yugipedia's Spanish list both say).
+    None when it may be written."""
     if held.get((card, number), set()) - {set_id}:
         return "number-taken"
     return None
@@ -596,7 +595,7 @@ def match_languages(found: Mapping[str, tuple[dict, str]], placed: Mapping[str, 
     language, with a reason: card-unmatched, no-print (an English printing we hold no print for, or a printing with no
     suffix), ambiguous (pick_print chose none, or the print already has the language, or the new print's id is
     taken), rarity-unknown, no-english-locale. An entry that would be written goes instead to review with the reason
-    `refusal` gives, english-number or number-taken."""
+    `refusal` gives, number-taken."""
     card_of = {g["id"]: cid for cid, g in card_found.items()}
     kept = [(c["id"], p) for c in cards for p in c["prints"] if p.get("source") != SOURCE]  # an earlier run's go
     taken = {p["id"] for _, p in kept}

@@ -741,15 +741,18 @@ def test_a_number_shared_with_its_own_print_or_another_card_is_not_taken():
                                         "source": "ygojson"}}} and review == []
 
 
-def test_an_entry_numbered_in_english_goes_to_review():
-    g = ygo_set({"en": "POTD-EN", "sp": "POTD-EN", "fr": "POTD-E", "it": "POTD-IT"},
-                [(code, ["1st"], [{"id": "p1", "suffix": "042", "rarity": "ultra"},
-                                  {"id": "p9", "suffix": "043", "rarity": "rare"}]) for code in ("en", "sp", "fr", "it")])
-    g["contents"][0]["cards"].pop()  # p9 has no English printing
+def test_an_entry_numbered_in_english_keeps_the_number_ygojson_gives():
+    # YGOJSON and Yugipedia's Spanish list agree: the Spanish Power of the Duelist cards carry POTD-EN.
+    g = ygo_set({"en": "POTD-EN", "sp": "POTD-EN", "it": "POTD-IT"},
+                [(code, ["1st"], [{"id": "p1", "suffix": "042", "rarity": "ultra"}]) for code in ("en", "sp", "it")])
     p = our_print("POTD-EN042", "ultra_rare")
-    entries, new, review = languages_of(g, [p])
-    assert set(entries[p["id"]]) == {"it"}
-    assert [(n["number"], sorted(n["languages"])) for n in new] == [("POTD-IT043", ["it"])]
-    assert sorted((r["ygojsonId"], r["language"], r["number"], r["reason"]) for r in review) == [
-        ("p1", "es", "POTD-EN042", "english-number"), ("p1", "fr", "POTD-E042", "english-number"),
-        ("p9", "es", "POTD-EN043", "english-number"), ("p9", "fr", "POTD-E043", "english-number")]
+    found, card_found, cards = lang_world(g, [p])
+    entries, new, review = imp.match_languages(found, imp.place_english(found, card_found, cards), card_found, cards)
+    assert entries[p["id"]]["es"] == {"number": "POTD-EN042", "editions": ["first"], "ygojsonId": "p1",
+                                      "source": "ygojson"}
+    assert (set(entries[p["id"]]), new, review) == ({"es", "it"}, [], [])
+    imp.apply_languages(cards, entries, new)
+    card = {**cards[0], "kind": "monster", "frame": "normal", "hasEffect": False, "isTuner": False}
+    sets = [our_set("lob", "Power of the Duelist", "POTD", editions=["first"])]
+    spanish = ygjson.flatten(sets, {"046": {"cards": [card]}}, {"archetypes": []})["printings"][f"{p['id']}:es:first"]
+    assert (spanish["number"], spanish["region"], spanish["language"]) == ("POTD-EN042", "EN", "es")
