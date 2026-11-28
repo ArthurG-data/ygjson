@@ -8664,7 +8664,9 @@
     "fr": "Cameleon Espion, Sabre XX",
     "it": "Ragigura Sciabola-XX",
     "ja": "ＸＸ－セイバー レイジグラ",
-    "ko": "XX-세이버 레이지그라"
+    "ko": "XX-세이버 레이지그라",
+    "pt": "Sabre-XX Ragigura",
+    "zh-CN": "XX－军刀 雷金古拉"
    },
    "ocgDate": "2009-04-18",
    "passcode": 87292536,
@@ -8865,6 +8867,14 @@
     },
     "ko": {
      "effect": "이 카드가 일반 소환 / 특수 소환에 성공했을 때, 자신의 묘지에 존재하는 \"X-세이버\" 라는 이름이 붙은 몬스터 1장을 패에 넣을 수 있다."
+    },
+    "pt": {
+     "effect": "Quando este card for Invocado por Invocação-Normal ou Especial: você pode escolher 1 monstro \"Sabre-X\" no seu Cemitério; adicione-o à sua mão.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "①：此卡召唤・特殊召唤时，以自己墓地的1只“X－军刀”怪兽为对象可以发动。将该怪兽加入手牌。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -11483,7 +11493,12 @@
    "monsterType": "Rock",
    "name": "Half Slice of Nickeline",
    "names": {
-    "en": "Half Slice of Nickeline"
+    "de": "Halbe Scheibe Nickelin",
+    "en": "Half Slice of Nickeline",
+    "es": "Media Lámina de Niquelina",
+    "fr": "Demi-Tranche de Nickéline",
+    "it": "Mezzo Trancio di Niccolite",
+    "pt": "Meia Fatia de Nicolita"
    },
    "passcode": 87395095,
    "prints": [
@@ -11531,8 +11546,28 @@
    ],
    "tcgDate": "2026-10-08",
    "text": {
+    "de": {
+     "effect": "Falls diese Karte als Spezialbeschwörung vom Deck beschworen wird: Du kannst deiner Hand 1 Fels-Monster der Stufe 4 oder niedriger von deinem Deck hinzufügen, außer „Halbe Scheibe Nickelin“. Falls diese Karte als Synchromaterial auf den Friedhof gelegt wird, kannst du (außer während des Damage Steps): Sofort nachdem dieser Effekt aufgelöst wurde, beschwöre 1 Fels-Monster als Normalbeschwörung. Du kannst jeden Effekt von „Halbe Scheibe Nickelin“ nur einmal pro Spielzug verwenden.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "If this card is Special Summoned from the Deck: You can add 1 Level 4 or lower Rock monster from your Deck to your hand, except \"Half Slice of Nickeline\". If this card is sent to the GY as Synchro Material, you can (except during the Damage Step): Immediately after this effect resolves, Normal Summon 1 Rock monster. You can only use each effect of \"Half Slice of Nickeline\" once per turn."
+    },
+    "es": {
+     "effect": "Si esta carta es Invocada de Modo Especial desde el Deck: puedes añadir a tu mano 1 monstruo Roca de Nivel 4 o menor en tu Deck, excepto \"Media Lámina de Niquelina\". Si esta carta es mandada al Cementerio como Material de Sincronía, puedes (excepto durante el Damage Step): inmediatamente después de que se resuelva este efecto, Invocar de Modo Normal 1 monstruo Roca. Sólo puedes usar cada efecto de \"Media Lámina de Niquelina\" una vez por turno.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "Si cette carte est Invoquée Spécialement depuis le Deck : vous pouvez ajouter 1 monstre Rocher de max. Niveau 4 (\"Demi-Tranche de Nickéline\" exclu) depuis votre Deck à votre main. Si cette carte est envoyée au Cimetière comme Matériel Synchro, vous pouvez (sauf durant la Damage Step) : immédiatement après la résolution de cet effet, Invoquez Normalement 1 monstre Rocher. Vous ne pouvez utiliser chaque effet de \"Demi-Tranche de Nickéline\" qu'une fois par tour.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "Se questa carta viene Evocata Specialmente dal Deck: puoi aggiungere 1 mostro Roccia di Livello 4 o inferiore dal tuo Deck alla tua mano, eccetto \"Mezzo Trancio di Niccolite\". Se questa carta viene mandata al Cimitero come Materiale Synchro, puoi (eccetto durante il Damage Step): immediatamente dopo che questo effetto si è risolto, Evoca Normalmente 1 mostro Roccia. Puoi utilizzare ogni effetto di \"Mezzo Trancio di Niccolite\" una sola volta per turno.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "Se este card for Invocado por Invocação-Especial do Deck: você pode adicionar 1 monstro Rocha de Nível 4 ou menos do seu Deck à sua mão, exceto \"Meia Fatia de Nicolita\". Se este card for enviado para o Cemitério como Matéria Sincro, você pode (exceto durante a Etapa de Dano): imediatamente depois que este efeito resolver, Invoque por Invocação-Normal 1 monstro Rocha. Você só pode usar cada efeito de \"Meia Fatia de Nicolita\" uma vez por turno.",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -12862,7 +12897,8 @@
    "monsterType": "Quick-Play",
    "name": "Attribute Rejection",
    "names": {
-    "en": "Attribute Rejection"
+    "en": "Attribute Rejection",
+    "ja": "属性反発作用"
    },
    "ocgDate": "2026-09-26",
    "passcode": 87465873,
@@ -12870,6 +12906,10 @@
    "text": {
     "en": {
      "effect": "Target 1 face-up monster your opponent controls that was Special Summoned from the Extra Deck; send 1 DARK or Zombie monster from your hand, Deck, or face-up field to the GY, and if you do, the targeted monster loses ATK equal to the sent monster's original ATK, then if the targeted monster is LIGHT, negate its effects. You can only activate 1 \"Attribute Rejection\" per turn. If this card was activated as Chain Link 3 or higher, your opponent cannot activate cards or effects in response to this card's activation."
+    },
+    "ja": {
+     "effect": "このカード名のカードは１ターンに１枚しか発動できず、チェーン３以降に発動した場合、このカードの発動に対して相手は効果を発動できない。①：ＥＸデッキから特殊召喚された相手フィールドの表側表示モンスター１体を対象として発動できる。自分の手札・デッキ・フィールド（表側表示）からアンデット族か闇属性のモンスター１体を墓地へ送り、その元々の攻撃力分だけ対象のモンスターの攻撃力をダウンする。対象のモンスターが光属性の場合、さらにその効果は無効化される。",
+     "source": "yugipedia"
     }
    }
   },
@@ -17321,8 +17361,15 @@
    "monsterType": "Counter",
    "name": "Borrel Reboot",
    "names": {
+    "de": "Kalliber-Neustart",
     "en": "Borrel Reboot",
-    "ja": "ヴァレル・リブート"
+    "es": "Reinicio Borre",
+    "fr": "Redémarrage Borrelle",
+    "it": "Riavvio Callibro",
+    "ja": "ヴァレル・リブート",
+    "ko": "바렐 리부트",
+    "pt": "Callibre Reinicializado",
+    "zh-CN": "枪管重启"
    },
    "ocgDate": "2025-10-25",
    "passcode": 87607094,
@@ -17371,11 +17418,39 @@
    ],
    "tcgDate": "2026-02-05",
    "text": {
+    "de": {
+     "effect": "Wenn dein Gegner eine Zauber-/Fallenkarte aktiviert, solange du ein „Rakkete“- oder „Kalliber“-Monster kontrollierst: Annulliere die Aktivierung und falls du dies tust, setze jene Karte verdeckt auf die Spielfeldseite deines Gegners, aber sie kann in diesem Spielzug nicht aktiviert werden. Du kannst diese Karte von deiner Hand aktivieren, indem du die Hälfte deiner LP zahlst.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "When your opponent activates a Spell/Trap Card, while you control a \"Rokket\" or \"Borrel\" monster: Negate the activation, and if you do, Set that card face-down on your opponent's field, but it cannot be activated this turn. You can activate this card from your hand by paying half your LP."
     },
+    "es": {
+     "effect": "Cuando tu adversario activa una Carta Mágica/de Trampa, mientras controles un monstruo \"Cohette\" o \"Borre\": niega la activación y, si lo haces, Coloca esa carta boca abajo en el Campo de tu adversario, pero no puede ser activada este turno. Puedes activar esta carta desde tu mano pagando la mitad de tus LP.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "Lorsque votre adversaire active une Carte Magie/Piège, tant que vous contrôlez un monstre \"Rokkette\" ou \"Borrelle\" : annulez l'activation, et si vous le faites, Posez face verso la carte sur le Terrain de votre adversaire, mais elle ne peut pas être activée ce tour. Vous pouvez activer cette carte depuis votre main en payant la moitié de vos LP.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "Quando il tuo avversario attiva una Carta Magia/Trappola, mentre controlli un mostro \"Mizzile\" o \"Callibro\": annulla l'attivazione e, se lo fai, Posiziona quella carta coperta sul Terreno del tuo avversario, ma essa non può essere attivata in questo turno. Puoi attivare questa carta dalla tua mano pagando la metà dei tuoi LP.",
+     "source": "yugipedia"
+    },
     "ja": {
      "effect": "このカードはＬＰを半分払って手札から発動する事もできる。①：自分フィールドに「ヴァレット」モンスターか「ヴァレル」モンスターが存在し、相手が魔法・罠カードを発動した時に発動できる。その発動を無効にし、そのカードをそのままセットする。この効果でセットしたカードはこのターン発動できない。"
+    },
+    "ko": {
+     "effect": "이 카드는 LP를 절반 지불하고 패에서 발동할 수도 있다. ①: 자신 필드에 \"바렛\" 몬스터나 \"바렐\" 몬스터가 존재하고, 상대가 마법 / 함정 카드를 발동했을 때에 발동할 수 있다. 그 발동을 무효로 하고, 그 카드를 그대로 세트한다. 이 효과로 세트한 카드는 이 턴에 발동할 수 없다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "Quando seu oponente ativar um Card de Magia/Armadilha, enquanto você controlar um monstro \"Foguette\" ou \"Callibre\": negue a ativação e, se isso acontecer, Baixe esse card com a face para baixo no campo do seu oponente, mas ele não pode ser ativado neste turno. Você pode ativar este card da sua mão ao pagar metade dos seus PV.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "此卡也可通过支付一半LP来从手牌发动。①：自己场上存在“枪弹”怪兽或“枪管”怪兽，且对手发动魔法・陷阱卡时可以发动。将该发动无效，将该卡就此放置。以此效果放置的卡此回合不可发动。",
+     "source": "yugipedia"
     }
    }
   },
@@ -22177,7 +22252,15 @@
    "monsterType": "Warrior",
    "name": "Favorite HERO Shining Flare Wingman",
    "names": {
-    "en": "Favorite HERO Shining Flare Wingman"
+    "de": "Lieblings-HELD Glänzender Flügelmann",
+    "en": "Favorite HERO Shining Flare Wingman",
+    "es": "HÉROE Favorito Shining Flare Wingman",
+    "fr": "Homme-Oiseau à l'Éclat Lumineux, HÉROS Favori",
+    "it": "Uomo Alato della Fiammata Lucente EROE Preferito",
+    "ja": "Ｆ・ＨＥＲＯ シャイニング・フレア・ウィングマン",
+    "ko": "페이버릿 히어로 샤이닝 플레어 윙맨",
+    "pt": "Homem-Alado da Chama Brilhante, o HERÓI Favorito",
+    "zh-CN": "至爱－英雄 闪耀光焰翼人"
    },
    "ocgDate": "2026-02-28",
    "passcode": 87758525,
@@ -22312,8 +22395,40 @@
    ],
    "tcgDate": "2026-09-04",
    "text": {
+    "de": {
+     "effect": "1 Fusionsmonster + 1 offenes Monster auf dem Spielfeld\n(Diese Karte wird immer als „Elementar-HELD“-Karte behandelt.)\nFalls diese Karte als Spezialbeschwörung vom Extra Deck beschworen wird: Du kannst 5 Monster von deinem Friedhof ins Deck mischen, dann ziehe 2 Karten und falls du dies tust, erhält diese Karte 1000 ATK. Du kannst diesen Effekt von „Lieblings-HELD Glänzender Flügelmann“ nur einmal pro Spielzug verwenden. Falls diese Karte ein Monster durch Kampf zerstört: Füge deinem Gegner Schaden in Höhe der Grund-ATK jenes Monsters zu.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "1 Fusion Monster + 1 face-up monster on the field\r\n(This card is always treated as an \"Elemental HERO\" card.)\r\nIf this card is Special Summoned from the Extra Deck: You can shuffle 5 monsters from your GY into the Deck, then draw 2 cards, and if you do, this card gains 1000 ATK. You can only use this effect of \"Favorite HERO Shining Flare Wingman\" once per turn. If this card destroys a monster by battle: Inflict damage to your opponent equal to that monster's original ATK."
+    },
+    "es": {
+     "effect": "1 Monstruo de Fusión + 1 monstruo boca arriba en el Campo\n(Esta carta se trata siempre como una carta \"HÉROE Elemental\").\nSi esta carta es Invocada de Modo Especial desde el Deck Extra: puedes barajar al Deck 5 monstruos en tu Cementerio, y después roba 2 cartas y, si lo haces, esta carta gana 1000 ATK. Sólo puedes usar este efecto de \"HÉROE Favorito Shining Flare Wingman\" una vez por turno. Si esta carta destruye un monstruo en batalla: inflige daño a tu adversario igual al ATK original de ese monstruo.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "1 Monstre Fusion + 1 monstre face recto sur le Terrain\n(Cette carte est toujours traitée comme carte \"HÉROS Élémentaire\".)\nSi cette carte est Invoquée Spécialement depuis l'Extra Deck : vous pouvez mélanger 5 monstres depuis votre Cimetière dans le Deck, puis piochez 2 cartes, et si vous le faites, cette carte gagne 1000 ATK. Vous ne pouvez utiliser cet effet de \"Homme-Oiseau à l'Éclat Lumineux, HÉROS Favori\" qu'une fois par tour. Si cette carte détruit un monstre au combat : infligez des dommages à votre adversaire égaux à l'ATK d'origine du monstre.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "1 Mostro Fusione + 1 mostro scoperto sul Terreno\n(Questa carta viene sempre considerata come una carta \"EROE Elementale\".)\nSe questa carta viene Evocata Specialmente dall'Extra Deck: puoi mischiare 5 mostri dal tuo Cimitero nel Deck, poi pescare 2 carte e, se lo fai, questa carta guadagna 1000 ATK. Puoi utilizzare questo effetto di \"Uomo Alato della Fiammata Lucente EROE Preferito\" una sola volta per turno. Se questa carta distrugge un mostro in battaglia: infliggi al tuo avversario danno pari all'ATK originale di quel mostro.",
+     "source": "yugipedia"
+    },
+    "ja": {
+     "effect": "融合モンスター＋フィールドの表側表示モンスター\nこのカード名はルール上「Ｅ・ＨＥＲＯ」カードとしても扱う。このカード名の①の効果は１ターンに１度しか使用できない。①：このカードがＥＸデッキから特殊召喚した場合に発動できる。自分の墓地からモンスター５体をデッキに戻す。その後、自分は２枚ドローし、このカードの攻撃力は１０００アップする。②：このカードが戦闘でモンスターを破壊した場合に発動する。そのモンスターの元々の攻撃力分のダメージを相手に与える。",
+     "source": "yugipedia"
+    },
+    "ko": {
+     "effect": "융합 몬스터 ＋ 필드의 앞면 표시 몬스터\n이 카드명은 룰상 \"엘리멘틀 히어로\" 카드로도 취급한다. 이 카드명의 ①의 효과는 1턴에 1번밖에 사용할 수 없다. ①: 이 카드를 엑스트라 덱에서 특수 소환했을 경우에 발동할 수 있다. 자신 묘지에서 몬스터 5장을 덱으로 되돌린다. 그 후, 자신은 2장 드로우하고, 이 카드의 공격력은 1000 올린다. ②: 이 카드가 전투로 몬스터를 파괴했을 경우에 발동한다. 그 몬스터의 원래 공격력만큼의 데미지를 상대에게 준다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "1 Monstro de Fusão + 1 monstro com a face para cima no campo\n(Este card deve ser sempre considerado como um card \"HERÓI do Elemento\".)\nSe este card for Invocado por Invocação-Especial do Deck Adicional: você pode embaralhar no Deck 5 monstros do seu Cemitério e, depois, compre 2 cards e, se isso acontecer, este card ganha 1000 de ATK. Você só pode usar este efeito de \"Homem-Alado da Chama Brilhante, o HERÓI Favorito\" uma vez por turno. Se este card destruir um monstro em batalha: cause dano ao seu oponente igual ao ATK original desse monstro.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "融合怪兽＋场上表侧表示的怪兽\n此卡名在规则上也视为“元素－英雄”卡。此卡名的①效果1回合仅可使用1次。①：此卡从额外牌组特殊召唤的情况下可以发动。从自己墓地将5只怪兽放回牌组。然后，自己抽2张，此卡的攻击力上升1000。②：此卡战斗破坏怪兽的情况下发动。给予对手相当于该怪兽的原本攻击力数值的伤害。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -24952,8 +25067,15 @@
    "monsterType": "Rock",
    "name": "Magnet Warrior Sigma Minus",
    "names": {
+    "de": "Magnetkrieger Sigma Minus",
     "en": "Magnet Warrior Sigma Minus",
-    "ja": "磁石の戦士Σ－"
+    "es": "Guerrero Magnético Sigma Minus",
+    "fr": "Guerrier Magnétique Sigma Moins",
+    "it": "Guerriero Magnetico Sigma Meno",
+    "ja": "磁石の戦士Σ－",
+    "ko": "마그넷 워리어 Σ－",
+    "pt": "Guerreiro Ímã Sigma Minus",
+    "zh-CN": "磁石战士西格玛－"
    },
    "ocgDate": "2025-10-25",
    "passcode": 87814728,
@@ -25002,11 +25124,39 @@
    ],
    "tcgDate": "2026-02-05",
    "text": {
+    "de": {
+     "effect": "Einmal pro Spielzug, wenn ein Angriff deklariert wird, an dem 2 ERDE Monster beteiligt sind: Du kannst jenen Angriff annullieren. Du kannst jeden der folgenden Effekte von „Magnetkrieger Sigma Minus“ nur einmal pro Spielzug verwenden. Du kannst diese Karte in deiner Hand vorzeigen; beschwöre 1 Fusionsmonster als Fusionsbeschwörung von deinem Extra Deck, indem du Fels-Monster von deiner Hand oder Spielfeldseite verwendest, darunter diese Karte von deiner Hand. Falls diese Karte als Normal- oder Spezialbeschwörung beschworen wird: Du kannst 1 „Magnetkrieger“-Monster der Stufe 8 von deinem Deck auf den Friedhof legen.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "Once per turn, when an attack is declared involving 2 EARTH monsters: You can negate that attack. You can only use each of the following effects of \"Magnet Warrior Sigma Minus\" once per turn. You can reveal this card in your hand; Fusion Summon 1 Fusion Monster from your Extra Deck, using Rock monsters from your hand or field, including this card in your hand. If this card is Normal or Special Summoned: You can send 1 Level 8 \"Magna Warrior\" monster from your Deck to the GY."
     },
+    "es": {
+     "effect": "Una vez por turno, cuando es declarado un ataque que involucra 2 monstruos de TIERRA: puedes negar ese ataque. Sólo puedes usar cada uno de los siguientes efectos de \"Guerrero Magnético Sigma Minus\" una vez por turno. Puedes mostrar esta carta en tu mano; Invoca por Fusión 1 Monstruo de Fusión desde tu Deck Extra, usando monstruos Roca en tu mano o Campo, incluyendo esta carta en tu mano. Si esta carta es Invocada de Modo Normal o Especial: puedes mandar al Cementerio 1 monstruo \"Guerrero Magno\" de Nivel 8 en tu Deck.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "Une fois par tour, lorsqu'une attaque impliquant 2 monstres TERRE est déclarée : vous pouvez annuler l'attaque. Vous ne pouvez utiliser chacun des effets suivants de \"Guerrier Magnétique Sigma Moins\" qu'une fois par tour. Vous pouvez révéler cette carte dans votre main ; Invoquez par Fusion 1 Monstre Fusion depuis votre Extra Deck, en utilisant des monstres Rocher (cette carte dans votre main incluse) depuis votre main ou Terrain. Si cette carte est Invoquée Normalement ou Spécialement : vous pouvez envoyer 1 monstre \"Guerrier Magnétique\" de Niveau 8 depuis votre Deck au Cimetière.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "Una volta per turno, quando viene dichiarato un attacco che coinvolge 2 mostri TERRA: puoi annullare quell'attacco. Puoi utilizzare ognuno dei seguenti effetti di \"Guerriero Magnetico Sigma Meno\" una sola volta per turno. Puoi rivelare questa carta nella tua mano; Evoca tramite Fusione 1 Mostro Fusione dal tuo Extra Deck, utilizzando mostri Roccia dalla tua mano o Terreno, compresa questa carta nella tua mano. Se questa carta viene Evocata Normalmente o Specialmente: puoi mandare 1 mostro \"Guerriero Magnetico\" di Livello 8 dal tuo Deck al Cimitero.",
+     "source": "yugipedia"
+    },
     "ja": {
      "effect": "このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。①：手札のこのカードを相手に見せて発動できる。手札のこのカードを含む自分の手札・フィールドの岩石族モンスターを融合素材とし、融合モンスター１体を融合召喚する。②：このカードが召喚・特殊召喚した場合に発動できる。デッキからレベル８の「磁石の戦士」モンスター１体を墓地へ送る。③：１ターンに１度、お互いの地属性モンスター同士が戦闘を行う攻撃宣言時に発動できる。その攻撃を無効にする。"
+    },
+    "ko": {
+     "effect": "이 카드명의 ①②의 효과는 각각 1턴에 1번밖에 사용할 수 없다. ①: 패의 이 카드를 상대에게 보여주고 발동할 수 있다. 패의 이 카드를 포함하는 자신의 패 / 필드의 암석족 몬스터를 융합 소재로 하고, 융합 몬스터 1장을 융합 소환한다. ②: 이 카드를 일반 소환 / 특수 소환했을 경우에 발동할 수 있다. 덱에서 레벨 8 의 \"자석의 전사\" 몬스터 1장을 묘지로 보낸다. ③: 1턴에 1번, 서로의 땅 속성 몬스터끼리가 전투를 실행하는 공격 선언시에 발동할 수 있다. 그 공격을 무효로 한다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "Uma vez por turno, quando um ataque for declarado envolvendo 2 monstros de TERRA: você pode negar o ataque. Você só pode usar cada um dos seguintes efeitos de \"Guerreiro Ímã Sigma Minus\" uma vez por turno. Você pode revelar este card na sua mão; Invoque por Invocação-Fusão 1 Monstro de Fusão do seu Deck Adicional, usando monstros Rocha da sua mão ou do campo, incluindo este card na sua mão. Se este card for Invocado por Invocação-Normal ou Especial: você pode enviar 1 monstro \"Guerreiro Ímã\" de Nível 8 do seu Deck para o Cemitério.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "此卡名的①②效果1回合仅可各使用1次。①：向对手出示手牌的此卡可以发动。以包含手牌的此卡在内的、自己手牌・场上的岩石族怪兽作为融合素材，将1只融合怪兽融合召唤。②：此卡召唤・特殊召唤的情况下可以发动。从牌组将1只等级8的“磁石之战士”怪兽送至墓地。③：1回合1次，双方的地属性怪兽之间进行战斗的攻击宣言时可以发动。将该攻击无效。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -25039,7 +25189,15 @@
    "monsterType": "Normal",
    "name": "Hyper Rank-Up-Magic Ultimate Force",
    "names": {
-    "en": "Hyper Rank-Up-Magic Ultimate Force"
+    "de": "Hyper-Rangsteigerungszauber Ultimative Kraft",
+    "en": "Hyper Rank-Up-Magic Ultimate Force",
+    "es": "Híper Magia de Subida de Rango Fuerza Definitiva",
+    "fr": "Force Ultime Hyper Magie-Rang-Plus",
+    "it": "Iper Alza-Rango-Magico Forza Finale",
+    "ja": "ＨＲＵＭ－アルティメット・フォース",
+    "ko": "HRUM－얼티미트 포스",
+    "pt": "Hiper Magia de Aumento de Classe Força Extrema",
+    "zh-CN": "超升阶魔法－究极之力"
    },
    "ocgDate": "2026-03-20",
    "passcode": 87818869,
@@ -25170,8 +25328,40 @@
    ],
    "tcgDate": "2026-11-12",
    "text": {
+    "de": {
+     "effect": "Wähle 1 „Utopia“- oder „Utopisch“-Xyz-Monster des Rangs 9 oder niedriger, das du kontrollierst und dessen Grund-Eigenschaft LICHT ist; beschwöre 1 „Nummer“-Xyz-Monster des Rangs 10 oder höher als Spezialbeschwörung von deinem Extra Deck, indem du jenes Xyz-Monster verwendest, das du kontrollierst, und falls du dies tust, hänge diese Karte daran an (dies wird als Xyz-Beschwörung behandelt, transferiere sein Material). Ein „Nummer 99“-Xyz-Monster, das diese Karte als Material hat, erhält diesen Effekt.\n● Einmal pro Kette, wenn dein Gegner während der Battle Phase einen Monstereffekt aktiviert (Schnelleffekt): Hänge alles Material von dieser Karte ab und falls du dies tust, zerstöre alle Monster, die dein Gegner kontrolliert.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "Target 1 Rank 9 or lower \"Utopia\" or \"Utopic\" Xyz Monster you control whose original Attribute is LIGHT; Special Summon 1 Rank 10 or higher \"Number\" Xyz Monster from your Extra Deck by using that Xyz Monster you control, and if you do, attach this card to it (this is treated as an Xyz Summon, transfer its materials). A \"Number 99\" Xyz Monster that has this card as material gains this effect.\r\n● Once per Chain, when your opponent activates a monster effect during the Battle Phase (Quick Effect): Detach all materials from this card, and if you do, destroy all monsters your opponent controls."
+    },
+    "es": {
+     "effect": "Selecciona 1 Monstruo Xyz \"Utopía\" o \"Utópico/a\" de Rango 9 o menor que controles cuyo Atributo original sea de LUZ; Invoca de Modo Especial, desde tu Deck Extra, 1 Monstruo Xyz \"Número\" de Rango 10 o mayor usando ese Monstruo Xyz que controlas y, si lo haces, acóplale esta carta (esto se trata como una Invocación Xyz, transfiere sus materiales). Un Monstruo Xyz \"Número 99\" que tenga esta carta como material gana este efecto.\n● Una vez por Cadena, cuando tu adversario activa un efecto de monstruo durante la Battle Phase (Efecto Rápido): desacopla todos los materiales de esta carta y, si lo haces, destruye todos los monstruos que controle tu adversario.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "Ciblez 1 Monstre Xyz \"Utopie\" ou \"Utopique\" de max. Rang 9 que vous contrôlez dont l'Attribut d'origine est LUMIÈRE ; Invoquez Spécialement 1 Monstre Xyz \"Numéro\" de min. Rang 10 depuis votre Extra Deck en utilisant le Monstre Xyz que vous contrôlez, et si vous le faites, attachez-lui cette carte (ceci est traité comme Invocation Xyz, transférez ses Matériels). Un Monstre Xyz \"Numéro 99\" qui a cette carte comme Matériel gagne cet effet.\n● Une fois par Chaîne, lorsque votre adversaire active un effet de monstre durant la Battle Phase (Effet Rapide) : détachez tous les Matériels de cette carte, et si vous le faites, détruisez tous les monstres contrôlés par votre adversaire.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "Scegli come bersaglio 1 Mostro Xyz \"Utopia\" o \"Utopico\" di Rango 9 o inferiore che controlli con Attributo originale LUCE; Evoca Specialmente 1 Mostro Xyz \"Numero\" di Rango 10 o superiore dal tuo Extra Deck utilizzando quel Mostro Xyz che controlli e, se lo fai, attacca questa carta a esso (questa viene considerata come un'Evocazione Xyz, trasferisci i suoi materiali). Un Mostro Xyz \"Numero 99\" che ha questa carta come materiale guadagna questo effetto.\n● Una volta per Catena, quando il tuo avversario attiva l'effetto di un mostro durante la Battle Phase (Effetto Rapido): stacca tutti i materiali da questa carta e, se lo fai, distruggi tutti i mostri controllati dal tuo avversario.",
+     "source": "yugipedia"
+    },
+    "ja": {
+     "effect": "①：自分フィールドの元々の属性が光属性でランク９以下の「ホープ」Ｘモンスター１体を対象として発動できる。ランク１０以上の「Ｎｏ．」Ｘモンスター１体を、対象の自分のＸモンスターの上に重ねてＸ召喚扱いでＥＸデッキから特殊召喚し、このカードをそのＸ素材にする。②：このカードをＸ素材としている「Ｎｏ．９９」Ｘモンスターは以下の効果を得る。●相手がバトルフェイズにモンスターの効果を発動した時に発動する（同一チェーン上では１度まで）。このカードのＸ素材を全て取り除き、相手フィールドのモンスターを全て破壊する。",
+     "source": "yugipedia"
+    },
+    "ko": {
+     "effect": "①: 자신 필드의 원래의 속성이 빛 속성이고 랭크 9 이하의 \"유토피아\"나 \"호프\" 엑시즈 몬스터 1장을 대상으로 하여 발동할 수 있다. 랭크 10 이상의 \"No.\" 엑시즈 몬스터 1장을, 대상의 자신 엑시즈 몬스터 위에 겹치고 엑시즈 소환으로 취급하여 엑스트라 덱에서 특수 소환하고, 이 카드를 그 엑시즈 소재로 한다. ②: 이 카드를 엑시즈 소재로 하고 있는 \"No.99\" 엑시즈 몬스터는 이하의 효과를 얻는다. ●상대가 배틀 페이즈에 몬스터의 효과를 발동했을 때에 발동한다(동일한 체인 위에서는 1번까지). 이 카드의 엑시즈 소재를 전부 제거하고, 상대 필드의 몬스터를 전부 파괴한다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "Escolha 1 Monstro Xyz \"Utopia\" ou \"Utópico\" de Classe 9 ou menos que você controla cujo Atributo original seja LUZ; Invoque por Invocação-Especial 1 Monstro Xyz \"Número\" de Classe 10 ou mais do seu Deck Adicional ao usar esse Monstro Xyz que você controla e, se isso acontecer, associe este card a ele (isso é considerado uma Invocação-Xyz, transfira as matérias dele). Um Monstro Xyz \"Número 99\" que tenha este card como matéria ganha este efeito.\n● Uma vez por Corrente, quando seu oponente ativar um efeito de monstro durante a Fase de Batalha (Efeito Rápido): desassocie todas as matérias deste card e, se isso acontecer, destrua todos os monstros que seu oponente controla.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "①：以自己场上1只原本属性为光属性的、阶级9以下的“霍普”超量怪兽为对象可以发动。从额外牌组将1只阶级10以上的“编号”超量怪兽重叠在对象的自己的超量怪兽上面，视为超量召唤特殊召唤，将此卡作为其超量素材。②：持有此卡作为超量素材的“编号99”超量怪兽获得以下效果。\n●对手在战斗阶段发动怪兽的效果时发动（同一连锁上最多1次）。将此卡的超量素材全部去除，将对手场上的怪兽全部破坏。",
+     "source": "yugipedia"
     }
    }
   },
@@ -27033,6 +27223,7 @@
     "it": "Generazione Forza",
     "ja": "ジェネレーション・フォース",
     "ko": "제너레이션 포스",
+    "pt": "Força de Geração",
     "zh-CN": "世代之力",
     "zh-TW": "世代之力"
    },
@@ -27154,6 +27345,10 @@
     },
     "ko": {
      "effect": "①: 자신 필드에 엑시즈 몬스터가 존재할 경우에 발동할 수 있다. 덱에서 \"엑시즈\" 카드 1장을 패에 넣는다."
+    },
+    "pt": {
+     "effect": "Se você controlar um Monstro Xyz: adicione 1 card \"Xyz\" do seu Deck à sua mão.",
+     "source": "yugipedia"
     },
     "zh-CN": {
      "effect": "①：自己场上有超量怪兽存在的情况下可以发动。从牌组将1张\"超量\"卡加入手牌。"
@@ -30530,8 +30725,15 @@
    "monsterType": "Normal",
    "name": "Archfiend Playtime",
    "names": {
+    "de": "Erzunterweltler-Spielzeit",
     "en": "Archfiend Playtime",
-    "ja": "デーモンの諧謔"
+    "es": "Recreo Archidemonio",
+    "fr": "Récréation Archdémon",
+    "it": "Ricreazione Arcidemone",
+    "ja": "デーモンの諧謔",
+    "ko": "데몬의 해학",
+    "pt": "Recreação Arquidemônio",
+    "zh-CN": "恶魔的谐谑"
    },
    "ocgDate": "2025-10-25",
    "passcode": 87985506,
@@ -30580,11 +30782,39 @@
    ],
    "tcgDate": "2026-02-05",
    "text": {
+    "de": {
+     "effect": "Beschwöre 1 „Erzunterweltler“-Monster der Stufe 7 oder niedriger als Spezialbeschwörung von deiner Hand oder deinem Deck oder falls du ein „Erzunterweltler“-Ritualmonster offen in deinem Extra Deck hast, kannst du stattdessen bis zu je 1 „Königlicher Erzunterweltler“, „Herzog-Erzunterweltler“ und „Hoheit-Erzunterweltlerin“ als Spezialbeschwörung von deiner Hand und/oder deinem Deck beschwören. Du kannst nur 1 „Erzunterweltler-Spielzeit“ pro Spielzug aktivieren.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "Special Summon 1 Level 7 or lower \"Archfiend\" monster from your hand or Deck, or if you have an \"Archfiend\" Ritual Monster in your face-up Extra Deck, you can Special Summon up to 1 each of \"Royal Archfiend\", \"Duke Archfiend\", and \"Highness Archfiend\" from your hand and/or Deck instead. You can only activate 1 \"Archfiend Playtime\" per turn."
     },
+    "es": {
+     "effect": "Invoca de Modo Especial, desde tu mano o Deck, 1 monstruo \"Archidemonio\" de Nivel 7 o menor o, si tienes un Monstruo de Ritual \"Archidemonio\" en tu Deck Extra boca arriba, puedes Invocar de Modo Especial, desde tu mano y/o Deck hasta 1 de cada \"Archidemonio Real\", \"Archidemonio Duque\" y \"Archidemonio Alteza\" en su lugar. Sólo puedes activar 1 \"Recreo Archidemonio\" por turno.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "Invoquez Spécialement 1 monstre \"Archdémon\" de max. Niveau 7 depuis votre main ou Deck, ou si vous avez un Monstre Rituel \"Archdémon\" dans votre Extra Deck face recto, vous pouvez Invoquer Spécialement max. 1 \"Archdémon Royal\", max. 1 \"Duc Archdémon\" et max. 1 \"Altesse Archdémon\" depuis votre main et/ou Deck à la place. Vous ne pouvez activer qu'1 \"Récréation Archdémon\" par tour.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "Evoca Specialmente 1 mostro \"Arcidemone\" di Livello 7 o inferiore dalla tua mano o Deck o, se hai un Mostro Rituale \"Arcidemone\" nel tuo Extra Deck scoperto, puoi invece Evocare Specialmente fino a 1 ciascuno di \"Arcidemone Reale\", \"Arcidemone Duca\" e \"Arcidemone Altezza\" dalla tua mano e/o Deck. Puoi attivare solo 1 \"Ricreazione Arcidemone\" per turno.",
+     "source": "yugipedia"
+    },
     "ja": {
      "effect": "このカード名のカードは１ターンに１枚しか発動できない。①：手札・デッキからレベル７以下の「デーモン」モンスター１体を特殊召喚する。自分のＥＸデッキに表側の「デーモン」儀式モンスターが存在する場合、代わりに「ロワイヤル・デーモン」「デューク・デーモン」「ハイネス・デーモン」をそれぞれ１体まで手札・デッキから特殊召喚する事もできる。"
+    },
+    "ko": {
+     "effect": "이 카드명의 카드는 1턴에 1장밖에 발동할 수 없다. ①: 패 / 덱에서 레벨 7 이하의 \"데몬\" 몬스터 1장을 특수 소환한다. 자신의 엑스트라 덱에 앞면의 \"데몬\" 의식 몬스터가 존재할 경우, 대신에 \"로열 데몬\" \"듀크 데몬\" \"하이네스 데몬\"을 각각 1장까지 패 / 덱에서 특수 소환할 수도 있다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "Invoque por Invocação-Especial 1 monstro \"Arquidemônio\" de Nível 7 ou menos da sua mão ou do Deck, ou se você tiver um Monstro de Ritual \"Arquidemônio\" no seu Deck Adicional com a face para cima, em vez disso, você pode Invocar por Invocação-Especial até 1 de cada de \"Arquidemônio Real\", \"Duque Arquidemônio\" e \"Alteza Arquidemônio\" da sua mão e/ou do Deck. Você só pode ativar 1 \"Recreação Arquidemônio\" por turno.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "此卡名的卡1回合仅可发动1张。①：从手牌・牌组将1只等级7以下的“恶魔”怪兽特殊召唤。自己的额外牌组存在表侧的“恶魔”仪式怪兽的情况下，作为代替也可从手牌・牌组将“皇室恶魔”“公爵恶魔”“殿下恶魔”各最多1只特殊召唤。",
+     "source": "yugipedia"
     }
    }
   },

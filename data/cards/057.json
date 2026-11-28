@@ -230,6 +230,7 @@
     "it": "Soretuono",
     "ja": "ＯＮｅサンダー",
     "ko": "ONe 썬더",
+    "zh-CN": "雷电姐姐",
     "zh-TW": "雷電姐姐"
    },
    "ocgDate": "2012-05-21",
@@ -328,6 +329,10 @@
     },
     "ko": {
      "effect": "이 카드가 일반 소환에 성공했을 때, \"ONe(오네) 썬더\" 이외의 자신 묘지의 번개족 / 빛 속성 / 레벨 4 / 공격력 1600 이하의 몬스터 1장을 선택하고 게임에서 제외할 수 있다. 이 턴의 엔드 페이즈시에 그 카드를 패에 넣는다."
+    },
+    "zh-CN": {
+     "effect": "①：此卡召唤时，以除“雷电姐姐”以外的、自己墓地的1只攻击力1600以下的雷族・光属性・等级4怪兽为对象可以发动。将该雷族・光属性怪兽除外。在此回合的结束阶段，将该卡加入手牌。",
+     "source": "yugipedia"
     },
     "zh-TW": {
      "effect": "此卡召唤成功时，可选择我方墓地的1只「雷電姐姐」以外的雷族、光属性、等级4、攻击力1600或以下的怪兽并从游戏中除外。此回合的结束阶段时将此卡加入手牌。"
@@ -9891,7 +9896,15 @@
    "monsterType": "Fiend",
    "name": "Shipping Archfiend",
    "names": {
-    "en": "Shipping Archfiend"
+    "de": "Shipping-Erzunterweltlerin",
+    "en": "Shipping Archfiend",
+    "es": "Archidemonio de Emparejamientos",
+    "fr": "Archdémon de la Romance",
+    "it": "Arcidemone Shipper",
+    "ja": "カップリング・デーモン",
+    "ko": "커플링 데몬",
+    "pt": "Arquidemônio Shippador",
+    "zh-CN": "配对恶魔"
    },
    "passcode": 57256127,
    "prints": [
@@ -9939,8 +9952,40 @@
    ],
    "tcgDate": "2026-02-05",
    "text": {
+    "de": {
+     "effect": "Du kannst eine beliebige Anzahl offene Monster auf dem Spielfeld wählen und 1 Typ oder Eigenschaft deklarieren; sie werden zu jenem Typ oder jener Eigenschaft. Falls ein oder mehr Monster als Spezialbeschwörung auf die Spielfeldseite deines Gegners beschworen werden, solange diese Karte in deiner Monsterzone liegt (außer während des Damage Steps): Du kannst 1 Monster auf jeder Spielfeldseite wählen, die beide denselben Typ und dieselbe Eigenschaft haben; gib sie auf die Hand zurück. Du kannst jeden Effekt von „Shipping-Erzunterweltlerin“ nur einmal pro Spielzug verwenden.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "You can target any number of face-up monsters on the field, and declare 1 Type or Attribute; they become that Type or Attribute. If a monster(s) is Special Summoned to your opponent's field, while this card is in your Monster Zone (except during the Damage Step): You can target 1 monster on each field with the same Type and Attribute from each other; return them to the hand. You can only use each effect of \"Shipping Archfiend\" once per turn."
+    },
+    "es": {
+     "effect": "Puedes seleccionar cualquier número de monstruos boca arriba en el Campo, y declarar 1 Tipo o Atributo; se convierten en ese Tipo o Atributo. Si uno o más monstruos son Invocados de Modo Especial al Campo de tu adversario, mientras esta carta está en tu Zona de Monstruos (excepto durante el Damage Step): puedes seleccionar 1 monstruo en cada Campo con el mismo Tipo y Atributo entre sí; devuélvelos a la mano. Sólo puedes usar cada efecto de \"Archidemonio de Emparejamientos\" una vez por turno.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "Vous pouvez cibler un nombre de votre choix de monstres face recto sur le Terrain, et déclarez 1 Type ou Attribut ; ils deviennent ce Type ou Attribut. Si un ou plusieurs monstres sont Invoqués Spécialement sur le Terrain de votre adversaire, tant que cette carte est dans votre Zone Monstre (sauf durant la Damage Step) : vous pouvez cibler 1 monstre sur chaque Terrain qui ont chacun le même Type et Attribut ; renvoyez-les à la main. Vous ne pouvez utiliser chaque effet de \"Archdémon de la Romance\" qu'une fois par tour.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "Puoi scegliere come bersaglio un qualsiasi numero di mostri scoperti sul Terreno, e dichiarare 1 Tipo o Attributo; essi diventano di quel Tipo o Attributo. Se uno o più mostri vengono Evocati Specialmente sul Terreno del tuo avversario, mentre questa carta è nella tua Zona Mostri (eccetto durante il Damage Step): puoi scegliere come bersaglio 1 mostro su ogni Terreno con lo stesso Tipo e Attributo l'uno dell'altro; falli ritornare nella mano. Puoi utilizzare ogni effetto di \"Arcidemone Shipper\" una sola volta per turno.",
+     "source": "yugipedia"
+    },
+    "ja": {
+     "effect": "このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。①：フィールドの表側表示モンスターを任意の数だけ対象とし、種族か属性を１つ宣言して発動できる。そのモンスターを宣言した種族か属性にする。②：このカードがモンスターゾーンに存在する状態で、相手フィールドにモンスターが特殊召喚された場合、自分及び相手フィールドの種族と属性が同じモンスターを１体ずつ対象として発動できる。そのモンスターを手札に戻す。",
+     "source": "yugipedia"
+    },
+    "ko": {
+     "effect": "이 카드명의 ①②의 효과는 각각 1턴에 1번밖에 사용할 수 없다. ①: 필드의 앞면 표시 몬스터를 임의의 수만큼 대상으로 하고, 종족이나 속성을 1개 선언하여 발동할 수 있다. 그 몬스터를 선언한 종족이나 속성으로 한다. ②: 이 카드가 몬스터 존에 존재하는 상태에서, 상대 필드에 몬스터가 특수 소환되었을 경우, 자신 및 상대 필드의 종족과 속성이 같은 몬스터를 1장씩 대상으로 하고 발동할 수 있다. 그 몬스터를 패로 되돌린다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "Você pode escolher qualquer número de monstros com a face para cima no campo e declarar 1 Tipo ou Atributo; eles se tornam desse Tipo ou Atributo. Se um ou mais monstros forem Invocados por Invocação-Especial no campo do seu oponente, enquanto este card estiver na sua Zona de Monstros (exceto durante a Etapa de Dano): você pode escolher 1 monstro em cada campo com o mesmo Tipo e Atributo um do outro; devolva-os para a mão. Você só pode usar cada efeito de \"Arquidemônio Shippador\" uma vez por turno.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "此卡名的①②效果1回合仅可各使用1次。①：以任意数量的场上的表侧表示怪兽为对象，宣言1个种族或属性可以发动。将该怪兽改成宣言的种族或属性。②：此卡存在于怪兽区域的状态下，有怪兽被特殊召唤至对手场上的情况下，以自己及对手场上的、种族和属性相同的怪兽各1只为对象可以发动。将该怪兽放回手牌。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -11415,7 +11460,9 @@
    "monsterType": "Quick-Play",
    "name": "Harpie & Amazoness Rakshasa Formation",
    "names": {
-    "en": "Harpie & Amazoness Rakshasa Formation"
+    "en": "Harpie & Amazoness Rakshasa Formation",
+    "ja": "ハーピィ＆アマゾネス －羅刹の陣－",
+    "zh-CN": "神鹰与亚马逊－罗刹之阵－"
    },
    "ocgDate": "2026-10-31",
    "passcode": 57283005,
@@ -11423,6 +11470,14 @@
    "text": {
     "en": {
      "effect": "Target 1 \"Harpie\" or \"Amazoness\" monster in your GY or banishment; Special Summon it, then you can apply 1 of these effects based on the number of \"Amazoness\" monsters and \"Harpie Lady\" you control.\r\n● 1+: Place 1 \"Eyelluring Mirror Wall\" from your Deck face-up in your Spell & Trap Zone.\r\n● 2+: Take control of 1 monster your opponent controls.\r\n● 3+: Destroy all monsters your opponent controls.\r\nYou can only activate 1 \"Harpie & Amazoness Rakshasa Formation\" per turn."
+    },
+    "ja": {
+     "effect": "このカード名のカードは１ターンに１枚しか発動できない。①：自分の墓地・除外状態の「ハーピィ」モンスターか「アマゾネス」モンスター１体を対象として発動できる。そのモンスターを特殊召喚する。その後、自分フィールドの「ハーピィ・レディ」及び「アマゾネス」モンスターの数によって以下から１つを選んで適用できる。\n●１体以上：デッキから「誘惑の鏡壁」１枚を自分の魔法＆罠ゾーンに表側表示で置く。\n●２体以上：相手フィールドのモンスター１体のコントロールを得る。\n●３体以上：相手フィールドのモンスターを全て破壊する。",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "此卡名的卡1回合仅可发动1张。①：以自己墓地・除外状态的1只“神鹰”怪兽或“亚马逊”怪兽为对象可以发动。将该怪兽特殊召唤。然后，可根据自己场上的“神鹰女郎”及“亚马逊”怪兽的数量从以下效果中挑选1个适用。\n●1只以上：从牌组将1张“诱惑的镜壁”以表侧表示放在自己的魔法与陷阱区域。\n●2只以上：获得对手场上的1只怪兽的控制权。\n●3只以上：将对手场上的怪兽全部破坏。",
+     "source": "yugipedia"
     }
    }
   },
@@ -12158,7 +12213,15 @@
    "monsterType": "Spellcaster",
    "name": "Aleister the Reminiscent",
    "names": {
-    "en": "Aleister the Reminiscent"
+    "de": "Aleister der sich Erinnernde",
+    "en": "Aleister the Reminiscent",
+    "es": "Aleister, el Reminiscente",
+    "fr": "Aleister le Réminiscent",
+    "it": "Aleister il Reminiscente",
+    "ja": "追憶のアレイスター",
+    "ko": "추억의 알레이스터",
+    "pt": "Aleister, o Reminiscente",
+    "zh-CN": "追忆之阿莱斯特"
    },
    "ocgDate": "2026-04-25",
    "passcode": 57294268,
@@ -12248,8 +12311,40 @@
    ],
    "tcgDate": "2026-07-02",
    "text": {
+    "de": {
+     "effect": "Falls sich diese Karte in deiner Hand befindet: Du kannst 1 Hexer-Monster oder 1 Fusionsmonster auf dem Spielfeld wählen; beschwöre diese Karte als Spezialbeschwörung und falls du dies tust, erhält das als Ziel gewählte Monster bis zum Ende dieses Spielzugs 1000 ATK. Falls diese Karte als Normal- oder Spezialbeschwörung beschworen oder aufgedeckt wird: Du kannst 1 „Beschworen“-Monster von deinem Extra Deck verbannen; füge deiner Hand 1 „Beschwörung“ oder 1 Zauber, der sie erwähnt, von deinem Deck hinzu. Du kannst jeden Effekt von „Aleister der sich Erinnernde“ nur einmal pro Spielzug verwenden.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "If this card is in your hand: You can target 1 Spellcaster monster or 1 Fusion Monster on the field; Special Summon this card, and if you do, the targeted monster gains 1000 ATK until the end of this turn. If this card is Normal or Special Summoned, or flipped face-up: You can banish 1 \"Invoked\" monster from your Extra Deck; add 1 \"Invocation\", or 1 Spell that mentions it, from your Deck to your hand. You can only use each effect of \"Aleister the Reminiscent\" once per turn."
+    },
+    "es": {
+     "effect": "Si esta carta está en tu mano: puedes seleccionar 1 monstruo Lanzador de Conjuros o 1 Monstruo de Fusión en el Campo; Invoca esta carta de Modo Especial y, si lo haces, el monstruo seleccionado gana 1000 ATK hasta el final de este turno. Si esta carta es Invocada de Modo Normal o Especial o volteada boca arriba: puedes desterrar 1 monstruo \"Invokado/a\" en tu Deck Extra; añade a tu mano 1 \"Invokación\" o 1 Mágica que lo mencione en tu Deck. Sólo puedes usar cada efecto de \"Aleister, el Reminiscente\" una vez por turno.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "Si cette carte est dans votre main : vous pouvez cibler 1 monstre Magicien ou 1 Monstre Fusion sur le Terrain ; Invoquez Spécialement cette carte, et si vous le faites, le monstre ciblé gagne 1000 ATK jusqu'à la fin de ce tour. Si cette carte est Invoquée Normalement ou Spécialement, ou retournée face recto : vous pouvez bannir 1 monstre \"Invokhé\" depuis votre Extra Deck ; ajoutez 1 \"Invokhation\" ou 1 Magie qui le mentionne depuis votre Deck à votre main. Vous ne pouvez utiliser chaque effet de \"Aleister le Réminiscent\" qu'une fois par tour.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "Se questa carta è nella tua mano: puoi scegliere come bersaglio 1 mostro Incantatore o 1 Mostro Fusione sul Terreno; Evoca Specialmente questa carta e, se lo fai, il mostro scelto come bersaglio guadagna 1000 ATK fino alla fine di questo turno. Se questa carta viene Evocata Normalmente o Specialmente, o scoperta: puoi bandire 1 mostro \"Invokato\" dal tuo Extra Deck; aggiungi 1 \"Invokazione\", o 1 Magia che la menziona, dal tuo Deck alla tua mano. Puoi utilizzare ogni effetto di \"Aleister il Reminiscente\" una sola volta per turno.",
+     "source": "yugipedia"
+    },
+    "ja": {
+     "effect": "このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。①：このカードが手札に存在する場合、フィールドの魔法使い族モンスターか融合モンスター１体を対象として発動できる。このカードを特殊召喚し、対象のモンスターの攻撃力をターン終了時まで１０００アップする。②：このカードが召喚・特殊召喚・リバースした場合、ＥＸデッキから「召喚獣」モンスター１体を除外して発動できる。「召喚魔術」またはそのカード名が記された魔法カード１枚をデッキから手札に加える。",
+     "source": "yugipedia"
+    },
+    "ko": {
+     "effect": "이 카드명의 ①②의 효과는 각각 1턴에 1번밖에 사용할 수 없다. ①: 이 카드가 패에 존재할 경우, 필드의 마법사족 몬스터나 융합 몬스터 1장을 대상으로 하고 발동할 수 있다. 이 카드를 특수 소환하고, 대상 몬스터의 공격력을 턴 종료시까지 1000 올린다. ②: 이 카드를 일반 소환 / 특수 소환 / 리버스했을 경우, 엑스트라 덱에서 \"소환수\" 몬스터 1장을 제외하고 발동할 수 있다. \"소환마술\" 또는 그 카드명이 쓰여진 마법 카드 1장을 덱에서 패에 넣는다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "Se este card estiver na sua mão: você pode escolher 1 monstro Mago ou 1 Monstro de Fusão no campo; Invoque este card por Invocação-Especial e, se isso acontecer, o monstro alvo ganha 1000 de ATK até o final deste turno. Se este card for Invocado por Invocação-Normal ou Especial, ou virado com a face para cima: você pode banir 1 monstro \"Invokado(a)\" do seu Deck Adicional; adicione 1 \"Invokação\", ou 1 Magia que o mencione, do seu Deck à sua mão. Você só pode usar cada efeito de \"Aleister, o Reminiscente\" uma vez por turno.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "此卡名的①②效果1回合仅可各使用1次。①：此卡存在于手牌的情况下，以场上的1只魔法师族怪兽或融合怪兽为对象可以发动。将此卡特殊召唤，对象怪兽的攻击力直至回合结束时为止上升1000。②：此卡召唤・特殊召唤・反转的情况下，从额外牌组将1只“召唤兽”怪兽除外可以发动。从牌组将1张“召唤魔术”或记载有该卡名的魔法卡加入手牌。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -21859,7 +21954,9 @@
    "monsterType": "Normal",
    "name": "Reindsurm Butterfly",
    "names": {
-    "en": "Reindsurm Butterfly"
+    "en": "Reindsurm Butterfly",
+    "ja": "翅竜の羽撃",
+    "zh-CN": "轮回虫龙之羽击"
    },
    "ocgDate": "2026-10-31",
    "passcode": 57561463,
@@ -21867,6 +21964,14 @@
    "text": {
     "en": {
      "effect": "Send 2 monsters from your Deck to the GY, including an Insect monster, also you cannot Special Summon until the end of the next turn after this card resolves, except Insect monsters. If you Ritual Summon an Insect monster(s) while this card is in your GY: You can banish this card; all \"Reindsurm\" monsters you currently control gain 800 ATK/DEF. You can only use 1 \"Reindsurm Butterfly\" effect per turn, and only once that turn."
+    },
+    "ja": {
+     "effect": "このカード名の①②の効果は１ターンに１度、いずれか１つしか使用できない。①：デッキから昆虫族モンスターを含むモンスター２体を墓地へ送る。このカードの発動後、次のターンの終了時まで、自分は昆虫族モンスターしか特殊召喚できない。②：このカードが墓地に存在する状態で、自分が昆虫族モンスターを儀式召喚した場合、このカードを除外して発動できる。自分フィールドの全ての「リインゼルム」モンスターの攻撃力・守備力は８００アップする。",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "此卡名的①②效果1回合1次，仅可使用其中1个。①：从牌组将包含昆虫族怪兽在内的2只怪兽送至墓地。此卡发动后，直至下个回合结束时为止自己仅可特殊召唤昆虫族怪兽。②：此卡存在于墓地的状态下，自己将昆虫族怪兽仪式召唤的情况下，将此卡除外可以发动。自己场上的所有“轮回虫龙”怪兽的攻击力・守备力上升800。",
+     "source": "yugipedia"
     }
    }
   },
@@ -21901,9 +22006,14 @@
    "monsterType": "Fairy",
    "name": "Uzuhime the Manifested Mikanko",
    "names": {
+    "de": "Uzuhime die manifestierte Mikanko",
     "en": "Uzuhime the Manifested Mikanko",
+    "es": "Uzuhime Mikanko en Manifiesto",
+    "fr": "Uzuhime la Manifestation Mikanko",
+    "it": "Uzuhime la Mikanko Manifestata",
     "ja": "ウズヒメの御巫",
     "ko": "우즈히메의 미캉코",
+    "pt": "Uzuhime, a Mikanko Manifesta",
     "zh-CN": "贵日女之御巫"
    },
    "ocgDate": "2025-06-28",
@@ -21954,14 +22064,34 @@
    "rank": 3,
    "tcgDate": "2026-02-19",
    "text": {
+    "de": {
+     "effect": "2 „Mikanko“-Monster der Stufe 3\nFalls diese Karte als Spezialbeschwörung beschworen wird: Du kannst deiner Hand 1 Ausrüstungszauber von deinem Deck oder Friedhof hinzufügen. Du kannst diesen Effekt von „Uzuhime die manifestierte Mikanko“ nur einmal pro Spielzug verwenden. Kann nicht durch Kampf zerstört werden, zusätzlich erhält dein Gegner den Kampfschaden, den du aus Kämpfen erhalten hättest, an denen diese Karte beteiligt ist. Falls diese Karte angreift und kämpft, am Ende des Damage Steps: Du kannst 1 Material von dieser Karte abhängen; sie kann sofort noch einmal angreifen.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "2 Level 3 \"Mikanko\" monsters\r\nIf this card is Special Summoned: You can add 1 Equip Spell from your Deck or GY to your hand. You can only use this effect of \"Uzuhime the Manifested Mikanko\" once per turn. Cannot be destroyed by battle, also your opponent takes any battle damage you would have taken from battles involving this card. If this card attacks and battles, at the end of the Damage Step: You can detach 1 material from this card; it can attack again in a row."
+    },
+    "es": {
+     "effect": "2 monstruos \"Mikanko\" de Nivel 3\nSi esta carta es Invocada de Modo Especial: puedes añadir a tu mano 1 Mágica de Equipo en tu Deck o Cementerio. Sólo puedes usar este efecto de \"Uzuhime Mikanko en Manifiesto\" una vez por turno. No puede ser destruido en batalla, y además tu adversario recibe cualquier daño de batalla que fueras a recibir tú de batallas que involucren esta carta. Si esta carta ataca y batalla, al final del Damage Step: puedes desacoplar 1 material de esta carta; ésta puede atacar de nuevo inmediatamente después.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "2 monstres \"Mikanko\" de Niveau 3\nSi cette carte est Invoquée Spécialement : vous pouvez ajouter 1 Magie d'Équipement depuis votre Deck ou Cimetière à votre main. Vous ne pouvez utiliser cet effet de \"Uzuhime la Manifestation Mikanko\" qu'une fois par tour. Non destructible au combat, et aussi, votre adversaire reçoit les dommages de combat que vous auriez dû recevoir de combats impliquant cette carte. Si cette carte attaque et combat, à la fin de la Damage Step : vous pouvez détacher 1 Matériel de cette carte ; elle peut attaquer une nouvelle fois à la suite.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "2 mostri \"Mikanko\" di Livello 3\nSe questa carta viene Evocata Specialmente: puoi aggiungere 1 Magia Equipaggiamento dal tuo Deck o Cimitero alla tua mano. Puoi utilizzare questo effetto di \"Uzuhime la Mikanko Manifestata\" una sola volta per turno. Non può essere distrutto in battaglia, inoltre il tuo avversario subisce qualsiasi danno da combattimento che avresti subito tu da battaglie che coinvolgono questa carta. Se questa carta attacca e combatte, alla fine del Damage Step: puoi staccare 1 materiale da questa carta; essa può attaccare ancora di seguito.",
+     "source": "yugipedia"
     },
     "ja": {
      "effect": "レベル３「御巫」モンスター×２\nこのカード名の①の効果は１ターンに１度しか使用できない。①：このカードが特殊召喚した場合に発動できる。自分のデッキ・墓地から装備魔法カード１枚を手札に加える。②：このカードは戦闘では破壊されず、このカードの戦闘で発生する自分への戦闘ダメージは代わりに相手が受ける。③：このカードが攻撃を行ったダメージステップ終了時、このカードのＸ素材を１つ取り除いて発動できる。このカードは続けて攻撃できる。"
     },
     "ko": {
      "effect": "레벨 3 \"미캉코\" 몬스터 × 2\n이 카드명의 ①의 효과는 1턴에 1번밖에 사용할 수 없다. ①: 이 카드를 특수 소환했을 경우에 발동할 수 있다. 자신의 덱 / 묘지에서 장착 마법 카드 1장을 패에 넣는다. ②: 이 카드는 전투로는 파괴되지 않으며, 이 카드의 전투로 발생하는 자신에게로의 전투 데미지는 대신에 상대가 받는다. ③: 이 카드가 공격을 실행한 데미지 스텝 종료시, 이 카드의 엑시즈 소재를 1개 제거하고 발동할 수 있다. 이 카드는 이어서 공격할 수 있다."
+    },
+    "pt": {
+     "effect": "2 monstros \"Mikanko\" de Nível 3\nSe este card for Invocado por Invocação-Especial: você pode adicionar 1 Magia de Equipamento do seu Deck ou Cemitério à sua mão. Você só pode usar este efeito de \"Uzuhime, a Mikanko Manifesta\" uma vez por turno. Não pode ser destruído em batalha e, além disso, seu oponente sofre qualquer dano de batalha que você teria sofrido das batalhas envolvendo este card. Se este card atacar e batalhar, no final da Etapa de Dano: você pode desassociar 1 matéria deste card; ele pode atacar novamente em seguida.",
+     "source": "yugipedia"
     },
     "zh-CN": {
      "effect": "等级3“御巫”怪兽×2\n此卡名的①效果1回合仅可使用1次。①：此卡特殊召唤的情况下可以发动。从自己牌组・墓地将1张装备魔法卡加入手牌。②：此卡不会因战斗被破坏，因此卡的战斗对自己造成的战斗伤害由对手代为承受。③：此卡进行攻击的伤害步骤结束时，去除此卡的1个超量素材可以发动。此卡可继续攻击。"
@@ -25896,9 +26026,15 @@
    "monsterType": "Psychic",
    "name": "Stinger the Electric Expeller",
    "names": {
+    "de": "Stinger der elektrische Vertreiber",
     "en": "Stinger the Electric Expeller",
+    "es": "Stinger el Expulsor Eléctrico",
+    "fr": "Stinger l'Émetteur Électrique",
+    "it": "Stinger l'Espulsore Elettrico",
     "ja": "退電のスティンガー",
-    "ko": "퇴전의 스팅거"
+    "ko": "퇴전의 스팅거",
+    "pt": "Stinger, o Expulsor Elétrico",
+    "zh-CN": "退电针刺"
    },
    "ocgDate": "2025-04-01",
    "passcode": 57649113,
@@ -25947,14 +26083,38 @@
    ],
    "tcgDate": "2026-02-19",
    "text": {
+    "de": {
+     "effect": "Durch tapfere Kämpfe haben Stinger und die Dünenverteidiger alle auftauchenden Bedrohungen von außen abgewehrt. Er darf sein Schwert nur zur Verteidigung seines Volkes verwenden.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "''Through brave struggles, Stinger and the Dune Defenders have repelled all approaching external threats. His sword should only be used for the defense of its people.''"
+    },
+    "es": {
+     "effect": "Gracias a valientes esfuerzos, Stinger y los Defensores de las Dunas han repelido todas las amenazas externas que se acercaban. Su espada sólo debe ser usada para la defensa de su pueblo.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "Stinger et les Défenseurs des Dunes ont à maintes reprises repoussé avec bravoure toutes les menaces qui se présentaient. Son épée ne peut être utilisée que pour défendre son peuple.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "Attraverso lotte coraggiose, Stinger e i Difensori delle Dune hanno respinto tutte le minacce esterne in arrivo. La sua spada dovrebbe essere utilizzata solo per la difesa del suo popolo.",
+     "source": "yugipedia"
     },
     "ja": {
      "effect": "勇ましい奮闘によって、迫りくる外敵を退け続けた砂丘防衛隊の隊士。その剣は守るべき者の為だけに振るわれるはずだった。"
     },
     "ko": {
      "effect": "용감히 분투하여, 습격해 온 외적을 물리쳐낸 사구 방위대의 대원. 그 검은 오직 지켜야 할 이들을 위해서만 휘둘러졌어야 했다."
+    },
+    "pt": {
+     "effect": "Ao longo de batalhas tenazes, Stinger e os Defensores das Dunas repeliram todas as ameaças externas que se aproximavam. Sua espada deve ser usada apenas para a defesa de seu povo.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "凭借英勇的奋战，不断击退逼近的外敌的沙丘防卫队战士。他的剑本该只为应守护之人而挥动。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -31738,8 +31898,14 @@
    "monsterType": "Quick-Play",
    "name": "Hecahands Tartaros",
    "names": {
+    "de": "Hekahände-Tartaros",
     "en": "Hecahands Tartaros",
+    "es": "Hecamanos Tártaros",
+    "fr": "Hécamains Tartaros",
+    "it": "Tartaros Hecamani",
     "ja": "見えざる幽獄",
+    "ko": "헤카톤케일 타르타로스",
+    "pt": "Hecamãos Tartaros",
     "zh-CN": "百臂无形幽狱 塔尔塔洛撕"
    },
    "ocgDate": "2025-08-23",
@@ -31830,11 +31996,35 @@
    ],
    "tcgDate": "2025-12-04",
    "text": {
+    "de": {
+     "effect": "Aktiviere 1 dieser Effekte (aber du kannst jeden Effekt von „Hekahände-Tartaros“ nur einmal pro Spielzug verwenden);\n● Falls du ein „Hekahände“-Monster kontrollierst: Du kannst 1 Zauber/Falle wählen, den oder die dein Gegner kontrolliert; gib ihn oder sie auf die Hand zurück.\n● Beschwöre 1 „Hekahände“-Fusionsmonster als Fusionsbeschwörung von deinem Extra Deck, indem du sein Material von deiner Spielfeldseite und/oder deinem Friedhof verbannst. Falls du ein offenes Monster, das du kontrollierst und das dein Gegner besitzt, als Material verwendest, kannst du es als „Hekahände“-Monster behandeln.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "Activate 1 of these effects (but you can only use each effect of \"Hecahands Tartaros\" once per turn);\r\n● If you control a \"Hecahands\" monster: You can target 1 Spell/Trap your opponent controls; return it to the hand.\r\n● Fusion Summon 1 \"Hecahands\" Fusion Monster from your Extra Deck, by banishing its materials from your field and/or GY. If you use a face-up monster you control that is owned by your opponent as material, you can treat it as a \"Hecahands\" monster."
     },
+    "es": {
+     "effect": "Activa 1 de estos efectos (pero sólo puedes usar cada efecto de \"Hecamanos Tártaros\" una vez por turno);\n● Si controlas un monstruo \"Hecamanos\": puedes seleccionar 1 Mágica/Trampa que controle tu adversario; devuélvela a la mano.\n● Invoca por Fusión 1 Monstruo de Fusión \"Hecamanos\" desde tu Deck Extra, desterrando sus materiales en tu Campo y/o Cementerio. Si usas un monstruo boca arriba que controlas y que es propiedad de tu adversario como material, puedes tratarlo como un monstruo \"Hecamanos\".",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "Activez 1 de ces effets (mais vous ne pouvez utiliser chaque effet de \"Hécamains Tartaros\" qu'une fois par tour) ;\n● Si vous contrôlez un monstre \"Hécamains\" : vous pouvez cibler 1 Magie/Piège contrôlé par votre adversaire ; renvoyez-le à la main.\n● Invoquez par Fusion 1 Monstre Fusion \"Hécamains\" depuis votre Extra Deck, en bannissant ses Matériels depuis votre Terrain et/ou Cimetière. Si vous utilisez un monstre face recto que vous contrôlez dont le propriétaire est votre adversaire comme Matériel, vous pouvez le traiter comme monstre \"Hécamains\".",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "Attiva 1 di questi effetti (ma puoi utilizzare ogni effetto di \"Tartaros Hecamani\" una sola volta per turno);\n● Se controlli un mostro \"Hecamani\": puoi scegliere come bersaglio 1 Magia/Trappola controllata dal tuo avversario; falla ritornare nella mano.\n● Evoca tramite Fusione 1 Mostro Fusione \"Hecamani\" dal tuo Extra Deck, bandendo i suoi materiali dal tuo Terreno e/o Cimitero. Se utilizzi un mostro scoperto che controlli di proprietà del tuo avversario come materiale, puoi considerarlo come un mostro \"Hecamani\".",
+     "source": "yugipedia"
+    },
     "ja": {
      "effect": "①：以下の効果から１つを選択して発動できる（このカード名の以下の効果はそれぞれ１ターンに１度しか選択できない）。\n●自分フィールドに「ヘカトンケイル」モンスターが存在する場合、相手フィールドの魔法・罠カード１枚を対象として発動できる。そのカードを手札に戻す。\n●自分のフィールド・墓地のモンスターを融合素材として除外し、「ヘカトンケイル」融合モンスター１体を融合召喚する。元々の持ち主が相手である自分フィールドの表側表示モンスターを融合素材とする場合、「ヘカトンケイル」モンスターとして扱う事ができる。"
+    },
+    "ko": {
+     "effect": "①: 이하의 효과에서 1개를 선택하고 발동할 수 있다(이 카드명의 이하의 효과는 각각 1턴에 1번밖에 선택할 수 없다).\n● 자신 필드에 \"헤카톤케일\" 몬스터가 존재할 경우, 상대 필드의 마법 / 함정 카드 1장을 대상으로 하고 발동할 수 있다. 그 카드를 패로 되돌린다.\n● 자신의 필드 / 묘지의 몬스터를 융합 소재로서 제외하고, \"헤카톤케일\" 융합 몬스터 1장을 융합 소환한다. 원래의 주인이 상대인 자신 필드의 앞면 표시 몬스터를 융합 소재로 할 경우, \"헤카톤케일\" 몬스터로 취급할 수 있다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "Ative 1 desses efeitos (mas você só pode usar cada efeito de \"Hecamãos Tartaros\" uma vez por turno);\n● Se você controlar um monstro \"Hecamãos\": você pode escolher 1 Magia/Armadilha que seu oponente controla; devolva-a para a mão.\n● Invoque por Invocação-Fusão 1 Monstro de Fusão \"Hecamãos\" do seu Deck Adicional, ao banir suas matérias do seu campo e/ou Cemitério. Se você usar um monstro com a face para cima que você controla do qual seu oponente seja dono como matéria, você pode considerá-lo como um monstro \"Hecamãos\".",
+     "source": "yugipedia"
     },
     "zh-CN": {
      "effect": "①：可从以下效果中选择1个发动（此卡名的以下效果1回合仅可各选择1次）。\n●自己场上有“百臂无形”怪兽存在的情况下，以对手场上的1张魔法・陷阱卡为对象可以发动。将该卡放回手牌。\n●将自己场上・墓地的怪兽作为融合素材除外，将1只“百臂无形”融合怪兽融合召唤。要将原本持有者为对手的、自己场上的表侧表示怪兽作为融合素材的情况下，可将其视为“百臂无形”怪兽。"
@@ -34094,7 +34284,15 @@
    "monsterType": "Continuous",
    "name": "Clown Crew Matinee Operatics",
    "names": {
-    "en": "Clown Crew Matinee Operatics"
+    "de": "Clowntrupp-Nachmittagsvorstellung",
+    "en": "Clown Crew Matinee Operatics",
+    "es": "Matiné Operístico de la Compañía de Payasos",
+    "fr": "Prestation Matinale de la Troupe des Clowns",
+    "it": "Spettacolo Pomeridiano Compagnia di Clown",
+    "ja": "道化の一座『開演』",
+    "ko": "크라운 클랜 『마티네』",
+    "pt": "Ópera Matinê da Companhia de Palhaços",
+    "zh-CN": "小丑戏帮《开演》"
    },
    "ocgDate": "2026-01-24",
    "passcode": 57847269,
@@ -34184,8 +34382,40 @@
    ],
    "tcgDate": "2026-05-07",
    "text": {
+    "de": {
+     "effect": "Während deiner Main Phase: Du kannst 1 „Clowntrupp“-Monster als Spezialbeschwörung von deinem Deck oder Extra Deck beschwören, ungeachtet seiner Beschwörungsbedingungen, zusätzlich kannst du bis zum Ende des nächsten Spielzugs, nachdem dieser Effekt aufgelöst wurde, keine Effekte von Monstern aktivieren, die als Spezialbeschwörung vom Deck oder Extra Deck beschworen wurden. Während der End Phase: Du kannst Karten in Höhe der Anzahl der unterschiedlichen Kartentypen der Monster ziehen, die in diesem Spielzug als Tribut angeboten wurden (Ritual, Fusion, Synchro, Xyz, Pendel, Link), dann kannst du 1 Zauber/Falle von deiner Hand setzen. Du kannst jeden Effekt von „Clowntrupp-Nachmittagsvorstellung“ nur einmal pro Spielzug verwenden.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "During your Main Phase: You can Special Summon 1 \"Clown Crew\" monster from your Deck or Extra Deck, ignoring its Summoning conditions, also until the end of the next turn after this effect resolves, you cannot activate the effect of monsters Special Summoned from the Deck or Extra Deck. During the End Phase: You can draw cards equal to the number of different card types of monsters Tributed this turn (Ritual, Fusion, Synchro, Xyz, Pendulum, Link), then you can Set 1 Spell/Trap from your hand. You can only use each effect of \"Clown Crew Matinee Operatics\" once per turn."
+    },
+    "es": {
+     "effect": "Durante tu Main Phase: puedes Invocar de Modo Especial 1 monstruo \"Compañía de Payasos\" desde tu Deck o Deck Extra, ignorando sus condiciones de Invocación y además, hasta el final del próximo turno después de que se resuelva este efecto, no puedes activar el efecto de los monstruos Invocados de Modo Especial desde el Deck o Deck Extra. Durante la End Phase: puedes robar cartas iguales al número de tipos de carta diferentes de monstruos Sacrificados este turno (Ritual, Fusión, Sincronía, Xyz, Péndulo, Enlace), y después puedes Colocar 1 Mágica/Trampa desde tu mano. Sólo puedes usar cada efecto de \"Matiné Operístico de la Compañía de Payasos\" una vez por turno.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "Durant votre Main Phase : vous pouvez Invoquer Spécialement 1 monstre \"Troupe des Clowns\" depuis votre Deck ou Extra Deck, en ignorant ses conditions d'Invocation, et aussi, jusqu'à la fin du prochain tour après la résolution de cet effet, vous ne pouvez pas activer les effets des monstres Invoqués Spécialement depuis le Deck ou Extra Deck. Durant la End Phase : vous pouvez piocher un nombre de cartes égal au nombre de types de carte différents des monstres Sacrifiés (Rituel, Fusion, Synchro, Xyz, Pendule, Lien) ce tour, puis vous pouvez Poser 1 Magie/Piège depuis votre main. Vous ne pouvez utiliser chaque effet de \"Prestation Matinale de la Troupe des Clowns\" qu'une fois par tour.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "Durante la tua Main Phase: puoi Evocare Specialmente 1 mostro \"Compagnia di Clown\" dal tuo Deck o Extra Deck, ignorando le sue condizioni di Evocazione, inoltre fino alla fine del prossimo turno dopo che questo effetto si è risolto, non puoi attivare gli effetti dei mostri Evocati Specialmente dal Deck o Extra Deck. Durante la End Phase: puoi pescare carte pari al numero di tipi di carta diversi dei mostri offerti come Tributo in questo turno (Rituale, Fusione, Synchro, Xyz, Pendulum, Link), poi puoi Posizionare 1 Magia/Trappola dalla tua mano. Puoi utilizzare ogni effetto di \"Spettacolo Pomeridiano Compagnia di Clown\" una sola volta per turno.",
+     "source": "yugipedia"
+    },
+    "ja": {
+     "effect": "このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。①：自分メインフェイズに発動できる。デッキ・ＥＸデッキから「道化の一座」モンスター１体を召喚条件を無視して特殊召喚する。この効果の発動後、次のターンの終了時まで自分はデッキ・ＥＸデッキから特殊召喚されたモンスターの効果を発動できない。②：自分・相手のエンドフェイズに発動できる。このターンにリリースされたモンスターの種類（儀式・融合・Ｓ・Ｘ・Ｐ・Ｌ）の数だけ自分はドローする。その後、手札から魔法・罠カード１枚をセットできる。",
+     "source": "yugipedia"
+    },
+    "ko": {
+     "effect": "이 카드명의 ①②의 효과는 각각 1턴에 1번밖에 사용할 수 없다. ①: 자신 메인 페이즈에 발동할 수 있다. 덱 / 엑스트라 덱에서 \"크라운 클랜\" 몬스터 1장을 소환 조건을 무시하고 특수 소환한다. 이 효과의 발동 후, 다음 턴의 종료시까지 자신은 덱 / 엑스트라 덱에서 특수 소환된 몬스터의 효과를 발동할 수 없다. ②: 자신 / 상대의 엔드 페이즈에 발동할 수 있다. 이 턴에 릴리스된 몬스터의 종류(의식 / 융합 / 싱크로 / 엑시즈 / 펜듈럼 / 링크)의 수만큼 자신은 드로우한다. 그 후, 패에서 마법 / 함정 카드 1장을 세트할 수 있다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "Durante sua Fase Principal: você pode Invocar por Invocação-Especial 1 monstro \"Companhia de Palhaços\" do seu Deck ou Deck Adicional, ignorando suas condições de Invocação e, além disso, até o final do próximo turno depois que este efeito resolver, você não pode ativar os efeitos de monstros Invocados por Invocação-Especial do Deck ou Deck Adicional. Durante a Fase Final: você pode comprar cards igual ao número de tipos de cards de monstro diferentes oferecidos como Tributo neste turno (Ritual, Fusão, Sincro, Xyz, Pêndulo, Link) e, depois, você pode Baixar 1 Magia/Armadilha da sua mão. Você só pode usar cada efeito de \"Ópera Matinê da Companhia de Palhaços\" uma vez por turno.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "此卡名的①②效果1回合仅可各使用1次。①：在自己的主要阶段可以发动。从牌组・额外牌组将1只“小丑戏帮”怪兽无视召唤条件特殊召唤。此效果发动后，直至下个回合结束时为止，自己不可发动被从牌组・额外牌组特殊召唤的怪兽的效果。②：在自己・对手的结束阶段可以发动。自己依此回合被解放的怪兽种类（仪式・融合・同步・超量・灵摆・连接）的数量抽牌。然后，可从手牌放置1张魔法・陷阱卡。",
+     "source": "yugipedia"
     }
    }
   },
@@ -36916,7 +37146,9 @@
    "monsterType": "Fiend",
    "name": "Number 96: Dark Manipulator",
    "names": {
-    "en": "Number 96: Dark Manipulator"
+    "en": "Number 96: Dark Manipulator",
+    "ja": "Ｎｏ．９６ ブラック・マリオネッター",
+    "zh-CN": "编号96 黑操偶师"
    },
    "ocgDate": "2026-10-31",
    "passcode": 57961015,
@@ -36925,6 +37157,14 @@
    "text": {
     "en": {
      "effect": "3 Level 2 DARK monsters\r\nYou can detach 1 material from this card; this card gains ATK equal to the total original ATK of all monsters your opponent currently controls. When your opponent activates a card or effect (Quick Effect): You can send this card with material to the GY; Special Summon \"Umbral Horror\" and/or \"Malicevorous\" monsters from your GY up to the number of materials this card had. You can only use each effect of \"Number 96: Dark Manipulator\" once per turn."
+    },
+    "ja": {
+     "effect": "闇属性レベル２モンスター×３\nこのカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。①：このカードのＸ素材を１つ取り除いて発動できる。このカードの攻撃力は、相手フィールドのモンスターの元々の攻撃力の合計分アップする。②：相手がカードの効果を発動した時、Ｘ素材を持っているこのカードを墓地へ送って発動できる。このカードが持っていたＸ素材の数まで自分の墓地から「アンブラル」、「マリスボラス」モンスターを特殊召喚する。",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "暗属性等级2怪兽×3\n此卡名的①②效果1回合仅可各使用1次。①：去除此卡的1个超量素材可以发动。此卡的攻击力上升相当于对手场上的怪兽原本攻击力的合计数值。②：对手发动卡的效果时，将持有超量素材的此卡送至墓地可以发动。以此卡原先持有的超量素材的数量为上限，从自己墓地将“黑影”、“噬恶”怪兽特殊召唤。",
+     "source": "yugipedia"
     }
    },
    "typeline": [

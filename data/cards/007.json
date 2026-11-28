@@ -8273,7 +8273,8 @@
     "fr": "Koalo-Koala",
     "it": "Koalo-Koala",
     "ja": "コアラッコアラ",
-    "ko": "코알랏코알라"
+    "ko": "코알랏코알라",
+    "zh-CN": "考拉考拉"
    },
    "ocgDate": "2009-12-19",
    "passcode": 7243511,
@@ -8371,6 +8372,10 @@
     },
     "ko": {
      "effect": "\"코알랏코\" + \"랏코알라\"\n패에서 야수족 몬스터 1장을 묘지로 보내고, 상대 필드 위에 존재하는 몬스터 1장을 선택하고 발동한다. 선택한 몬스터를 파괴한다."
+    },
+    "zh-CN": {
+     "effect": "“考拉考”＋“拉考拉”\n①：从手牌将1只兽族怪兽送至墓地，以对手场上的1只怪兽为对象可以发动。将该怪兽破坏。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -9130,7 +9135,15 @@
    "monsterType": "Field",
    "name": "Perfect Toon World",
    "names": {
-    "en": "Perfect Toon World"
+    "de": "Perfekte Toon-Welt",
+    "en": "Perfect Toon World",
+    "es": "Mundo Toon Perfecto",
+    "fr": "Monde Parfait des Toons",
+    "it": "Mondo Toon Perfetto",
+    "ja": "完全なる世界 トゥーン・ワールド",
+    "ko": "완전한 세계 툰 월드",
+    "pt": "Perfeito Mundo Toon",
+    "zh-CN": "完美卡通世界"
    },
    "ocgDate": "2026-05-30",
    "passcode": 7293697,
@@ -9261,8 +9274,40 @@
    ],
    "tcgDate": "2026-11-12",
    "text": {
+    "de": {
+     "effect": "Der Name dieser Karte wird zu „Toon-Welt“, solange sie in der Spielfeldzone liegt. Einmal pro Spielzug, während deiner Main Phase: Du kannst deiner Hand 1 „Toon“-Karte oder 1 Karte, die den Namen einer „Toon“-Karte erwähnt, von deinem Deck hinzufügen. Du kannst diesen Effekt von „Perfekte Toon-Welt“ nur dreimal pro Spielzug verwenden. Falls der Effekt einer anderen Karte aktiviert wird, kannst du am Beginn seiner Auflösung 1 Toon-Monster, das du kontrollierst, bis sofort nach der Auflösung jenes Effekts verbannen (jeder einzigartige Grund-Monstername kann durch dich durch diesen Effekt von „Perfekte Toon-Welt“ nur einmal pro Spielzug verbannt werden).",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "This card's name becomes \"Toon World\" while in the Field Zone. Once per turn, during your Main Phase: You can add 1 \"Toon\" card, or 1 card that mentions a \"Toon\" card by name, from your Deck to your hand. You can only use this effect of \"Perfect Toon World\" thrice per turn. If another card's effect activates, at the start of its resolution, you can banish 1 Toon monster you control until immediately after that effect resolves (each unique original monster name can only be banished once per turn, by you, by this effect of \"Perfect Toon World\")."
+    },
+    "es": {
+     "effect": "El nombre de esta carta se convierte en \"Mundo Toon\" mientras esté en la Zona del Campo. Una vez por turno, durante tu Main Phase: puedes añadir a tu mano 1 carta \"Toon\", o 1 carta que mencione una carta \"Toon\" por su nombre, en tu Deck. Sólo puedes usar este efecto de \"Mundo Toon Perfecto\" tres veces por turno. Si se activa el efecto de otra carta, al comienzo de su resolución, puedes desterrar 1 monstruo Toon que controles hasta inmediatamente después de que ese efecto se resuelva (cada nombre de monstruo único original sólo puede ser desterrado una vez por turno, por ti, por este efecto de \"Mundo Toon Perfecto\").",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "Le nom de cette carte devient \"Monde des Toons\" tant qu'elle est dans la Zone Terrain. Une fois par tour, durant votre Main Phase : vous pouvez ajouter 1 carte \"Toon\", ou 1 carte qui mentionne nommément une carte \"Toon\", depuis votre Deck à votre main. Vous ne pouvez utiliser cet effet de \"Monde Parfait des Toons\" que trois fois par tour. Si l'effet d'une autre carte s'active, au début de sa résolution, vous pouvez bannir 1 monstre Toon que vous contrôlez jusqu'à immédiatement après la résolution de l'effet (chaque nom de monstre d'origine unique ne peut être banni qu'une fois par tour, par vous, par cet effet de \"Monde Parfait des Toons\").",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "Il nome di questa carta diventa \"Mondo Toon\" mentre è nella Zona Terreno. Una volta per turno, durante la tua Main Phase: puoi aggiungere 1 carta \"Toon\", o 1 carta che menziona una carta \"Toon\" per nome, dal tuo Deck alla tua mano. Puoi utilizzare questo effetto di \"Mondo Toon Perfetto\" solo tre volte per turno. Se si attiva l'effetto di un'altra carta, all'inizio della sua risoluzione, puoi bandire 1 mostro Toon che controlli fino a immediatamente dopo che quell'effetto si è risolto (ogni nome di mostro originale unico può essere bandito una sola volta per turno, da te, da questo effetto di \"Mondo Toon Perfetto\").",
+     "source": "yugipedia"
+    },
+    "ja": {
+     "effect": "このカード名の②の効果は１ターンに３度まで使用できる。①：このカードはフィールドゾーンに存在する限り、カード名を「トゥーン・ワールド」として扱う。②：１ターンに１度、自分メインフェイズに発動できる。「トゥーン」カードまたはそのカード名が記されたカード１枚をデッキから手札に加える。③：他のカードが発動した効果が適用される際に、自分フィールドのトゥーンモンスター１体をその効果処理後まで除外できる（このターン、このカード名のこの効果で元々のカード名が同じモンスターを除外できない）。",
+     "source": "yugipedia"
+    },
+    "ko": {
+     "effect": "이 카드명의 ②의 효과는 1턴에 3번까지 사용할 수 있다. ①: 이 카드는 필드 존에 존재하는 한, 카드명을 \"툰 월드\"로 취급한다. ②: 1턴에 1번, 자신 메인 페이즈에 발동할 수 있다. \"툰\" 카드 또는 그 카드명이 쓰여진 카드 1장을 덱에서 패에 넣는다. ③: 다른 카드가 발동한 효과가 적용될 시기에, 자신 필드의 툰 몬스터 1장을 그 효과 처리 후까지 제외할 수 있다(이 턴에, 이 카드명의 이 효과로 원래의 카드명이 같은 몬스터를 제외할 수 없다).",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "O nome deste card se torna \"Mundo Toon\" enquanto estiver na Zona do Campo. Uma vez por turno, durante sua Fase Principal: você pode adicionar 1 card \"Toon\", ou 1 card que mencione um card \"Toon\" pelo nome, do seu Deck à sua mão. Você só pode usar este efeito de \"Perfeito Mundo Toon\" três vezes por turno. Se o efeito de outro card for ativado, no começo de sua resolução, você pode banir 1 monstro Toon que você controla até imediatamente depois que esse efeito resolver (cada nome de monstro original único só pode ser banido uma vez por turno, por você, por este efeito de \"Perfeito Mundo Toon\").",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "此卡名的②效果1回合最多可使用3次。①：此卡只要存在于场地区域，卡名视为“卡通世界”。②：1回合1次，在自己的主要阶段可以发动。从牌组将1张“卡通”卡或记载有该卡名的卡加入手牌。③：其他卡发动的效果将被适用之际，可将自己场上的1只卡通怪兽直至该效果处理后为止除外（此回合，不可以此卡名的此效果除外原本卡名相同的怪兽）。",
+     "source": "yugipedia"
     }
    }
   },
@@ -12856,7 +12901,15 @@
    "monsterType": "Zombie",
    "name": "Chewbone Jr. Token",
    "names": {
-    "en": "Chewbone Jr. Token"
+    "de": "Kauknochen Jr.-Spielmarke",
+    "en": "Chewbone Jr. Token",
+    "es": "Ficha Mascahueso Jr.",
+    "fr": "Jeton Mâchos Junior",
+    "it": "Segna-Ossomasticatore Jr.",
+    "ja": "チュウボーンＪｒ．トークン",
+    "ko": "츄 본 Jr. 토큰",
+    "pt": "Ficha de Mascaosso Jr.",
+    "zh-TW": "鼠骨Jr.衍生物"
    },
    "passcode": 7392746,
    "prints": [],
@@ -13998,7 +14051,9 @@
    "monsterType": "Psychic",
    "name": "Trirealm Rift Gorging Gorge",
    "names": {
-    "en": "Trirealm Rift Gorging Gorge"
+    "en": "Trirealm Rift Gorging Gorge",
+    "ja": "葬嶺異解△ヴェルヘイム",
+    "zh-CN": "葬岭异解△危尔海姆"
    },
    "ocgDate": "2026-09-05",
    "passcode": 7428507,
@@ -14015,6 +14070,14 @@
    "text": {
     "en": {
      "effect": "If this card is Normal or Special Summoned: Banish (face-down) 6 cards from the top of your Deck. During the Main Phase (Quick Effect): You can reveal this card in your hand; banish this card (face-down), and if you do, Special Summon 1 of your face-down banished \"Trirealm Rift\" monsters, except a Level 6 monster. You can only use this effect of \"Trirealm Rift Gorging Gorge\" once per turn. Other \"Trirealm Rift\" cards you control cannot be destroyed by your opponent's card effects, also your opponent cannot target them with card effects."
+    },
+    "ja": {
+     "effect": "このカード名の①の効果は１ターンに１度しか使用できない。①：自分・相手のメインフェイズに、手札のこのカードを相手に見せて発動できる。このカードを裏側で除外し、レベル６モンスター以外の自分の除外状態（裏側）の「異解△」モンスター１体を特殊召喚する。②：このカードが召喚・特殊召喚した場合に発動する。自分のデッキの上からカード６枚を裏側で除外する。③：このカードがモンスターゾーンに存在する限り、自分フィールドの他の「異解△」カードは相手の効果では破壊されず、相手はそれらを効果の対象にできない。",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "此卡名的①效果1回合仅可使用1次。①：在自己・对手的主要阶段，向对手出示手牌的此卡可以发动。将此卡以里侧除外，将等级6怪兽以外的、自己除外状态（里侧）的1只“异解△”怪兽特殊召唤。②：此卡召唤・特殊召唤的情况下发动。从自己牌组上面将6张卡以里侧除外。③：只要此卡存在于怪兽区域，自己场上其他的“异解△”卡不会因对手的效果被破坏，且对手不可将其作为效果的对象。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -21230,7 +21293,15 @@
    "monsterType": "Machine",
    "name": "Zenna's Deceiving Doll Maidens",
    "names": {
-    "en": "Zenna's Deceiving Doll Maidens"
+    "de": "Zennas trügerische Puppenmädchen",
+    "en": "Zenna's Deceiving Doll Maidens",
+    "es": "Embaucadoras Doncellas Marioneta de Zenna",
+    "fr": "Demoiselles Poupées Trompeuses de Zenna",
+    "it": "Fanciulle Bambola Ingannevoli di Zenna",
+    "ja": "ぜんなのついなぎひめ",
+    "ko": "젠나노츠이나기히메",
+    "pt": "Donzelas-Bonecas Enganadoras de Zenna",
+    "zh-CN": "禅那乃追傩戏姬"
    },
    "ocgDate": "2026-04-25",
    "passcode": 7594154,
@@ -21320,8 +21391,40 @@
    ],
    "tcgDate": "2026-07-02",
    "text": {
+    "de": {
+     "effect": "2+ Effektmonster\nDu kannst auch 1 Monster in deiner Hand als Material verwenden, um diese Karte als Linkbeschwörung zu beschwören. Du kannst jeden der folgenden Effekte von „Zennas trügerische Puppenmädchen“ nur einmal pro Spielzug verwenden. Falls diese Karte als Linkbeschwörung beschworen wird: Du kannst 1 Monster von deinem Deck auf den Friedhof legen oder falls alles Material, das für ihre Linkbeschwörung verwendet wurde, Monster waren, die du kontrolliert hast, kannst du stattdessen 1 Monster von deinem Extra Deck legen. Während deiner nächsten Standby Phase, nachdem diese Karte vom Spielfeld auf den Friedhof gelegt wurde: Du kannst deiner Hand 1 Monster von deinem Friedhof hinzufügen.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "2+ Effect Monsters\r\nYou can also use 1 monster in your hand as material to Link Summon this card. You can only use each of the following effects of \"Zenna's Deceiving Doll Maidens\" once per turn. If this card is Link Summoned: You can send 1 monster from your Deck to the GY, or if all materials used for its Link Summon were monsters you controlled, you can send 1 monster from your Extra Deck instead. During your next Standby Phase after this card was sent from the field to the GY: You can add 1 monster from your GY to your hand."
+    },
+    "es": {
+     "effect": "2+ Monstruos de Efecto\nTambién puedes usar 1 monstruo en tu mano como material para Invocar esta carta por Enlace. Sólo puedes usar cada uno de los siguientes efectos de \"Embaucadoras Doncellas Marioneta de Zenna\" una vez por turno. Si esta carta es Invocada por Enlace: puedes mandar al Cementerio 1 monstruo en tu Deck o, si todos los materiales usados para su Invocación por Enlace eran monstruos que controlabas, puedes mandar 1 monstruo en tu Deck Extra en su lugar. Durante tu próxima Standby Phase después de que esta carta fuera mandada del Campo al Cementerio: puedes añadir a tu mano 1 monstruo en tu Cementerio.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "2+ Monstres à Effet\nVous pouvez aussi utiliser 1 monstre dans votre main comme Matériel pour Invoquer par Lien cette carte. Vous ne pouvez utiliser chacun des effets suivants de \"Demoiselles Poupées Trompeuses de Zenna\" qu'une fois par tour. Si cette carte est Invoquée par Lien : vous pouvez envoyer 1 monstre depuis votre Deck au Cimetière, ou si tous les Matériels utilisés pour son Invocation Lien étaient des monstres que vous contrôliez, vous pouvez envoyer 1 monstre depuis votre Extra Deck à la place. Durant votre prochaine Standby Phase après que cette carte a été envoyée depuis le Terrain au Cimetière : vous pouvez ajouter 1 monstre depuis votre Cimetière à votre main.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "2+ Mostri con Effetto\nPuoi anche utilizzare 1 mostro nella tua mano come materiale per Evocare Link questa carta. Puoi utilizzare ognuno dei seguenti effetti di \"Fanciulle Bambola Ingannevoli di Zenna\" una sola volta per turno. Se questa carta viene Evocata Link: puoi mandare 1 mostro dal tuo Deck al Cimitero o, se tutti i materiali utilizzati per la sua Evocazione Link erano mostri che tu controllavi, puoi invece mandare 1 mostro dal tuo Extra Deck. Durante la tua prossima Standby Phase dopo che questa carta è stata mandata dal Terreno al Cimitero: puoi aggiungere 1 mostro dal tuo Cimitero alla tua mano.",
+     "source": "yugipedia"
+    },
+    "ja": {
+     "effect": "効果モンスター２体以上\nこのカードをＬ召喚する場合、手札のモンスター１体もＬ素材にできる。このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。①：このカードがＬ召喚した場合に発動できる。デッキからモンスター１体を墓地へ送る。自分フィールドのモンスターのみを素材としてＬ召喚していた場合、墓地へ送るモンスターをＥＸデッキから選ぶ事もできる。②：このカードがフィールドから墓地へ送られた場合、次の自分スタンバイフェイズに発動できる。自分の墓地からモンスター１体を手札に加える。",
+     "source": "yugipedia"
+    },
+    "ko": {
+     "effect": "효과 몬스터 2장 이상\n이 카드를 링크 소환할 경우, 패의 몬스터 1장도 링크 소재로 할 수 있다. 이 카드명의 ①②의 효과는 각각 1턴에 1번밖에 사용할 수 없다. ①: 이 카드를 링크 소환했을 경우에 발동할 수 있다. 덱에서 몬스터 1장을 묘지로 보낸다. 자신 필드의 몬스터만을 소재로서 링크 소환하고 있었을 경우, 묘지로 보내는 몬스터를 엑스트라 덱에서 고를 수도 있다. ②: 이 카드가 필드에서 묘지로 보내졌을 경우, 다음 자신 스탠바이 페이즈에 발동할 수 있다. 자신 묘지에서 몬스터 1장을 패에 넣는다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "2+ Monstros de Efeito\nVocê também pode usar 1 monstro na sua mão como matéria para Invocar este card por Invocação-Link. Você só pode usar cada um dos seguintes efeitos de \"Donzelas-Bonecas Enganadoras de Zenna\" uma vez por turno. Se este card for Invocado por Invocação-Link: você pode enviar 1 monstro do seu Deck para o Cemitério, ou, se todas as matérias usadas para sua Invocação-Link forem monstros que você controlava, em vez disso, você pode enviar 1 monstro do seu Deck Adicional. Durante sua próxima Fase de Apoio depois que este card foi enviado do campo para o Cemitério: você pode adicionar 1 monstro do seu Cemitério à sua mão.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "效果怪兽2只以上\n要连接召唤此卡的情况下，也可将手牌的1只怪兽作为连接素材。此卡名的①②效果1回合仅可各使用1次。①：此卡连接召唤的情况下可以发动。从牌组将1只怪兽送至墓地。此卡仅以自己场上的怪兽作为素材来连接召唤的情况下，送至墓地的怪兽也可以从额外牌组挑选。②：此卡从场上被送至墓地的情况下，在下个自己的准备阶段可以发动。从自己墓地将1只怪兽加入手牌。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -22903,8 +23006,15 @@
    "monsterType": "Warrior",
    "name": "Matador Archfiend",
    "names": {
+    "de": "Matador Erzunterweltler",
     "en": "Matador Archfiend",
-    "ja": "デーモンズ・マタドール"
+    "es": "Archidemonio Matador",
+    "fr": "Archdémon Matador",
+    "it": "Arcidemone Matador",
+    "ja": "デーモンズ・マタドール",
+    "ko": "데몬 마타도르",
+    "pt": "Arquidemônio Matador",
+    "zh-CN": "恶魔斗牛士"
    },
    "ocgDate": "2025-09-13",
    "passcode": 7622360,
@@ -22953,11 +23063,39 @@
    ],
    "tcgDate": "2026-02-19",
    "text": {
+    "de": {
+     "effect": "Du kannst diese Karte mit „Ritual des Matadors“ als Ritualbeschwörung beschwören. Falls diese Karte als Ritualbeschwörung beschworen wird: Du kannst deiner Hand 2 „Erzunterweltler“-Karten von deinem Deck hinzufügen, außer „Matador Erzunterweltler“, zusätzlich kann diese Karte für den Rest dieses Spielzugs nicht angreifen. Du kannst diesen Effekt von „Matador Erzunterweltler“ nur einmal pro Spielzug verwenden. Kann nicht durch Kampf zerstört werden, zusätzlich erhältst du keinen Kampfschaden aus Kämpfen, an denen diese Karte beteiligt ist. Nach der Schadensberechnung, falls diese Karte gegen ein Monster gekämpft hat: Zerstöre jenes Monster und falls du dies tust, füge deinem Gegner 1000 Schaden zu.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "You can Ritual Summon this card with \"Ritual of the Matador\". If this card is Ritual Summoned: You can add 2 \"Archfiend\" cards from your Deck to your hand, except \"Matador Archfiend\", also this card cannot attack for the rest of this turn. You can only use this effect of \"Matador Archfiend\" once per turn. Cannot be destroyed by battle, also you take no battle damage from battles involving this card. After damage calculation, if this card battled a monster: Destroy that monster, and if you do, inflict 1000 damage to your opponent."
     },
+    "es": {
+     "effect": "Puedes Invocar esta carta por Ritual con \"Ritual del Matador\". Si esta carta es Invocada por Ritual: puedes añadir a tu mano 2 cartas \"Archidemonio\" en tu Deck, excepto \"Archidemonio Matador\", y además esta carta no puede atacar por el resto de este turno. Sólo puedes usar este efecto de \"Archidemonio Matador\" una vez por turno. No puede ser destruida en batalla, y además no recibes daño de batalla de batallas que involucren esta carta. Después del cálculo de daño, si esta carta batalló con un monstruo: destruye ese monstruo y, si lo haces, inflige 1000 puntos de daño a tu adversario.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "Vous pouvez Invoquer Rituellement cette carte avec \"Rituel du Matador\". Si cette carte est Invoquée Rituellement : vous pouvez ajouter 2 cartes \"Archdémon\" (\"Archdémon Matador\" exclu) depuis votre Deck à votre main, et aussi, cette carte ne peut pas attaquer le reste de ce tour. Vous ne pouvez utiliser cet effet de \"Archdémon Matador\" qu'une fois par tour. Non destructible au combat, et aussi, vous ne recevez aucun dommage de combat de combats impliquant cette carte. Après le calcul des dommages, si cette carte a combattu un monstre : détruisez le monstre, et si vous le faites, infligez 1000 points de dommages à votre adversaire.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "Puoi Evocare tramite Rituale questa carta con \"Rituale del Matador\". Se questa carta viene Evocata tramite Rituale: puoi aggiungere 2 carte \"Arcidemone\" dal tuo Deck alla tua mano, eccetto \"Arcidemone Matador\", inoltre questa carta non può attaccare per il resto di questo turno. Puoi utilizzare questo effetto di \"Arcidemone Matador\" una sola volta per turno. Non può essere distrutto in battaglia, inoltre non subisci danno da combattimento da battaglie che coinvolgono questa carta. Dopo il calcolo dei danni, se questa carta ha combattuto con un mostro: distruggi quel mostro e, se lo fai, infliggi 1000 danni al tuo avversario.",
+     "source": "yugipedia"
+    },
     "ja": {
      "effect": "「マタドール降臨の儀式 ダーク・パセオ」により降臨\nこのカード名の①の効果は１ターンに１度しか使用できない。①：このカードが儀式召喚した場合に発動できる。デッキから「デーモンズ・マタドール」以外の「デーモン」カード２枚を手札に加える。このターン、このカードは攻撃できない。②：このカードは戦闘では破壊されず、このカードの戦闘で発生する自分への戦闘ダメージは０になる。③：このカードがモンスターと戦闘を行ったダメージ計算後に発動する。そのモンスターを破壊し、相手に１０００ダメージを与える。"
+    },
+    "ko": {
+     "effect": "\"마타도르 강림의식 다크 파세오\"에 의해 의식 소환\n이 카드명의 ①의 효과는 1턴에 1번밖에 사용할 수 없다. ①: 이 카드를 의식 소환했을 경우에 발동할 수 있다. 덱에서 \"데몬 마타도르\" 이외의 \"데몬\" 카드 2장을 패에 넣는다. 이 턴에, 이 카드는 공격할 수 없다. ②: 이 카드는 전투로는 파괴되지 않으며, 이 카드의 전투로 발생하는 자신에게로의 전투 데미지는 0 이 된다. ③: 이 카드가 몬스터와 전투를 실행한 데미지 계산 후에 발동한다. 그 몬스터를 파괴하고, 상대에게 1000 데미지를 준다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "Você pode Invocar este card por Invocação-Ritual com \"Ritual do Matador\". Se este card for Invocado por Invocação-Ritual: você pode adicionar 2 cards \"Arquidemônio\" do seu Deck à sua mão, exceto \"Arquidemônio Matador\" e, além disso, este card não pode atacar pelo resto deste turno. Você só pode usar este efeito de \"Arquidemônio Matador\" uma vez por turno. Não pode ser destruído em batalha e, além disso, você não sofre dano de batalha das batalhas envolvendo este card. Depois do cálculo de dano, se este card batalhou um monstro: destrua esse monstro e, se isso acontecer, cause 1000 de dano ao seu oponente.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "以“斗牛士降临之仪式 黑暗游行”降临\n此卡名的①效果1回合仅可使用1次。①：此卡仪式召唤的情况下可以发动。从牌组将“恶魔斗牛士”以外的2张“恶魔”卡加入手牌。此回合，此卡不可攻击。②：此卡不会因战斗被破坏，因此卡的战斗对自己造成的战斗伤害变为0。③：此卡与怪兽进行战斗的伤害计算后发动。将该怪兽破坏，给予对手1000伤害。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -24135,7 +24273,15 @@
    "monsterType": "Spellcaster",
    "name": "Genni, the Maid of Endymion",
    "names": {
-    "en": "Genni, the Maid of Endymion"
+    "de": "Genni, die Maid von Endymion",
+    "en": "Genni, the Maid of Endymion",
+    "es": "Genni, la Criada de Endimión",
+    "fr": "Genni, la Domestique d'Endymion",
+    "it": "Genni, la Domestica di Endymion",
+    "ja": "エンディミオンの侍女ジェニー",
+    "ko": "엔디미온의 시녀 제니",
+    "pt": "Genni, a Empregada de Endymion",
+    "zh-CN": "恩底弥翁的侍女 杰妮"
    },
    "ocgDate": "2025-12-20",
    "passcode": 7656689,
@@ -24185,8 +24331,40 @@
    ],
    "tcgDate": "2026-06-04",
    "text": {
+    "de": {
+     "effect": "(Diese Karte wird immer als „Hexwerker“-Karte behandelt.)\nFalls du ein Hexer-Monster kontrollierst und diese Karte sich in deiner Hand befindet: Du kannst diese Karte als Spezialbeschwörung beschwören. Während der Main Phase (Schnelleffekt): Du kannst 1 Hexer-Monster wählen, das du kontrollierst; verbanne es und falls du dies tust, beschwöre 1 „Hexwerker“-Monster als Spezialbeschwörung von deinem Deck, außer „Genni, die Maid von Endymion“. Du kannst jeden Effekt von „Genni, die Maid von Endymion“ nur einmal pro Spielzug verwenden.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "(This card is always treated as a \"Witchcrafter\" card.)\r\nIf you control a Spellcaster monster: You can Special Summon this card from your hand. During the Main Phase (Quick Effect): You can target 1 Spellcaster monster you control; banish it, and if you do, Special Summon 1 \"Witchcrafter\" monster from your Deck, except \"Genni, the Maid of Endymion\". You can only use each effect of \"Genni, the Maid of Endymion\" once per turn."
+    },
+    "es": {
+     "effect": "(Esta carta se trata siempre como una carta \"Artibruja\").\nSi controlas un monstruo Lanzador de Conjuros y esta carta está en tu mano: puedes Invocar esta carta de Modo Especial. Durante la Main Phase (Efecto Rápido): puedes seleccionar 1 monstruo Lanzador de Conjuros que controles; destiérralo y, si lo haces, Invoca de Modo Especial, desde tu Deck, 1 monstruo \"Artibruja\", excepto \"Genni, la Criada de Endimión\". Sólo puedes usar cada efecto de \"Genni, la Criada de Endimión\" una vez por turno.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "(Cette carte est toujours traitée comme carte \"Artisanesorcière\".)\nSi vous contrôlez un monstre Magicien et que cette carte est dans votre main : vous pouvez Invoquer Spécialement cette carte. Durant la Main Phase (Effet Rapide) : vous pouvez cibler 1 monstre Magicien que vous contrôlez ; bannissez-le, et si vous le faites, Invoquez Spécialement 1 monstre \"Artisanesorcière\" (\"Genni, la Domestique d'Endymion\" exclu) depuis votre Deck. Vous ne pouvez utiliser chaque effet de \"Genni, la Domestique d'Endymion\" qu'une fois par tour.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "(Questa carta viene sempre considerata come una carta \"Stregartigiana\".)\nSe controlli un mostro Incantatore e questa carta è nella tua mano: puoi Evocare Specialmente questa carta. Durante la Main Phase (Effetto Rapido): puoi scegliere come bersaglio 1 mostro Incantatore che controlli; bandiscilo e, se lo fai, Evoca Specialmente 1 mostro \"Stregartigiana\" dal tuo Deck, eccetto \"Genni, la Domestica di Endymion\". Puoi utilizzare ogni effetto di \"Genni, la Domestica di Endymion\" una sola volta per turno.",
+     "source": "yugipedia"
+    },
+    "ja": {
+     "effect": "このカード名はルール上「ウィッチクラフト」カードとしても扱う。このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。①：このカードが手札に存在し、自分フィールドに魔法使い族モンスターが存在する場合に発動できる。このカードを特殊召喚する。②：自分・相手のメインフェイズに、自分フィールドの魔法使い族モンスター１体を対象として発動できる。そのモンスターを除外し、デッキから「エンディミオンの侍女ジェニー」以外の「ウィッチクラフト」モンスター１体を特殊召喚する。",
+     "source": "yugipedia"
+    },
+    "ko": {
+     "effect": "이 카드명은 룰상 \"위치크래프트\" 카드로도 취급한다. 이 카드명의 ①②의 효과는 각각 1턴에 1번밖에 사용할 수 없다. ①: 이 카드가 패에 존재하고, 자신 필드에 마법사족 몬스터가 존재할 경우에 발동할 수 있다. 이 카드를 특수 소환한다. ②: 자신 / 상대의 메인 페이즈에, 자신 필드의 마법사족 몬스터 1장을 대상으로 하고 발동할 수 있다. 그 몬스터를 제외하고, 덱에서 \"엔디미온의 시녀 제니\" 이외의 \"위치크래프트\" 몬스터 1장을 특수 소환한다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "(Este card deve ser sempre considerado como um card \"Fazticeira\".)\nSe você controlar um monstro Mago e este card estiver na sua mão: você pode Invocar este card por Invocação-Especial. Durante a Fase Principal (Efeito Rápido): você pode escolher 1 monstro Mago que você controla; bana-o e, se isso acontecer, Invoque por Invocação-Especial 1 monstro \"Fazticeira\" do seu Deck, exceto \"Genni, a Empregada de Endymion\". Você só pode usar cada efeito de \"Genni, a Empregada de Endymion\" uma vez por turno.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "此卡名在规则上也视为“魔女工艺”卡。此卡名的①②效果1回合仅可各使用1次。①：此卡存在于手牌，且自己场上存在魔法师族怪兽的情况下可以发动。将此卡特殊召唤。②：在自己・对手的主要阶段，以自己场上的1只魔法师族怪兽为对象可以发动。将该怪兽除外，从牌组将“恩底弥翁的侍女 杰妮”以外的1只“魔女工艺”怪兽特殊召唤。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -29708,7 +29886,15 @@
    "monsterType": "Fiend",
    "name": "The Chaotic Phantasmal Sacred Beasts",
    "names": {
-    "en": "The Chaotic Phantasmal Sacred Beasts"
+    "de": "Die chaotischen phantasmalen heiligen Ungeheuer",
+    "en": "The Chaotic Phantasmal Sacred Beasts",
+    "es": "Las Caóticas Bestias Sagradas Fantasma",
+    "fr": "Les Bêtes Sacrées du Spectre Chaotique",
+    "it": "Le Caotiche Bestie Sacre Fantasma",
+    "ja": "混沌の三幻魔",
+    "ko": "혼돈의 삼환마",
+    "pt": "As Bestas Sagradas Caóticas Fantasmas",
+    "zh-CN": "混沌三幻魔"
    },
    "ocgDate": "2026-04-25",
    "passcode": 7894706,
@@ -29839,8 +30025,40 @@
    ],
    "tcgDate": "2026-07-02",
    "text": {
+    "de": {
+     "effect": "3 Monster der Stufe 10, die nicht als Normalbeschwörung beschworen/gesetzt werden können\nMuss entweder als Fusionsbeschwörung beschworen werden oder als Spezialbeschwörung (von deinem Extra Deck) beschworen werden, indem du die oben erwähnten Karten, die du kontrollierst, auf den Friedhof legst. Du kannst „Die chaotischen phantasmalen heiligen Ungeheuer“ nur einmal pro Spielzug auf diese Art als Spezialbeschwörung beschwören, egal welche Methode du verwendest. Die ersten beiden Male in jedem Spielzug, dass diese Karte auf dem Spielfeld durch einen Karteneffekt zerstört würde, wird sie nicht zerstört. Einmal pro Kette, bis zu dreimal pro Spielzug (Schnelleffekt): Du kannst 1 offenes Monster wählen, das dein Gegner kontrolliert; annulliere (bis zum Ende dieses Spielzugs) seine Effekte, dann kannst du LP in Höhe der Hälfte der ATK jenes Monsters erhalten.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "3 Level 10 monsters that cannot be Normal Summoned/Set\r\nMust be either Fusion Summoned, or Special Summoned (from your Extra Deck) by sending the above cards you control to the GY. You can only Special Summon \"The Chaotic Phantasmal Sacred Beasts\" once per turn this way, no matter which method you use. The first two times this card on the field would be destroyed by card effect each turn, it is not destroyed. Once per Chain, up to thrice per turn (Quick Effect): You can target 1 face-up monster your opponent controls; negate its effects (until the end of this turn), then you can gain LP equal to half that monster's ATK."
+    },
+    "es": {
+     "effect": "3 monstruos de Nivel 10 que no puedan ser Invocados de Modo Normal/Colocados\nDebe ser ya sea Invocado por Fusión, o Invocado de Modo Especial (desde tu Deck Extra) mandando al Cementerio las cartas mencionadas arriba que controlas. Sólo puedes Invocar de Modo Especial \"Las Caóticas Bestias Sagradas Fantasma\" una vez por turno de esta forma, sin importar el método que uses. Las primeras dos veces que esta carta en el Campo fuera a ser destruida por el efecto de una carta cada turno, no es destruida. Una vez por Cadena, hasta tres veces por turno (Efecto Rápido): puedes seleccionar 1 monstruo boca arriba que controle tu adversario; niega sus efectos (hasta el final de este turno), y después puedes ganar LP iguales a la mitad del ATK de ese monstruo.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "3 monstres de Niveau 10 qui ne peuvent pas être Invoqués/Posés Normalement\nUniquement soit Invocable par Fusion soit Invocable Spécialement (depuis votre Extra Deck) en envoyant les cartes ci-dessus que vous contrôlez au Cimetière. Vous ne pouvez Invoquer Spécialement \"Les Bêtes Sacrées du Spectre Chaotique\" qu'une fois par tour de cette façon, peu importe la méthode que vous utilisez. Les deux premières fois que cette carte sur le Terrain va être détruite par un effet de carte chaque tour, elle n'est pas détruite. Une fois par Chaîne, max. trois fois par tour (Effet Rapide) : vous pouvez cibler 1 monstre face recto contrôlé par votre adversaire ; annulez ses effets (jusqu'à la fin de ce tour), puis vous pouvez gagner des LP égaux à la moitié de l'ATK du monstre.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "3 mostri di Livello 10 che non possono essere Evocati Normalmente/Posizionati\nDeve essere Evocato tramite Fusione, oppure Evocato Specialmente (dal tuo Extra Deck) mandando le carte sopra indicate che controlli al Cimitero. Puoi Evocare Specialmente \"Le Caotiche Bestie Sacre Fantasma\" una sola volta per turno in questo modo, indipendentemente da quale metodo utilizzi. Le prime due volte che questa carta sul Terreno sta per essere distrutta dall'effetto di una carta ogni turno, non viene distrutta. Una volta per Catena, fino a tre volte per turno (Effetto Rapido): puoi scegliere come bersaglio 1 mostro scoperto controllato dal tuo avversario; annulla i suoi effetti (fino alla fine di questo turno), poi puoi guadagnare LP pari alla metà dell'ATK di quel mostro.",
+     "source": "yugipedia"
+    },
+    "ja": {
+     "effect": "通常召喚できないレベル１０モンスター×３\n「混沌の三幻魔」は１ターンに１度、融合召喚及び以下の方法でのみ特殊召喚できる。●自分フィールドの上記のカードを墓地へ送った場合にＥＸデッキから特殊召喚できる。①：フィールドのこのカードは１ターンに２度まで効果では破壊されない。②：自分・相手ターンに３度まで、相手フィールドの表側表示モンスター１体を対象として発動できる（同一チェーン上では１度まで）。そのモンスターの効果をターン終了時まで無効にする。その後、その攻撃力の半分だけ自分のＬＰを回復できる。",
+     "source": "yugipedia"
+    },
+    "ko": {
+     "effect": "통상 소환할 수 없는 레벨 10 몬스터 × 3\n\"혼돈의 삼환마\"는 1턴에 1번, 융합 소환 및 이하의 방법으로만 특수 소환할 수 있다. ●자신 필드의 상기 카드를 묘지로 보냈을 경우에 엑스트라 덱에서 특수 소환할 수 있다. ①: 필드의 이 카드는 1턴에 2번까지 효과로는 파괴되지 않는다. ②: 자신 / 상대 턴에 3번까지, 상대 필드의 앞면 표시 몬스터 1장을 대상으로 하고 발동할 수 있다(동일한 체인 위에서는 1번까지). 그 몬스터의 효과를 턴 종료시까지 무효로 한다. 그 후, 그 공격력의 절반만큼 자신의 LP를 회복할 수 있다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "3 monstros de Nível 10 que não podem ser Invocados por Invocação-Normal/Baixados\nDeve ser Invocado por Invocação-Fusão, ou por Invocação-Especial (do seu Deck Adicional) ao enviar os cards acima que você controla para o Cemitério. Você só pode Invocar \"As Bestas Sagradas Caóticas Fantasmas\" por Invocação-Especial uma vez por turno desta forma, não importa o método que usar. Nas primeiras duas vezes que este card no campo seria destruído por um efeito de card a cada turno, ele não é destruído. Uma vez por Corrente, até três vezes por turno (Efeito Rápido): você pode escolher 1 monstro com a face para cima que seu oponente controla; negue seus efeitos (até o final deste turno) e, depois, você pode ganhar PV igual à metade do ATK desse monstro.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "不可通常召唤的等级10怪兽×3\n“混沌三幻魔”1回合1次，仅可通过融合召唤及以下方法特殊召唤。●将自己场上的上述卡送至墓地的情况下可从额外牌组特殊召唤。①：场上的此卡1回合最多2次不会因效果被破坏。②：在每个自己・对手回合中最多3次，以对手场上的1只表侧表示怪兽为对象可以发动（同一连锁上最多1次）。将该怪兽的效果直至回合结束时为止无效。然后，可依其攻击力的一半的数值恢复自己的LP。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -31699,7 +31917,15 @@
    "monsterType": "Field",
    "name": "Dragunity Divine Wind",
    "names": {
-    "en": "Dragunity Divine Wind"
+    "de": "Göttlicher Dracheneinheit-Wind",
+    "en": "Dragunity Divine Wind",
+    "es": "Viento Divino Dracounidad",
+    "fr": "Vent Divin Dragunité",
+    "it": "Vento Divino Dragunità",
+    "ja": "神風のドラグニティ",
+    "ko": "신풍의 드래그니티",
+    "pt": "Vento Divino da Dragunidade",
+    "zh-CN": "神风之龙骑兵团"
    },
    "ocgDate": "2025-11-22",
    "passcode": 7917970,
@@ -31749,8 +31975,40 @@
    ],
    "tcgDate": "2026-06-04",
    "text": {
+    "de": {
+     "effect": "Während deiner Main Phase: Du kannst 1 dieser Effekte ausführen oder falls sich „Drachenschlucht“ in deinem Friedhof befindet, kannst du beliebig viele von ihnen nacheinander ausführen;\n● Füge deiner Hand 1 Drache- oder Geflügeltes Ungeheuer-Monster von deinem Friedhof hinzu.\n● Beschwöre 1 „Dracheneinheit“-Monster als Spezialbeschwörung von deiner Hand, dann kannst du es mit 1 „Dracheneinheit“-Drache-Monster von deinem Deck als Ausrüstungszauber ausrüsten.\nDu kannst diesen Effekt von „Göttlicher Dracheneinheit-Wind“ nur einmal pro Spielzug verwenden.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "During your Main Phase: You can apply 1 of these effects, or if \"Dragon Ravine\" is in your GY, you can apply both, in sequence.\r\n● Add 1 Dragon or Winged Beast monster from your GY to your hand.\r\n● Special Summon 1 \"Dragunity\" monster from your hand, then you can equip 1 Dragon \"Dragunity\" monster from your Deck to it.\r\nYou can only use this effect of \"Dragunity Divine Wind\" once per turn."
+    },
+    "es": {
+     "effect": "Durante tu Main Phase: puedes aplicar 1 de estos efectos o, si \"Barranco del Dragón\" está en tu Cementerio, puedes aplicar cualquiera de ellos, en secuencia;\n● Añade a tu mano 1 monstruo Dragón o Bestia Alada en tu Cementerio.\n● Invoca de Modo Especial, desde tu mano, 1 monstruo \"Dracounidad\", y después puedes equiparle 1 monstruo \"Dracounidad\" Dragón en tu Deck como una Mágica de Equipo.\nSólo puedes usar este efecto de \"Viento Divino Dracounidad\" una vez por turno.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "Durant votre Main Phase : vous pouvez appliquer 1 de ces effets, ou si \"Ravin des Dragons\" est dans votre Cimetière, vous pouvez appliquer n'importe lesquels, dans l'ordre ;\n● Ajoutez 1 monstre Dragon ou Bête Ailée depuis votre Cimetière à votre main.\n● Invoquez Spécialement 1 monstre \"Dragunité\" depuis votre main, puis vous pouvez lui équiper 1 monstre \"Dragunité\" Dragon depuis votre Deck comme Magie d'Équipement.\nVous ne pouvez utiliser cet effet de \"Vent Divin Dragunité\" qu'une fois par tour.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "Durante la tua Main Phase: puoi applicare 1 di questi effetti o, se \"Gola Drago\" è nel tuo Cimitero, puoi applicare qualsiasi di essi, in ordine;\n● Aggiungi 1 mostro Drago o Bestia Alata dal tuo Cimitero alla tua mano.\n● Evoca Specialmente 1 mostro \"Dragunità\" dalla tua mano, poi puoi equipaggiare 1 mostro \"Dragunità\" Drago dal tuo Deck a esso come una Magia Equipaggiamento.\nPuoi utilizzare questo effetto di \"Vento Divino Dragunità\" una sola volta per turno.",
+     "source": "yugipedia"
+    },
+    "ja": {
+     "effect": "このカード名の①の効果は１ターンに１度しか使用できない。①：自分メインフェイズに発動できる。自分の墓地に「竜の渓谷」が存在する場合、以下の効果をそれぞれ適用できる。存在しない場合、以下の効果から１つを選んで適用する。\n●自分の墓地からドラゴン族・鳥獣族モンスター１体を手札に加える。\n●手札から「ドラグニティ」モンスター１体を特殊召喚する。その後、デッキからドラゴン族の「ドラグニティ」モンスター１体を装備魔法カード扱いで、この効果で特殊召喚したモンスターに装備できる。",
+     "source": "yugipedia"
+    },
+    "ko": {
+     "effect": "이 카드명의 ①의 효과는 1턴에 1번밖에 사용할 수 없다. ①: 자신 메인 페이즈에 발동할 수 있다. 자신 묘지에 \"용의 계곡\"이 존재할 경우, 이하의 효과를 각각 적용할 수 있다. 존재하지 않을 경우, 이하의 효과에서 1개를 고르고 적용한다.\n●자신 묘지에서 드래곤족 / 비행야수족 몬스터 1장을 패에 넣는다.\n●패에서 \"드래그니티\" 몬스터 1장을 특수 소환한다. 그 후, 덱에서 드래곤족인 \"드래그니티\" 몬스터 1장을 장착 마법 카드로 취급하고, 이 효과로 특수 소환한 몬스터에 장착할 수 있다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "Durante sua Fase Principal: você pode aplicar 1 desses efeitos, ou se \"Ravina de Dragões\" estiver no seu Cemitério, você pode aplicar quaisquer deles, em sequência;\n● Adicione 1 monstro Dragão ou Besta Alada do seu Cemitério à sua mão.\n● Invoque por Invocação-Especial 1 monstro \"Dragunidade\" da sua mão e, depois, você pode equipar 1 monstro Dragão \"Dragunidade\" do seu Deck a ele como uma Magia de Equipamento.\nVocê só pode usar este efeito de \"Vento Divino da Dragunidade\" uma vez por turno.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "此卡名的①效果1回合仅可使用1次。①：在自己的主要阶段可以发动。自己墓地存在“龙之溪谷”的情况下，可分别适用以下效果。不存在的情况下，从以下效果中挑选1个适用。\n●从自己墓地将1只龙族・鸟兽族怪兽加入手牌。\n●从手牌将1只“龙骑兵团”怪兽特殊召唤。然后，可从牌组将1只龙族的“龙骑兵团”怪兽视为装备魔法卡，装备于以此效果特殊召唤的怪兽。",
+     "source": "yugipedia"
     }
    }
   },
@@ -32796,6 +33054,7 @@
     "it": "Egida del Signore dei Draghi dell'Oceano",
     "ja": "海竜神の加護",
     "ko": "해룡신의 가호",
+    "zh-CN": "海龙神的加护",
     "zh-TW": "海龍神的加護"
    },
    "ocgDate": "2009-04-18",
@@ -32953,6 +33212,10 @@
     },
     "ko": {
      "effect": "이 턴의 엔드 페이즈시까지, 자신 필드 위에 앞면 표시로 존재하는 레벨 3 이하의 물 속성 몬스터는, 전투 및 카드의 효과로는 파괴되지 않는다."
+    },
+    "zh-CN": {
+     "effect": "①：此回合中，自己场上的等级3以下的水属性怪兽不会因战斗・效果被破坏。",
+     "source": "yugipedia"
     },
     "zh-TW": {
      "effect": "直至回合结束时，我方场上全部的等级3或以下的水属性怪兽不会因战斗及卡牌效果而被破坏。"

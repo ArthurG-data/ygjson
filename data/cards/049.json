@@ -4871,7 +4871,8 @@
    "monsterType": "Quick-Play",
    "name": "Spell Card \"Enemy Controller\"",
    "names": {
-    "en": "Spell Card \"Enemy Controller\""
+    "en": "Spell Card \"Enemy Controller\"",
+    "ja": "マジックカード「エネミーコントローラー」"
    },
    "ocgDate": "2026-09-26",
    "passcode": 49122098,
@@ -4879,6 +4880,10 @@
    "text": {
     "en": {
      "effect": "Pay 1000 LP, then target 1 face-up monster your opponent controls; apply 1 of these effects.\r\n● Destroy it.\r\n● Immediately after this effect resolves, Tribute Summon 1 monster by Tributing monsters including the targeted opponent's monster, even though you do not control it.\r\nDuring your Main Phase: You can banish this card from your GY; add 1 \"Spell Card \"Enemy Controller\"\" from your Deck to your hand. You can only use 1 \"Spell Card \"Enemy Controller\"\" effect per turn, and only once that turn."
+    },
+    "ja": {
+     "effect": "このカード名の①②の効果は１ターンに１度、いずれか１つしか使用できない。①：１０００ＬＰを払い、相手フィールドの表側表示モンスター１体を対象として発動できる。以下の効果から１つを選んで適用する。\n●対象のモンスターを破壊する。\n●モンスター１体のＡ召喚を行う。その際、自分フィールドのモンスター１体の代わりに対象の相手モンスターをリリースしなければならない。\n②：自分メインフェイズに墓地のこのカードを除外して発動できる。デッキから「マジックカード「エネミーコントローラー」」１枚を手札に加える。",
+     "source": "yugipedia"
     }
    }
   },
@@ -6517,8 +6522,15 @@
    "monsterType": "Dragon",
    "name": "Fist Armed Dragon",
    "names": {
+    "de": "Faustbewaffneter Drache",
     "en": "Fist Armed Dragon",
-    "ja": "スレット・アームド・ドラゴン"
+    "es": "Dragón Armado de Puños",
+    "fr": "Dragon Armé aux Poings",
+    "it": "Drago Armato Pugno",
+    "ja": "スレット・アームド・ドラゴン",
+    "ko": "슬렛 암드 드래곤",
+    "pt": "Dragão Armado com Punhos",
+    "zh-CN": "威慑武装龙"
    },
    "ocgDate": "2025-10-25",
    "passcode": 49181828,
@@ -6567,11 +6579,39 @@
    ],
    "tcgDate": "2026-02-05",
    "text": {
+    "de": {
+     "effect": "Falls sich diese Karte in deinem Friedhof befindet: Du kannst 1 Drache-Monster wählen, das du kontrollierst; zerstöre es und falls du dies tust, beschwöre diese Karte als Spezialbeschwörung. Du kannst 1 Karte abwerfen und dann 1 Monster mit 2400 oder weniger ATK auf dem Spielfeld wählen; zerstöre es, dann, falls du ein Monster zerstört hast, das du kontrollierst, kannst du 1 Drache-Monster, dessen Grund-Stufe 2 höher als die jenes Monsters ist, als Spezialbeschwörung von deiner Hand oder deinem Deck beschwören. Du kannst jeden Effekt von „Faustbewaffneter Drache“ nur einmal pro Spielzug verwenden.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "If this card is in your GY: You can target 1 Dragon monster you control; destroy it, and if you do, Special Summon this card. You can discard 1 card, then target 1 monster on the field with 2400 or less ATK; destroy it, then if you destroyed a monster you control, you can Special Summon 1 Dragon monster from your hand or Deck, whose original Level is 2 higher than that monster's. You can only use each effect of \"Fist Armed Dragon\" once per turn."
     },
+    "es": {
+     "effect": "Si esta carta está en tu Cementerio: puedes seleccionar 1 monstruo Dragón que controles; destrúyelo y, si lo haces, Invoca esta carta de Modo Especial. Puedes descartar 1 carta, y después selecciona 1 monstruo en el Campo con 2400 ATK o menos; destrúyelo y después, si destruiste un monstruo que controlas, puedes Invocar de Modo Especial 1 monstruo Dragón desde tu mano o Deck, cuyo Nivel original sea 2 mayor que el de ese monstruo. Sólo puedes usar cada efecto de \"Dragón Armado de Puños\" una vez por turno.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "Si cette carte est dans votre Cimetière : vous pouvez cibler 1 monstre Dragon que vous contrôlez ; détruisez-le, et si vous le faites, Invoquez Spécialement cette carte. Vous pouvez défausser 1 carte, puis ciblez 1 monstre sur le Terrain avec max. 2400 ATK ; détruisez-le, puis si vous avez détruit un monstre que vous contrôlez, vous pouvez Invoquer Spécialement 1 monstre Dragon depuis votre main ou Deck, dont le Niveau d'origine est supérieur de 2 à celui du monstre. Vous ne pouvez utiliser chaque effet de \"Dragon Armé aux Poings\" qu'une fois par tour.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "Se questa carta è nel tuo Cimitero: puoi scegliere come bersaglio 1 mostro Drago che controlli; distruggilo e, se lo fai, Evoca Specialmente questa carta. Puoi scartare 1 carta, poi scegliere come bersaglio 1 mostro sul Terreno con ATK 2400 o inferiore; distruggilo, poi se hai distrutto un mostro che controlli, puoi Evocare Specialmente dalla tua mano o Deck 1 mostro Drago con Livello originale superiore di 2 a quello di quel mostro. Puoi utilizzare ogni effetto di \"Drago Armato Pugno\" una sola volta per turno.",
+     "source": "yugipedia"
+    },
     "ja": {
      "effect": "このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。①：このカードが墓地に存在する場合、自分フィールドのドラゴン族モンスター１体を対象として発動できる。そのモンスターを破壊し、このカードを特殊召喚する。②：手札を１枚捨て、フィールドの攻撃力２４００以下のモンスター１体を対象として発動できる。そのモンスターを破壊する。自分フィールドのモンスターを破壊した場合、さらにそのモンスターより元々のレベルが２つ高いドラゴン族モンスター１体を手札・デッキから特殊召喚できる。"
+    },
+    "ko": {
+     "effect": "이 카드명의 ①②의 효과는 각각 1턴에 1번밖에 사용할 수 없다. ①: 이 카드가 묘지에 존재할 경우, 자신 필드의 드래곤족 몬스터 1장을 대상으로 하고 발동할 수 있다. 그 몬스터를 파괴하고, 이 카드를 특수 소환한다. ②: 패를 1장 버리고, 필드의 공격력 2400 이하의 몬스터 1장을 대상으로 하여 발동할 수 있다. 그 몬스터를 파괴한다. 자신 필드의 몬스터를 파괴했을 경우, 추가로 그 몬스터보다 원래의 레벨이 2개 높은 드래곤족 몬스터 1장을 패 / 덱에서 특수 소환할 수 있다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "Se este card estiver no seu Cemitério: você pode escolher 1 monstro Dragão que você controla; destrua-o e, se isso acontecer, Invoque este card por Invocação-Especial. Você pode descartar 1 card e, depois, escolha 1 monstro no campo com 2400 ou menos de ATK; destrua-o e, depois, se você destruiu um monstro que você controla, você pode Invocar por Invocação-Especial 1 monstro Dragão da sua mão ou do Deck, cujo Nível original seja 2 a mais que o desse monstro. Você só pode usar cada efeito de \"Dragão Armado com Punhos\" uma vez por turno.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "此卡名的①②效果1回合仅可各使用1次。①：此卡存在于墓地的情况下，以自己场上的1只龙族怪兽为对象可以发动。将该怪兽破坏，将此卡特殊召唤。②：舍弃1张手牌，以场上的1只攻击力2400以下的怪兽为对象可以发动。将该怪兽破坏。破坏了自己场上的怪兽的情况下，进而可从手牌・牌组将1只原本等级比该怪兽高2的龙族怪兽特殊召唤。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -13879,7 +13919,15 @@
    "monsterType": "Normal",
    "name": "Synchro Emergency",
    "names": {
-    "en": "Synchro Emergency"
+    "de": "Synchro-Notfall",
+    "en": "Synchro Emergency",
+    "es": "Emergencia Sincro",
+    "fr": "Urgence Synchro",
+    "it": "Emergenza Synchro",
+    "ja": "シンクロ・エマージェンシー",
+    "ko": "싱크로 이멀전시",
+    "pt": "Emergência Sincro",
+    "zh-CN": "同步紧急"
    },
    "ocgDate": "2026-02-28",
    "passcode": 49415281,
@@ -14017,8 +14065,40 @@
    ],
    "tcgDate": "2026-09-04",
    "text": {
+    "de": {
+     "effect": "Falls nur dein Gegner ein Monster kontrolliert, kannst du diese Karte von deiner Hand aktivieren. Beschwöre 1 Monster als Spezialbeschwörung von deiner Hand (aber annulliere seine Effekte), dann, falls dein Gegner ein Monster kontrolliert, das als Spezialbeschwörung vom Extra Deck beschworen wurde, kannst du 1 „Synchron“-Monster als Spezialbeschwörung von deinem Deck beschwören. Du kannst bis zum Ende des nächsten Spielzugs, nachdem diese Karte aufgelöst wurde, keine Spezialbeschwörungen vom Extra Deck durchführen, außer von Synchromonstern. Du kannst diese Karte von deinem Friedhof verbannen; sofort nachdem dieser Effekt aufgelöst wurde, beschwöre 1 Synchromonster als Synchrobeschwörung. Du kannst nur 1 „Synchro-Notfall“ pro Spielzug aktivieren.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "If only your opponent controls a monster, you can activate this card from your hand. Special Summon 1 monster from your hand (but negate its effects), then if your opponent controls a monster Special Summoned from the Extra Deck, you can Special Summon 1 \"Synchron\" monster from your Deck. Until the end of the next turn after this card resolves, you cannot Special Summon from the Extra Deck, except Synchro Monsters. You can banish this card from your GY; immediately after this effect resolves, Synchro Summon 1 Synchro Monster. You can only activate 1 \"Synchro Emergency\" per turn."
+    },
+    "es": {
+     "effect": "Si sólo tu adversario controla un monstruo, puedes activar esta carta desde tu mano. Invoca 1 monstruo de Modo Especial desde tu mano (pero niega sus efectos) y después, si tu adversario controla un monstruo Invocado de Modo Especial desde el Deck Extra, puedes Invocar de Modo Especial, desde tu Deck, 1 monstruo \"Sincrón\" (o \"Sincronizador\"). Hasta el final del próximo turno después de que esta carta se resuelva, no puedes Invocar de Modo Especial desde el Deck Extra, excepto Monstruos de Sincronía. Puedes desterrar esta carta en tu Cementerio; inmediatamente después de que se resuelva este efecto, Invoca por Sincronía 1 Monstruo de Sincronía. Sólo puedes activar 1 \"Emergencia Sincro\" por turno.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "Si uniquement votre adversaire contrôle un monstre, vous pouvez activer cette carte depuis votre main. Invoquez Spécialement 1 monstre depuis votre main (mais annulez ses effets), puis si votre adversaire contrôle un monstre Invoqué Spécialement depuis l'Extra Deck, vous pouvez Invoquer Spécialement 1 monstre \"Synchronique\" depuis votre Deck. Jusqu'à la fin du prochain tour après la résolution de cette carte, vous ne pouvez pas Invoquer Spécialement (Monstres Synchro exclus) depuis l'Extra Deck. Vous pouvez bannir cette carte depuis votre Cimetière ; immédiatement après la résolution de cet effet, Invoquez par Synchronisation 1 Monstre Synchro. Vous ne pouvez activer qu'1 \"Urgence Synchro\" par tour.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "Se solo il tuo avversario controlla un mostro, puoi attivare questa carta dalla tua mano. Evoca Specialmente 1 mostro dalla tua mano (ma annulla i suoi effetti), poi se il tuo avversario controlla un mostro Evocato Specialmente dall'Extra Deck, puoi Evocare Specialmente 1 mostro \"Synchron\" dal tuo Deck. Fino alla fine del prossimo turno dopo che questa carta si è risolta, non puoi Evocare Specialmente dall'Extra Deck, eccetto Mostri Synchro. Puoi bandire questa carta dal tuo Cimitero; immediatamente dopo che questo effetto si è risolto, Synchro Evoca 1 Mostro Synchro. Puoi attivare solo 1 \"Emergenza Synchro\" per turno.",
+     "source": "yugipedia"
+    },
+    "ja": {
+     "effect": "このカード名のカードは１ターンに１枚しか発動できない。相手フィールドにのみモンスターが存在する場合、このカードの発動は手札からもできる。①：手札からモンスター１体を効果を無効にして特殊召喚する。ＥＸデッキから特殊召喚されたモンスターが相手フィールドに存在する場合、さらにデッキから「シンクロン」モンスター１体を特殊召喚できる。このカードの発動後、次のターンの終了時まで自分はＳモンスターしかＥＸデッキから特殊召喚できない。②：墓地のこのカードを除外して発動できる。Ｓモンスター１体のＳ召喚を行う。",
+     "source": "yugipedia"
+    },
+    "ko": {
+     "effect": "이 카드명의 카드는 1턴에 1장밖에 발동할 수 없다. 상대 필드에만 몬스터가 존재할 경우, 이 카드의 발동은 패에서도 할 수 있다. ①: 패에서 몬스터 1장을 효과를 무효로 하고 특수 소환한다. 엑스트라 덱에서 특수 소환된 몬스터가 상대 필드에 존재할 경우, 추가로 덱에서 \"싱크론\" 몬스터 1장을 특수 소환할 수 있다. 이 카드의 발동 후, 다음 턴의 종료시까지 자신은 싱크로 몬스터밖에 엑스트라 덱에서 특수 소환할 수 없다. ②: 묘지의 이 카드를 제외하고 발동할 수 있다. 싱크로 몬스터 1장의 싱크로 소환을 실행한다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "Se somente seu oponente controlar um monstro, você pode ativar este card da sua mão. Invoque por Invocação-Especial 1 monstro da sua mão (mas negue seus efeitos) e, depois, se seu oponente controlar um monstro Invocado por Invocação-Especial do Deck Adicional, você pode Invocar por Invocação-Especial 1 monstro \"Sincron\" do seu Deck. Até o final do próximo turno depois que este card resolver, você não pode Invocar por Invocação-Especial do Deck Adicional, exceto Monstros Sincro. Você pode banir este card do seu Cemitério; imediatamente depois que este efeito resolver, Invoque 1 Monstro Sincro por Invocação-Sincro. Você só pode ativar 1 \"Emergência Sincro\" por turno.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "此卡名的卡1回合仅可发动1张。仅有对手场上才存在怪兽的情况下，此卡也可从手牌发动。①：从手牌将1只怪兽的效果无效并特殊召唤。对手场上存在被从额外牌组特殊召唤的怪兽的情况下，进而可从牌组特殊召唤1只“同步士”怪兽。此卡发动后，直至下个回合结束时为止，自己从额外牌组仅可特殊召唤同步怪兽。②：将墓地的此卡除外可以发动。进行1只同步怪兽的同步召唤。",
+     "source": "yugipedia"
     }
    }
   },
@@ -17031,7 +17111,8 @@
     "fr": "Grenouille Maléfique",
     "it": "RANA Beelze",
     "ja": "悪魔ガエル",
-    "ko": "악마 개구리"
+    "ko": "악마 개구리",
+    "zh-CN": "恶魂青蛙"
    },
    "ocgDate": "2005-11-17",
    "passcode": 49522489,
@@ -17144,6 +17225,10 @@
     },
     "ko": {
      "effect": "이 카드의 공격력은, 자신의 묘지에 존재하는 \"올챙이\"의 매수×300 포인트 올린다."
+    },
+    "zh-CN": {
+     "effect": "①：此卡的攻击力上升自己墓地的“恶魂邪苦止”的数量×300的数值。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -19981,8 +20066,15 @@
    "monsterType": "Normal",
    "name": "Arsenal Audit",
    "names": {
+    "de": "Waffenkammer-Inspektion",
     "en": "Arsenal Audit",
-    "ja": "武器庫整理"
+    "es": "Auditoría del Arsenal",
+    "fr": "Audit de l'Arsenal",
+    "it": "Audit Arsenale",
+    "ja": "武器庫整理",
+    "ko": "무기창고 정리",
+    "pt": "Auditoria do Arsenal",
+    "zh-CN": "武器库整理"
    },
    "ocgDate": "2025-10-25",
    "passcode": 49652661,
@@ -20031,11 +20123,39 @@
    ],
    "tcgDate": "2026-02-05",
    "text": {
+    "de": {
+     "effect": "Lege bis zu 2 Ausrüstungszauber mit unterschiedlichen Namen von deinem Deck auf den Friedhof. Du kannst diese Karte von deinem Friedhof verbannen und dann 1 offenes Monster wählen, das du kontrollierst; rüste es mit bis zu 2 Ausrüstungszaubern mit unterschiedlichen Namen, mit denen es ausgerüstet werden kann, von deiner Hand und/oder deinem Friedhof aus, aber der Kampfschaden, den es deinem Gegner zufügt, wird halbiert, solange es durch diesen Effekt mit einer Karte ausgerüstet ist. Du kannst nur 1 Effekt von „Waffenkammer-Inspektion“ pro Spielzug verwenden und in jenem Spielzug nur einmal.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "Send up to 2 Equip Spells with different names from your Deck to the GY. You can banish this card from your GY, then target 1 face-up monster you control; equip it with up to 2 Equip Spells with different names from your hand and/or GY that can equip to it, but any battle damage it inflicts to your opponent is halved while equipped with a card by this effect. You can only use 1 \"Arsenal Audit\" effect per turn, and only once that turn."
     },
+    "es": {
+     "effect": "Manda al Cementerio hasta 2 Mágicas de Equipo con nombres diferentes en tu Deck. Puedes desterrar esta carta en tu Cementerio, y después selecciona 1 monstruo boca arriba que controles; equípalo con hasta 2 Mágicas de Equipo con nombres diferentes en tu mano y/o Cementerio que puedan equipársele, pero cualquier daño de batalla que inflija a tu adversario se divide a la mitad mientras esté equipado con una carta por este efecto. Sólo puedes usar 1 efecto de \"Auditoría del Arsenal\" por turno, y sólo una vez ese turno.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "Envoyez max. 2 Magies d'Équipement de noms différents depuis votre Deck au Cimetière. Vous pouvez bannir cette carte depuis votre Cimetière, puis ciblez 1 monstre face recto que vous contrôlez ; équipez-le avec max. 2 Magies d'Équipement de noms différents depuis votre main et/ou Cimetière qui peuvent l'équiper, mais les dommages de combat qu'il inflige à votre adversaire sont divisés par deux tant qu'il est équipé avec une carte par cet effet. Vous ne pouvez utiliser qu'1 effet de \"Audit de l'Arsenal\" par tour, et uniquement une fois le tour.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "Manda fino a 2 Magie Equipaggiamento con nomi diversi dal tuo Deck al Cimitero. Puoi bandire questa carta dal tuo Cimitero, poi scegliere come bersaglio 1 mostro scoperto che controlli; equipaggialo con fino a 2 Magie Equipaggiamento con nomi diversi che possono equipaggiarlo dalla tua mano e/o Cimitero, ma qualsiasi danno da combattimento che esso infligge al tuo avversario viene dimezzato mentre è equipaggiato con una carta da questo effetto. Puoi utilizzare solo 1 effetto di \"Audit Arsenale\" per turno, e solo una volta in quel turno.",
+     "source": "yugipedia"
+    },
     "ja": {
      "effect": "このカード名の①②の効果は１ターンに１度、いずれか１つしか使用できない。①：デッキから装備魔法カードを２枚まで墓地へ送る（同名カードは１枚まで）。②：墓地のこのカードを除外し、自分フィールドの表側表示モンスター１体を対象として発動できる。そのモンスターが装備可能な装備魔法カードを自分の手札・墓地から２枚までそのモンスターに装備する（同名カードは１枚まで）。この効果で装備魔法カードを装備している限り、そのモンスターが相手に与える戦闘ダメージは半分になる。"
+    },
+    "ko": {
+     "effect": "이 카드명의 ①②의 효과는 1턴에 1번, 어느 쪽이든 1개밖에 사용할 수 없다. ①: 덱에서 장착 마법 카드를 2장까지 묘지로 보낸다(같은 이름의 카드는 1장까지). ②: 묘지의 이 카드를 제외하고, 자신 필드의 앞면 표시 몬스터 1장을 대상으로 하여 발동할 수 있다. 그 몬스터가 장착 가능한 장착 마법 카드를 자신의 패 / 묘지에서 2장까지 그 몬스터에 장착한다(같은 이름의 카드는 1장까지). 이 효과로 장착 마법 카드를 장착하고 있는 한, 그 몬스터가 상대에게 주는 전투 데미지는 절반이 된다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "Envie até 2 Magias de Equipamento com nomes diferentes do seu Deck para o Cemitério. Você pode banir este card do seu Cemitério e, depois, escolha 1 monstro com a face para cima que você controla; equipe-o com até 2 Magias de Equipamento com nomes diferentes da sua mão e/ou do Cemitério que podem ser equipadas a ele, mas qualquer dano de batalha que ele causar ao seu oponente é diminuído pela metade enquanto equipado com um card por este efeito. Você só pode usar 1 efeito de \"Auditoria do Arsenal\" por turno e apenas uma vez por turno.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "此卡名的①②效果1回合1次，仅可使用其中1个。①：从牌组将最多2张装备魔法卡送至墓地（同名卡最多1张）。②：将墓地的此卡除外，以自己场上的1只表侧表示怪兽为对象可以发动。从自己手牌・墓地将最多2张可装备于该怪兽的装备魔法卡装备于该怪兽（同名卡最多1张）。只要以此效果装备着装备魔法卡，该怪兽给予对手的战斗伤害变为一半。",
+     "source": "yugipedia"
     }
    }
   },
@@ -25015,7 +25135,13 @@
    "monsterType": "Fiend",
    "name": "Metabo Token",
    "names": {
-    "en": "Metabo Token"
+    "de": "Metabo-Spielmarke",
+    "en": "Metabo Token",
+    "es": "Ficha Metabo",
+    "fr": "Jeton Métabo",
+    "it": "Segna-Metabo",
+    "ja": "メタボトークン",
+    "ko": "메타보 토큰"
    },
    "passcode": 49808197,
    "prints": [],
@@ -26006,7 +26132,8 @@
     "fr": "Sorcière aux Ailes de Nuit",
     "it": "Stregona Ala della Notte",
     "ja": "黒翼の魔術師",
-    "ko": "검은 날개의 마술사"
+    "ko": "검은 날개의 마술사",
+    "zh-CN": "黑翼的魔术师"
    },
    "ocgDate": "2008-11-15",
    "passcode": 49826746,
@@ -26099,6 +26226,10 @@
     },
     "ko": {
      "effect": "이 카드가 자신 필드 위에 앞면 표시로 존재하는 한, 이 카드의 컨트롤러는 '버스터 모드' 를 세트한 턴에 발동할 수 있다."
+    },
+    "zh-CN": {
+     "effect": "①：只要此卡存在于怪兽区域，自己可以在“爆裂模式”放置的回合就将其发动。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -26134,7 +26265,15 @@
    "monsterType": "Zombie",
    "name": "Officiating Reverie",
    "names": {
-    "en": "Officiating Reverie"
+    "de": "Zeremonienleitende Reverie",
+    "en": "Officiating Reverie",
+    "es": "Reverie Oficiando",
+    "fr": "Reverie l'Officiante",
+    "it": "Reverie Officiante",
+    "ja": "祭司 レヴァリー",
+    "ko": "제사 레버리",
+    "pt": "Oficiante Reverie",
+    "zh-CN": "祭司 蕾瓦莉"
    },
    "passcode": 49828011,
    "prints": [
@@ -26223,8 +26362,40 @@
    ],
    "tcgDate": "2026-05-07",
    "text": {
+    "de": {
+     "effect": "Falls sich diese Karte in deiner Hand befindet: Du kannst 1 andere Karte abwerfen; beschwöre diese Karte als Spezialbeschwörung. Falls ein oder mehr Xyz-Monster auf den Friedhof gelegt werden, solange sich diese Karte in deinem Friedhof befindet (außer während des Damage Steps): Du kannst diese Karte verbannen; beschwöre 1 Zombie-Monster als Spezialbeschwörung von deinem Friedhof. Während der Standby Phase des nächsten Spielzugs, nachdem diese Karte verbannt wurde: Du kannst 1 Zombie-Xyz-Monster wählen, das du kontrollierst; hänge diese verbannte Karte daran an. Du kannst jeden Effekt von „Zeremonienleitende Reverie“ nur einmal pro Spielzug verwenden.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "If this card is in your hand: You can discard 1 other card; Special Summon this card. If an Xyz Monster(s) is sent to the GY, while this card is in your GY (except during the Damage Step): You can banish this card; Special Summon 1 Zombie monster from your GY. During the Standby Phase of the next turn after this card was banished: You can target 1 Zombie Xyz Monster you control; attach this banished card to it. You can only use each effect of \"Officiating Reverie\" once per turn."
+    },
+    "es": {
+     "effect": "Si esta carta está en tu mano: puedes descartar otra carta; Invoca esta carta de Modo Especial. Si uno o más Monstruos Xyz son mandados al Cementerio, mientras esta carta está en tu Cementerio (excepto durante el Damage Step): puedes desterrar esta carta; Invoca de Modo Especial 1 monstruo Zombi desde tu Cementerio. Durante la Standby Phase del próximo turno después de que esta carta fuera desterrada: puedes seleccionar 1 Monstruo Xyz Zombi que controles; acóplale esta carta desterrada. Sólo puedes usar cada efecto de \"Reverie Oficiando\" una vez por turno.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "Si cette carte est dans votre main : vous pouvez défausser 1 autre carte ; Invoquez Spécialement cette carte. Si un ou plusieurs Monstres Xyz sont envoyés au Cimetière, tant que cette carte est dans votre Cimetière (sauf durant la Damage Step) : vous pouvez bannir cette carte ; Invoquez Spécialement 1 monstre Zombie depuis votre Cimetière. Durant la Standby Phase du prochain tour après que cette carte a été bannie : vous pouvez cibler 1 Monstre Xyz Zombie que vous contrôlez ; attachez-lui cette carte bannie. Vous ne pouvez utiliser chaque effet de \"Reverie l'Officiante\" qu'une fois par tour.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "Se questa carta è nella tua mano: puoi scartare 1 altra carta; Evoca Specialmente questa carta. Se uno o più Mostri Xyz vengono mandati al Cimitero, mentre questa carta è nel tuo Cimitero (eccetto durante il Damage Step): puoi bandire questa carta; Evoca Specialmente 1 mostro Zombie dal tuo Cimitero. Durante la Standby Phase del prossimo turno dopo che questa carta è stata bandita: puoi scegliere come bersaglio 1 Mostro Xyz Zombie che controlli; attacca questa carta bandita a esso. Puoi utilizzare ogni effetto di \"Reverie Officiante\" una sola volta per turno.",
+     "source": "yugipedia"
+    },
+    "ja": {
+     "effect": "このカード名の①②③の効果はそれぞれ１ターンに１度しか使用できない。①：手札から他のカード１枚を捨てて発動できる。このカードを手札から特殊召喚する。②：このカードが墓地に存在する状態で、Ｘモンスターが墓地へ送られた場合、このカードを除外して発動できる。自分の墓地からアンデット族モンスター１体を特殊召喚する。③：このカードが除外された次のターンのスタンバイフェイズに、自分フィールドのアンデット族Ｘモンスター１体を対象として発動できる。除外状態のこのカードをそのモンスターのＸ素材にする。",
+     "source": "yugipedia"
+    },
+    "ko": {
+     "effect": "이 카드명의 ①②③의 효과는 각각 1턴에 1번밖에 사용할 수 없다. ①: 패에서 다른 카드 1장을 버리고 발동할 수 있다. 이 카드를 패에서 특수 소환한다. ②: 이 카드가 묘지에 존재하는 상태에서, 엑시즈 몬스터가 묘지로 보내졌을 경우, 이 카드를 제외하고 발동할 수 있다. 자신 묘지에서 언데드족 몬스터 1장을 특수 소환한다. ③: 이 카드가 제외된 다음 턴의 스탠바이 페이즈에, 자신 필드의 언데드족 엑시즈 몬스터 1장을 대상으로 하고 발동할 수 있다. 제외 상태인 이 카드를 그 몬스터의 엑시즈 소재로 한다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "Se este card estiver na sua mão: você pode descartar 1 outro card; Invoque este card por Invocação-Especial. Se um ou mais Monstros Xyz forem enviados para o Cemitério, enquanto este card estiver no seu Cemitério (exceto durante a Etapa de Dano): você pode banir este card; Invoque por Invocação-Especial 1 monstro Zumbi do seu Cemitério. Durante a Fase de Apoio do próximo turno depois que este card foi banido: você pode escolher 1 Monstro Xyz Zumbi que você controla; associe este card banido a ele. Você só pode usar cada efeito de \"Oficiante Reverie\" uma vez por turno.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "此卡名的①②③效果1回合仅可各使用1次。①：从手牌将1张其他的卡舍弃可以发动。从手牌将此卡特殊召唤。②：此卡存在于墓地的状态下，超量怪兽被送至墓地的情况下，将此卡除外可以发动。从自己墓地将1只不死族怪兽特殊召唤。③：在此卡被除外的下个回合的准备阶段，以自己场上的1只不死族超量怪兽为对象可以发动。将除外状态的此卡作为该怪兽的超量素材。",
+     "source": "yugipedia"
     }
    },
    "typeline": [

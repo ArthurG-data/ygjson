@@ -3357,7 +3357,8 @@
     "fr": "Delta Tri",
     "it": "Delta Tri",
     "ja": "デルタトライ",
-    "ko": "델타트라이"
+    "ko": "델타트라이",
+    "zh-CN": "三角三型战机"
    },
    "ocgDate": "2010-02-20",
    "passcode": 12079734,
@@ -3502,6 +3503,10 @@
     },
     "ko": {
      "effect": "이 카드가 전투에 의해서 상대 몬스터를 파괴했을 경우, 다음 효과에서 1개를 선택하고 발동한다. ●자신의 묘지에 존재하는 장착 가능한 유니온 몬스터 1장을 선택하고 이 카드에 장착한다. ●자신 필드 위에 앞면 표시로 존재하는 기계족/빛 속성 몬스터 1장을 선택하여 덱으로 되돌리고, 자신의 덱에서 카드를 1장 드로우한다."
+    },
+    "zh-CN": {
+     "effect": "①：此卡战斗破坏对手怪兽的情况下，从以下效果中选择1个发动。\n●以自己墓地的1只可装备于此卡的联合怪兽为对象发动。将该联合怪兽视为以其效果变成的装备魔法卡装备于此卡。\n●以自己场上的1只机械族・光属性怪兽为对象发动。将该自己的机械族・光属性怪兽放回牌组。然后，自己抽1张。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -4931,8 +4936,15 @@
    "monsterType": "Normal",
    "name": "Forbidden Ritual Art",
    "names": {
+    "de": "Verbotene Ritualkunst",
     "en": "Forbidden Ritual Art",
-    "ja": "禁断儀式術"
+    "es": "Arte Ritual Prohibido",
+    "fr": "Art du Rituel Interdit",
+    "it": "Arte Rituale Proibita",
+    "ja": "禁断儀式術",
+    "ko": "금단의식술",
+    "pt": "Arte Ritual Proibida",
+    "zh-CN": "禁断仪式术"
    },
    "ocgDate": "2025-10-25",
    "passcode": 12157563,
@@ -4981,11 +4993,39 @@
    ],
    "tcgDate": "2026-02-05",
    "text": {
+    "de": {
+     "effect": "Beschwöre 1 Ritualmonster als Ritualbeschwörung von deinem Friedhof, indem du Monster, deren gemeinsame Stufe der Stufe des Ritualmonsters entspricht, von deinem Friedhof verbannst, aber zerstöre es während der End Phase. Du kannst diese Karte von deinem Friedhof verbannen; einmal in diesem Spielzug, wenn du eine Ritualbeschwörung durchführst, kannst du auch ein oder mehr Ritualmonster in deinem Friedhof als Tribute für die Ritualbeschwörung verwenden, indem du sie verbannst. Du kannst jeden Effekt von „Verbotene Ritualkunst“ nur einmal pro Spielzug verwenden.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "Ritual Summon 1 Ritual Monster from your GY by banishing monsters from your GY whose total Levels equal the Level of the Ritual Monster, but destroy it during the End Phase. You can banish this card from your GY; once this turn, when you Ritual Summon, you can also use Ritual Monster(s) in your GY as Tribute(s) for the Ritual Summon, by banishing them. You can only use each effect of \"Forbidden Ritual Art\" once per turn."
     },
+    "es": {
+     "effect": "Invoca por Ritual 1 Monstruo de Ritual desde tu Cementerio desterrando monstruos en tu Cementerio cuyos Niveles totales sean iguales al Nivel del Monstruo de Ritual, pero destrúyelo durante la End Phase. Puedes desterrar esta carta en tu Cementerio; una vez este turno, cuando Invoques por Ritual, también puedes usar Monstruos de Ritual en tu Cementerio como Sacrificios para la Invocación por Ritual, desterrándolos. Sólo puedes usar cada efecto de \"Arte Ritual Prohibido\" una vez por turno.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "Invoquez Rituellement 1 Monstre Rituel depuis votre Cimetière en bannissant des monstres depuis votre Cimetière dont la somme des Niveaux est égale au Niveau du Monstre Rituel, mais détruisez-le durant la End Phase. Vous pouvez bannir cette carte depuis votre Cimetière ; une fois ce tour, lorsque vous Invoquez Rituellement, vous pouvez aussi utiliser un ou plusieurs Monstres Rituels dans votre Cimetière comme Sacrifices pour l'Invocation Rituelle, en les bannissant. Vous ne pouvez utiliser chaque effet de \"Art du Rituel Interdit\" qu'une fois par tour.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "Evoca tramite Rituale 1 Mostro Rituale dal tuo Cimitero bandendo mostri dal tuo Cimitero con Livello totale pari al Livello del Mostro Rituale, ma distruggilo durante la End Phase. Puoi bandire questa carta dal tuo Cimitero; una volta in questo turno, quando Evochi tramite Rituale, puoi anche utilizzare uno o più Mostri Rituale nel tuo Cimitero come uno o più Tributi per l'Evocazione tramite Rituale, bandendoli. Puoi utilizzare ogni effetto di \"Arte Rituale Proibita\" una sola volta per turno.",
+     "source": "yugipedia"
+    },
     "ja": {
      "effect": "このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。①：レベルの合計が儀式召喚するモンスターと同じになるように、自分の墓地のモンスターを除外し、自分の墓地から儀式モンスター１体を儀式召喚する。この効果で特殊召喚したモンスターはエンドフェイズに破壊される。②：墓地のこのカードを除外して発動できる。このターン、自分が儀式召喚する場合に１度だけ、自分の墓地の儀式モンスターもリリースの代わりに除外する事ができる。"
+    },
+    "ko": {
+     "effect": "이 카드명의 ①②의 효과는 각각 1턴에 1번밖에 사용할 수 없다. ①: 레벨의 합계가 의식 소환할 몬스터와 같아지도록, 자신 묘지의 몬스터를 제외하고, 자신 묘지에서 의식 몬스터 1장을 의식 소환한다. 이 효과로 특수 소환한 몬스터는 엔드 페이즈에 파괴된다. ②: 묘지의 이 카드를 제외하고 발동할 수 있다. 이 턴에, 자신이 의식 소환할 경우에 1번만, 자신 묘지의 의식 몬스터도 릴리스 대신에 제외할 수 있다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "Invoque por Invocação-Ritual 1 Monstro de Ritual do seu Cemitério ao banir monstros do seu Cemitério cuja soma dos Níveis seja igual ao Nível do Monstro de Ritual, mas destrua-o durante a Fase Final. Você pode banir este card do seu Cemitério; uma vez neste turno, quando você Invocar por Invocação-Ritual, você também pode usar um ou mais Monstros de Ritual no seu Cemitério como um ou mais Tributos para a Invocação-Ritual, ao bani-los. Você só pode usar cada efeito de \"Arte Ritual Proibida\" uma vez por turno.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "此卡名的①②效果1回合仅可各使用1次。①：为使合计等级与仪式召唤的怪兽相等，将自己墓地的怪兽除外，从自己墓地将1只仪式怪兽仪式召唤。以此效果特殊召唤的怪兽将在结束阶段被破坏。②：将墓地的此卡除外可以发动。此回合，自己要仪式召唤的情况下仅1次，作为解放的代替可将自己墓地的仪式怪兽除外。",
+     "source": "yugipedia"
     }
    }
   },
@@ -7021,8 +7061,15 @@
    "monsterType": "Dragon",
    "name": "Shiina, Twin Tempests of Celestial Thunder",
    "names": {
+    "de": "Shiina, Zwillingsstürme des himmlischen Donners",
     "en": "Shiina, Twin Tempests of Celestial Thunder",
-    "ja": "天雷ノ双風神 シーナ"
+    "es": "Shiina, Tormentas Gemelas del Trueno Celestial",
+    "fr": "Shiina, Double Tempête du Tonnerre Céleste",
+    "it": "Shiina, Tempeste Gemelle del Tuono Celestiale",
+    "ja": "天雷ノ双風神 シーナ",
+    "ko": "천뢰의 쌍풍신 시이나",
+    "pt": "Shiina, Tempestades Gêmeas do Trovão Celestial",
+    "zh-CN": "天雷之双风神 息那"
    },
    "ocgDate": "2025-10-25",
    "passcode": 12197223,
@@ -7112,11 +7159,39 @@
    ],
    "tcgDate": "2026-02-05",
    "text": {
+    "de": {
+     "effect": "Das erste Mal in jedem Spielzug, dass diese Karte durch Kampf zerstört würde, wird sie nicht zerstört. Wenn dein Gegner eine Karte oder einen Effekt aktiviert, solange du ein WIND Monster kontrollierst (Schnelleffekt): Du kannst diese Karte als Spezialbeschwörung von deiner Hand beschwören, dann führe den folgenden Effekt aus, basierend darauf, was aktiviert wurde.\n● Monster: Gib alle offenen Monster vom Spielfeld auf die Hand zurück, außer „Shiina, Zwillingsstürme des himmlischen Donners“.\n● Zauber/Falle: Gib alle Zauber/Fallen vom Spielfeld auf die Hand zurück.\nDu kannst diesen Effekt von „Shiina, Zwillingsstürme des himmlischen Donners“ nur einmal pro Spielzug verwenden.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "The first time this card would be destroyed by battle each turn, it is not destroyed. When your opponent activates a card or effect, while you control a WIND monster (Quick Effect): You can Special Summon this card from your hand, then apply the following effect based on what was activated.\r\n● Monster: Return all face-up monsters on the field to the hand, except \"Shiina, Twin Tempests of Celestial Thunder\".\r\n● Spell/Trap: Return all Spells/Traps on the field to the hand.\r\nYou can only use this effect of \"Shiina, Twin Tempests of Celestial Thunder\" once per turn."
     },
+    "es": {
+     "effect": "La primera vez que esta carta fuera a ser destruida en batalla cada turno, no es destruida. Cuando tu adversario activa una carta o efecto, mientras controlas un monstruo de VIENTO (Efecto Rápido): puedes Invocar esta carta de Modo Especial desde tu mano, y después aplica el siguiente efecto basado en qué fue activado.\n● Monstruo: Devuelve a la mano todos los monstruos boca arriba en el Campo, excepto \"Shiina, Tormentas Gemelas del Trueno Celestial\".\n● Mágica/Trampa: Devuelve a la mano todas las Mágicas/Trampas en el Campo.\nSólo puedes usar este efecto de \"Shiina, Tormentas Gemelas del Trueno Celestial\" una vez por turno.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "La première fois que cette carte va être détruite au combat chaque tour, elle n'est pas détruite. Lorsque votre adversaire active une carte ou un effet, tant que vous contrôlez un monstre VENT (Effet Rapide) : vous pouvez Invoquer Spécialement cette carte depuis votre main, puis appliquez l'effet suivant selon ce qui a été activé.\n● Monstre : Renvoyez tous les monstres face recto (\"Shiina, Double Tempête du Tonnerre Céleste\" exclu) sur le Terrain à la main.\n● Magie/Piège : Renvoyez toutes les Magies et tous les Pièges sur le Terrain à la main.\nVous ne pouvez utiliser cet effet de \"Shiina, Double Tempête du Tonnerre Céleste\" qu'une fois par tour.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "La prima volta che questa carta sta per essere distrutta in battaglia ogni turno, essa non viene distrutta. Quando il tuo avversario attiva una carta o un effetto, mentre controlli un mostro VENTO (Effetto Rapido): puoi Evocare Specialmente questa carta dalla tua mano, poi applicare il seguente effetto a seconda di cosa è stato attivato.\n● Mostro: Fai ritornare nella mano tutti i mostri scoperti sul Terreno, eccetto \"Shiina, Tempeste Gemelle del Tuono Celestiale\".\n● Magia/Trappola: Fai ritornare nella mano tutte le Magie/Trappole sul Terreno.\nPuoi utilizzare questo effetto di \"Shiina, Tempeste Gemelle del Tuono Celestiale\" una sola volta per turno.",
+     "source": "yugipedia"
+    },
     "ja": {
      "effect": "このカード名の①の効果は１ターンに１度しか使用できない。①：自分フィールドに風属性モンスターが存在し、相手が魔法・罠・モンスターの効果を発動した時に発動できる。このカードを手札から特殊召喚する。その後、その相手の効果の種類によって以下の効果を適用する。●モンスター：「天雷ノ双風神 シーナ」以外のフィールドの表側表示モンスターを全て手札に戻す。●魔法・罠：フィールドの魔法・罠カードを全て手札に戻す。②：このカードは１ターンに１度だけ戦闘では破壊されない。"
+    },
+    "ko": {
+     "effect": "이 카드명의 ①의 효과는 1턴에 1번밖에 사용할 수 없다. ①: 자신 필드에 바람 속성 몬스터가 존재하고, 상대가 마법 / 함정 / 몬스터의 효과를 발동했을 때에 발동할 수 있다. 이 카드를 패에서 특수 소환한다. 그 후, 그 상대 효과의 종류에 따라 이하의 효과를 적용한다. ●몬스터: \"천뢰의 쌍풍신 시이나\" 이외의 필드의 앞면 표시 몬스터를 전부 패로 되돌린다. ●마법 / 함정: 필드의 마법 / 함정 카드를 전부 패로 되돌린다. ②: 이 카드는 1턴에 1번만 전투로는 파괴되지 않는다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "Na primeira vez que este card seria destruído em batalha a cada turno, ele não é destruído. Quando seu oponente ativar um card ou efeito, enquanto você controlar um monstro de VENTO (Efeito Rápido): você pode Invocar este card por Invocação-Especial da sua mão e, depois, aplique o seguinte efeito de acordo com o que foi ativado.\n● Monstro: Devolva para a mão todos os monstros com a face para cima no campo, exceto \"Shiina, Tempestades Gêmeas do Trovão Celestial\".\n● Magia/Armadilha: Devolva para a mão todas as Magias/Armadilhas no campo.\nVocê só pode usar este efeito de \"Shiina, Tempestades Gêmeas do Trovão Celestial\" uma vez por turno.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "此卡名的①效果1回合仅可使用1次。①：自己场上存在风属性怪兽，且对手发动魔法・陷阱・怪兽的效果时可以发动。从手牌将此卡特殊召唤。然后，根据该对手的效果的种类，适用以下效果。\n●怪兽：将“天雷之双风神 息那”以外的场上的表侧表示怪兽全部放回手牌。\n●魔法・陷阱：将场上的魔法・陷阱卡全部放回手牌。\n②：此卡1回合仅1次，不会因战斗被破坏。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -14656,8 +14731,15 @@
    "monsterType": "Fiend",
    "name": "Elfnote Power Patron",
    "names": {
+    "de": "Elfnote Machtpatron",
     "en": "Elfnote Power Patron",
-    "ja": "燿ける聖詩の獄神精"
+    "es": "Elfnota Modelo de Poder",
+    "fr": "Mécène du Pouvoir des Notes Elfiques",
+    "it": "Elfnote Patrono Potente",
+    "ja": "燿ける聖詩の獄神精",
+    "ko": "엘펜노츠의 감옥신정",
+    "pt": "Patrono do Poder de Elfnota",
+    "zh-CN": "煌耀圣诗之狱神精"
    },
    "ocgDate": "2025-10-25",
    "passcode": 12375297,
@@ -14706,11 +14788,39 @@
    ],
    "tcgDate": "2026-02-05",
    "text": {
+    "de": {
+     "effect": "Du kannst keine Spezialbeschwörungen vom Extra Deck durchführen, außer von Synchromonstern. Du kannst jeden der folgenden Effekte von „Elfnote Machtpatron“ nur einmal pro Spielzug verwenden. Während der Main Phase (Schnelleffekt): Du kannst 1 Monster in deiner mittleren Main-Monsterzone wählen; erhöhe seine Stufe (bis zum Ende dieses Spielzugs) um 3, dann, sofort nachdem dieser Effekt aufgelöst wurde, kannst du 1 „Elfnote“-Synchromonster oder 1 „Junora der Machtpatron der Abstimmung“ als Synchrobeschwörung beschwören. Falls diese Karte als Synchromaterial auf den Friedhof gelegt wird: Du kannst deiner Hand 1 „Elfnote“-Karte von deinem Deck hinzufügen.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "You cannot Special Summon from the Extra Deck, except Synchro Monsters. You can only use each of the following effects of \"Elfnote Power Patron\" once per turn. During the Main Phase (Quick Effect): You can target 1 monster in your center Main Monster Zone; increase its Level by 3 (until the end of this turn), then immediately after this effect resolves, you can Synchro Summon 1 \"Elfnote\" Synchro Monster or 1 \"Junora the Power Patron of Tuning\". If this card is sent to the GY as Synchro Material: You can add 1 \"Elfnote\" card from your Deck to your hand."
     },
+    "es": {
+     "effect": "No puedes Invocar de Modo Especial desde el Deck Extra, excepto Monstruos de Sincronía. Sólo puedes usar cada uno de los siguientes efectos de \"Elfnota Modelo de Poder\" una vez por turno. Durante la Main Phase (Efecto Rápido): puedes seleccionar 1 monstruo en tu Zona de Monstruos Principal central; aumenta su Nivel en 3 (hasta el final de este turno), e inmediatamente después de que se resuelva este efecto, puedes Invocar por Sincronía 1 Monstruo de Sincronía \"Elfnota\" o 1 \"Junora el Modelo de Poder de Afinación\". Si esta carta es mandada al Cementerio como Material de Sincronía: puedes añadir a tu mano 1 carta \"Elfnota\" en tu Deck.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "Vous ne pouvez pas Invoquer Spécialement (Monstres Synchro exclus) depuis l'Extra Deck. Vous ne pouvez utiliser chacun des effets suivants de \"Mécène du Pouvoir des Notes Elfiques\" qu'une fois par tour. Durant la Main Phase (Effet Rapide) : vous pouvez cibler 1 monstre dans votre Zone Monstre Main centrale ; augmentez son Niveau de 3 (jusqu'à la fin de ce tour), puis immédiatement après la résolution de cet effet, vous pouvez Invoquer par Synchronisation 1 Monstre Synchro \"Notes Elfiques\" ou 1 \"Junora le Mécène du Pouvoir de l'Accordage\". Si cette carte est envoyée au Cimetière comme Matériel Synchro : vous pouvez ajouter 1 carte \"Notes Elfiques\" depuis votre Deck à votre main.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "Non puoi Evocare Specialmente dall'Extra Deck, eccetto Mostri Synchro. Puoi utilizzare ognuno dei seguenti effetti di \"Elfnote Patrono Potente\" una sola volta per turno. Durante la Main Phase (Effetto Rapido): puoi scegliere come bersaglio 1 mostro nella tua Zona Mostri Main centrale; aumenta il suo Livello di 3 (fino alla fine di questo turno), poi immediatamente dopo che questo effetto si è risolto, puoi Synchro Evocare 1 Mostro Synchro \"Elfnote\" o 1 \"Junora il Patrono Potente della Sintonizzazione\". Se questa carta viene mandata al Cimitero come Materiale Synchro: puoi aggiungere 1 carta \"Elfnote\" dal tuo Deck alla tua mano.",
+     "source": "yugipedia"
+    },
     "ja": {
      "effect": "このカード名の②③の効果はそれぞれ１ターンに１度しか使用できない。①：自分はＳモンスターしかＥＸデッキから特殊召喚できない。②：自分・相手のメインフェイズに、自分の中央のメインモンスターゾーンのモンスター１体を対象として発動できる。そのモンスターのレベルをターン終了時まで３つ上げる。その後、「エルフェンノーツ」Ｓモンスターか「調獄神ジュノーラ」１体のＳ召喚を行う事ができる。③：このカードがＳ素材として墓地へ送られた場合に発動できる。デッキから「エルフェンノーツ」カード１枚を手札に加える。"
+    },
+    "ko": {
+     "effect": "이 카드명의 ②③의 효과는 각각 1턴에 1번밖에 사용할 수 없다. ①: 자신은 싱크로 몬스터밖에 엑스트라 덱에서 특수 소환할 수 없다. ②: 자신 / 상대의 메인 페이즈에, 자신의 중앙 메인 몬스터 존의 몬스터 1장을 대상으로 하고 발동할 수 있다. 그 몬스터의 레벨을 턴 종료시까지 3개 올린다. 그 후, \"엘펜노츠\" 싱크로 몬스터나 \"조감옥신 쥬노라\" 1장의 싱크로 소환을 실행할 수 있다. ③: 이 카드가 싱크로 소재로서 묘지로 보내졌을 경우에 발동할 수 있다. 덱에서 \"엘펜노츠\" 카드 1장을 패에 넣는다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "Você não pode Invocar por Invocação-Especial do Deck Adicional, exceto Monstros Sincro. Você só pode usar cada um dos seguintes efeitos de \"Patrono do Poder de Elfnota\" uma vez por turno. Durante a Fase Principal (Efeito Rápido): você pode escolher 1 monstro na sua Zona de Monstros Principal central; aumente seu Nível em 3 (até o final deste turno) e, depois, imediatamente depois que este efeito resolver, você pode Invocar por Invocação-Sincro 1 Monstro Sincro \"Elfnota\" ou 1 \"Junora, o Patrono do Poder da Afinação\". Se este card for enviado para o Cemitério como Matéria Sincro: você pode adicionar 1 card \"Elfnota\" do seu Deck à sua mão.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "此卡名的②③效果1回合仅可各使用1次。①：自己从额外牌组仅可特殊召唤同步怪兽。②：在自己・对手的主要阶段，以自己中央的主要怪兽区域的1只怪兽为对象可以发动。该怪兽的等级直至回合结束时为止上升3。然后，可进行1只“耀圣”同步怪兽或“调狱神 朱诺拉”的同步召唤。③：此卡作为同步素材被送至墓地的情况下可以发动。从牌组将1张“耀圣”卡加入手牌。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -24045,7 +24155,9 @@
    "monsterType": "Normal",
    "name": "Zenet Cataract",
    "names": {
-    "en": "Zenet Cataract"
+    "en": "Zenet Cataract",
+    "ja": "光器の瀑布",
+    "zh-CN": "塞尼特・光器之瀑布"
    },
    "ocgDate": "2026-09-05",
    "passcode": 12555008,
@@ -24069,6 +24181,14 @@
    "text": {
     "en": {
      "effect": "Choose a number of your opponent's Main Monster Zones equal to the number of Normal Monsters and \"Zenet\" Ritual Monsters you control; this turn, the first activated monster effect in each of those zones is negated. If the total ATK of all Normal Monster Cards you control is more than 3000: You can banish this card from your GY, then target 1 monster your opponent controls; send it to the GY. You can only use each effect of \"Zenet Cataract\" once per turn."
+    },
+    "ja": {
+     "effect": "このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。①：自分フィールドの通常モンスター及び「セネト」儀式モンスターの数だけ、相手のメインモンスターゾーンを指定して発動できる。このターン中、指定したゾーンでそれぞれ１度だけ、発動したモンスターの効果は無効化される。②：自分フィールドの通常モンスターカードの攻撃力の合計が３０００より高い場合、墓地のこのカードを除外し、相手フィールドのモンスター１体を対象として発動できる。そのモンスターを墓地へ送る。",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "此卡名的①②效果1回合仅可各使用1次。①：依自己场上的通常怪兽及“塞尼特”仪式怪兽的数量，指定对手的主要怪兽区域可以发动。此回合中，在所指定的区域发动的怪兽效果各仅有1次将无效化。②：自己场上的通常怪兽卡的攻击力合计高于3000的情况下，将墓地的此卡除外，以对手场上的1只怪兽为对象可以发动。将该怪兽送至墓地。",
+     "source": "yugipedia"
     }
    }
   },
@@ -31396,7 +31516,8 @@
    "monsterType": "Warrior",
    "name": "Gearfried the Steel Knight",
    "names": {
-    "en": "Gearfried the Steel Knight"
+    "en": "Gearfried the Steel Knight",
+    "ja": "鋼鉄の騎士 ギア・フリード"
    },
    "ocgDate": "2026-09-26",
    "passcode": 12738990,
@@ -31404,6 +31525,10 @@
    "text": {
     "en": {
      "effect": "If a monster(s) you control was destroyed by battle or card effect this turn (Quick Effect): You can Special Summon this card from your hand, and if you do, equip 1 monster from your GY to it as an Equip Spell that gives it 800 ATK. During your Main Phase: You can destroy as many cards equipped to this card as possible, then if you destroyed a Monster Card by this effect, you can add 1 monster from your Deck to your hand with the same Attribute and Type as 1 of them, but a different Level. You can only use each effect of \"Gearfried the Steel Knight\" once per turn."
+    },
+    "ja": {
+     "effect": "このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。①：自分フィールドのモンスターが戦闘・効果で破壊された自分・相手ターンに発動できる。このカードを手札から特殊召喚し、自分の墓地からモンスター１体を攻撃力８００アップの装備魔法カード扱いでこのカードに装備する。②：自分メインフェイズに発動できる。このカードの装備カードを全て破壊する。この効果でモンスターカードを破壊した場合、さらにその内の１体とはレベルが異なり、種族・属性が同じモンスター１体をデッキから手札に加える事ができる。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -34003,7 +34128,12 @@
    "monsterType": "Field",
    "name": "Angelechy Endgame Problem",
    "names": {
-    "en": "Angelechy Endgame Problem"
+    "de": "Engelechy-Endspiel-Problem",
+    "en": "Angelechy Endgame Problem",
+    "es": "Problema de Desenlace Angelequia",
+    "fr": "Problème de Finale Angetélité",
+    "it": "Problema Finale Angelechy",
+    "pt": "Problema Final de Anjoléquia"
    },
    "passcode": 12845564,
    "prints": [
@@ -34051,8 +34181,28 @@
    ],
    "tcgDate": "2026-10-08",
    "text": {
+    "de": {
+     "effect": "Diese Karte erhält die folgenden Effekte, basierend auf der Anzahl der „Engelechy“-Monsterkarten in deiner Zauber- & Fallenzone.\n● 1+: Einmal pro Spielzug, während der Standby Phase deines Gegners: Du kannst 1 Karte ziehen.\n● 2+: Wenn dein Gegner ein oder mehr Monster als Spezialbeschwörung beschwören würde, bestimmst du die Zonen, in die sie gelegt werden.\n● 3+: Einmal pro Spielzug kannst du 1 „Engelechy“-Fallenkarte in dem Spielzug aktivieren, in dem sie gesetzt wurde.\n● 4+: Einmal pro Spielzug, wenn dein Gegner ein oder mehr Monster als Spezialbeschwörung beschwört (außer während des Damage Steps): Du kannst jene Monster verbannen.\n● 5: Einmal pro Spielzug: Du kannst 1 „Engelechy“-Monster als Spezialbeschwörung von deinem Extra Deck beschwören.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "This card gains the following effects, based on the number of \"Angelechy\" Monster Cards in your Spell & Trap Zone.\r\n● 1+: Once per turn, during your opponent's Standby Phase: You can draw 1 card.\r\n● 2+: When your opponent would Special Summon a monster(s), you choose the zone(s) to place it.\r\n● 3+: Once per turn, you can activate 1 \"Angelechy\" Trap Card the turn it was Set.\r\n● 4+: Once per turn, when your opponent Special Summons a monster(s) (except during the Damage Step): You can banish that monster(s).\r\n● 5: Once per turn: You can Special Summon 1 \"Angelechy\" monster from your Extra Deck."
+    },
+    "es": {
+     "effect": "Esta carta gana los siguientes efectos, basados en el número de Cartas de Monstruo \"Angelequia\" en tu Zona de Magia y Trampas.\n● 1+: Una vez por turno, durante la Standby Phase de tu adversario: puedes robar 1 carta.\n● 2+: Cuando tu adversario fuera a Invocar uno o más monstruos de Modo Especial, tú eliges a la o las zonas donde ponerlos.\n● 3+: Una vez por turno, puedes activar 1 Carta de Trampa \"Angelequia\" el turno en el que fue Colocada.\n● 4+: Una vez por turno, cuando tu adversario Invoca uno o más monstruos de Modo Especial (excepto durante el Damage Step): puedes desterrar ese o esos monstruos.\n● 5: Una vez por turno: puedes Invocar de Modo Especial 1 monstruo \"Angelequia\" desde tu Deck Extra.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "Cette carte gagne les effets suivants, selon le nombre de Cartes Monstre \"Angetélité\" dans votre Zone Magie & Piège.\n● 1+ : Une fois par tour, durant la Standby Phase de votre adversaire : vous pouvez piocher 1 carte.\n● 2+ : Lorsque votre adversaire va Invoquer Spécialement un ou plusieurs monstres, vous choisissez les zones dans lesquelles les placer.\n● 3+ : Une fois par tour, vous pouvez activer 1 Carte Piège \"Angetélité\" le tour où elle a été Posée.\n● 4+ : Une fois par tour, lorsque votre adversaire Invoque Spécialement un ou plusieurs monstres (sauf durant la Damage Step) : vous pouvez bannir ces monstres.\n● 5 : Une fois par tour : vous pouvez Invoquer Spécialement 1 monstre \"Angetélité\" depuis votre Extra Deck.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "Questa carta guadagna i seguenti effetti, a seconda del numero di Carte Mostro \"Angelechy\" nella tua Zona Magie & Trappole.\n● 1+: Una volta per turno, durante la Standby Phase del tuo avversario: puoi pescare 1 carta.\n● 2+: Quando il tuo avversario sta per Evocare Specialmente uno o più mostri, tu selezioni le zone in cui metterli.\n● 3+: Una volta per turno, puoi attivare 1 Carta Trappola \"Angelechy\" nel turno in cui è stata Posizionata.\n● 4+: Una volta per turno, quando il tuo avversario Evoca Specialmente uno o più mostri (eccetto durante il Damage Step): puoi bandire quei mostri.\n● 5: Una volta per turno: puoi Evocare Specialmente 1 mostro \"Angelechy\" dal tuo Extra Deck.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "Este card ganha os seguintes efeitos, de acordo com o número de Cards de Monstro \"Anjoléquia\" na sua Zona de Magias & Armadilhas.\n● 1+: Uma vez por turno, durante a Fase de Apoio do seu oponente: você pode comprar 1 card.\n● 2+: Quando seu oponente Invocaria um ou mais monstros por Invocação-Especial, você seleciona a(s) zona(s) onde colocá-lo(s).\n● 3+: Uma vez por turno, você pode ativar 1 Card de Armadilha \"Anjoléquia\" no turno em que ele foi Baixado.\n● 4+: Uma vez por turno, quando seu oponente Invocar um ou mais monstros por Invocação-Especial (exceto durante a Etapa de Dano): você pode banir esse(s) monstro(s).\n● 5: Uma vez por turno: você pode Invocar por Invocação-Especial 1 monstro \"Anjoléquia\" do seu Deck Adicional.",
+     "source": "yugipedia"
     }
    }
   },
@@ -34875,7 +35025,15 @@
    "monsterType": "Spellcaster",
    "name": "Gagaga Magician - Gagaga Magic",
    "names": {
-    "en": "Gagaga Magician - Gagaga Magic"
+    "de": "Gagaga-Magier - Gagaga-Magie",
+    "en": "Gagaga Magician - Gagaga Magic",
+    "es": "Mago Gagaga - Magia Gagaga",
+    "fr": "Magicien Gagaga - Magie Gagaga",
+    "it": "Mago Gagaga - Magia Gagaga",
+    "ja": "ガガガマジシャン－ガガガマジック",
+    "ko": "가가가 매지션－가가가 매직",
+    "pt": "Mago Gagaga - Magia Gagaga",
+    "zh-CN": "我我我魔术师－我我我魔术"
    },
    "ocgDate": "2026-02-28",
    "passcode": 12908094,
@@ -35013,8 +35171,40 @@
    ],
    "tcgDate": "2026-09-04",
    "text": {
+    "de": {
+     "effect": "Falls sich diese Karte in deiner Hand befindet: Du kannst sowohl diese Karte als auch 1 „Zubaba“-, „Gagaga“-, „Gogogo“- oder „Dododo“-Monster als Spezialbeschwörung von deiner Hand oder deinem Friedhof beschwören, außer „Gagaga-Magier - Gagaga-Magie“, dann, sofort nachdem dieser Effekt aufgelöst wurde, beschwöre 1 „Zubaba“-, „Gagaga“-, „Gogogo“-, „Dododo“-, „Dschinn“-, „Heroischer Champion“-, „Nummer“-, „ZW -“- oder „ZS -“-Xyz-Monster als Xyz-Beschwörung, indem du nur jene 2 Monster verwendest. Wenn du dies tust, behandle die Stufe von 1 der Monster als dieselbe wie die des anderen Monsters. Du kannst diesen Effekt von „Gagaga-Magier - Gagaga-Magie“ nur einmal pro Spielzug verwenden.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "If this card is in your hand: You can Special Summon both this card and 1 \"Zubaba\", \"Gagaga\", \"Gogogo\", or \"Dododo\" monster from your hand or GY, except \"Gagaga Magician - Gagaga Magic\", then immediately after this effect resolves, Xyz Summon 1 \"Zubaba\", \"Gagaga\", \"Gogogo\", \"Dododo\", \"Djinn\", \"Heroic Champion\", \"Number\", \"ZW -\", or \"ZS -\" Xyz Monster using only those 2 monsters. When you do, treat the Level of 1 of the monsters the same as the other monster's. You can only use this effect of \"Gagaga Magician - Gagaga Magic\" once per turn."
+    },
+    "es": {
+     "effect": "Si esta carta está en tu mano: puedes Invocar de Modo Especial, desde tu mano o Cementerio, esta carta y 1 monstruo \"Zubaba\", \"Gagaga\", \"Gogogo\", o \"Dododo\", excepto \"Mago Gagaga - Magia Gagaga\", e inmediatamente después de que se resuelva este efecto, Invoca Xyz 1 Monstruo Xyz \"Zubaba\", \"Gagaga\", \"Gogogo\", \"Dododo\", \"Genio\", \"Campeón Heroico\", \"Número\", \"ZW -\" o \"ZS -\" usando sólo esos 2 monstruos. Cuando lo haces, trata el Nivel de 1 de los monstruos como el mismo del otro monstruo. Sólo puedes usar este efecto de \"Mago Gagaga - Magia Gagaga\" una vez por turno.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "Si cette carte est dans votre main : vous pouvez Invoquer Spécialement cette carte ainsi qu'1 monstre \"Zubaba\", \"Gagaga\", \"Gogogo\" ou \"Dododo\" (\"Magicien Gagaga - Magie Gagaga\" exclu) depuis votre main ou Cimetière, puis immédiatement après la résolution de cet effet, Invoquez par Xyz 1 Monstre Xyz \"Zubaba\", \"Gagaga\", \"Gogogo\", \"Dododo\", \"Génie\", \"Champion Héroïque\", \"Numéro\", \"ZW -\" ou \"ZS -\" en utilisant uniquement ces 2 monstres. Lorsque vous le faites, traitez le Niveau d'1 des monstres comme le même que celui de l'autre monstre. Vous ne pouvez utiliser cet effet de \"Magicien Gagaga - Magie Gagaga\" qu'une fois par tour.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "Se questa carta è nella tua mano: puoi Evocare Specialmente sia questa carta che 1 mostro \"Zubaba\", \"Gagaga\", \"Gogogo\" o \"Dododo\" dalla tua mano o Cimitero, eccetto \"Mago Gagaga - Magia Gagaga\", poi immediatamente dopo che questo effetto si è risolto, Evoca Xyz 1 Mostro Xyz \"Zubaba\", \"Gagaga\", \"Gogogo\", \"Dododo\", \"Djinn\", \"Campione Eroico\", \"Numero\", \"ZW -\" o \"ZS -\" utilizzando solo quei 2 mostri. Quando lo fai, considera il Livello di 1 dei mostri lo stesso dell'altro mostro. Puoi utilizzare questo effetto di \"Mago Gagaga - Magia Gagaga\" una sola volta per turno.",
+     "source": "yugipedia"
+    },
+    "ja": {
+     "effect": "このカード名の効果は１ターンに１度しか使用できない。①：このカードが手札に存在する場合に発動できる。「ガガガマジシャン－ガガガマジック」以外の自分の手札・墓地の「ズババ」、「ガガガ」、「ゴゴゴ」、「ドドド」モンスター１体と、このカードを特殊召喚し、その２体のみを素材として「ズババ」、「ガガガ」、「ゴゴゴ」、「ドドド」、「魔人」、「Ｈ－Ｃ」、「Ｎｏ．」、「ＺＷ」、「ＺＳ」Ｘモンスター１体のＸ召喚を行う。その際、Ｘ素材とするモンスター１体のレベルは、もう１体のモンスターと同じレベルとして扱う。",
+     "source": "yugipedia"
+    },
+    "ko": {
+     "effect": "이 카드명의 효과는 1턴에 1번밖에 사용할 수 없다. ①: 이 카드가 패에 존재할 경우에 발동할 수 있다. \"가가가 매지션－가가가 매직\" 이외의 자신의 패 / 묘지의 \"주바바\", \"가가가\", \"고고고\", \"도도도\" 몬스터 1장과, 이 카드를 특수 소환하고, 그 2장만을 소재로서 \"주바바\", \"가가가\", \"고고고\", \"도도도\", \"마인(魔人)\", \"H－C(히로익 챔피언)\", \"No.\", \"ZW(제알 웨폰)\", \"ZS(제알 서버스)\" 엑시즈 몬스터 1장의 엑시즈 소환을 실행한다. 그 시기에, 엑시즈 소재로 하는 몬스터 1장의 레벨은, 나머지 1장의 몬스터와 같은 레벨로 취급한다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "Se este card estiver na sua mão: você pode Invocar por Invocação-Especial tanto este card quanto 1 monstro \"Zubaba\", \"Gagaga\", \"Gogogo\" ou \"Dododo\" da sua mão ou do Cemitério, exceto \"Mago Gagaga - Magia Gagaga\" e, depois, imediatamente depois que este efeito resolver, Invoque por Invocação-Xyz 1 Monstro Xyz \"Zubaba\", \"Gagaga\", \"Gogogo\", \"Dododo\", \"Djinn\", \"Campeão Heroico\", \"Número\", \"ZW -\" ou \"ZS -\" usando apenas esses 2 monstros. Ao fazê-lo, considere o Nível de 1 desses monstros como o mesmo que o do outro monstro. Você só pode usar este efeito de \"Mago Gagaga - Magia Gagaga\" uma vez por turno.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "此卡名的效果1回合仅可使用1次。①：此卡存在于手牌的情况下可以发动。将“我我我魔术师－我我我魔术”以外的、自己手牌・墓地的1只“刷拉拉”、“我我我”、“隆隆隆”、“怒怒怒”怪兽、与此卡特殊召唤，仅以该2只作为素材进行1只“刷拉拉”、“我我我”、“隆隆隆”、“怒怒怒”、“魔人”、“英豪胜利者”、“编号”、“ZEXAL兵器”、“ZEXAL从者”超量怪兽的超量召唤。在此之际，要作为超量素材的1只怪兽的等级可视为与另1只怪兽的等级相同。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -38323,7 +38513,14 @@
    "monsterType": "Plant",
    "name": "Wicked Plant Token",
    "names": {
-    "en": "Wicked Plant Token"
+    "de": "Böse Pflanze-Spielmarke",
+    "en": "Wicked Plant Token",
+    "es": "Ficha de Planta Malvada",
+    "fr": "Jeton Plante Nuisible",
+    "it": "Segna-Pianta Malvagia",
+    "ja": "魔草トークン",
+    "ko": "마법초 토큰",
+    "pt": "Ficha de Planta Perversa"
    },
    "passcode": 12965762,
    "prints": [],
@@ -38365,8 +38562,15 @@
    "monsterType": "Winged Beast",
    "name": "First Penguin",
    "names": {
+    "de": "Erster Pinguin",
     "en": "First Penguin",
-    "ja": "ファースト・ペンギン"
+    "es": "Primer Pingüino",
+    "fr": "Premier Pingouin",
+    "it": "Primo Pinguino",
+    "ja": "ファースト・ペンギン",
+    "ko": "퍼스트 펭귄",
+    "pt": "Primeiro Pinguim",
+    "zh-CN": "先驱企鹅"
    },
    "ocgDate": "2025-10-25",
    "passcode": 12975671,
@@ -38456,11 +38660,39 @@
    ],
    "tcgDate": "2026-02-05",
    "text": {
+    "de": {
+     "effect": "Falls du keine offenen Monster kontrollierst, kannst du diese Karte als Spezialbeschwörung (von deiner Hand) beschwören. Falls diese Karte auf diese Art beschworen wird, behandle sie als Empfänger. Du kannst 1 Karte abwerfen und dann 1 WASSER Synchromonster in deinem Extra Deck vorzeigen; füge deiner Hand 1 WASSER Monster mit demselben Typ, aber 1 Stufe niedriger als das vorgezeigte Monster von deinem Deck hinzu, dann kannst du diese Karte in die verdeckte Verteidigungsposition ändern, zusätzlich kannst du für den Rest dieses Spielzugs keine Spezialbeschwörungen vom Extra Deck durchführen, außer von WASSER Monstern. Du kannst diesen Effekt von „Erster Pinguin“ nur einmal pro Spielzug verwenden.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "If you control no face-up monsters, you can Special Summon this card (from your hand). If Summoned this way, treat this card as a Tuner. You can discard 1 card, then reveal 1 WATER Synchro Monster in your Extra Deck; add 1 WATER monster from your Deck to your hand with the same Type but 1 Level lower than the revealed monster, then you can change this card to face-down Defense Position, also you cannot Special Summon from the Extra Deck for the rest of this turn, except WATER monsters. You can only use this effect of \"First Penguin\" once per turn."
     },
+    "es": {
+     "effect": "Si no controlas monstruos boca arriba, puedes Invocar esta carta de Modo Especial (desde tu mano). Si es Invocada de esta forma, trata esta carta como un Cantante. Puedes descartar 1 carta, y después muestra 1 Monstruo de Sincronía de AGUA en tu Deck Extra; añade a tu mano 1 monstruo de AGUA en tu Deck con el mismo Tipo pero 1 Nivel menor que el monstruo mostrado, y después puedes cambiar esta carta a Posición de Defensa boca abajo, y además no puedes Invocar de Modo Especial desde el Deck Extra por el resto de este turno, excepto monstruos de AGUA. Sólo puedes usar este efecto de \"Primer Pingüino\" una vez por turno.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "Si vous ne contrôlez aucun monstre face recto, vous pouvez Invoquer Spécialement cette carte (depuis votre main). Si elle est Invoquée de cette façon, traitez cette carte comme Syntoniseur. Vous pouvez défausser 1 carte, puis révélez 1 Monstre Synchro EAU dans votre Extra Deck ; ajoutez 1 monstre EAU depuis votre Deck à votre main du même Type mais d'1 Niveau inférieur au monstre révélé, puis vous pouvez changer cette carte en Position de Défense face verso, et aussi, vous ne pouvez pas Invoquer Spécialement (monstres EAU exclus) depuis l'Extra Deck le reste de ce tour. Vous ne pouvez utiliser cet effet de \"Premier Pingouin\" qu'une fois par tour.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "Se non controlli nessun mostro scoperto, puoi Evocare Specialmente questa carta (dalla tua mano). Se viene Evocata in questo modo, considera questa carta come un Tuner. Puoi scartare 1 carta, poi rivelare 1 Mostro Synchro ACQUA nel tuo Extra Deck; aggiungi dal tuo Deck alla tua mano 1 mostro ACQUA con lo stesso Tipo ma di 1 Livello inferiore al mostro rivelato, poi puoi mettere questa carta coperta in Posizione di Difesa, inoltre non puoi Evocare Specialmente dall'Extra Deck per il resto di questo turno, eccetto mostri ACQUA. Puoi utilizzare questo effetto di \"Primo Pinguino\" una sola volta per turno.",
+     "source": "yugipedia"
+    },
     "ja": {
      "effect": "このカード名の②の効果は１ターンに１度しか使用できない。①：自分フィールドに表側表示モンスターが存在しない場合、このカードは手札から特殊召喚できる。この方法で特殊召喚したこのカードはチューナーとして扱う。②：手札を１枚捨て、ＥＸデッキの水属性Ｓモンスター１体を相手に見せて発動できる。見せたモンスターよりレベルが１つ低く、種族が同じ水属性モンスター１体をデッキから手札に加える。その後、このカードを裏側守備表示にできる。このターン、自分は水属性モンスターしかＥＸデッキから特殊召喚できない。"
+    },
+    "ko": {
+     "effect": "이 카드명의 ②의 효과는 1턴에 1번밖에 사용할 수 없다. ①: 자신 필드에 앞면 표시 몬스터가 존재하지 않을 경우, 이 카드는 패에서 특수 소환할 수 있다. 이 방법으로 특수 소환한 이 카드는 튜너로 취급한다. ②: 패를 1장 버리고, 엑스트라 덱의 물 속성 싱크로 몬스터 1장을 상대에게 보여주고 발동할 수 있다. 보여준 몬스터보다 레벨이 1개 낮고, 종족이 같은 물 속성 몬스터 1장을 덱에서 패에 넣는다. 그 후, 이 카드를 뒷면 수비 표시로 할 수 있다. 이 턴에, 자신은 물 속성 몬스터밖에 엑스트라 덱에서 특수 소환할 수 없다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "Se você não controlar nenhum monstro com a face para cima, você pode Invocar este card por Invocação-Especial (da sua mão). Se Invocado desta forma, considere este card como um Regulador. Você pode descartar 1 card e, depois, revele 1 Monstro Sincro de ÁGUA no seu Deck Adicional; adicione 1 monstro de ÁGUA do seu Deck à sua mão com o mesmo Tipo, mas 1 Nível menor que o do monstro revelado e, depois, você pode colocar este card com a face para baixo em Posição de Defesa e, além disso, você não pode Invocar por Invocação-Especial do Deck Adicional pelo resto deste turno, exceto monstros de ÁGUA. Você só pode usar este efeito de \"Primeiro Pinguim\" uma vez por turno.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "此卡名的②效果1回合仅可使用1次。①：自己场上不存在表侧表示怪兽的情况下，此卡可从手牌特殊召唤。以此方法特殊召唤的此卡视为协调。②：舍弃1张手牌，向对手出示额外牌组的1只水属性同步怪兽可以发动。从牌组将1只等级比所出示的怪兽低1、种族相同的水属性怪兽加入手牌。然后，可将此卡改成里侧守备表示。此回合，自己从额外牌组仅可特殊召唤水属性怪兽。",
+     "source": "yugipedia"
     }
    },
    "typeline": [

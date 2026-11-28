@@ -9127,7 +9127,8 @@
     "fr": "Agonie du Tyrant",
     "it": "Spasmi del Tiranno",
     "ja": "暴君の自暴自棄",
-    "ko": "폭군의 자포자기"
+    "ko": "폭군의 자포자기",
+    "zh-CN": "暴君的自暴自弃"
    },
    "ocgDate": "2011-07-16",
    "passcode": 55271628,
@@ -9218,6 +9219,10 @@
     },
     "ko": {
      "effect": "자신 필드 위에 존재하는 토큰 이외의 일반 몬스터 2장을 릴리스하고 발동한다. 그 카드가 필드 위에 존재하는 한, 서로 효과 몬스터를 일반 소환 / 특수 소환할 수 없다."
+    },
+    "zh-CN": {
+     "effect": "解放衍生物以外的、自己场上的2只通常怪兽可以发动此卡。①：只要此卡存在于魔法与陷阱区域，双方不可召唤・特殊召唤效果怪兽。",
+     "source": "yugipedia"
     }
    }
   },
@@ -14142,7 +14147,15 @@
    "monsterType": "Illusion",
    "name": "Cartoon Shade",
    "names": {
-    "en": "Cartoon Shade"
+    "de": "Cartoon-Schatten",
+    "en": "Cartoon Shade",
+    "es": "Sombra Cartoon",
+    "fr": "Ombre Cartoon",
+    "it": "Ombra Cartoon",
+    "ja": "カートゥーン・シェード",
+    "ko": "카툰 셰이드",
+    "pt": "Sombra Cartoon",
+    "zh-CN": "剪影卡通"
    },
    "ocgDate": "2026-07-18",
    "passcode": 55363218,
@@ -14191,8 +14204,40 @@
    ],
    "tcgDate": "2026-10-08",
    "text": {
+    "de": {
+     "effect": "Kann nicht als Normalbeschwörung beschworen/gesetzt werden. Muss als Spezialbeschwörung (von deiner Hand) beschworen werden, solange ein Monster, das nicht als Normalbeschwörung beschworen/gesetzt werden kann, offen auf dem Spielfeld liegt. Du kannst „Cartoon-Schatten“ nur einmal pro Spielzug auf diese Art als Spezialbeschwörung beschwören. Falls diese Karte als Spezialbeschwörung beschworen wird: Du kannst deiner Hand 1 Monster mit 2000 ATK oder DEF, das nicht als Normalbeschwörung beschworen/gesetzt werden kann, von deinem Deck hinzufügen. Falls diese Karte vom Spielfeld als Tribut angeboten wird: Du kannst 1 Karte auf dem Spielfeld wählen oder 2, falls du ein Monster mit 2000 ATK oder DEF kontrollierst; gib sie auf die Hand zurück.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) while a monster that cannot be Normal Summoned/Set is face-up on the field. You can only Special Summon \"Cartoon Shade\" once per turn this way. If this card is Special Summoned: You can add 1 monster with 2000 ATK or DEF that cannot be Normal Summoned/Set from your Deck to your hand. If this card on the field is Tributed: You can target 1 card on the field, or target 2 if you control a monster with 2000 ATK or DEF; return them to the hand."
+    },
+    "es": {
+     "effect": "No puede ser Invocado de Modo Normal/Colocado. Debe ser Invocado de Modo Especial (desde tu mano) mientras un monstruo que no pueda ser Invocado de Modo Normal/Colocado esté boca arriba en el Campo. Sólo puedes Invocar de Modo Especial \"Sombra Cartoon\" una vez por turno de esta forma. Si esta carta es Invocada de Modo Especial: puedes añadir a tu mano 1 monstruo en tu Deck con 2000 ATK o DEF que no pueda ser Invocado de Modo Normal/Colocado. Si esta carta en el Campo es Sacrificada: puedes seleccionar 1 carta en el Campo, o seleccionar 2 si controlas un monstruo con 2000 ATK o DEF; devuélvelas a la mano.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement (depuis votre main) tant qu'un monstre qui ne peut pas être Invoqué/Posé Normalement est face recto sur le Terrain. Vous ne pouvez Invoquer Spécialement \"Ombre Cartoon\" qu'une fois par tour de cette façon. Si cette carte est Invoquée Spécialement : vous pouvez ajouter 1 monstre avec 2000 ATK ou DEF qui ne peut pas être Invoqué/Posé Normalement depuis votre Deck à votre main. Si cette carte sur le Terrain est Sacrifiée : vous pouvez cibler 1 carte sur le Terrain, ou ciblez-en 2 si vous contrôlez un monstre avec 2000 ATK ou DEF ; renvoyez-les à la main.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "Non può essere Evocato Normalmente/Posizionato. Deve essere Evocato Specialmente (dalla tua mano) mentre un mostro che non può essere Evocato Normalmente/Posizionato è scoperto sul Terreno. Puoi Evocare Specialmente \"Ombra Cartoon\" una sola volta per turno in questo modo. Se questa carta viene Evocata Specialmente: puoi aggiungere 1 mostro con ATK o DEF 2000 che non può essere Evocato Normalmente/Posizionato dal tuo Deck alla tua mano. Se questa carta sul Terreno viene offerta come Tributo: puoi scegliere come bersaglio 1 carta sul Terreno, o sceglierne come bersaglio 2 se controlli un mostro con ATK o DEF 2000; falle ritornare nella mano.",
+     "source": "yugipedia"
+    },
+    "ja": {
+     "effect": "このカードは通常召喚できない。「カートゥーン・シェード」は１ターンに１度、通常召喚できないモンスターがフィールドに表側表示で存在する場合のみ特殊召喚できる。①：このカードが特殊召喚した場合に発動できる。攻撃力か守備力が２０００の通常召喚できないモンスター１体をデッキから手札に加える。②：フィールドのこのカードがリリースされた場合、フィールドのカード１枚を対象として発動できる（自分フィールドに攻撃力か守備力が２０００のモンスターが存在する場合、この効果の対象を２枚にできる）。そのカードを手札に戻す。",
+     "source": "yugipedia"
+    },
+    "ko": {
+     "effect": "이 카드는 통상 소환할 수 없다. \"카툰 셰이드\"는 1턴에 1번, 통상 소환할 수 없는 몬스터가 필드에 앞면 표시로 존재할 경우에만 특수 소환할 수 있다. ①: 이 카드를 특수 소환했을 경우에 발동할 수 있다. 공격력이나 수비력이 2000 인 통상 소환할 수 없는 몬스터 1장을 덱에서 패에 넣는다. ②: 필드의 이 카드가 릴리스되었을 경우, 필드의 카드 1장을 대상으로 하고 발동할 수 있다(자신 필드에 공격력이나 수비력이 2000 인 몬스터가 존재할 경우, 이 효과의 대상을 2장으로 할 수 있다). 그 카드를 패로 되돌린다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "Não pode ser Invocado por Invocação-Normal/Baixado. Deve ser Invocado por Invocação-Especial (da sua mão) enquanto um monstro que não pode ser Invocado por Invocação-Normal/Baixado estiver com a face para cima no campo. Você só pode Invocar \"Sombra Cartoon\" por Invocação-Especial uma vez por turno desta forma. Se este card for Invocado por Invocação-Especial: você pode adicionar 1 monstro com 2000 de ATK ou DEF que não possa ser Invocado por Invocação-Normal/Baixado do seu Deck à sua mão. Se este card no campo for oferecido como Tributo: você pode escolher 1 card no campo, ou escolher 2 se você controlar um monstro com 2000 de ATK ou DEF; devolva-os para a mão.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "此卡不可通常召唤。“剪影卡通”1回合1次，仅可在有不可通常召唤的怪兽以表侧表示存在于场上的情况下特殊召唤。①：此卡特殊召唤的情况下可以发动。从牌组将1只攻击力或守备力为2000的、不可通常召唤的怪兽加入手牌。②：场上的此卡被解放的情况下，以场上的1张卡为对象可以发动（自己场上存在攻击力或守备力为2000的怪兽的情况下，可将此效果的对象改成2张）。将该卡放回手牌。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -14424,7 +14469,12 @@
    "monsterType": "Fairy",
    "name": "Angelechy Destrier",
    "names": {
-    "en": "Angelechy Destrier"
+    "de": "Engelechy Destrier",
+    "en": "Angelechy Destrier",
+    "es": "Destrero Angelequia",
+    "fr": "Destrier Angetélité",
+    "it": "Angelechy Destriero",
+    "pt": "Destrier de Anjoléquia"
    },
    "passcode": 55393975,
    "prints": [
@@ -14472,8 +14522,28 @@
    ],
    "tcgDate": "2026-07-02",
    "text": {
+    "de": {
+     "effect": "1 Empfänger + 1+ Nicht-Empfänger\nDu kannst 1 Monster in einer anderen Spalte wählen; verbanne es. Falls diese Karte als Permanenter Zauber in die Zauber- & Fallenzone gelegt wird: Du kannst deiner Hand 1 „Engelechy“-Zauber von deinem Deck hinzufügen. Du kannst jeden der vorherigen Effekte von „Engelechy Destrier“ nur einmal pro Spielzug verwenden. Solange diese Karte als Permanenter Zauber behandelt wird, jedes Mal wenn dein Gegner eine Karte oder einen Effekt aktiviert, füge deinem Gegner 500 Schaden zu, wenn sie oder er aufgelöst wird.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "1 Tuner + 1+ non-Tuners\r\nYou can target 1 monster in another column; banish it. If this card is placed in the Spell & Trap Zone as a Continuous Spell: You can add 1 \"Angelechy\" Spell from your Deck to your hand. You can only use each of the preceding effects of \"Angelechy Destrier\" once per turn. While this card is treated as a Continuous Spell, each time your opponent activates a card or effect, inflict 500 damage to your opponent when it resolves."
+    },
+    "es": {
+     "effect": "1 Cantante + 1+ no Cantantes\nPuedes seleccionar 1 monstruo en otra columna; destiérralo. Si esta carta es puesta en la Zona de Magia y Trampas como una Mágica Continua: puedes añadir a tu mano 1 Mágica \"Angelequia\" en tu Deck. Sólo puedes usar cada uno de los previos efectos de \"Destrero Angelequia\" una vez por turno. Mientras esta carta sea tratada como una Mágica Continua, cada vez que tu adversario active una carta o efecto, inflige 500 puntos de daño a tu adversario cuando se resuelva.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "1 Syntoniseur + 1+ non-Syntoniseur\nVous pouvez cibler 1 monstre dans une autre colonne ; bannissez-le. Si cette carte est placée dans la Zone Magie & Piège comme Magie Continue : vous pouvez ajouter 1 Magie \"Angetélité\" depuis votre Deck à votre main. Vous ne pouvez utiliser chacun des effets précédents de \"Destrier Angetélité\" qu'une fois par tour. Tant que cette carte est traitée comme Magie Continue, chaque fois que votre adversaire active une carte ou un effet, infligez 500 points de dommages à votre adversaire lorsqu'il est résolu.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "1 Tuner + 1+ non-Tuner\nPuoi scegliere come bersaglio 1 mostro in un'altra colonna; bandiscilo. Se questa carta viene messa nella Zona Magie & Trappole come una Magia Continua: puoi aggiungere 1 Magia \"Angelechy\" dal tuo Deck alla tua mano. Puoi utilizzare ognuno dei precedenti effetti di \"Angelechy Destriero\" una sola volta per turno. Mentre questa carta viene considerata come una Magia Continua, ogni volta che il tuo avversario attiva una carta o un effetto, infliggi 500 danni al tuo avversario quando si risolve.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "1 Regulador + 1+ não-Reguladores\nVocê pode escolher 1 monstro em outra coluna; bana-o. Se este card for colocado na Zona de Magias & Armadilhas como uma Magia Contínua: você pode adicionar 1 Magia \"Anjoléquia\" do seu Deck à sua mão. Você só pode usar cada um dos efeitos anteriores de \"Destrier de Anjoléquia\" uma vez por turno. Enquanto este card for considerado como uma Magia Contínua, sempre que seu oponente ativar um card ou efeito, cause 500 de dano ao seu oponente quando ele resolver.",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -21359,7 +21429,15 @@
    "monsterType": "Spellcaster",
    "name": "Ms. Tick Call",
    "names": {
-    "en": "Ms. Tick Call"
+    "de": "Frl. Mystick",
+    "en": "Ms. Tick Call",
+    "es": "Sra. Llamada Tic",
+    "fr": "Miss Tic-Tac",
+    "it": "Miss Tick Richiamo",
+    "ja": "ミズティックコール",
+    "ko": "미즈틱콜",
+    "pt": "Srta. Mhisti K.",
+    "zh-CN": "秘召刻漏淑女"
    },
    "ocgDate": "2026-07-18",
    "passcode": 55585856,
@@ -21408,8 +21486,40 @@
    ],
    "tcgDate": "2026-10-08",
    "text": {
+    "de": {
+     "effect": "Falls sich diese Karte in deiner Hand oder deinem Friedhof befindet: Du kannst 1 anderes Hexer-Monster oder 1 Zauber/Falle abwerfen; beschwöre diese Karte als Spezialbeschwörung, aber verbanne sie, wenn sie das Spielfeld verlässt. Falls diese Karte als Normal- oder Spezialbeschwörung beschworen wird: Du kannst 1 Hexer-Monster der Stufe 4 von deinem Deck verbannen und falls du dies tust, während der End Phase dieses Spielzugs, füge jenes verbannte Monster deiner Hand hinzu oder beschwöre es als Spezialbeschwörung. Du kannst jeden Effekt von „Frl. Mystick“ nur einmal pro Spielzug verwenden.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "If this card is in your hand or GY: You can discard 1 other Spellcaster monster or 1 Spell/Trap; Special Summon this card, but banish it when it leaves the field. If this card is Normal or Special Summoned: You can banish 1 Level 4 Spellcaster monster from your Deck, and if you do, during the End Phase of this turn, add to your hand or Special Summon that banished monster. You can only use each effect of \"Ms. Tick Call\" once per turn."
+    },
+    "es": {
+     "effect": "Si esta carta está en tu mano o Cementerio: puedes descartar otro monstruo Lanzador de Conjuros o 1 Mágica/Trampa; Invoca esta carta de Modo Especial, pero destiérrala cuando deje el Campo. Si esta carta es Invocada de Modo Normal o Especial: puedes desterrar 1 monstruo Lanzador de Conjuros de Nivel 4 en tu Deck y, si lo haces, durante la End Phase de este turno, añade a tu mano o Invoca de Modo Especial ese monstruo desterrado. Sólo puedes usar cada efecto de \"Sra. Llamada Tic\" una vez por turno.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "Si cette carte est dans votre main ou Cimetière : vous pouvez défausser 1 autre monstre Magicien ou 1 Magie/Piège ; Invoquez Spécialement cette carte, mais bannissez-la lorsqu'elle quitte le Terrain. Si cette carte est Invoquée Normalement ou Spécialement : vous pouvez bannir 1 monstre Magicien de Niveau 4 depuis votre Deck, et si vous le faites, durant la End Phase de ce tour, ajoutez à votre main ou Invoquez Spécialement le monstre banni. Vous ne pouvez utiliser chaque effet de \"Miss Tic-Tac\" qu'une fois par tour.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "Se questa carta è nella tua mano o Cimitero: puoi scartare 1 altro mostro Incantatore o 1 Magia/Trappola; Evoca Specialmente questa carta, ma bandiscila quando lascia il Terreno. Se questa carta viene Evocata Normalmente o Specialmente: puoi bandire 1 mostro Incantatore di Livello 4 dal tuo Deck e, se lo fai, durante la End Phase di questo turno, aggiungi alla tua mano o Evoca Specialmente quel mostro bandito. Puoi utilizzare ogni effetto di \"Miss Tick Richiamo\" una sola volta per turno.",
+     "source": "yugipedia"
+    },
+    "ja": {
+     "effect": "このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。①：このカードが手札・墓地に存在する場合、手札から他の魔法使い族モンスター１体か魔法・罠カード１枚を捨てて発動できる。このカードを特殊召喚する。この効果で特殊召喚したこのカードは、フィールドから離れた場合に除外される。②：このカードが召喚・特殊召喚した場合に発動できる。デッキから魔法使い族・レベル４モンスター１体を除外する。このターンのエンドフェイズに、除外したそのモンスターを手札に加えるか特殊召喚する。",
+     "source": "yugipedia"
+    },
+    "ko": {
+     "effect": "이 카드명의 ①②의 효과는 각각 1턴에 1번밖에 사용할 수 없다. ①: 이 카드가 패 / 묘지에 존재할 경우, 패에서 다른 마법사족 몬스터 1장이나 마법 / 함정 카드 1장을 버리고 발동할 수 있다. 이 카드를 특수 소환한다. 이 효과로 특수 소환한 이 카드는, 필드에서 벗어났을 경우에 제외된다. ②: 이 카드를 일반 소환 / 특수 소환했을 경우에 발동할 수 있다. 덱에서 마법사족 / 레벨 4 몬스터 1장을 제외한다. 이 턴의 엔드 페이즈에, 제외한 그 몬스터를 패에 넣거나 특수 소환한다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "Se este card estiver na sua mão ou no Cemitério: você pode descartar 1 outro monstro Mago ou 1 Magia/Armadilha; Invoque este card por Invocação-Especial, mas bana-o quando ele deixar o campo. Se este card for Invocado por Invocação-Normal ou Especial: você pode banir 1 monstro Mago de Nível 4 do seu Deck e, se isso acontecer, durante a Fase Final deste turno, adicione à sua mão ou Invoque por Invocação-Especial esse monstro banido. Você só pode usar cada efeito de \"Srta. Mhisti K.\" uma vez por turno.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "此卡名的①②效果1回合仅可各使用1次。①：此卡存在于手牌・墓地的情况下，从手牌将1只其他的魔法师族怪兽或1张魔法・陷阱卡舍弃可以发动。将此卡特殊召唤。以此效果特殊召唤的此卡从场上离开的情况下将被除外。②：此卡召唤・特殊召唤的情况下可以发动。从牌组将1只魔法师族・等级4怪兽除外。在此回合的结束阶段，将所除外的该怪兽加入手牌或特殊召唤。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -36441,8 +36551,14 @@
    "monsterType": "Machine",
    "name": "Enato Enneacraft - \"oknirIA\"",
    "names": {
+    "de": "Enato-Enneawerk - „oknirIA“",
     "en": "Enato Enneacraft - \"oknirIA\"",
+    "es": "Enato Eneagranave - \"oknirIA\"",
+    "fr": "Enato Ennéacrimaisseau - \"oknirIA\"",
+    "it": "Enato Enneamezzo - \"oknirIA\"",
     "ja": "糾罪巧θ’－「ｏｋｎｉｒＩＡ」",
+    "ko": "에니아크래프트θ’－「oknirIA」",
+    "pt": "Enato Eneanave - \"oknirIA\"",
     "zh-CN": "纠罪巧θ’－怠惰“oknirIA”"
    },
    "ocgDate": "2025-08-23",
@@ -36534,13 +36650,43 @@
    "scale": 0,
    "tcgDate": "2025-12-04",
    "text": {
+    "de": {
+     "effect": "FLIPP: Mische bis zu 3 Karten vom Friedhof und/oder den verbannten Karten deines Gegners ins Deck.\nWenn dein Gegner einen Karteneffekt im Friedhof oder von verbannten Karten aktiviert (Schnelleffekt): Du kannst diese verdeckte Karte in die offene Verteidigungsposition ändern; füge deiner Hand 1 „Enneawerk“-Karte von deinem Deck hinzu. Du kannst diese Karte in deiner Hand vorzeigen; beschwöre 1 Monster als Spezialbeschwörung von deiner Hand in die verdeckte Verteidigungsposition. Du kannst in dem Spielzug, in dem du diesen Effekt aktivierst, keine Spezialbeschwörungen durchführen, außer in die verdeckte Verteidigungsposition.",
+     "pendulumEffect": "Jedes Mal, wenn ein oder mehr Monster aufgedeckt werden, lege 1 E.W.-Zählmarke auf diese Karte. Du kannst 900 LP zahlen; zeige 3 „Enneawerk“-Karten von deinem Deck vor, dein Gegner bestimmt zufällig 1 von ihnen, die du deiner Hand hinzufügst, und mische die restlichen ins Deck. Du kannst diesen Effekt von „Enato-Enneawerk - „oknirIA““ nur einmal pro Spielzug verwenden.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "FLIP: Shuffle up to 3 cards from your opponent's GY and/or banishment into the Deck.\r\nWhen your opponent activates a card effect in the GY or banishment (Quick Effect): You can change this face-down card to face-up Defense Position; add 1 \"Enneacraft\" card from your Deck to your hand. You can reveal this card in your hand; Special Summon 1 monster from your hand in face-down Defense Position. You cannot Special Summon the turn you activate this effect, except in face-down Defense Position.",
      "pendulumEffect": "Each time a monster(s) is flipped face-up, place 1 E.C. Counter on this card. You can pay 900 LP; reveal 3 \"Enneacraft\" cards from your Deck, your opponent randomly picks 1 for you to add to your hand, shuffle the rest into the Deck. You can only use this effect of \"Enato Enneacraft - \"oknirIA\"\" once per turn."
     },
+    "es": {
+     "effect": "VOLTEO: Baraja al Deck hasta 3 cartas en el Cementerio y/o destierro de tu adversario.\nCuando tu adversario activa un efecto de carta en el Cementerio o destierro (Efecto Rápido): puedes cambiar esta carta boca abajo a Posición de Defensa boca arriba; añade a tu mano 1 carta \"Eneagranave\" en tu Deck. Puedes mostrar esta carta en tu mano; Invoca 1 monstruo de Modo Especial desde tu mano en Posición de Defensa boca abajo. No puedes Invocar de Modo Especial el turno en el que actives este efecto, excepto en Posición de Defensa boca abajo.",
+     "pendulumEffect": "Cada vez que uno o más monstruos son volteados boca arriba, pon 1 Contador E.N. en esta carta. Puedes pagar 900 LP; muestra 3 cartas \"Eneagranave\" en tu Deck, tu adversario elige 1 al azar para que la añadas a tu mano y baraja el resto al Deck. Sólo puedes usar este efecto de \"Enato Eneagranave - \"oknirIA\"\" una vez por turno.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "FLIP : Mélangez max. 3 cartes depuis le Cimetière et/ou bannissement de votre adversaire dans le Deck.\nLorsque votre adversaire active un effet de carte dans le Cimetière ou bannissement (Effet Rapide) : vous pouvez changer cette carte face verso en Position de Défense face recto ; ajoutez 1 carte \"Ennéacrimaisseau\" depuis votre Deck à votre main. Vous pouvez révéler cette carte dans votre main ; Invoquez Spécialement 1 monstre depuis votre main en Position de Défense face verso. Vous ne pouvez pas Invoquer Spécialement le tour où vous activez cet effet, sauf en Position de Défense face verso.",
+     "pendulumEffect": "Chaque fois qu'un ou plusieurs monstres sont retournés face recto, placez 1 Compteur E.C. sur cette carte. Vous pouvez payer 900 LP ; révélez 3 cartes \"Ennéacrimaisseau\" depuis votre Deck, votre adversaire en prend 1 au hasard pour vous à ajouter à votre main, mélangez les cartes restantes dans le Deck. Vous ne pouvez utiliser cet effet de \"Enato Ennéacrimaisseau - \"oknirIA\"\" qu'une fois par tour.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "SCOPRI: Mischia fino a 3 carte dal Cimitero e/o carte bandite del tuo avversario nel Deck.\nQuando il tuo avversario attiva l'effetto di una carta nel Cimitero o carte bandite (Effetto Rapido): puoi mettere scoperta in Posizione di Difesa questa carta coperta; aggiungi 1 carta \"Enneamezzo\" dal tuo Deck alla tua mano. Puoi rivelare questa carta nella tua mano; Evoca Specialmente 1 mostro dalla tua mano coperto in Posizione di Difesa. Non puoi Evocare Specialmente nel turno in cui attivi questo effetto, eccetto coperto in Posizione di Difesa.",
+     "pendulumEffect": "Ogni volta che uno o più mostri vengono scoperti, metti 1 Segnalino E.M. su questa carta. Puoi pagare 900 LP; rivela 3 carte \"Enneamezzo\" dal tuo Deck, il tuo avversario ne prende 1 a caso da farti aggiungere alla tua mano, mischia il resto nel Deck. Puoi utilizzare questo effetto di \"Enato Enneamezzo - \"oknirIA\"\" una sola volta per turno.",
+     "source": "yugipedia"
+    },
     "ja": {
      "effect": "①：手札のこのカードを相手に見せて発動できる（この効果を発動するターン、自分は裏側守備表示でしかモンスターを特殊召喚できない）。手札からモンスター１体を裏側守備表示で特殊召喚する。②：墓地・除外状態のカードの効果を相手が発動した時、裏側表示のこのカードを表側守備表示にして発動できる。デッキから「糾罪巧」カード１枚を手札に加える。③：このカードがリバースした場合に発動する。相手の墓地・除外状態のカードを３枚までデッキに戻す。",
      "pendulumEffect": "このカード名の②のＰ効果は１ターンに１度しか使用できない。①：モンスターがリバースする度に、このカードに糾罪カウンターを１つ置く。②：９００ＬＰを払って発動できる。デッキから「糾罪巧」カード３枚を相手に見せ、相手はその中からランダムに１枚選ぶ。その１枚を自分の手札に加え、残りをデッキに戻す。"
+    },
+    "ko": {
+     "effect": "①: 패의 이 카드를 상대에게 보여주고 발동할 수 있다(이 효과를 발동하는 턴에, 자신은 뒷면 수비 표시로밖에 몬스터를 특수 소환할 수 없다). 패에서 몬스터 1장을 뒷면 수비 표시로 특수 소환한다. ②: 묘지 / 제외 상태인 카드의 효과를 상대가 발동했을 때, 뒷면 표시의 이 카드를 앞면 수비 표시로 하고 발동할 수 있다. 덱에서 \"에니아크래프트\" 카드 1장을 패에 넣는다. ③: 이 카드가 리버스했을 경우에 발동한다. 상대의 묘지 / 제외 상태인 카드를 3장까지 덱으로 되돌린다.",
+     "pendulumEffect": "이 카드명의 ②의 펜듈럼 효과는 1턴에 1번밖에 사용할 수 없다. ①: 몬스터가 리버스할 때마다, 이 카드에 규죄 카운터를 1개 놓는다. ②: 900 LP를 지불하고 발동할 수 있다. 덱에서 \"에니아크래프트\" 카드 3장을 상대에게 보여주고, 상대는 그 중에서 무작위로 1장 고른다. 그 1장을 자신의 패에 넣고, 나머지를 덱으로 되돌린다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "VIRE: Embaralhe no Deck até 3 cards do Cemitério do seu oponente e/ou banimento.\nQuando seu oponente ativar um efeito de card no Cemitério ou banimento (Efeito Rápido): você pode colocar este card que estiver com a face para baixo, com a face para cima em Posição de Defesa; adicione 1 card \"Eneanave\" do seu Deck à sua mão. Você pode revelar este card na sua mão; Invoque por Invocação-Especial 1 monstro da sua mão com a face para baixo em Posição de Defesa. Você não pode Invocar por Invocação-Especial no turno em que ativar este efeito, exceto com a face para baixo em Posição de Defesa.",
+     "pendulumEffect": "Sempre que um ou mais monstros forem virados com a face para cima, coloque 1 Marcador de E.N. neste card. Você pode pagar 900 PV; revele 3 cards \"Eneanave\" do seu Deck, seu oponente elege 1 aleatoriamente para que você adicione à sua mão, embaralhe o resto no Deck. Você só pode usar este efeito de \"Enato Eneanave - \"oknirIA\"\" uma vez por turno.",
+     "source": "yugipedia"
     },
     "zh-CN": {
      "effect": "①：向对手出示手牌的此卡可以发动（发动此效果的回合中，自己仅可以里侧守备表示特殊召唤怪兽）。从手牌将1只怪兽以里侧守备表示特殊召唤。②：对手发动墓地・除外状态的卡的效果时，将里侧表示的此卡改成表侧守备表示可以发动。从牌组将1张“纠罪巧”卡加入手牌。③：此卡反转的情况下发动。将对手墓地・除外状态的最多3张卡放回牌组。",

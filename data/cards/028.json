@@ -1957,7 +1957,13 @@
    "monsterType": "Plant",
    "name": "Plant Token",
    "names": {
-    "en": "Plant Token"
+    "de": "Pflanzen Spielmarke",
+    "en": "Plant Token",
+    "es": "Ficha Planta",
+    "fr": "Jeton Plante",
+    "it": "Segna-Pianta",
+    "ja": "プラントークン",
+    "ko": "플랜트 토큰"
    },
    "passcode": 28062326,
    "prints": [],
@@ -2156,7 +2162,8 @@
    "monsterType": "Spellcaster",
    "name": "Ghostrick Yoko",
    "names": {
-    "en": "Ghostrick Yoko"
+    "en": "Ghostrick Yoko",
+    "ja": "ゴーストリックの妖狐"
    },
    "ocgDate": "2026-11-21",
    "passcode": 28095622,
@@ -2165,6 +2172,10 @@
    "text": {
     "en": {
      "effect": "2 Level 2 \"Ghostrick\" monsters\r\nYou can only Special Summon \"Ghostrick Yoko(s)\" from the Extra Deck once per turn. You can also Xyz Summon this card by using 1 face-down Defense Position \"Ghostrick\" monster you control that has a Level. Cannot be destroyed by your opponent's card effects. Once per turn: You can detach 1 material from this card; Special Summon 1 \"Ghostrick\" monster from your Deck, also you cannot Special Summon for the rest of this turn, except DARK monsters."
+    },
+    "ja": {
+     "effect": "レベル２「ゴーストリック」モンスター×２\n自分は「ゴーストリックの妖狐」を１ターンに１度しかＥＸデッキから特殊召喚できない。このカードは自分フィールドの裏側守備表示のレベルを持つ「ゴーストリック」モンスターの上に重ねてＸ召喚する事もできる。①：このカードはモンスターゾーンに存在する限り、相手の効果では破壊されない。②：１ターンに１度、このカードのＸ素材を１つ取り除いて発動できる。デッキから「ゴーストリック」モンスター１体を特殊召喚する。このターン、自分は闇属性モンスターしか特殊召喚できない。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -2206,9 +2217,14 @@
    "monsterType": "Sea Serpent",
    "name": "Ignihorse Dragonis",
    "names": {
+    "de": "Zündpferd Dragonis",
     "en": "Ignihorse Dragonis",
+    "es": "Dragonis Fuegocaballo",
+    "fr": "Ignicheval Dragonis",
+    "it": "Ignicavallo Dragonis",
     "ja": "イグニホース・ドラゴニス",
     "ko": "이그니호스 드라고니스",
+    "pt": "Cavaligni Dragonis",
     "zh-CN": "火马天龙"
    },
    "ocgDate": "2024-07-01",
@@ -2258,14 +2274,34 @@
    ],
    "tcgDate": "2026-07-02",
    "text": {
+    "de": {
+     "effect": "Dieses Drachopferd stürmt über das Meer und bringt die Wasseroberfläche zum Kochen, während es dafür sorgt, dass seine Flammen nicht erlöschen. Es träumt davon, eines Tages durch sein Heimatland zu galoppieren.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "''A draco-horse racing around freely upon the boiling sea. It continues to run on the water surface today in order to prevent its own flames from extinguishing. It dreams of one day setting foot upon its homeland.''"
+    },
+    "es": {
+     "effect": "Este dracocaballo corre sobre el mar, hirviendo la superficie del agua mientras evita que sus llamas se apaguen. Su sueño es un día poder pisar su tierra natal.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "Ce dragocheval galope sur les mers, faisant bouillir la surface de l'eau afin d'éviter l'extinction de ses propres flammes. Son rêve est de pouvoir poser un jour ses sabots sur sa terre natale.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "Questo draco-cavallo corre sul mare, mandando in ebollizione la superficie dell'acqua ed evitando che le sue stesse fiamme si estinguano. Il suo sogno è di mettere piede, un giorno, nella sua terra d'origine.",
+     "source": "yugipedia"
     },
     "ja": {
      "effect": "煮えたぎる大海の上を、縦横無尽に駆け回る竜馬。自らの火を絶やさぬ為、今日も水面を走り続ける。故郷の土を踏める日を夢見て。"
     },
     "ko": {
      "effect": "끓어오르는 대해 위를 종횡무진 질주하는 용마. 자신의 불꽃을 꺼뜨리지 않기 위해, 오늘도 수면을 달린다. 고향의 땅을 밟을 날을 꿈꾸며."
+    },
+    "pt": {
+     "effect": "Este cavalo-draco corre pelo mar, fervendo a superfície da água ao mesmo tempo que impede que suas próprias chamas se apaguem. Seu sonho é um dia voltar a colocar os pés em sua terra natal.",
+     "source": "yugipedia"
     },
     "zh-CN": {
      "effect": "在沸腾的大海上纵横驰骋的龙马。为了不让自己的火熄灭，今天仍旧在水面上奔驰。梦想着踏上故土的那一天。"
@@ -10530,7 +10566,15 @@
    "monsterType": "Dragon",
    "name": "Neo Galaxy-Eyes Photon Dragon - Photon Howling",
    "names": {
-    "en": "Neo Galaxy-Eyes Photon Dragon - Photon Howling"
+    "de": "Neo-Galaxieaugen-Photonendrache - Photonenheulen",
+    "en": "Neo Galaxy-Eyes Photon Dragon - Photon Howling",
+    "es": "Neo Dragón Fotónico de Ojos Galácticos - Aullido Fotónico",
+    "fr": "Néo Dragon Photon aux Yeux Galactiques - Hurlement Photon",
+    "it": "Neo Drago Fotonico Occhi Galattici - Ululato Fotonico",
+    "ja": "超銀河眼の光子龍－フォトン・ハウリング",
+    "ko": "네오 갤럭시아이즈 포톤 드래곤－포톤 하울링",
+    "pt": "Neo Dragão de Fóton de Olhos das Galáxias - Uivo de Fóton",
+    "zh-CN": "超银河眼光子龙－光子咆哮"
    },
    "ocgDate": "2026-03-20",
    "passcode": 28331069,
@@ -10669,8 +10713,40 @@
    "rank": 8,
    "tcgDate": "2026-11-12",
    "text": {
+    "de": {
+     "effect": "3 Monster der Stufe 8\nEinmal pro Spielzug kannst du „Neo-Galaxieaugen-Photonendrache - Photonenheulen“ auch als Xyz-Beschwörung beschwören, indem du 1 Xyz-Monster des Rangs 8 verwendest, das du kontrollierst (transferiere sein Material). Falls diese Karte als Xyz-Beschwörung beschworen wird: Du kannst 1 „Photon“-Monster von deinem Deck nehmen und entweder als Spezialbeschwörung in die Verteidigungsposition beschwören oder an diese Karte anhängen. (Schnelleffekt): Du kannst 3 Material von dieser Karte abhängen; biete 1 anderes Xyz-Monster als Tribut an und falls du dies tust, annulliere bis zum Ende dieses Spielzugs die Effekte aller anderen offenen Karten, die sich derzeit auf dem Spielfeld befinden.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "3 Level 8 monsters\r\nOnce per turn, you can also Xyz Summon \"Neo Galaxy-Eyes Photon Dragon - Photon Howling\" by using 1 Rank 8 Xyz Monster you control (transfer its materials). If this card is Xyz Summoned: You can take 1 \"Photon\" monster from your Deck, and either Special Summon it in Defense Position or attach it to this card as material. (Quick Effect): You can detach 3 materials from this card; Tribute 1 other Xyz Monster, and if you do, negate the effects of all other face-up cards currently on the field until the end of this turn."
+    },
+    "es": {
+     "effect": "3 monstruos de Nivel 8\nUna vez por turno, también puedes Invocar Xyz \"Neo Dragón Fotónico de Ojos Galácticos - Aullido Fotónico\" usando 1 Monstruo Xyz de Rango 8 que controles (transfiere sus materiales). Si esta carta es Invocada Xyz: puedes tomar 1 monstruo \"Fotónico/a\" en tu Deck, y ya sea Invócalo de Modo Especial en Posición de Defensa o acóplalo a esta carta. (Efecto Rápido): puedes desacoplar 3 materiales de esta carta; Sacrifica otro Monstruo Xyz y, si lo haces, niega los efectos de todas las demás cartas boca arriba en el Campo en este momento hasta el final de este turno.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "3 monstres de Niveau 8\nUne fois par tour, vous pouvez aussi Invoquer par Xyz \"Néo Dragon Photon aux Yeux Galactiques - Hurlement Photon\" en utilisant 1 Monstre Xyz de Rang 8 que vous contrôlez (transférez ses Matériels). Si cette carte est Invoquée par Xyz : vous pouvez prendre 1 monstre \"Photon\" depuis votre Deck, et soit l'Invoquer Spécialement en Position de Défense soit l'attacher à cette carte. (Effet Rapide) : vous pouvez détacher 3 Matériels de cette carte ; Sacrifiez 1 autre Monstre Xyz, et si vous le faites, annulez les effets de toutes les autres cartes face recto actuellement sur le Terrain jusqu'à la fin de ce tour.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "3 mostri di Livello 8\nUna volta per turno, puoi anche Evocare Xyz \"Neo Drago Fotonico Occhi Galattici - Ululato Fotonico\" utilizzando 1 Mostro Xyz di Rango 8 che controlli (trasferisci i suoi materiali). Se questa carta viene Evocata Xyz: puoi prendere 1 mostro \"Fotonico\" dal tuo Deck, ed Evocarlo Specialmente in Posizione di Difesa oppure attaccarlo a questa carta. (Effetto Rapido): puoi staccare 3 materiali da questa carta; offri come Tributo 1 altro Mostro Xyz e, se lo fai, annulla gli effetti di tutte le altre carte scoperte attualmente sul Terreno fino alla fine di questo turno.",
+     "source": "yugipedia"
+    },
+    "ja": {
+     "effect": "レベル８モンスター×３\n「超銀河眼の光子龍－フォトン・ハウリング」は１ターンに１度、自分フィールドのランク８のＸモンスターの上に重ねてＸ召喚する事もできる。①：このカードがＸ召喚した場合に発動できる。デッキから「フォトン」モンスター１体を選び、守備表示で特殊召喚するか、このカードのＸ素材にする。②：自分・相手ターンに、このカードのＸ素材を３つ取り除いて発動できる。自分フィールドの他のＸモンスター１体をリリースし、このカード以外のフィールドの全ての表側表示カードの効果はターン終了時まで無効化される。",
+     "source": "yugipedia"
+    },
+    "ko": {
+     "effect": "레벨 8 몬스터 × 3\n\"네오 갤럭시아이즈 포톤 드래곤－포톤 하울링\"은 1턴에 1번, 자신 필드의 랭크 8 인 엑시즈 몬스터 위에 겹쳐 엑시즈 소환할 수도 있다. ①: 이 카드를 엑시즈 소환했을 경우에 발동할 수 있다. 덱에서 \"포톤\" 몬스터 1장을 고르고, 수비 표시로 특수 소환하거나, 이 카드의 엑시즈 소재로 한다. ②: 자신 / 상대 턴에, 이 카드의 엑시즈 소재를 3개 제거하고 발동할 수 있다. 자신 필드의 다른 엑시즈 몬스터 1장을 릴리스하고, 이 카드 이외의 필드의 모든 앞면 표시 카드의 효과는 턴 종료시까지 무효화된다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "3 monstros de Nível 8\nUma vez por turno, você também pode Invocar \"Neo Dragão de Fóton de Olhos das Galáxias - Uivo de Fóton\" por Invocação-Xyz ao usar 1 Monstro Xyz de Classe 8 que você controla (transfira as matérias dele). Se este card for Invocado por Invocação-Xyz: você pode pegar 1 monstro \"Fóton\" do seu Deck e Invocá-lo por Invocação-Especial em Posição de Defesa ou associá-lo a este card. (Efeito Rápido): você pode desassociar 3 matérias deste card; ofereça 1 outro Monstro Xyz como Tributo e, se isso acontecer, até o final deste turno, negue os efeitos de todos os outros cards com a face para cima atualmente no campo.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "等级8怪兽×3\n“超银河眼光子龙－光子咆哮”1回合1次，也可重叠在自己场上的阶级8的超量怪兽上面来超量召唤。①：此卡超量召唤的情况下可以发动。从牌组挑选1只“光子”怪兽，以守备表示特殊召唤，或作为此卡的超量素材。②：在自己・对手回合中，去除此卡的3个超量素材可以发动。解放自己场上1只其他的超量怪兽，此卡以外的、场上所有表侧表示的卡的效果直至回合结束时为止无效化。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -13504,7 +13580,8 @@
    "monsterType": "Fiend",
    "name": "Abyss Vagrada the Abyssal Cubic Lord",
    "names": {
-    "en": "Abyss Vagrada the Abyssal Cubic Lord"
+    "en": "Abyss Vagrada the Abyssal Cubic Lord",
+    "ja": "溟淵方界神アビス・ヴァグラーダ"
    },
    "ocgDate": "2026-11-21",
    "passcode": 28395288,
@@ -13512,6 +13589,10 @@
    "text": {
     "en": {
      "effect": "3 \"Cubic\" monsters\r\nGains 1000 ATK for each \"Vijam the Cubic Seed\" in your GY, also unaffected by the activated effects of monsters with ATK less than this card. (Quick Effect): You can return this card to the Extra Deck, and if you do, Special Summon 3 \"Cubic\" monsters from your GY, and if you do that, add 1 \"Cubic\" card from your Deck to your hand. You can only use this effect of \"Abyss Vagrada the Abyssal Cubic Lord\" once per turn, also you cannot Special Summon from the Extra Deck the turn you activate this effect, except Fusion Monsters."
+    },
+    "ja": {
+     "effect": "「方界」モンスター×３\nこのカード名の②の効果は１ターンに１度しか使用できず、この効果を発動するターン、自分は融合モンスターしかＥＸデッキから特殊召喚できない。①：このカードは、攻撃力が自分の墓地の「方界胤ヴィジャム」の数×１０００アップし、このカードより攻撃力が低いモンスターの発動した効果を受けない。②：自分・相手ターンに発動できる。このカードをＥＸデッキに戻し、自分の墓地から「方界」モンスター３体を特殊召喚し、デッキから「方界」カード１枚を手札に加える。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -15219,8 +15300,14 @@
    "monsterType": "Machine",
    "name": "Enneacraft - Asta.PIXEA",
    "names": {
+    "de": "Enneawerk - Asta.PIXEA",
     "en": "Enneacraft - Asta.PIXEA",
+    "es": "Eneagranave - Asta.PIXEA",
+    "fr": "Ennéacrimaisseau - Asta.PIXEA",
+    "it": "Enneamezzo - Asta.PIXEA",
     "ja": "糾罪巧－Ａｓｔａγ．ＰＩＸＩＥＡ",
+    "ko": "에니아크래프트－Astaγ.PIXIEA",
+    "pt": "Eneanave - Asta.PIXEA",
     "zh-CN": "纠罪巧－诈狐 Astaγ.PIXIEA"
    },
    "ocgDate": "2025-08-23",
@@ -15312,13 +15399,43 @@
    "scale": 0,
    "tcgDate": "2025-12-04",
    "text": {
+    "de": {
+     "effect": "Nachdem diese Karte aufgedeckt wurde, solange sie in der Monsterzone liegt, kann dein Gegner keine Karten auf dem Spielfeld oder in den Friedhöfen als Ziel für Karteneffekte wählen. Wenn dein Gegner eine Karte oder einen Effekt aktiviert, die oder der eine oder mehr Karten, die du kontrollierst, als Ziel wählt (Schnelleffekt): Du kannst diese verdeckte Karte in die offene Verteidigungsposition ändern; annulliere jenen Effekt, dann kannst du 1 zufällige Karte von der Hand deines Gegners (verdeckt) verbannen. Du kannst diese Karte in deiner Hand vorzeigen; beschwöre 1 Monster als Spezialbeschwörung von deiner Hand in die verdeckte Verteidigungsposition. Du kannst in dem Spielzug, in dem du diesen Effekt aktivierst, keine Spezialbeschwörungen durchführen, außer in die verdeckte Verteidigungsposition.",
+     "pendulumEffect": "Jedes Mal, wenn ein oder mehr Monster aufgedeckt werden, lege 1 E.W.-Zählmarke auf diese Karte. Am Ende der Battle Phase, falls du eine „Enneawerk“-Karte in deiner anderen Pendelzone hast: Du kannst 1 Monster wählen, das dein Gegner kontrolliert und das weniger ATK als diese Karte hat; zerstöre es.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "After this card was flipped face-up, while it is in the Monster Zone, your opponent cannot target cards in the field or GYs with card effects. When your opponent activates a card or effect that targets a card(s) you control (Quick Effect): You can change this face-down card to face-up Defense Position; negate that effect, then you can banish (face-down) 1 random card from your opponent's hand. You can reveal this card in your hand; Special Summon 1 monster from your hand in face-down Defense Position. You cannot Special Summon the turn you activate this effect, except in face-down Defense Position.",
      "pendulumEffect": "Each time a monster(s) is flipped face-up, place 1 E.C. Counter on this card. At the end of the Battle Phase, if you have an \"Enneacraft\" card in your other Pendulum Zone: You can target 1 monster your opponent controls with less ATK than this card; destroy it."
     },
+    "es": {
+     "effect": "Después de que esta carta fuera volteada boca arriba, mientras esté en la Zona de Monstruos, tu adversario no puede seleccionar cartas en el Campo o los Cementerios con efectos de cartas. Cuando tu adversario activa una carta o efecto que seleccione una o más cartas que controles (Efecto Rápido): puedes cambiar esta carta boca abajo a Posición de Defensa boca arriba; niega ese efecto, y después puedes desterrar (boca abajo) 1 carta al azar en la mano de tu adversario. Puedes mostrar esta carta en tu mano; Invoca 1 monstruo de Modo Especial desde tu mano en Posición de Defensa boca abajo. No puedes Invocar de Modo Especial el turno en el que actives este efecto, excepto en Posición de Defensa boca abajo.",
+     "pendulumEffect": "Cada vez que uno o más monstruos son volteados boca arriba, pon 1 Contador E.N. en esta carta. Al final de la Battle Phase, si tienes una carta \"Eneagranave\" en tu otra Zona de Péndulo: puedes seleccionar 1 monstruo que controle tu adversario con menos ATK que esta carta; destrúyelo.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "Après que cette carte a été retournée face recto, tant qu'elle est dans la Zone Monstre, votre adversaire ne peut pas cibler de cartes dans le Terrain ou les Cimetières avec des effets de carte. Lorsque votre adversaire active une carte ou un effet qui cible une ou plusieurs cartes que vous contrôlez (Effet Rapide) : vous pouvez changer cette carte face verso en Position de Défense face recto ; annulez l'effet, puis vous pouvez bannir (face verso) 1 carte au hasard depuis la main de votre adversaire. Vous pouvez révéler cette carte dans votre main ; Invoquez Spécialement 1 monstre depuis votre main en Position de Défense face verso. Vous ne pouvez pas Invoquer Spécialement le tour où vous activez cet effet, sauf en Position de Défense face verso.",
+     "pendulumEffect": "Chaque fois qu'un ou plusieurs monstres sont retournés face recto, placez 1 Compteur E.C. sur cette carte. À la fin de la Battle Phase, si vous avez une carte \"Ennéacrimaisseau\" dans votre autre Zone Pendule : vous pouvez cibler 1 monstre contrôlé par votre adversaire avec une ATK inférieure à cette carte ; détruisez-le.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "Dopo che questa carta è stata scoperta, mentre è nella Zona Mostri, il tuo avversario non può scegliere come bersaglio carte nel Terreno o Cimiteri con gli effetti delle carte. Quando il tuo avversario attiva una carta o un effetto che sceglie come bersaglio una o più carte che controlli (Effetto Rapido): puoi mettere scoperta in Posizione di Difesa questa carta coperta; annulla quell'effetto, poi puoi bandire (coperta) 1 carta a caso dalla mano del tuo avversario. Puoi rivelare questa carta nella tua mano; Evoca Specialmente 1 mostro dalla tua mano coperto in Posizione di Difesa. Non puoi Evocare Specialmente nel turno in cui attivi questo effetto, eccetto coperto in Posizione di Difesa.",
+     "pendulumEffect": "Ogni volta che uno o più mostri vengono scoperti, metti 1 Segnalino E.M. su questa carta. Alla fine della Battle Phase, se hai una carta \"Enneamezzo\" nella tua altra Zona Pendulum: puoi scegliere come bersaglio 1 mostro controllato dal tuo avversario con ATK inferiore a questa carta; distruggilo.",
+     "source": "yugipedia"
+    },
     "ja": {
      "effect": "①：手札のこのカードを相手に見せて発動できる（この効果を発動するターン、自分は裏側守備表示でしかモンスターを特殊召喚できない）。手札からモンスター１体を裏側守備表示で特殊召喚する。②：自分フィールドのカードを対象とする効果を相手が発動した時、裏側表示のこのカードを表側守備表示にして発動できる。その効果を無効にする。その後、相手の手札をランダムに１枚裏側で除外できる。③：リバースしたこのカードがモンスターゾーンに存在する限り、相手はフィールド・墓地のカードを効果の対象にできない。",
      "pendulumEffect": "①：モンスターがリバースする度に、このカードに糾罪カウンターを１つ置く。②：自分・相手のバトルフェイズ終了時、もう片方の自分のＰゾーンに「糾罪巧」カードが存在する場合、このカードより攻撃力が低い相手フィールドのモンスター１体を対象として発動できる。そのモンスターを破壊する。"
+    },
+    "ko": {
+     "effect": "①: 패의 이 카드를 상대에게 보여주고 발동할 수 있다(이 효과를 발동하는 턴에, 자신은 뒷면 수비 표시로밖에 몬스터를 특수 소환할 수 없다). 패에서 몬스터 1장을 뒷면 수비 표시로 특수 소환한다. ②: 자신 필드의 카드를 대상으로 하는 효과를 상대가 발동했을 때, 뒷면 표시의 이 카드를 앞면 수비 표시로 하고 발동할 수 있다. 그 효과를 무효로 한다. 그 후, 상대의 패를 무작위로 1장 뒷면으로 제외할 수 있다. ③: 리버스한 이 카드가 몬스터 존에 존재하는 한, 상대는 필드 / 묘지의 카드를 효과의 대상으로 할 수 없다.",
+     "pendulumEffect": "①: 몬스터가 리버스할 때마다, 이 카드에 규죄 카운터를 1개 놓는다. ②: 자신 / 상대의 배틀 페이즈 종료시, 다른 한쪽 자신의 펜듈럼 존에 \"에니아크래프트\" 카드가 존재할 경우, 이 카드보다 공격력이 낮은 상대 필드의 몬스터 1장을 대상으로 하고 발동할 수 있다. 그 몬스터를 파괴한다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "Depois que este card foi virado com a face para cima, enquanto ele estiver na Zona de Monstros, seu oponente não pode escolher cards no campo ou nos Cemitérios como alvo de efeitos de card. Quando seu oponente ativar um card ou efeito que escolha como alvo um ou mais cards que você controla (Efeito Rápido): você pode colocar este card que estiver com a face para baixo, com a face para cima em Posição de Defesa; negue o efeito e, depois, você pode banir (com a face para baixo) 1 card aleatório da mão do seu oponente. Você pode revelar este card na sua mão; Invoque por Invocação-Especial 1 monstro da sua mão com a face para baixo em Posição de Defesa. Você não pode Invocar por Invocação-Especial no turno em que ativar este efeito, exceto com a face para baixo em Posição de Defesa.",
+     "pendulumEffect": "Sempre que um ou mais monstros forem virados com a face para cima, coloque 1 Marcador de E.N. neste card. No final da Fase de Batalha, se você tiver um card \"Eneanave\" na sua outra Zona de Pêndulo: você pode escolher 1 monstro que seu oponente controla com ATK menor que o deste card; destrua-o.",
+     "source": "yugipedia"
     },
     "zh-CN": {
      "effect": "①：向对手出示手牌的此卡可以发动（发动此效果的回合中，自己仅可以里侧守备表示特殊召唤怪兽）。从手牌将1只怪兽以里侧守备表示特殊召唤。②：对手发动以自己场上的卡为对象的效果时，将里侧表示的此卡改成表侧守备表示可以发动。将该效果无效。然后，可随机将对手的1张手牌以里侧除外。③：只要反转的此卡存在于怪兽区域，对手不可将场上・墓地的卡作为效果的对象。",
@@ -24755,7 +24872,15 @@
    "monsterType": "Fiend",
    "name": "Radian Token",
    "names": {
-    "en": "Radian Token"
+    "de": "Radian-Spielmarke",
+    "en": "Radian Token",
+    "es": "Ficha Demonio",
+    "fr": "Jeton Radian",
+    "it": "Segna-Radiante",
+    "ja": "ラディアントークン",
+    "ko": "라디안 토큰",
+    "pt": "Ficha de Radian",
+    "zh-CN": "掠地昂衍生物"
    },
    "passcode": 28674153,
    "prints": [],
@@ -30550,7 +30675,12 @@
    "monsterType": "Fairy",
    "name": "Angelechy Bastion",
    "names": {
-    "en": "Angelechy Bastion"
+    "de": "Engelechy Bastion",
+    "en": "Angelechy Bastion",
+    "es": "Bastión Angelequia",
+    "fr": "Bastion Angetélité",
+    "it": "Angelechy Bastione",
+    "pt": "Bastião de Anjoléquia"
    },
    "passcode": 28904860,
    "prints": [
@@ -30639,8 +30769,28 @@
    ],
    "tcgDate": "2026-07-02",
    "text": {
+    "de": {
+     "effect": "1 Empfänger + 1+ Nicht-Empfänger\nDu kannst 1 andere Karte in der Spalte dieser Karte wählen; verbanne sie. Falls diese Karte als Permanenter Zauber in die Zauber- & Fallenzone gelegt wird: Du kannst 1 „Engelechy Shatranga“ von deinem Extra Deck als offenen Permanenten Zauber in deine Zauber- & Fallenzone legen. Du kannst jeden der vorherigen Effekte von „Engelechy Bastion“ nur einmal pro Spielzug verwenden. Solange diese Karte als Permanenter Zauber behandelt wird, können andere „Engelechy“-Karten auf dem Spielfeld nicht durch Karteneffekte deines Gegners zerstört werden.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "1 Tuner + 1+ non-Tuners\r\nYou can target 1 other card in this card's column; banish it. If this card is placed in the Spell & Trap Zone as a Continuous Spell: You can place 1 \"Angelechy Shatranga\" from your Extra Deck in your Spell & Trap Zone as a face-up Continuous Spell. You can only use each of the preceding effects of \"Angelechy Bastion\" once per turn. While this card is treated as a Continuous Spell, other \"Angelechy\" cards on the field cannot be destroyed by your opponent's card effects."
+    },
+    "es": {
+     "effect": "1 Cantante + 1+ no Cantantes\nPuedes seleccionar otra carta en la columna de esta carta; destiérrala. Si esta carta es puesta en la Zona de Magia y Trampas como una Mágica Continua: puedes poner en tu Zona de Magia y Trampas como una Mágica Continua boca arriba 1 \"Angelequia Shatranga\" en tu Deck Extra. Sólo puedes usar cada uno de los previos efectos de \"Bastión Angelequia\" una vez por turno. Mientras esta carta sea tratada como una Mágica Continua, las otras cartas \"Angelequia\" en el Campo no pueden ser destruidas por efectos de cartas de tu adversario.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "1 Syntoniseur + 1+ non-Syntoniseur\nVous pouvez cibler 1 autre carte dans la colonne de cette carte ; bannissez-la. Si cette carte est placée dans la Zone Magie & Piège comme Magie Continue : vous pouvez placer 1 \"Shatranga Angetélité\" depuis votre Extra Deck dans votre Zone Magie & Piège comme Magie Continue face recto. Vous ne pouvez utiliser chacun des effets précédents de \"Bastion Angetélité\" qu'une fois par tour. Tant que cette carte est traitée comme Magie Continue, les autres cartes \"Angetélité\" sur le Terrain ne peuvent pas être détruites par des effets de carte de votre adversaire.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "1 Tuner + 1+ non-Tuner\nPuoi scegliere come bersaglio 1 altra carta nella colonna di questa carta; bandiscila. Se questa carta viene messa nella Zona Magie & Trappole come una Magia Continua: puoi mettere 1 \"Angelechy Shatranga\" dal tuo Extra Deck nella tua Zona Magie & Trappole come una Magia Continua scoperta. Puoi utilizzare ognuno dei precedenti effetti di \"Angelechy Bastione\" una sola volta per turno. Mentre questa carta viene considerata come una Magia Continua, le altre carte \"Angelechy\" sul Terreno non possono essere distrutte dagli effetti delle carte del tuo avversario.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "1 Regulador + 1+ não-Reguladores\nVocê pode escolher 1 outro card na coluna deste card; bana-o. Se este card for colocado na Zona de Magias & Armadilhas como uma Magia Contínua: você pode colocar 1 \"Shatranga de Anjoléquia\" do seu Deck Adicional na sua Zona de Magias & Armadilhas como uma Magia Contínua com a face para cima. Você só pode usar cada um dos efeitos anteriores de \"Bastião de Anjoléquia\" uma vez por turno. Enquanto este card for considerado como uma Magia Contínua, outros cards \"Anjoléquia\" no campo não podem ser destruídos pelos efeitos de card do seu oponente.",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -33226,7 +33376,15 @@
    "monsterType": "Fiend",
    "name": "Garbage Golem",
    "names": {
-    "en": "Garbage Golem"
+    "de": "Abfallgolem",
+    "en": "Garbage Golem",
+    "es": "Gólem de Porquería",
+    "fr": "Golem Immondices",
+    "it": "Golem Spazzatura",
+    "ja": "ガーベージ・ゴーレム",
+    "ko": "가비지 골렘",
+    "pt": "Golem do Lixo",
+    "zh-CN": "垃圾魔像"
    },
    "ocgDate": "2026-07-18",
    "passcode": 28968609,
@@ -33275,8 +33433,40 @@
    ],
    "tcgDate": "2026-10-08",
    "text": {
+    "de": {
+     "effect": "Falls du ein Monster mit 0 ATK oder DEF kontrollierst: Du kannst diese Karte als Spezialbeschwörung von deiner Hand beschwören. Du kannst 3 Xyz-Monster mit unterschiedlichen Rängen in deinem Extra Deck vorzeigen und dann 1 andere Karte auf dem Spielfeld wählen; zerstöre sowohl sie als auch diese Karte. Du kannst diese Karte von deinem Friedhof verbannen; hänge 1 Material von einem Monster ab, das du kontrollierst, dann kannst du 1 Monster mit 0 ATK oder DEF als Spezialbeschwörung von deiner Hand oder deinem Friedhof beschwören. Du kannst jeden Effekt von „Abfallgolem“ nur einmal pro Spielzug verwenden.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "If you control a monster with 0 ATK or DEF: You can Special Summon this card from your hand. You can reveal 3 Xyz Monsters in your Extra Deck with different Ranks, then target 1 other card on the field; destroy both it and this card. You can banish this card from your GY; detach 1 material from a monster you control, then you can Special Summon 1 monster with 0 ATK or DEF from your hand or GY. You can only use each effect of \"Garbage Golem\" once per turn."
+    },
+    "es": {
+     "effect": "Si controlas un monstruo con 0 ATK o DEF: puedes Invocar esta carta de Modo Especial desde tu mano. Puedes mostrar 3 Monstruos Xyz en tu Deck Extra con Rangos diferentes, y después selecciona otra carta en el Campo; destrúyela, así como esta carta. Puedes desterrar esta carta en tu Cementerio; desacopla 1 material de un monstruo que controles, y después puedes Invocar de Modo Especial 1 monstruo con 0 ATK o DEF desde tu mano o Cementerio. Sólo puedes usar cada efecto de \"Gólem de Porquería\" una vez por turno.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "Si vous contrôlez un monstre avec 0 ATK ou DEF : vous pouvez Invoquer Spécialement cette carte depuis votre main. Vous pouvez révéler 3 Monstres Xyz dans votre Extra Deck de Rangs différents, puis ciblez 1 autre carte sur le Terrain ; détruisez-la ainsi que cette carte. Vous pouvez bannir cette carte depuis votre Cimetière ; détachez 1 Matériel d'un monstre que vous contrôlez, puis vous pouvez Invoquer Spécialement 1 monstre avec 0 ATK ou DEF depuis votre main ou Cimetière. Vous ne pouvez utiliser chaque effet de \"Golem Immondices\" qu'une fois par tour.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "Se controlli un mostro con ATK o DEF 0: puoi Evocare Specialmente questa carta dalla tua mano. Puoi rivelare 3 Mostri Xyz nel tuo Extra Deck con Ranghi diversi, poi scegliere come bersaglio 1 altra carta sul Terreno; distruggi sia quella che questa carta. Puoi bandire questa carta dal tuo Cimitero; stacca 1 materiale da un mostro che controlli, poi puoi Evocare Specialmente 1 mostro con 0 ATK o DEF dalla tua mano o Cimitero. Puoi utilizzare ogni effetto di \"Golem Spazzatura\" una sola volta per turno.",
+     "source": "yugipedia"
+    },
+    "ja": {
+     "effect": "このカード名の①②③の効果はそれぞれ１ターンに１度しか使用できない。①：自分フィールドに攻撃力か守備力が０のモンスターが存在する場合に発動できる。このカードを手札から特殊召喚する。②：ランクが異なるＥＸデッキのＸモンスター３体を相手に見せ、フィールドの他のカード１枚を対象として発動できる。そのカードとこのカードを破壊する。③：墓地のこのカードを除外して発動できる。自分フィールドのＸ素材を１つ取り除く。その後、自分の手札・墓地から攻撃力か守備力が０のモンスター１体を特殊召喚できる。",
+     "source": "yugipedia"
+    },
+    "ko": {
+     "effect": "이 카드명의 ①②③의 효과는 각각 1턴에 1번밖에 사용할 수 없다. ①: 자신 필드에 공격력이나 수비력이 0 인 몬스터가 존재할 경우에 발동할 수 있다. 이 카드를 패에서 특수 소환한다. ②: 랭크가 다른 엑스트라 덱의 엑시즈 몬스터 3장을 상대에게 보여주고, 필드의 다른 카드 1장을 대상으로 하여 발동할 수 있다. 그 카드와 이 카드를 파괴한다. ③: 묘지의 이 카드를 제외하고 발동할 수 있다. 자신 필드의 엑시즈 소재를 1개 제거한다. 그 후, 자신의 패 / 묘지에서 공격력이나 수비력이 0 인 몬스터 1장을 특수 소환할 수 있다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "Se você controlar um monstro com 0 de ATK ou DEF: você pode Invocar este card por Invocação-Especial da sua mão. Você pode revelar 3 Monstros Xyz no seu Deck Adicional com Classes diferentes e, depois, escolha 1 outro card no campo; destrua tanto ele como este card. Você pode banir este card do seu Cemitério; desassocie 1 matéria de um monstro que você controla e, depois, você pode Invocar por Invocação-Especial 1 monstro com 0 de ATK ou DEF da sua mão ou do Cemitério. Você só pode usar cada efeito de \"Golem do Lixo\" uma vez por turno.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "此卡名的①②③效果1回合仅可各使用1次。①：自己场上存在攻击力或守备力为0的怪兽的情况下可以发动。从手牌将此卡特殊召唤。②：向对手出示额外牌组的阶级不同的3只超量怪兽，以场上的1张其他卡为对象可以发动。将该卡和此卡破坏。③：将墓地的此卡除外可以发动。去除自己场上的1个超量素材。然后，可从自己手牌・墓地将1只攻击力或守备力为0的怪兽特殊召唤。",
+     "source": "yugipedia"
     }
    },
    "typeline": [

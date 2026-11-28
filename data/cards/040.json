@@ -410,7 +410,9 @@
     "fr": "Lacération d'Assaut",
     "it": "Colpo d'Assalto",
     "ja": "バスター・スラッシュ",
-    "ko": "버스터 슬래시"
+    "ko": "버스터 슬래시",
+    "pt": "Corte de Ataque",
+    "zh-CN": "爆裂横扫"
    },
    "ocgDate": "2008-11-15",
    "passcode": 40012727,
@@ -499,6 +501,14 @@
     },
     "ko": {
      "effect": "자신 필드 위에 '/버스터' 라는 이름이 붙은 몬스터가 앞면 표시로 존재할 경우에만 발동할 수 있다. 필드 위에 앞면 표시로 존재하는 몬스터를 모두 파괴한다."
+    },
+    "pt": {
+     "effect": "Se você controlar um monstro \"/Modo de Ataque\": destrua todos os monstros com a face para cima no campo.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "①：自己场上存在“／爆裂”怪兽的情况下可以发动。将场上的表侧表示怪兽全部破坏。",
+     "source": "yugipedia"
     }
    }
   },
@@ -746,7 +756,15 @@
    "monsterType": "Spellcaster",
    "name": "Genia of the Ring",
    "names": {
-    "en": "Genia of the Ring"
+    "de": "Genia des Rings",
+    "en": "Genia of the Ring",
+    "es": "Genia del Anillo",
+    "fr": "Génia de l'Anneau",
+    "it": "Genia dell'Anello",
+    "ja": "指環の精霊ジーニャ",
+    "ko": "반지의 정령 지냐",
+    "pt": "Gênia do Anel",
+    "zh-CN": "指环精灵 吉尼娅"
    },
    "passcode": 40041559,
    "prints": [
@@ -794,8 +812,40 @@
    ],
    "tcgDate": "2026-05-07",
    "text": {
+    "de": {
+     "effect": "Falls sich diese Karte in deiner Hand befindet: Du kannst 1 offenes Monster auf dem Spielfeld wählen; beschwöre diese Karte als Spezialbeschwörung, zusätzlich wird jenes gewählte Ziel zu einem Hexer-Monster. Das nächste Mal, wenn jenes gewählte Ziel in diesem Spielzug durch einen Karteneffekt zerstört würde, wird es nicht zerstört, zusätzlich kannst du für den Rest dieses Spielzugs keine Spezialbeschwörungen vom Extra Deck durchführen, außer von Hexer-Monstern. Falls diese Karte als Tribut angeboten oder verbannt wird, um den Effekt eines Hexer-Monsters zu aktivieren: Du kannst diese Karte deiner Hand hinzufügen. Du kannst jeden Effekt von „Genia des Rings“ nur einmal pro Spielzug verwenden.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "If this card is in your hand: You can target 1 face-up monster on the field; Special Summon this card, also that target becomes a Spellcaster monster. The next time that target would be destroyed by card effect this turn, it is not destroyed, also you cannot Special Summon from the Extra Deck for the rest of this turn, except Spellcaster monsters. If this card is Tributed, or banished, to activate a Spellcaster monster's effect: You can add this card to your hand. You can only use each effect of \"Genia of the Ring\" once per turn."
+    },
+    "es": {
+     "effect": "Si esta carta está en tu mano: puedes seleccionar 1 monstruo boca arriba en el Campo; Invoca esta carta de Modo Especial, y además ese objetivo se convierte en un monstruo Lanzador de Conjuros. La próxima vez que ese objetivo fuera a ser destruido por el efecto de una carta este turno, no es destruido, y además no puedes Invocar de Modo Especial desde el Deck Extra por el resto de este turno, excepto monstruos Lanzador de Conjuros. Si esta carta es Sacrificada, o desterrada, para activar el efecto de un monstruo Lanzador de Conjuros: puedes añadir esta carta a tu mano. Sólo puedes usar cada efecto de \"Genia del Anillo\" una vez por turno.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "Si cette carte est dans votre main : vous pouvez cibler 1 monstre face recto sur le Terrain ; Invoquez Spécialement cette carte, et aussi, la cible devient un monstre Magicien. La prochaine fois que la cible va être détruite par un effet de carte ce tour, elle n'est pas détruite, et aussi, vous ne pouvez pas Invoquer Spécialement (monstres Magicien exclus) depuis l'Extra Deck le reste de ce tour. Si cette carte est Sacrifiée ou bannie pour activer un effet de monstre Magicien : vous pouvez ajouter cette carte à votre main. Vous ne pouvez utiliser chaque effet de \"Génia de l'Anneau\" qu'une fois par tour.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "Se questa carta è nella tua mano: puoi scegliere come bersaglio 1 mostro scoperto sul Terreno; Evoca Specialmente questa carta, inoltre quel bersaglio diventa un mostro Incantatore. La prossima volta che quel bersaglio sta per essere distrutto dall'effetto di una carta in questo turno, non viene distrutto, inoltre non puoi Evocare Specialmente dall'Extra Deck per il resto di questo turno, eccetto mostri Incantatore. Se questa carta viene offerta come Tributo, o bandita, per attivare l'effetto di un mostro Incantatore: puoi aggiungere questa carta alla tua mano. Puoi utilizzare ogni effetto di \"Genia dell'Anello\" una sola volta per turno.",
+     "source": "yugipedia"
+    },
+    "ja": {
+     "effect": "このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。①：このカードが手札に存在する場合、フィールドの表側表示モンスター１体を対象として発動できる。このカードを特殊召喚する。対象の表側表示モンスターは魔法使い族になり、このターンに１度だけ効果では破壊されない。このターン、自分は魔法使い族モンスターしかＥＸデッキから特殊召喚できない。②：このカードが魔法使い族モンスターの効果を発動するために、リリースされた場合または除外された場合に発動できる。このカードを手札に加える。",
+     "source": "yugipedia"
+    },
+    "ko": {
+     "effect": "이 카드명의 ①②의 효과는 각각 1턴에 1번밖에 사용할 수 없다. ①: 이 카드가 패에 존재할 경우, 필드의 앞면 표시 몬스터 1장을 대상으로 하고 발동할 수 있다. 이 카드를 특수 소환한다. 대상의 앞면 표시 몬스터는 마법사족이 되고, 이 턴에 1번만 효과로는 파괴되지 않는다. 이 턴에, 자신은 마법사족 몬스터밖에 엑스트라 덱에서 특수 소환할 수 없다. ②: 이 카드가 마법사족 몬스터의 효과를 발동하기 위해, 릴리스되었을 경우 또는 제외되었을 경우에 발동할 수 있다. 이 카드를 패에 넣는다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "Se este card estiver na sua mão: você pode escolher 1 monstro com a face para cima no campo; Invoque este card por Invocação-Especial e, além disso, o alvo se torna um monstro Mago. Na próxima vez que o alvo seria destruído por um efeito de card neste turno, ele não é destruído e, além disso, você não pode Invocar por Invocação-Especial do Deck Adicional pelo resto deste turno, exceto monstros Mago. Se este card for oferecido como Tributo ou banido para ativar o efeito de um monstro Mago: você pode adicionar este card à sua mão. Você só pode usar cada efeito de \"Gênia do Anel\" uma vez por turno.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "此卡名的①②效果1回合仅可各使用1次。①：此卡存在于手牌的情况下，以场上的1只表侧表示怪兽为对象可以发动。将此卡特殊召唤。对象表侧表示怪兽变为魔法师族，在此回合仅1次不会因效果被破坏。此回合，自己从额外牌组仅可特殊召唤魔法师族怪兽。②：此卡为发动魔法师族怪兽的效果，而被解放的情况下或被除外的情况下可以发动。将此卡加入手牌。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -8662,7 +8712,15 @@
    "monsterType": "Quick-Play",
    "name": "Dark Time Wizard",
    "names": {
-    "en": "Dark Time Wizard"
+    "de": "Dunkler Zeitzauberer",
+    "en": "Dark Time Wizard",
+    "es": "Mago del Tiempo Oscuro",
+    "fr": "Magicien du Temps des Ténèbres",
+    "it": "Stregone del Tempo Oscuro",
+    "ja": "時の黒魔術師",
+    "ko": "시간의 흑마술사",
+    "pt": "Mago do Tempo Negro",
+    "zh-CN": "时间黑魔术师"
    },
    "ocgDate": "2026-07-18",
    "passcode": 40235813,
@@ -8772,8 +8830,40 @@
    ],
    "tcgDate": "2026-10-08",
    "text": {
+    "de": {
+     "effect": "Aktiviere 1 dieser Effekte (aber du kannst jeden Effekt von „Dunkler Zeitzauberer“ nur einmal pro Spielzug verwenden);\n● Füge deiner Hand 1 Karte, die „Dunkler Zeitzauberer“ erwähnt, von deinem Deck hinzu, außer „Dunkler Zeitzauberer“, zusätzlich füge deiner Hand während der End Phase dieses Spielzugs 1 „Dunkler Zeitzauberer“ von deinem Friedhof hinzu.\n● Wirf eine Münze und sage das Ergebnis voraus. Falls du richtig vorausgesagt hast, zerstöre so viele Monster, die dein Gegner kontrolliert, wie möglich und falls du dies tust, füge deinem Gegner Schaden in Höhe der Hälfte der kombinierten Grund-ATK jener zerstörten Monster zu. Falls du falsch vorausgesagt hast, zerstöre alle Monster, die du kontrollierst.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "Activate 1 of these effects (but you can only use each effect of \"Dark Time Wizard\" once per turn);\r\n● Add 1 card that mentions \"Dark Time Wizard\" from your Deck to your hand, except \"Dark Time Wizard\", also during the End Phase of this turn, add 1 \"Dark Time Wizard\" from your GY to your hand.\r\n● Toss a coin and call it. If you call it right, destroy as many monsters your opponent controls as possible, and if you do, inflict damage to your opponent equal to half the combined original ATK of those destroyed monsters. If you call it wrong, destroy all monsters you control."
+    },
+    "es": {
+     "effect": "Activa 1 de estos efectos (pero sólo puedes usar cada efecto de \"Mago del Tiempo Oscuro\" una vez por turno);\n● Añade a tu mano 1 carta en tu Deck que mencione \"Mago del Tiempo Oscuro\", excepto \"Mago del Tiempo Oscuro\" y además, durante la End Phase de este turno, añade a tu mano 1 \"Mago del Tiempo Oscuro\" en tu Cementerio.\n● Lanza una moneda y elige Cara o Cruz. Si aciertas, destruye tantos monstruos que controle tu adversario como sea posible y, si lo haces, inflige daño a tu adversario igual a la mitad del ATK original combinado de esos monstruos destruidos. Si fallas, destruye todos los monstruos que controlas.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "Activez 1 de ces effets (mais vous ne pouvez utiliser chaque effet de \"Magicien du Temps des Ténèbres\" qu'une fois par tour) ;\n● Ajoutez 1 carte qui mentionne \"Magicien du Temps des Ténèbres\" (\"Magicien du Temps des Ténèbres\" exclu) depuis votre Deck à votre main, et aussi, durant la End Phase de ce tour, ajoutez 1 \"Magicien du Temps des Ténèbres\" depuis votre Cimetière à votre main.\n● Jouez à pile ou face. Si vous gagnez, détruisez autant de monstres contrôlés par votre adversaire que possible, et si vous le faites, infligez des dommages à votre adversaire égaux à la moitié de la somme des ATK d'origine de ces monstres détruits. Si vous perdez, détruisez tous les monstres que vous contrôlez.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "Attiva 1 di questi effetti (ma puoi utilizzare ogni effetto di \"Stregone del Tempo Oscuro\" una sola volta per turno);\n● Aggiungi 1 carta che menziona \"Stregone del Tempo Oscuro\" dal tuo Deck alla tua mano, eccetto \"Stregone del Tempo Oscuro\", inoltre durante la End Phase di questo turno, aggiungi 1 \"Stregone del Tempo Oscuro\" dal tuo Cimitero alla tua mano.\n● Lancia una moneta e scegli testa o croce. Se indovini, distruggi tanti mostri controllati dal tuo avversario quanti possibile e, se lo fai, infliggi al tuo avversario danno pari alla metà della somma degli ATK originali di quei mostri distrutti. Se sbagli, distruggi tutti i mostri che controlli.",
+     "source": "yugipedia"
+    },
+    "ja": {
+     "effect": "①：以下の効果から１つを選択して発動できる（このカード名の以下の効果はそれぞれ１ターンに１度しか選択できない）。●「時の黒魔術師」を除く、「時の黒魔術師」のカード名が記されたカード１枚をデッキから手札に加える。このターンのエンドフェイズに、自分の墓地から「時の黒魔術師」１枚を手札に加える。●コイントスを１回行い、裏表を当てる。当たった場合、相手フィールドのモンスターを全て破壊し、その元々の攻撃力を合計した数値の半分のダメージを相手に与える。ハズレの場合、自分フィールドのモンスターを全て破壊する。",
+     "source": "yugipedia"
+    },
+    "ko": {
+     "effect": "①: 이하의 효과에서 1개를 선택하고 발동할 수 있다(이 카드명의 이하의 효과는 각각 1턴에 1번밖에 선택할 수 없다). ●\"시간의 흑마술사\"가 아닌, \"시간의 흑마술사\"의 카드명이 쓰여진 카드 1장을 덱에서 패에 넣는다. 이 턴의 엔드 페이즈에, 자신 묘지에서 \"시간의 흑마술사\" 1장을 패에 넣는다. ●코인 토스를 1회 실행하고, 앞뒷면을 맞힌다. 맞힌 경우, 상대 필드의 몬스터를 전부 파괴하고, 그 원래 공격력을 합계한 수치의 절반의 데미지를 상대에게 준다. 맞히지 못한 경우, 자신 필드의 몬스터를 전부 파괴한다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "Ative 1 desses efeitos (mas você só pode usar cada efeito de \"Mago do Tempo Negro\" uma vez por turno);\n● Adicione 1 card que mencione \"Mago do Tempo Negro\" do seu Deck à sua mão, exceto \"Mago do Tempo Negro\" e, além disso, durante a Fase Final deste turno, adicione 1 \"Mago do Tempo Negro\" do seu Cemitério à sua mão.\n● Lance uma moeda e escolha cara ou coroa. Se você ganhar, destrua tantos monstros que seu oponente controla quanto possível e, se isso acontecer, cause dano ao seu oponente igual à metade do ATK original combinado desses monstros destruídos. Se você perder, destrua todos os monstros que você controla.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "①：可从以下效果中选择1个发动（此卡名的以下效果1回合仅可各选择1次）。\n●从牌组将除“时间黑魔术师”以外的、1张记载有“时间黑魔术师”卡名的卡加入手牌。在此回合的结束阶段，从自己墓地将1张“时间黑魔术师”加入手牌。\n●掷1次硬币，猜正反。猜对的情况下，将对手场上的怪兽全部破坏，给予对手相当于其原本攻击力的合计数值的一半的伤害。猜错的情况下，将自己场上的怪兽全部破坏。",
+     "source": "yugipedia"
     }
    }
   },
@@ -8805,7 +8895,15 @@
    "monsterType": "Fairy",
    "name": "Winged Kuriboh Sabatiel LV10",
    "names": {
-    "en": "Winged Kuriboh Sabatiel LV10"
+    "de": "Geflügelter Kuriboh Sabatiel LV10",
+    "en": "Winged Kuriboh Sabatiel LV10",
+    "es": "Kuriboh Alado Sabatiel LV10",
+    "fr": "Kuriboh Ailé Sabatier LV10",
+    "it": "Kuriboh Alato Sabatiel LV10",
+    "ja": "ハネクリボー・サバティエル ＬＶ１０",
+    "ko": "날개 크리보 사바티엘 LV10",
+    "pt": "Kuriboh Alado Sabatiel LV 10",
+    "zh-CN": "羽翼库里波・萨巴希尔 LV10"
    },
    "ocgDate": "2026-02-28",
    "passcode": 40237839,
@@ -8940,8 +9038,40 @@
    ],
    "tcgDate": "2026-09-04",
    "text": {
+    "de": {
+     "effect": "Du kannst diese Karte in deiner Hand vorzeigen und die Hälfte deiner LP zahlen; füge deiner Hand 1 „Polymerisation“-Zauber oder „Fusion“-Zauber von deinem Deck hinzu und falls du dies tust, mische diese Karte ins Deck, zusätzlich kannst du für den Rest dieses Spielzugs keine Spezialbeschwörungen vom Extra Deck durchführen, außer von „HELD“-Monstern. Während des Spielzugs deines Gegners, falls du 1000 oder weniger LP hast (Schnelleffekt): Du kannst diese Karte als Spezialbeschwörung von deiner Hand beschwören, dann kannst du deinem Gegner Schaden in Höhe der höchsten ATK unter den Monstern zufügen, die er kontrolliert. Du kannst jeden Effekt von „Geflügelter Kuriboh Sabatiel LV10“ nur einmal pro Spielzug verwenden.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "You can reveal this card in your hand and pay half your LP; add 1 \"Polymerization\" Spell or \"Fusion\" Spell from your Deck to your hand, and if you do, shuffle this card into the Deck, also for the rest of this turn, you cannot Special Summon from the Extra Deck, except \"HERO\" monsters. During your opponent's turn, if your LP are 1000 or less (Quick Effect): You can Special Summon this card from your hand, then you can inflict damage to your opponent equal to the highest ATK among the monsters they control. You can only use each effect of \"Winged Kuriboh Sabatiel LV10\" once per turn."
+    },
+    "es": {
+     "effect": "Puedes mostrar esta carta en tu mano y pagar la mitad de tus LP; añade a tu mano 1 Mágica \"Polimerización\" o Mágica \"Fusión\" en tu Deck y, si lo haces, baraja esta carta al Deck, y además por el resto de este turno no puedes Invocar de Modo Especial desde el Deck Extra, excepto monstruos \"HÉROE\". Durante el turno de tu adversario, si tus LP son 1000 o menos (Efecto Rápido): puedes Invocar esta carta de Modo Especial desde tu mano, y después puedes infligir daño a tu adversario igual al mayor ATK de entre los monstruos que controle. Sólo puedes usar cada efecto de \"Kuriboh Alado Sabatiel LV10\" una vez por turno.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "Vous pouvez révéler cette carte dans votre main, et payez la moitié de vos LP ; ajoutez 1 Magie \"Polymérisation\" ou Magie \"Fusion\" depuis votre Deck à votre main, et si vous le faites, mélangez cette carte dans le Deck, et aussi, vous ne pouvez pas Invoquer Spécialement (monstres \"HÉROS\" exclus) depuis l'Extra Deck le reste de ce tour. Durant le tour de votre adversaire, si vos LP sont inférieurs ou égaux à 1000 (Effet Rapide) : vous pouvez Invoquer Spécialement cette carte depuis votre main, puis vous pouvez infliger des dommages à votre adversaire égaux à la plus haute ATK parmi les monstres qu'il contrôle. Vous ne pouvez utiliser chaque effet de \"Kuriboh Ailé Sabatier LV10\" qu'une fois par tour.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "Puoi rivelare questa carta nella tua mano e pagare la metà dei tuoi LP; aggiungi 1 Magia \"Polimerizzazione\" o Magia \"Fusione\" dal tuo Deck alla tua mano e, se lo fai, mischia questa carta nel Deck, inoltre per il resto di questo turno, non puoi Evocare Specialmente dall'Extra Deck, eccetto mostri \"EROE\". Durante il turno del tuo avversario, se i tuoi LP sono 1000 o inferiori (Effetto Rapido): puoi Evocare Specialmente questa carta dalla tua mano, poi puoi infliggere al tuo avversario danno pari all'ATK più alto tra i mostri che controlla. Puoi utilizzare ogni effetto di \"Kuriboh Alato Sabatiel LV10\" una sola volta per turno.",
+     "source": "yugipedia"
+    },
+    "ja": {
+     "effect": "このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。①：手札のこのカードを相手に見せ、ＬＰを半分払って発動できる。デッキから「融合」魔法カードか「フュージョン」魔法カード１枚を手札に加え、このカードをデッキに戻す。このターン、自分は「ＨＥＲＯ」モンスターしかＥＸデッキから特殊召喚できない。②：相手ターンに、自分のＬＰが１０００以下の場合に発動できる。このカードを手札から特殊召喚する。その後、相手フィールドのモンスターの一番高い攻撃力分のダメージを相手に与える事ができる。",
+     "source": "yugipedia"
+    },
+    "ko": {
+     "effect": "이 카드명의 ①②의 효과는 각각 1턴에 1번밖에 사용할 수 없다. ①: 패의 이 카드를 상대에게 보여주고, LP를 절반 지불하여 발동할 수 있다. 덱에서 \"융합\" 마법 카드나 \"퓨전\" 마법 카드 1장을 패에 넣고, 이 카드를 덱으로 되돌린다. 이 턴에, 자신은 \"히어로\" 몬스터밖에 엑스트라 덱에서 특수 소환할 수 없다. ②: 상대 턴에, 자신의 LP가 1000 이하일 경우에 발동할 수 있다. 이 카드를 패에서 특수 소환한다. 그 후, 상대 필드의 몬스터의 가장 높은 공격력만큼의 데미지를 상대에게 줄 수 있다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "Você pode revelar este card na sua mão e pagar metade dos seus PV; adicione 1 Magia \"Polimerização\" ou Magia \"Fusão\" do seu Deck à sua mão e, se isso acontecer, embaralhe este card no Deck e, além disso, pelo resto deste turno, você não pode Invocar por Invocação-Especial do Deck Adicional, exceto monstros \"HERÓI\". Durante o turno do seu oponente, se seus PV forem 1000 ou menos (Efeito Rápido): você pode Invocar este card por Invocação-Especial da sua mão e, depois, você pode causar dano ao seu oponente igual ao maior ATK entre os monstros que ele controla. Você só pode usar cada efeito de \"Kuriboh Alado Sabatiel LV 10\" uma vez por turno.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "此卡名的①②效果1回合仅可各使用1次。①：向对手出示手牌的此卡，支付一半LP可以发动。从牌组将1张“融合”魔法卡或“结合”魔法卡加入手牌，将此卡放回牌组。此回合，自己从额外牌组仅可特殊召唤“－英雄”怪兽。②：在对手回合中，自己的LP在1000以下的情况下可以发动。从手牌将此卡特殊召唤。然后，可给予对手相当于对手场上的怪兽中最高攻击力数值的伤害。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -10275,7 +10405,15 @@
    "monsterType": "Machine",
    "name": "Jinzo - Energy Shocker",
    "names": {
-    "en": "Jinzo - Energy Shocker"
+    "de": "Jinzo - Energieschocker",
+    "en": "Jinzo - Energy Shocker",
+    "es": "Jinzo - Golpeador Energético",
+    "fr": "Choc Énergétique Jinzo",
+    "it": "Jinzo - Fulminatore Energia",
+    "ja": "人造人間－サイコ・エナジー・ショッカー",
+    "ko": "인조인간 －사이코 에너지 쇼커－",
+    "pt": "Jinzo - Choque de Energia",
+    "zh-CN": "人造人－念力能量震慑者"
    },
    "ocgDate": "2026-07-18",
    "passcode": 40275470,
@@ -10324,8 +10462,40 @@
    ],
    "tcgDate": "2026-10-08",
    "text": {
+    "de": {
+     "effect": "Der Name dieser Karte wird zu „Jinzo“, solange sie auf dem Spielfeld oder im Friedhof liegt. Falls diese Karte als Normal- oder Spezialbeschwörung beschworen wird: Du kannst alle Fallen zerstören, die dein Gegner kontrolliert (falls verdeckt, zeige sie vor), dann erhält diese Karte für jede zerstörte Karte 300 ATK. Du kannst diesen Effekt von „Jinzo - Energieschocker“ nur einmal pro Spielzug verwenden. Solange du ein anderes Monster, das „Dunkler Zeitzauberer“ erwähnt, auf deiner Spielfeldseite oder in deinem Friedhof hast, kann dein Gegner weder Fallenkarten noch Falleneffekte aktivieren.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "This card's name becomes \"Jinzo\" while on the field or in the GY. If this card is Normal or Special Summoned: You can destroy all Traps your opponent controls (if face-down, reveal it), then this card gains 300 ATK for each card destroyed. You can only use this effect of \"Jinzo - Energy Shocker\" once per turn. While you have another monster that mentions \"Dark Time Wizard\" in your field or GY, your opponent cannot activate Trap Cards or effects."
+    },
+    "es": {
+     "effect": "El nombre de esta carta se convierte en \"Jinzo\" mientras está en el Campo o en el Cementerio. Si esta carta es Invocada de Modo Normal o Especial: puedes destruir todas las Trampas que controle tu adversario (si está boca abajo, muéstrala), y después esta carta gana 300 ATK por cada carta destruida. Sólo puedes usar este efecto de \"Jinzo - Golpeador Energético\" una vez por turno. Mientras tienes otro monstruo en tu Campo o Cementerio que mencione \"Mago del Tiempo Oscuro\", tu adversario no puede activar Cartas de Trampa o sus efectos.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "Le nom de cette carte devient \"Jinzo\" tant qu'elle est sur le Terrain ou dans le Cimetière. Si cette carte est Invoquée Normalement ou Spécialement : vous pouvez détruire tous les Pièges contrôlés par votre adversaire (s'ils sont face verso, révélez-les), puis cette carte gagne 300 ATK pour chaque carte détruite. Vous ne pouvez utiliser cet effet de \"Choc Énergétique Jinzo\" qu'une fois par tour. Tant que vous avez un autre monstre qui mentionne \"Magicien du Temps des Ténèbres\" dans votre Terrain ou Cimetière, votre adversaire ne peut activer ni de Cartes Piège ni d'effets de Piège.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "Il nome di questa carta diventa \"Jinzo\" mentre è sul Terreno o nel Cimitero. Se questa carta viene Evocata Normalmente o Specialmente: puoi distruggere tutte le Trappole controllate dal tuo avversario (se coperte, rivelale), poi questa carta guadagna 300 ATK per ogni carta distrutta. Puoi utilizzare questo effetto di \"Jinzo - Fulminatore Energia\" una sola volta per turno. Mentre hai un altro mostro che menziona \"Stregone del Tempo Oscuro\" nel tuo Terreno o Cimitero, il tuo avversario non può attivare le Carte Trappola o i loro effetti.",
+     "source": "yugipedia"
+    },
+    "ja": {
+     "effect": "このカード名の②の効果は１ターンに１度しか使用できない。①：このカードのカード名は、フィールド・墓地に存在する限り「人造人間－サイコ・ショッカー」として扱う。②：このカードが召喚・特殊召喚した場合に発動できる。相手フィールドの罠カードを全て破壊する（裏側表示カードはめくって確認する）。その後、このカードの攻撃力は破壊した数×３００アップする。③：このカードを除く、「時の黒魔術師」のカード名が記されたモンスターが自分のフィールドか墓地に存在する限り、相手は罠カードの効果を発動できない。",
+     "source": "yugipedia"
+    },
+    "ko": {
+     "effect": "이 카드명의 ②의 효과는 1턴에 1번밖에 사용할 수 없다. ①: 이 카드의 카드명은, 필드 / 묘지에 존재하는 한 \"인조인간 －사이코 쇼커－\"로 취급한다. ②: 이 카드를 일반 소환 / 특수 소환했을 경우에 발동할 수 있다. 상대 필드의 함정 카드를 전부 파괴한다(뒷면 표시 카드는 넘겨서 확인한다). 그 후, 이 카드의 공격력은 파괴한 수 × 300 올린다. ③: 이 카드가 아닌, \"시간의 흑마술사\"의 카드명이 쓰여진 몬스터가 자신의 필드나 묘지에 존재하는 한, 상대는 함정 카드의 효과를 발동할 수 없다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "O nome deste card se torna \"Jinzo\" enquanto estiver no campo ou no Cemitério. Se este card for Invocado por Invocação-Normal ou Especial: você pode destruir todas as Armadilhas que seu oponente controla (se estiverem com a face para baixo, revele-as) e, depois, este card ganha 300 de ATK para cada card destruído. Você só pode usar este efeito de \"Jinzo - Choque de Energia\" uma vez por turno. Enquanto você tiver outro monstro que mencione \"Mago do Tempo Negro\" no seu campo ou Cemitério, seu oponente não pode ativar Cards de Armadilha ou seus efeitos.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "此卡名的②效果1回合仅可使用1次。①：此卡只要存在于场上・墓地，卡名视为“人造人－念力震慑者”。②：此卡召唤・特殊召唤的情况下可以发动。将对手场上的陷阱卡全部破坏（里侧表示卡翻开确认）。然后，此卡的攻击力上升所破坏数量×300的数值。③：只要自己场上或墓地存在除此卡以外的、记载有“时间黑魔术师”卡名的怪兽，对手不可发动陷阱卡的效果。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -30779,8 +30949,14 @@
    "monsterType": "Pyro",
    "name": "Arequus the Shining Mars Saint",
    "names": {
+    "de": "Arequus der strahlende Mars-Heilige",
     "en": "Arequus the Shining Mars Saint",
-    "ja": "熒焅聖 アレクゥス"
+    "es": "Arequus el Santo Brillante de Marte",
+    "fr": "Arequus le Saint Éclatant de Mars",
+    "it": "Arequus il Santo Marte Brillante",
+    "ja": "熒焅聖 アレクゥス",
+    "ko": "형곡성 알레쿠스",
+    "pt": "Arequus, o Santo de Marte Brilhante"
    },
    "ocgDate": "2025-07-18",
    "passcode": 40725446,
@@ -30829,11 +31005,35 @@
    ],
    "tcgDate": "2026-02-19",
    "text": {
+    "de": {
+     "effect": "Falls du eine offene Karte in deiner Zauber- & Fallenzone kontrollierst, kannst du diese Karte als Spezialbeschwörung (von deiner Hand) beschwören. Du kannst „Arequus der strahlende Mars-Heilige“ nur einmal pro Spielzug auf diese Art als Spezialbeschwörung beschwören. Du kannst jeden der folgenden Effekte von „Arequus der strahlende Mars-Heilige“ nur einmal pro Spielzug verwenden. Du kannst 1 offene/n Zauber/Falle wählen, den oder die du kontrollierst; zerstöre sowohl ihn oder sie als auch diese Karte, dann ziehe 1 Karte. Falls diese Karte zerstört wird: Du kannst 1 Xyz-Monster wählen, das du kontrollierst; hänge diese Karte daran an.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "If you control a face-up card in your Spell & Trap Zone, you can Special Summon this card (from your hand). You can only Special Summon \"Arequus the Shining Mars Saint\" once per turn this way. You can only use each of the following effects of \"Arequus the Shining Mars Saint\" once per turn. You can target 1 face-up Spell/Trap you control; destroy both it and this card, then draw 1 card. If this card is destroyed: You can target 1 Xyz Monster you control; attach this card to it."
     },
+    "es": {
+     "effect": "Si controlas una carta boca arriba en tu Zona de Magia y Trampas, puedes Invocar esta carta de Modo Especial (desde tu mano). Sólo puedes Invocar de Modo Especial \"Arequus el Santo Brillante de Marte\" una vez por turno de esta forma. Sólo puedes usar cada uno de los siguientes efectos de \"Arequus el Santo Brillante de Marte\" una vez por turno. Puedes seleccionar 1 Mágica/Trampa boca arriba que controles; destruye ambas, ésa y esta carta, y después roba 1 carta. Si esta carta es destruida: puedes seleccionar 1 Monstruo Xyz que controles; acóplale esta carta.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "Si vous contrôlez une carte face recto dans votre Zone Magie & Piège, vous pouvez Invoquer Spécialement cette carte (depuis votre main). Vous ne pouvez Invoquer Spécialement \"Arequus le Saint Éclatant de Mars\" qu'une fois par tour de cette façon. Vous ne pouvez utiliser chacun des effets suivants de \"Arequus le Saint Éclatant de Mars\" qu'une fois par tour. Vous pouvez cibler 1 Magie/Piège face recto que vous contrôlez ; détruisez-le ainsi que cette carte, puis piochez 1 carte. Si cette carte est détruite : vous pouvez cibler 1 Monstre Xyz que vous contrôlez ; attachez-lui cette carte.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "Se controlli una carta scoperta nella tua Zona Magie & Trappole, puoi Evocare Specialmente questa carta (dalla tua mano). Puoi Evocare Specialmente \"Arequus il Santo Marte Brillante\" una sola volta per turno in questo modo. Puoi utilizzare ognuno dei seguenti effetti di \"Arequus il Santo Marte Brillante\" una sola volta per turno. Puoi scegliere come bersaglio 1 Magia/Trappola scoperta che controlli; distruggi sia quella che questa carta, poi pesca 1 carta. Se questa carta viene distrutta: puoi scegliere come bersaglio 1 Mostro Xyz che controlli; attacca questa carta a esso.",
+     "source": "yugipedia"
+    },
     "ja": {
      "effect": "このカード名の、①の方法による特殊召喚は１ターンに１度しかできず、②③の効果はそれぞれ１ターンに１度しか使用できない。①：自分の魔法＆罠ゾーンに表側表示カードが存在する場合、このカードは手札から特殊召喚できる。②：自分フィールドの表側表示の魔法・罠カード１枚を対象として発動できる。そのカードとこのカードを破壊する。その後、自分は１枚ドローする。③：このカードが破壊された場合、自分フィールドのＸモンスター１体を対象として発動できる。このカードをそのモンスターのＸ素材にする。"
+    },
+    "ko": {
+     "effect": "이 카드명의, ①의 방법에 의한 특수 소환은 1턴에 1번밖에 할 수 없으며, ②③의 효과는 각각 1턴에 1번밖에 사용할 수 없다. ①: 자신의 마법 & 함정 존에 앞면 표시 카드가 존재할 경우, 이 카드는 패에서 특수 소환할 수 있다. ②: 자신 필드의 앞면 표시의 마법 / 함정 카드 1장을 대상으로 하고 발동할 수 있다. 그 카드와 이 카드를 파괴한다. 그 후, 자신은 1장 드로우한다. ③: 이 카드가 파괴되었을 경우, 자신 필드의 엑시즈 몬스터 1장을 대상으로 하고 발동할 수 있다. 이 카드를 그 몬스터의 엑시즈 소재로 한다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "Se você controlar um card com a face para cima na sua Zona de Magias & Armadilhas, você pode Invocar este card por Invocação-Especial (da sua mão). Você só pode Invocar \"Arequus, o Santo de Marte Brilhante\" por Invocação-Especial uma vez por turno desta forma. Você só pode usar cada um dos seguintes efeitos de \"Arequus, o Santo de Marte Brilhante\" uma vez por turno. Você pode escolher 1 Magia/Armadilha com a face para cima que você controla; destrua tanto ela como este card e, depois, compre 1 card. Se este card for destruído: você pode escolher 1 Monstro Xyz que você controla; associe este card a ele.",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -34975,7 +35175,14 @@
    "monsterType": "Warrior",
    "name": "Einherjar Token",
    "names": {
-    "en": "Einherjar Token"
+    "de": "Einherjar-Spielmarke",
+    "en": "Einherjar Token",
+    "es": "Ficha Einherjar",
+    "fr": "Jeton Einherjar",
+    "it": "Segna-Einherjar",
+    "ja": "エインヘリアル・トークン",
+    "ko": "에인헤리아르 토큰",
+    "pt": "Ficha Einherjar"
    },
    "passcode": 40844553,
    "prints": [],
@@ -35018,8 +35225,14 @@
    "monsterType": "Normal",
    "name": "Kewl Tune Playlist",
    "names": {
+    "de": "Kewl-Empfang-Playlist",
     "en": "Kewl Tune Playlist",
+    "es": "Canción Kewl Playlist",
+    "fr": "Playlist du Son Kewl",
+    "it": "Playlist Tune Figo",
     "ja": "キラーチューン・プレイリスト",
+    "ko": "킬러튠 플레이리스트",
+    "pt": "Kewl Tune Playlist",
     "zh-CN": "杀手旋律・歌单"
    },
    "ocgDate": "2025-08-23",
@@ -35110,11 +35323,35 @@
    ],
    "tcgDate": "2025-12-04",
    "text": {
+    "de": {
+     "effect": "Wähle 1 „Kewl-Empfang“-Monster auf deiner Spielfeldseite oder in deinem Friedhof; führe nacheinander diese Effekte aus, zusätzlich kannst du für den Rest dieses Spielzugs, nachdem diese Karte aufgelöst wurde, keine Spezialbeschwörungen durchführen, außer von Empfängern.\n● Führe den Effekt jenes gewählten Ziels aus, der aktiviert wird, wenn es als Synchromaterial auf den Friedhof gelegt wird.\n● Gib jenes gewählte Ziel auf die Hand zurück.\nDu kannst bis zu 2 „Kewl-Empfang-Playlist“ pro Spielzug aktivieren.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "Target 1 \"Kewl Tune\" monster in your field or GY; apply these effects in sequence, also for the rest of this turn after this card resolves, you cannot Special Summon, except Tuners.\r\n● Apply that target's effect that activates when it is sent to the GY as Synchro Material.\r\n● Return that target to the hand.\r\nYou can activate up to 2 \"Kewl Tune Playlist\" per turn."
     },
+    "es": {
+     "effect": "Selecciona 1 monstruo \"Canción Kewl\" en tu Campo o Cementerio; aplica estos efectos en secuencia, y además por el resto de este turno después de que esta carta se resuelva, no puedes Invocar de Modo Especial, excepto Cantantes.\n● Aplica el efecto de ese objetivo que se activa cuando es mandado al Cementerio como Material de Sincronía.\n● Devuelve a la mano ese objetivo.\nPuedes activar hasta 2 \"Canción Kewl Playlist\" por turno.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "Ciblez 1 monstre \"Son Kewl\" dans votre Terrain ou Cimetière ; appliquez ces effets dans l'ordre, et aussi, le reste de ce tour après la résolution de cette carte, vous ne pouvez pas Invoquer Spécialement (Syntoniseurs exclus).\n● Appliquez l'effet de la cible qui s'active lorsqu'elle est envoyée au Cimetière comme Matériel Synchro.\n● Renvoyez la cible à la main.\nVous pouvez activer max. 2 \"Playlist du Son Kewl\" par tour.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "Scegli come bersaglio 1 mostro \"Tune Figo\" nel tuo Terreno o Cimitero; applica questi effetti in ordine, inoltre per il resto di questo turno dopo che questa carta si è risolta, non puoi Evocare Specialmente, eccetto Tuner.\n● Applica l'effetto di quel bersaglio che si attiva quando viene mandato al Cimitero come Materiale Synchro.\n● Fai ritornare quel bersaglio nella mano.\nPuoi attivare fino a 2 \"Playlist Tune Figo\" per turno.",
+     "source": "yugipedia"
+    },
     "ja": {
      "effect": "このカード名のカードは１ターンに２枚まで発動できる。①：自分のフィールド・墓地の「キラーチューン」モンスター１体を対象として発動できる。以下の効果をそれぞれ適用する。このカードの発動後、ターン終了時まで自分はチューナーしか特殊召喚できない。\n●対象のモンスターの、自身がＳ素材として墓地へ送られた場合に発動する効果を適用する。\n●対象のモンスターを手札に戻す。"
+    },
+    "ko": {
+     "effect": "이 카드명의 카드는 1턴에 2장까지 발동할 수 있다. ①: 자신의 필드 / 묘지의 \"킬러튠\" 몬스터 1장을 대상으로 하고 발동할 수 있다. 이하의 효과를 각각 적용한다. 이 카드의 발동 후, 턴 종료시까지 자신은 튜너밖에 특수 소환할 수 없다.\n●대상 몬스터의, 자신이 싱크로 소재로서 묘지로 보내졌을 경우에 발동하는 효과를 적용한다.\n●대상 몬스터를 패로 되돌린다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "Escolha 1 monstro \"Kewl Tune\" no seu campo ou Cemitério; aplique esses efeitos em sequência e, além disso, pelo resto deste turno depois que este card resolver, você não pode Invocar por Invocação-Especial, exceto Reguladores.\n● Aplique o efeito desse alvo que ativa quando ele é enviado para o Cemitério como Matéria Sincro.\n● Devolva o alvo para a mão.\nVocê pode ativar até 2 \"Kewl Tune Playlist\" por turno.",
+     "source": "yugipedia"
     },
     "zh-CN": {
      "effect": "此卡名的卡1回合最多可以发动2张。①：以自己场上・墓地的1只“杀手旋律”怪兽为对象可以发动。分别适用以下效果。此卡发动后，直至回合结束时为止，自己仅可特殊召唤协调。\n●适用对象怪兽的、自身作为同步素材被送至墓地的情况下发动的效果。\n●将对象怪兽放回手牌。"

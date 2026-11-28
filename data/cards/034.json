@@ -508,7 +508,8 @@
     "fr": "Saturne le Puissant",
     "it": "Il Grande Saturno",
     "ja": "Ｔｈｅ ｂｉｇ ＳＡＴＵＲＮ",
-    "ko": "The big SATURN"
+    "ko": "The big SATURN",
+    "pt": "O Grande Saturno"
    },
    "ocgDate": "2007-04-21",
    "passcode": 34004470,
@@ -645,6 +646,10 @@
     },
     "ko": {
      "effect": "이 카드는 패 / 덱에서의 특수 소환은 할 수 없다. ①: 1턴에 1번, 패를 1장 버리고, 1000 LP를 지불하여 발동할 수 있다. 이 카드의 공격력은 턴 종료시까지 1000 올린다. ②: 이 카드가 상대 효과로 파괴되어 묘지로 보내졌을 경우에 발동한다. 양쪽 플레이어는 이 카드의 원래 공격력만큼의 데미지를 받는다."
+    },
+    "pt": {
+     "effect": "Não pode ser Invocado por Invocação-Especial da mão ou do Deck. Uma vez por turno: você pode descartar 1 card e pagar 1000 PV; este card ganha 1000 de ATK até o final deste turno. Quando este card em sua posse for destruído por um efeito de card do seu oponente e enviado para o seu Cemitério: os dois duelistas sofrem dano igual ao ATK deste card no Cemitério.",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -3391,7 +3396,15 @@
    "monsterType": "Continuous",
    "name": "Endymion Empire",
    "names": {
-    "en": "Endymion Empire"
+    "de": "Reich von Endymion",
+    "en": "Endymion Empire",
+    "es": "Imperio de Endimión",
+    "fr": "Empire d'Endymion",
+    "it": "Impero di Endymion",
+    "ja": "エンディミオン皇国",
+    "ko": "엔디미온 황국",
+    "pt": "Império de Endymion",
+    "zh-CN": "恩底弥翁皇国"
    },
    "ocgDate": "2025-12-20",
    "passcode": 34041788,
@@ -3440,8 +3453,40 @@
    ],
    "tcgDate": "2026-06-04",
    "text": {
+    "de": {
+     "effect": "Wenn diese Karte aktiviert wird: Füge deiner Hand 1 „Regulus, der Prinz von Endymion“ oder 1 Monster, das ihn erwähnt, von deinem Deck hinzu, dann, falls dein Gegner ein Monster kontrolliert, kannst du 1 Hexer-Monster als Spezialbeschwörung von deiner Hand beschwören. Falls eine oder mehr Karten, die du kontrollierst, durch Kampf oder einen Karteneffekt zerstört würden, kannst du stattdessen 1 „Regulus, der Prinz von Endymion“ in deiner Hand oder offen auf deiner Spielfeldseite zerstören. Du kannst diesen Effekt von „Reich von Endymion“ nur einmal pro Spielzug verwenden. Du kannst nur 1 „Reich von Endymion“ pro Spielzug aktivieren.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "When this card is activated: Add 1 \"Regulus, the Prince of Endymion\" or 1 monster that mentions it from your Deck to your hand, then if your opponent controls a monster, you can Special Summon 1 Spellcaster monster from your hand. If a card(s) you control would be destroyed by battle or card effect, you can destroy 1 \"Regulus, the Prince of Endymion\" in your hand or face-up Monster Zone instead. You can only use this effect of \"Endymion Empire\" once per turn. You can only activate 1 \"Endymion Empire\" per turn."
+    },
+    "es": {
+     "effect": "Cuando esta carta es activada: añade a tu mano 1 \"Regulus, el Príncipe de Endimión\" o 1 monstruo que lo mencione en tu Deck y después, si tu adversario controla un monstruo, puedes Invocar de Modo Especial, desde tu mano, 1 monstruo Lanzador de Conjuros. Si una o más cartas que controlas fueran a ser destruidas en batalla o por el efecto de una carta, puedes destruir 1 \"Regulus, el Príncipe de Endimión\" en tu mano o Campo boca arriba en su lugar. Sólo puedes usar este efecto de \"Imperio de Endimión\" una vez por turno. Sólo puedes activar 1 \"Imperio de Endimión\" por turno.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "Lorsque cette carte est activée : ajoutez 1 \"Regulus, le Prince d'Endymion\" ou 1 monstre qui le mentionne depuis votre Deck à votre main, puis si votre adversaire contrôle un monstre, vous pouvez Invoquer Spécialement 1 monstre Magicien depuis votre main. Si une ou plusieurs cartes que vous contrôlez vont être détruites au combat ou par un effet de carte, vous pouvez détruire 1 \"Regulus, le Prince d'Endymion\" dans votre main ou Terrain face recto à la place. Vous ne pouvez utiliser cet effet de \"Empire d'Endymion\" qu'une fois par tour. Vous ne pouvez activer qu'1 \"Empire d'Endymion\" par tour.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "Quando questa carta viene attivata: aggiungi 1 \"Regulus, il Principe di Endymion\" o 1 mostro che lo menziona dal tuo Deck alla tua mano, poi se il tuo avversario controlla un mostro, puoi Evocare Specialmente 1 mostro Incantatore dalla tua mano. Se una o più carte che controlli stanno per essere distrutte in battaglia o dall'effetto di una carta, puoi invece distruggere 1 \"Regulus, il Principe di Endymion\" nella tua mano o Terreno scoperto. Puoi utilizzare questo effetto di \"Impero di Endymion\" una sola volta per turno. Puoi attivare solo 1 \"Impero di Endymion\" per turno.",
+     "source": "yugipedia"
+    },
+    "ja": {
+     "effect": "このカード名のカードは１ターンに１枚しか発動できず、このカード名の②の効果は１ターンに１度しか使用できない。①：このカードの発動時の効果処理として、「聖月の皇太子レグルス」またはそのカード名が記されたモンスター１体をデッキから手札に加える。相手フィールドにモンスターが存在する場合、さらに手札から魔法使い族モンスター１体を特殊召喚できる。②：自分フィールドのカードが戦闘・効果で破壊される場合、代わりに自分の手札・フィールド（表側表示）の「聖月の皇太子レグルス」１体を破壊できる。",
+     "source": "yugipedia"
+    },
+    "ko": {
+     "effect": "이 카드명의 카드는 1턴에 1장밖에 발동할 수 없으며, 이 카드명의 ②의 효과는 1턴에 1번밖에 사용할 수 없다. ①: 이 카드의 발동시의 효과 처리로서, \"프린스 오브 엔디미온 레굴루스\" 또는 그 카드명이 쓰여진 몬스터 1장을 덱에서 패에 넣는다. 상대 필드에 몬스터가 존재할 경우, 추가로 패에서 마법사족 몬스터 1장을 특수 소환할 수 있다. ②: 자신 필드의 카드가 전투 / 효과로 파괴될 경우, 대신에 자신의 패 / 필드(앞면 표시)의 \"프린스 오브 엔디미온 레굴루스\" 1장을 파괴할 수 있다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "Quando este card for ativado: adicione 1 \"Regulus, o Príncipe de Endymion\" ou 1 monstro que o mencione do seu Deck à sua mão e, depois, se seu oponente controlar um monstro, você pode Invocar por Invocação-Especial 1 monstro Mago da sua mão. Se um ou mais cards que você controla seriam destruídos em batalha ou por um efeito de card, em vez disso, você pode destruir 1 \"Regulus, o Príncipe de Endymion\" na sua mão ou no campo com a face para cima. Você só pode usar este efeito de \"Império de Endymion\" uma vez por turno. Você só pode ativar 1 \"Império de Endymion\" por turno.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "此卡名的卡1回合仅可发动1张，此卡名的②效果1回合仅可使用1次。①：作为此卡发动时的效果处理，从牌组将1只“恩底弥翁之圣月皇太子 雷格鲁斯”或记载有该卡名的怪兽加入手牌。对手场上存在怪兽的情况下，进而可从手牌将1只魔法师族怪兽特殊召唤。②：自己场上的卡将被战斗・效果破坏的情况下，作为代替可将自己手牌・场上（表侧表示）的1只“恩底弥翁之圣月皇太子 雷格鲁斯”破坏。",
+     "source": "yugipedia"
     }
    }
   },
@@ -14302,7 +14347,15 @@
    "monsterType": "Illusion",
    "name": "Dark-Eyes Illusionist Faceless Mage",
    "names": {
-    "en": "Dark-Eyes Illusionist Faceless Mage"
+    "de": "Dunkeläugiger gesichtsloser Illusionist",
+    "en": "Dark-Eyes Illusionist Faceless Mage",
+    "es": "Mago Ilusionista de Ojos Oscuros sin Rostro",
+    "fr": "Mage Illusionniste Anonyme aux Yeux Noirs",
+    "it": "Mago Senza Volto Illusionista dagli Occhi Oscuri",
+    "ja": "闇の眼を持つ幻想師・ノー・フェイス",
+    "ko": "다크 아이즈 환술사 노페이스",
+    "pt": "Ilusionista de Olhos Negros Sem Rosto",
+    "zh-CN": "暗眼幻象师 无面"
    },
    "ocgDate": "2026-05-30",
    "passcode": 34314989,
@@ -14433,8 +14486,40 @@
    ],
    "tcgDate": "2026-11-12",
    "text": {
+    "de": {
+     "effect": "Falls diese Karte gegen ein Monster kämpft, können beide durch jenen Kampf nicht zerstört werden. Du kannst diese Karte abwerfen und dann 1 dieser Effekte aktivieren (aber du kannst jeden Effekt von „Dunkeläugiger gesichtsloser Illusionist“ nur einmal pro Spielzug verwenden);\n● Lege 1 „Gedankenlesen“ von deiner Hand oder deinem Deck offen auf deine Spielfeldseite.\n● Füge deiner Hand 1 anderes Monster, das „Toon-Welt“ erwähnt, von deinem Friedhof hinzu, dann kannst du es als Spezialbeschwörung beschwören, ungeachtet seiner Beschwörungsbedingungen.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "If this card battles a monster, neither can be destroyed by that battle. You can discard this card, then activate 1 of these effects (but you can only use each effect of \"Dark-Eyes Illusionist Faceless Mage\" once per turn);\r\n● Place 1 \"Mind Scan\" from your hand or Deck, face-up on your field.\r\n● Add 1 other monster that mentions \"Toon World\" from your GY to your hand, then you can Special Summon it, ignoring its Summoning conditions."
+    },
+    "es": {
+     "effect": "Si esta carta batalla con un monstruo, ninguno puede ser destruido en esa batalla. Puedes descartar esta carta, y después activa 1 de estos efectos (pero sólo puedes usar cada efecto de \"Mago Ilusionista de Ojos Oscuros sin Rostro\" una vez por turno);\n● Pon boca arriba en tu Campo 1 \"Escaneo Mental\" en tu mano o Deck.\n● Añade a tu mano otro monstruo que mencione \"Mundo Toon\" en tu Cementerio, y después puedes Invocarlo de Modo Especial, ignorando sus condiciones de Invocación.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "Si cette carte combat un monstre, aucun de ces 2 monstres ne peut être détruit par ce combat. Vous pouvez défausser cette carte, puis activez 1 de ces effets (mais vous ne pouvez utiliser chaque effet de \"Mage Illusionniste Anonyme aux Yeux Noirs\" qu'une fois par tour) ;\n● Placez face recto 1 \"Télépathie\" depuis votre main ou Deck sur votre Terrain.\n● Ajoutez 1 autre monstre qui mentionne \"Monde des Toons\" depuis votre Cimetière à votre main, puis vous pouvez l'Invoquer Spécialement en ignorant ses conditions d'Invocation.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "Se questa carta combatte con un mostro, nessuno dei due può essere distrutto in quella battaglia. Puoi scartare questa carta, poi attivare 1 di questi effetti (ma puoi utilizzare ogni effetto di \"Mago Senza Volto Illusionista dagli Occhi Oscuri\" una sola volta per turno);\n● Metti 1 \"Scansione Mentale\" dalla tua mano o Deck, scoperta sul tuo Terreno.\n● Aggiungi 1 altro mostro che menziona \"Mondo Toon\" dal tuo Cimitero alla tua mano, poi puoi Evocarlo Specialmente, ignorando le sue condizioni di Evocazione.",
+     "source": "yugipedia"
+    },
+    "ja": {
+     "effect": "①：このカードを手札から捨て、以下の効果から１つを選択して発動できる（このカード名の以下の効果はそれぞれ１ターンに１度しか選択できない）。●手札・デッキから「心を見通す眼」１枚を自分フィールドに表側表示で置く。●このカードを除く、「トゥーン・ワールド」のカード名が記されたモンスター１体を自分の墓地から手札に加える。その後、そのモンスターを手札から召喚条件を無視して特殊召喚できる。②：このカードがモンスターと戦闘を行う場合、その２体はその戦闘では破壊されない。",
+     "source": "yugipedia"
+    },
+    "ko": {
+     "effect": "①: 이 카드를 패에서 버리고, 이하의 효과에서 1개를 선택하여 발동할 수 있다(이 카드명의 이하의 효과는 각각 1턴에 1번밖에 선택할 수 없다). ●패 / 덱에서 \"마인드 스캔\" 1장을 자신 필드에 앞면 표시로 놓는다. ●이 카드가 아닌, \"툰 월드\"의 카드명이 쓰여진 몬스터 1장을 자신 묘지에서 패에 넣는다. 그 후, 그 몬스터를 패에서 소환 조건을 무시하고 특수 소환할 수 있다. ②: 이 카드가 몬스터와 전투를 실행할 경우, 그 2장은 그 전투로는 파괴되지 않는다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "Se este card batalhar um monstro, nenhum dos dois pode ser destruído nessa batalha. Você pode descartar este card e, depois, ative 1 desses efeitos (mas você só pode usar cada efeito de \"Ilusionista de Olhos Negros Sem Rosto\" uma vez por turno);\n● Coloque 1 \"Sondagem Mental\" da sua mão ou do Deck, com a face para cima no seu campo.\n● Adicione 1 outro monstro que mencione \"Mundo Toon\" do seu Cemitério à sua mão e, depois, você pode Invocá-lo por Invocação-Especial, ignorando suas condições de Invocação.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "①：从手牌将此卡舍弃，可从以下效果中选择1个发动（此卡名的以下效果1回合仅可各选择1次）。\n●从手牌・牌组将1张“心灵透视眼”以表侧表示放在自己场上。\n●从自己墓地将除此卡以外的、1只记载有“卡通世界”卡名的怪兽加入手牌。然后，可从手牌将该怪兽无视召唤条件特殊召唤。\n②：此卡与怪兽进行战斗的情况下，该2只不会因该战斗被破坏。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -21757,7 +21842,15 @@
    "monsterType": "Dragon",
    "name": "Dragunity Knight - Areus",
    "names": {
-    "en": "Dragunity Knight - Areus"
+    "de": "Dracheneinheit-Ritter - Areus",
+    "en": "Dragunity Knight - Areus",
+    "es": "Caballero Dracounidad - Areus",
+    "fr": "Chevalier Dragunité - Areus",
+    "it": "Cavaliere Dragunità - Areus",
+    "ja": "ドラグニティナイト－アーレウス",
+    "ko": "드래그니티 나이트－아레우스",
+    "pt": "Cavaleiro Dragunidade - Areus",
+    "zh-CN": "龙骑兵团骑士－阿瑞斯"
    },
    "ocgDate": "2025-11-22",
    "passcode": 34528176,
@@ -21806,8 +21899,40 @@
    ],
    "tcgDate": "2026-06-04",
    "text": {
+    "de": {
+     "effect": "1 Empfänger + 1+ Nicht-Empfänger-Synchromonster\nDu kannst offene Karten, die dein Gegner kontrolliert, bis zur Anzahl der offenen Monsterkarten in deiner Zauber- & Fallenzone wählen; annulliere bis zum Ende dieses Spielzugs ihre Effekte. Dies ist ein Schnelleffekt, falls diese Karte mit einer Ausrüstungskarte ausgerüstet ist. Solange diese Karte ein Monster ausrüstet: Du kannst diese Karte als Spezialbeschwörung beschwören, dann kannst du 1 „Dracheneinheit“-Empfänger als Spezialbeschwörung von deinem Friedhof beschwören. Du kannst jeden Effekt von „Dracheneinheit-Ritter - Areus“ nur einmal pro Spielzug verwenden.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "1 Tuner + 1+ non-Tuner Synchro Monsters\r\nYou can target face-up cards your opponent controls, up to the number of face-up Monster Cards in your Spell & Trap Zone; negate their effects until the end of this turn. This is a Quick Effect if this card is equipped with an Equip Card. While this card is equipped to a monster: You can Special Summon this card, then you can Special Summon 1 \"Dragunity\" Tuner from your GY. You can only use each effect of \"Dragunity Knight - Areus\" once per turn."
+    },
+    "es": {
+     "effect": "1 Cantante + 1+ Monstruos de Sincronía que no sean Cantantes\nPuedes seleccionar cartas boca arriba que controle tu adversario, hasta el número de Cartas de Monstruo boca arriba en tu Zona de Magia y Trampas; niega sus efectos hasta el final de este turno. Este es un Efecto Rápido si esta carta está equipada con una Carta de Equipo. Mientras esta carta esté equipada a un monstruo: puedes Invocar esta carta de Modo Especial, y después puedes Invocar de Modo Especial, desde tu Cementerio, 1 Cantante \"Dracounidad\". Sólo puedes usar cada efecto de \"Caballero Dracounidad - Areus\" una vez por turno.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "1 Syntoniseur + 1+ Monstre Synchro non-Syntoniseur\nVous pouvez cibler un nombre de cartes face recto contrôlées par votre adversaire, inférieur ou égal au nombre de Cartes Monstre face recto dans votre Zone Magie & Piège ; jusqu'à la fin de ce tour, annulez leurs effets. Ceci est un Effet Rapide si cette carte est équipée avec une Carte d'Équipement. Tant que cette carte est équipée à un monstre : vous pouvez Invoquer Spécialement cette carte, puis vous pouvez Invoquer Spécialement 1 Syntoniseur \"Dragunité\" depuis votre Cimetière. Vous ne pouvez utiliser chaque effet de \"Chevalier Dragunité - Areus\" qu'une fois par tour.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "1 Tuner + 1+ Mostri Synchro non-Tuner\nPuoi scegliere come bersaglio carte scoperte controllate dal tuo avversario, fino al numero di Carte Mostro scoperte nella tua Zona Magie & Trappole; annulla i loro effetti fino alla fine di questo turno. Questo è un Effetto Rapido se questa carta è equipaggiata con una Carta Equipaggiamento. Mentre questa carta è equipaggiata a un mostro: puoi Evocare Specialmente questa carta, poi puoi Evocare Specialmente 1 Tuner \"Dragunità\" dal tuo Cimitero. Puoi utilizzare ogni effetto di \"Cavaliere Dragunità - Areus\" una sola volta per turno.",
+     "source": "yugipedia"
+    },
+    "ja": {
+     "effect": "チューナー＋チューナー以外のＳモンスター１体以上\nこのカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。①：自分の魔法＆罠ゾーンの表側表示のモンスターカードの数まで、相手フィールドの表側表示カードを対象として発動できる（このカードが装備カードを装備している場合、この効果は相手ターンでも発動できる）。そのカードの効果をターン終了時まで無効にする。②：このカードが装備されている場合に発動できる。このカードを特殊召喚する。その後、自分の墓地から「ドラグニティ」チューナー１体を特殊召喚できる。",
+     "source": "yugipedia"
+    },
+    "ko": {
+     "effect": "튜너 ＋ 튜너 이외의 싱크로 몬스터 1장 이상\n이 카드명의 ①②의 효과는 각각 1턴에 1번밖에 사용할 수 없다. ①: 자신의 마법 & 함정 존의 앞면 표시의 몬스터 카드의 수까지, 상대 필드의 앞면 표시 카드를 대상으로 하고 발동할 수 있다(이 카드가 장착 카드를 장착하고 있을 경우, 이 효과는 상대 턴에도 발동할 수 있다). 그 카드의 효과를 턴 종료시까지 무효로 한다. ②: 이 카드가 장착되어 있을 경우에 발동할 수 있다. 이 카드를 특수 소환한다. 그 후, 자신 묘지에서 \"드래그니티\" 튜너 1장을 특수 소환할 수 있다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "1 Regulador + 1+ Monstros Sincro não-Reguladores\nVocê pode escolher cards com a face para cima que seu oponente controla, até o número de Cards de Monstro com a face para cima na sua Zona de Magias & Armadilhas; negue seus efeitos até o final deste turno. Este é um Efeito Rápido se este card estiver equipado com um Card de Equipamento. Enquanto este card estiver equipado a um monstro: você pode Invocar este card por Invocação-Especial e, depois, você pode Invocar por Invocação-Especial 1 Regulador \"Dragunidade\" do seu Cemitério. Você só pode usar cada efeito de \"Cavaleiro Dragunidade - Areus\" uma vez por turno.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "协调＋协调以外的同步怪兽1只以上\n此卡名的①②效果1回合仅可各使用1次。①：以自己的魔法与陷阱区域的表侧表示的怪兽卡的数量为上限，以对手场上的表侧表示卡为对象可以发动（此卡装备有装备卡的情况下，此效果在对手回合中也可以发动）。将该卡的效果直至回合结束时为止无效。②：此卡被装备中的情况下可以发动。将此卡特殊召唤。然后，可从自己墓地将1只“龙骑兵团”协调特殊召唤。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -25534,7 +25659,9 @@
    "monsterType": "Psychic",
    "name": "Trirealm Rift Blaze",
    "names": {
-    "en": "Trirealm Rift Blaze"
+    "en": "Trirealm Rift Blaze",
+    "ja": "緋ノ異解△ナラカ",
+    "zh-CN": "绯之异解△奈落迦"
    },
    "ocgDate": "2026-09-05",
    "passcode": 34645790,
@@ -25558,6 +25685,14 @@
    "text": {
     "en": {
      "effect": "If this card is Normal or Special Summoned: Banish (face-down) 4 cards from the top of your Deck. You can only use each of the following effects of \"Trirealm Rift Blaze\" once per turn. If your opponent Special Summons a monster(s) (except during the Damage Step): You can Special Summon this card from your hand. During your opponent's Main Phase (Quick Effect): You can Special Summon 1 of your face-down banished Level 5 or higher \"Trirealm Rift\" monsters, also you cannot activate non-\"Trirealm Rift\" cards or effects for the rest of this turn."
+    },
+    "ja": {
+     "effect": "このカード名の①③の効果はそれぞれ１ターンに１度しか使用できない。①：相手がモンスターを特殊召喚した場合に発動できる。このカードを手札から特殊召喚する。②：このカードが召喚・特殊召喚した場合に発動する。自分のデッキの上からカード４枚を裏側で除外する。③：相手メインフェイズに発動できる。自分の除外状態（裏側）のレベル５以上の「異解△」モンスター１体を特殊召喚する。このターン、自分は「異解△」カード以外のカードの効果を発動できない。",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "此卡名的①③效果1回合仅可各使用1次。①：对手将怪兽特殊召唤的情况下可以发动。从手牌将此卡特殊召唤。②：此卡召唤・特殊召唤的情况下发动。从自己牌组上面将4张卡以里侧除外。③：在对手的主要阶段可以发动。将自己除外状态（里侧）的1只等级5以上的“异解△”怪兽特殊召唤。此回合，自己不可发动“异解△”卡以外的卡的效果。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -36325,7 +36460,15 @@
    "monsterType": "Continuous",
    "name": "Lev Shaddoll Fusion",
    "names": {
-    "en": "Lev Shaddoll Fusion"
+    "de": "Lev-Schattenpuppen-Fusion",
+    "en": "Lev Shaddoll Fusion",
+    "es": "Fusión Lev Sombrañeca",
+    "fr": "Fusion Marionnette de l'Ombre Lev",
+    "it": "Fusione Lev Bambolaombra",
+    "ja": "凍てし心が映す神影",
+    "ko": "레브섀도르 퓨전",
+    "pt": "Fusão Lev Sombraneco",
+    "zh-CN": "心影依结合"
    },
    "ocgDate": "2025-11-22",
    "passcode": 34950192,
@@ -36415,8 +36558,40 @@
    ],
    "tcgDate": "2026-06-04",
    "text": {
+    "de": {
+     "effect": "Wenn diese Karte aktiviert wird: Lege 1 Fusionsmonster von deinem Extra Deck auf den Friedhof. Du kannst 1 Fusionsmonster als Tribut anbieten; beschwöre 1 „Schattenpuppe“-Fusionsmonster mit einer unterschiedlichen Eigenschaft als Spezialbeschwörung von deinem Extra Deck (dies wird als Fusionsbeschwörung behandelt), aber seine ATK werden zu 0. Du kannst jeden Effekt von „Lev-Schattenpuppen-Fusion“ nur einmal pro Spielzug verwenden, zusätzlich kannst du in dem Spielzug, in dem du einen der Effekte dieser Karte aktivierst, keine Spezialbeschwörungen vom Extra Deck durchführen, außer von „Schattenpuppe“-Monstern.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "When this card is activated: Send 1 Fusion Monster from your Extra Deck to the GY. You can Tribute 1 Fusion Monster; Special Summon 1 \"Shaddoll\" Fusion Monster with a different Attribute from your Extra Deck (this is treated as a Fusion Summon), but change its ATK to 0. You can only use each effect of \"Lev Shaddoll Fusion\" once per turn, also you cannot Special Summon from the Extra Deck the turn you activate either of this card's effects, except \"Shaddoll\" monsters."
+    },
+    "es": {
+     "effect": "Cuando esta carta es activada: manda al Cementerio 1 Monstruo de Fusión en tu Deck Extra. Puedes Sacrificar 1 Monstruo de Fusión; Invoca de Modo Especial 1 Monstruo de Fusión \"Sombrañeca\" con un Atributo diferente desde tu Deck Extra (esto se trata como una Invocación por Fusión), pero su ATK se convierte en 0. Sólo puedes usar cada efecto de \"Fusión Lev Sombrañeca\" una vez por turno, y además no puedes Invocar de Modo Especial desde el Deck Extra el turno en el que activas cualquiera de los efectos de esta carta, excepto monstruos \"Sombrañeca\".",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "Lorsque cette carte est activée : envoyez 1 Monstre Fusion depuis votre Extra Deck au Cimetière. Vous pouvez Sacrifier 1 Monstre Fusion ; Invoquez Spécialement 1 Monstre Fusion \"Marionnette de l'Ombre\" d'Attribut différent depuis votre Extra Deck (ceci est traité comme Invocation Fusion), mais son ATK devient 0. Vous ne pouvez utiliser chaque effet de \"Fusion Marionnette de l'Ombre Lev\" qu'une fois par tour, et aussi, vous ne pouvez pas Invoquer Spécialement (monstres \"Marionnette de l'Ombre\" exclus) depuis l'Extra Deck le tour où vous activez un effet de cette carte.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "Quando questa carta viene attivata: manda 1 Mostro Fusione dal tuo Extra Deck al Cimitero. Puoi offrire come Tributo 1 Mostro Fusione; Evoca Specialmente 1 Mostro Fusione \"Bambolaombra\" con un Attributo diverso dal tuo Extra Deck (questa viene considerata come un'Evocazione tramite Fusione), ma il suo ATK diventa 0. Puoi utilizzare ogni effetto di \"Fusione Lev Bambolaombra\" una sola volta per turno, inoltre non puoi Evocare Specialmente dall'Extra Deck nel turno in cui attivi uno dei due effetti di questa carta, eccetto mostri \"Bambolaombra\".",
+     "source": "yugipedia"
+    },
+    "ja": {
+     "effect": "このカード名の①②の効果はそれぞれ１ターンに１度しか使用できず、この効果を発動するターン、自分は「シャドール」モンスターしかＥＸデッキから特殊召喚できない。①：このカードの発動時の効果処理として、ＥＸデッキから融合モンスター１体を墓地へ送る。②：自分フィールドの融合モンスター１体をリリースして発動できる。そのモンスターとは属性が異なる「シャドール」融合モンスター１体をＥＸデッキから融合召喚扱いで特殊召喚する。この効果で特殊召喚したモンスターの攻撃力は０になる。",
+     "source": "yugipedia"
+    },
+    "ko": {
+     "effect": "이 카드명의 ①②의 효과는 각각 1턴에 1번밖에 사용할 수 없으며, 이 효과를 발동하는 턴에, 자신은 \"섀도르\" 몬스터밖에 엑스트라 덱에서 특수 소환할 수 없다. ①: 이 카드의 발동시의 효과 처리로서, 엑스트라 덱에서 융합 몬스터 1장을 묘지로 보낸다. ②: 자신 필드의 융합 몬스터 1장을 릴리스하고 발동할 수 있다. 그 몬스터와는 속성이 다른 \"섀도르\" 융합 몬스터 1장을 엑스트라 덱에서 융합 소환으로 취급하고 특수 소환한다. 이 효과로 특수 소환한 몬스터의 공격력은 0 이 된다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "Quando este card for ativado: envie 1 Monstro de Fusão do seu Deck Adicional para o Cemitério. Você pode oferecer como Tributo 1 Monstro de Fusão; Invoque por Invocação-Especial 1 Monstro de Fusão \"Sombraneco\" com um Atributo diferente do seu Deck Adicional (isso é considerado uma Invocação-Fusão), mas o ATK dele se torna 0. Você só pode usar cada efeito de \"Fusão Lev Sombraneco\" uma vez por turno e, além disso, você não pode Invocar por Invocação-Especial do Deck Adicional no turno em que ativar qualquer um dos efeitos deste card, exceto monstros \"Sombraneco\".",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "此卡名的①②效果1回合仅可各使用1次，发动此效果的回合中，自己从额外牌组仅可特殊召唤“影依”怪兽。①：作为此卡发动时的效果处理，从额外牌组将1只融合怪兽送至墓地。②：解放自己场上的1只融合怪兽可以发动。从额外牌组将1只属性与该怪兽不同的“影依”融合怪兽视为融合召唤特殊召唤。以此效果特殊召唤的怪兽攻击力变为0。",
+     "source": "yugipedia"
     }
    }
   },

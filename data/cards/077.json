@@ -840,7 +840,9 @@
     "fr": "Mercenaire d'Assaut",
     "it": "Mercenario d'Assalto",
     "ja": "バスター・マーセナリ",
-    "ko": "버스터 머시너리"
+    "ko": "버스터 머시너리",
+    "pt": "Mercenário de Ataque",
+    "zh-CN": "爆裂佣兵"
    },
    "ocgDate": "2008-11-15",
    "passcode": 77036039,
@@ -926,6 +928,14 @@
     },
     "ko": {
      "effect": "자신의 패 또는 묘지에 존재하는 '버스터 모드' 1장을 덱으로 되돌리는 것으로, 상대 필드 위에 존재하는 마법 / 함정 카드 1장을 파괴한다. 이 효과는 1턴에 1번밖에 사용할 수 없다."
+    },
+    "pt": {
+     "effect": "Uma vez por turno: você pode embaralhar no Deck 1 \"Ativar Modo de Ataque\" da sua mão ou do Cemitério e, depois, escolha 1 Magia/Armadilha que seu oponente controla; destrua o alvo.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "①：1回合1次，从自己手牌・墓地将1张“爆裂模式”放回牌组，以对手场上的1张魔法・陷阱卡为对象可以发动。将该对手的卡破坏。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -6816,7 +6826,15 @@
    "monsterType": "Fairy",
    "name": "Shade the Obscure",
    "names": {
-    "en": "Shade the Obscure"
+    "de": "Schatten der Unberühmte",
+    "en": "Shade the Obscure",
+    "es": "Sombra el Oscuro",
+    "fr": "Ombre l'Obscur",
+    "it": "Shade l'Oscuro",
+    "ja": "暗翳の信仰者",
+    "ko": "셰이드 디 옵스큐어",
+    "pt": "Sombra, o Obscuro",
+    "zh-CN": "暗翳之信仰者 朦胧裘德"
    },
    "passcode": 77157846,
    "prints": [
@@ -6906,9 +6924,49 @@
    "scale": 11,
    "tcgDate": "2026-05-07",
    "text": {
+    "de": {
+     "effect": "Falls du eine Karte in deiner Pendelzone hast und sich diese Karte in deiner Hand befindet: Du kannst diese Karte als Spezialbeschwörung beschwören. Du kannst 1000 LP zahlen; zerstöre 1 Pendelmonsterkarte in deiner Hand oder offen auf deiner Spielfeldseite, dann kannst du deinem Extra Deck 1 Pendelmonster von deinem Deck offen hinzufügen. Du kannst jeden Effekt von „Schatten der Unberühmte“ nur einmal pro Spielzug verwenden.",
+     "pendulumEffect": "Du kannst keine Pendelbeschwörungen durchführen, außer von Pendelmonstern (dieser Effekt kann nicht annulliert werden). Falls ein oder mehr Monster mit 1000 oder weniger ATK als Spezialbeschwörung beschworen werden (außer während des Damage Steps): Du kannst diese Karte auf die Hand zurückgeben. Du kannst diesen Effekt von „Schatten der Unberühmte“ nur einmal pro Spielzug verwenden.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "If you have a card in your Pendulum Zone and this card is in your hand: You can Special Summon this card. You can pay 1000 LP; destroy 1 Pendulum Monster Card in your hand or face-up field, then you can add 1 Pendulum Monster from your Deck to your face-up Extra Deck. You can only use each effect of \"Shade the Obscure\" once per turn.",
      "pendulumEffect": "You cannot Pendulum Summon, except Pendulum Monsters (this effect cannot be negated). If a monster(s) with 1000 ATK or less is Special Summoned (except during the Damage Step): You can return this card to the hand. You can only use this effect of \"Shade the Obscure\" once per turn."
+    },
+    "es": {
+     "effect": "Si tienes una carta en tu Zona de Péndulo y esta carta está en tu mano: puedes Invocar esta carta de Modo Especial. Puedes pagar 1000 LP; destruye 1 Carta de Monstruo de Péndulo en tu mano o Campo boca arriba, y después puedes añadir a tu Deck Extra boca arriba 1 Monstruo de Péndulo en tu Deck. Sólo puedes usar cada efecto de \"Sombra el Oscuro\" una vez por turno.",
+     "pendulumEffect": "No puedes Invocar por Péndulo, excepto Monstruos de Péndulo (este efecto no puede ser negado). Si uno o más monstruos con 1000 ATK o menos son Invocados de Modo Especial (excepto durante el Damage Step): puedes devolver esta carta a la mano. Sólo puedes usar este efecto de \"Sombra el Oscuro\" una vez por turno.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "Si vous avez une carte dans votre Zone Pendule et que cette carte est dans votre main : vous pouvez Invoquer Spécialement cette carte. Vous pouvez payer 1000 LP ; détruisez 1 Carte Monstre Pendule dans votre main ou Terrain face recto, puis vous pouvez ajouter 1 Monstre Pendule depuis votre Deck à votre Extra Deck face recto. Vous ne pouvez utiliser chaque effet de \"Ombre l'Obscur\" qu'une fois par tour.",
+     "pendulumEffect": "Vous ne pouvez pas Invoquer par Pendulation (Monstres Pendule exclus) (cet effet ne peut pas être annulé). Si un ou plusieurs monstres avec max. 1000 ATK sont Invoqués Spécialement (sauf durant la Damage Step) : vous pouvez renvoyer cette carte à la main. Vous ne pouvez utiliser cet effet de \"Ombre l'Obscur\" qu'une fois par tour.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "Se hai una carta nella tua Zona Pendulum e questa carta è nella tua mano: puoi Evocare Specialmente questa carta. Puoi pagare 1000 LP; distruggi 1 Carta Mostro Pendulum nella tua mano o Terreno scoperto, poi puoi aggiungere 1 Mostro Pendulum dal tuo Deck al tuo Extra Deck scoperto. Puoi utilizzare ogni effetto di \"Shade l'Oscuro\" una sola volta per turno.",
+     "pendulumEffect": "Non puoi Evocare Pendulum, eccetto Mostri Pendulum (questo effetto non può essere annullato). Se uno o più mostri con 1000 ATK o inferiore vengono Evocati Specialmente (eccetto durante il Damage Step): puoi far ritornare questa carta nella mano. Puoi utilizzare questo effetto di \"Shade l'Oscuro\" una sola volta per turno.",
+     "source": "yugipedia"
+    },
+    "ja": {
+     "effect": "このカード名の①②のモンスター効果はそれぞれ１ターンに１度しか使用できない。①：このカードが手札に存在し、自分のＰゾーンにカードが存在する場合に発動できる。このカードを特殊召喚する。②：１０００ＬＰを払って発動できる。自分の手札・フィールド（表側表示）のＰモンスターカード１枚を破壊する。その後、デッキからＰモンスター１体をＥＸデッキに表側で加える事ができる。",
+     "pendulumEffect": "このカード名の②のＰ効果は１ターンに１度しか使用できない。①：自分はＰモンスターしかＰ召喚できない。この効果は無効化されない。②：攻撃力１０００以下のモンスターが特殊召喚された場合に発動できる。このカードを手札に戻す。",
+     "source": "yugipedia"
+    },
+    "ko": {
+     "effect": "이 카드명의 ①②의 몬스터 효과는 각각 1턴에 1번밖에 사용할 수 없다. ①: 이 카드가 패에 존재하고, 자신의 펜듈럼 존에 카드가 존재할 경우에 발동할 수 있다. 이 카드를 특수 소환한다. ②: 1000 LP를 지불하고 발동할 수 있다. 자신의 패 / 필드(앞면 표시)의 펜듈럼 몬스터 카드 1장을 파괴한다. 그 후, 덱에서 펜듈럼 몬스터 1장을 엑스트라 덱에 앞면으로 넣을 수 있다.",
+     "pendulumEffect": "이 카드명의 ②의 펜듈럼 효과는 1턴에 1번밖에 사용할 수 없다. ①: 자신은 펜듈럼 몬스터밖에 펜듈럼 소환할 수 없다. 이 효과는 무효화되지 않는다. ②: 공격력 1000 이하의 몬스터가 특수 소환되었을 경우에 발동할 수 있다. 이 카드를 패로 되돌린다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "Se você tiver um card na sua Zona de Pêndulo e este card estiver na sua mão: você pode Invocar este card por Invocação-Especial. Você pode pagar 1000 PV; destrua 1 Card de Monstro Pêndulo na sua mão ou no campo com a face para cima e, depois, você pode adicionar 1 Monstro Pêndulo do seu Deck ao seu Deck Adicional com a face para cima. Você só pode usar cada efeito de \"Sombra, o Obscuro\" uma vez por turno.",
+     "pendulumEffect": "Você não pode Invocar por Invocação-Pêndulo, exceto Monstros Pêndulo (este efeito não pode ser negado). Se um ou mais monstros com 1000 ou menos de ATK forem Invocados por Invocação-Especial (exceto durante a Etapa de Dano): você pode devolver este card para a mão. Você só pode usar este efeito de \"Sombra, o Obscuro\" uma vez por turno.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "此卡名的①②怪兽效果1回合仅可各使用1次。①：此卡存在于手牌，且自己的灵摆区域有卡存在的情况下可以发动。将此卡特殊召唤。②：支付1000LP可以发动。将自己手牌・场上（表侧表示）的1张灵摆怪兽卡破坏。然后，可从牌组将1只灵摆怪兽以表侧加入额外牌组。",
+     "pendulumEffect": "此卡名的②灵摆效果1回合仅可使用1次。①：自己仅可灵摆召唤灵摆怪兽。此效果不会被无效化。②：攻击力1000以下的怪兽被特殊召唤的情况下可以发动。将此卡放回手牌。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -10607,7 +10665,9 @@
     "fr": "Garsem, Sabre XX",
     "it": "Garsem Sciabola-XX",
     "ja": "ＸＸ－セイバー ガルセム",
-    "ko": "XX-세이버 가르셈"
+    "ko": "XX-세이버 가르셈",
+    "pt": "Sabre-XX Garsem",
+    "zh-CN": "XX－军刀 卡尔塞姆"
    },
    "ocgDate": "2009-11-14",
    "passcode": 77330185,
@@ -10738,6 +10798,14 @@
     },
     "ko": {
      "effect": "필드 위에 존재하는 이 카드가 카드의 효과에 의해서 파괴되어 묘지로 보내졌을 때, 자신의 덱에서 'XX-세이버' 라는 이름이 붙은 몬스터 1장을 패에 더한다. 이 카드의 공격력은, 자신 필드 위에 앞면 표시로 존재하는 'XX-세이버' 라는 이름이 붙은 몬스터의 수× 200포인트 올린다."
+    },
+    "pt": {
+     "effect": "Ganha 200 de ATK para cada monstro \"Sabre-X\" que você controla. Se este card no campo for destruído por um efeito de card e enviado para o Cemitério: adicione 1 monstro \"Sabre-X\" do seu Deck à sua mão.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "①：此卡的攻击力上升自己场上的“X－军刀”怪兽数量×200的数值。②：场上的此卡因效果被破坏并被送至墓地的情况下发动。从牌组将1只“X－军刀”怪兽加入手牌。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -15609,7 +15677,15 @@
    "monsterType": "Machine",
    "name": "Checkker",
    "names": {
-    "en": "Checkker"
+    "de": "Tester",
+    "en": "Checkker",
+    "es": "Verificador",
+    "fr": "Vérificateur",
+    "it": "Controllore",
+    "ja": "チェツカー",
+    "ko": "체츠커",
+    "pt": "Verificador",
+    "zh-CN": "质检机"
    },
    "passcode": 77435268,
    "prints": [
@@ -15657,8 +15733,40 @@
    ],
    "tcgDate": "2026-05-07",
    "text": {
+    "de": {
+     "effect": "Kann nicht als Normalbeschwörung beschworen werden, falls du ein Monster kontrollierst. Du kannst diese Karte als Tribut anbieten; beschwöre 1 Maschine-Monster, dessen ATK seinen eigenen DEF entsprechen, als Spezialbeschwörung von deinem Deck, aber gib es während der End Phase auf die Hand zurück. Du kannst diese Karte von deinem Friedhof verbannen und 1 Karte abwerfen; beschwöre 1 „Eisenmüll-Spielmarke“ (Maschine/ERDE/Stufe 1/ATK 0/DEF 0) als Spezialbeschwörung, aber sie kann nicht als Material für eine Fusions-, Synchro- oder Linkbeschwörung verwendet werden. Du kannst jeden Effekt von „Tester“ nur einmal pro Spielzug verwenden.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "Cannot be Normal Summoned if you control a monster. You can Tribute this card; Special Summon 1 Machine monster from your Deck whose ATK equals its own DEF, but return it to the hand during the End Phase. You can banish this card from your GY and discard 1 card; Special Summon 1 \"Iron Rubble Token\" (Machine/EARTH/Level 1/ATK 0/DEF 0), but it cannot be used as material for a Fusion, Synchro, or Link Summon. You can only use each effect of \"Checkker\" once per turn."
+    },
+    "es": {
+     "effect": "No puede ser Invocado de Modo Normal si controlas un monstruo. Puedes Sacrificar esta carta; Invoca de Modo Especial, desde tu Deck, 1 monstruo Máquina cuyo ATK sea igual a su propia DEF, pero devuélvelo a la mano durante la End Phase. Puedes desterrar esta carta en tu Cementerio y descartar 1 carta; Invoca de Modo Especial 1 \"Ficha Escombro de Hierro\" (Máquina/TIERRA/Nivel 1/ATK 0/DEF 0), pero no puede ser usada como material para una Invocación por Fusión, Sincronía o Enlace. Sólo puedes usar cada efecto de \"Verificador\" una vez por turno.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "Non Invocable Normalement si vous contrôlez un monstre. Vous pouvez Sacrifier cette carte ; Invoquez Spécialement 1 monstre Machine depuis votre Deck dont l'ATK est égale à sa propre DEF, mais renvoyez-le à la main durant la End Phase. Vous pouvez bannir cette carte depuis votre Cimetière, et défaussez 1 carte ; Invoquez Spécialement 1 \"Jeton Gravats de Fer\" (Machine/TERRE/Niveau 1/ATK 0/DEF 0), mais il ne peut pas être utilisé comme Matériel pour une Invocation Fusion, Synchro ou Lien. Vous ne pouvez utiliser chaque effet de \"Vérificateur\" qu'une fois par tour.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "Non può essere Evocato Normalmente se controlli un mostro. Puoi offrire come Tributo questa carta; Evoca Specialmente dal tuo Deck 1 mostro Macchina con ATK pari al suo stesso DEF, ma fallo ritornare nella mano durante la End Phase. Puoi bandire questa carta dal tuo Cimitero e scartare 1 carta; Evoca Specialmente 1 \"Segna-Detriti di Ferro\" (Macchina/TERRA/Livello 1/ATK 0/DEF 0), ma esso non può essere utilizzato come materiale per un'Evocazione tramite Fusione, Synchro o Link. Puoi utilizzare ogni effetto di \"Controllore\" una sola volta per turno.",
+     "source": "yugipedia"
+    },
+    "ja": {
+     "effect": "自分フィールドにモンスターが存在する場合、このカードは召喚できない。このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。①：このカードをリリースして発動できる。攻撃力と守備力の数値が同じ機械族モンスター１体をデッキから特殊召喚する。この効果で特殊召喚したモンスターはエンドフェイズに手札に戻る。②：墓地のこのカードを除外し、手札を１枚捨てて発動できる。自分フィールドに「鉄屑トークン」（機械族・地・星１・攻／守０）１体を特殊召喚する。このトークンは融合・Ｓ・Ｌ召喚の素材にできない。",
+     "source": "yugipedia"
+    },
+    "ko": {
+     "effect": "자신 필드에 몬스터가 존재할 경우, 이 카드는 일반 소환할 수 없다. 이 카드명의 ①②의 효과는 각각 1턴에 1번밖에 사용할 수 없다. ①: 이 카드를 릴리스하고 발동할 수 있다. 공격력과 수비력의 수치가 같은 기계족 몬스터 1장을 덱에서 특수 소환한다. 이 효과로 특수 소환한 몬스터는 엔드 페이즈에 패로 되돌아간다. ②: 묘지의 이 카드를 제외하고, 패를 1장 버리고 발동할 수 있다. 자신 필드에 \"철설 토큰\"(기계족 / 땅 / 레벨 1 / 공 0 / 수 0) 1장을 특수 소환한다. 이 토큰은 융합 / 싱크로 / 링크 소환의 소재로 할 수 없다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "Não pode ser Invocado por Invocação-Normal se você controlar um monstro. Você pode oferecer este card como Tributo; Invoque por Invocação-Especial 1 monstro Máquina do seu Deck cujo ATK seja igual à sua própria DEF, mas devolva-o para a mão durante a Fase Final. Você pode banir este card do seu Cemitério e descartar 1 card; Invoque por Invocação-Especial 1 \"Ficha de Entulho de Ferro\" (Máquina/TERRA/Nível 1/ATK 0/DEF 0), mas ela não pode ser usada como matéria para uma Invocação-Fusão, Sincro ou Link. Você só pode usar cada efeito de \"Verificador\" uma vez por turno.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "自己场上存在怪兽的情况下，此卡不可召唤。此卡名的①②效果1回合仅可各使用1次。①：解放此卡可以发动。从牌组将1只攻击力和守备力的数值相同的机械族怪兽特殊召唤。以此效果特殊召唤的怪兽将在结束阶段放回手牌。②：将墓地的此卡除外，舍弃1张手牌可以发动。将1只“铁渣衍生物”（机械族・地・星1・攻/守0）特殊召唤至自己场上。此衍生物不可作为融合・同步・连接召唤的素材。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -16115,7 +16223,15 @@
    "monsterType": "Quick-Play",
    "name": "Spell Shattering Sword",
    "names": {
-    "en": "Spell Shattering Sword"
+    "de": "Zauberbrechendes Schwert",
+    "en": "Spell Shattering Sword",
+    "es": "Espada Rompedora de Hechizos",
+    "fr": "Épée Brise-Sort",
+    "it": "Spada Spezza-Magia",
+    "ja": "魔法効果の剣",
+    "ko": "마법 효과의 검",
+    "pt": "Espada Destruidora de Magia",
+    "zh-CN": "魔法效果之剑"
    },
    "ocgDate": "2026-07-18",
    "passcode": 77456448,
@@ -16164,8 +16280,40 @@
    ],
    "tcgDate": "2026-10-08",
    "text": {
+    "de": {
+     "effect": "Aktiviere 1 dieser Effekte;\n● Zerstöre alle offenen Zauber, die dein Gegner kontrolliert.\n● Wähle 1 offenes Monster, das dein Gegner kontrolliert; zeige 1 „Ritual von Licht und Finsternis“ in deiner Hand oder deinem Friedhof, dann werden die ATK jenes Monsters zu 0, zusätzlich werden seine Effekte annulliert.\nFalls diese Karte, die ihrem Besitzer gehört, durch eine Karte eines Gegners zerstört wird: Du kannst 1 Karte in der Hand deines Gegners (zufällig) oder auf seiner Spielfeldseite zerstören. Du kannst nur 1 „Zauberbrechendes Schwert“ pro Spielzug aktivieren.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "Activate 1 of these effects;\r\n● Destroy all face-up Spells your opponent controls.\r\n● Target 1 face-up monster your opponent controls; show 1 \"Light and Darkness Ritual\" in your hand or GY, then that monster's ATK becomes 0, also its effects are negated.\r\n If this card in its owner's possession is destroyed by an opponent's card: You can destroy 1 card in your opponent's hand (at random) or their field. You can only activate 1 \"Spell Shattering Sword\" per turn."
+    },
+    "es": {
+     "effect": "Activa 1 de estos efectos;\n● Destruye todas las Mágicas boca arriba que controle tu adversario.\n● Selecciona 1 monstruo boca arriba que controle tu adversario; enseña 1 \"Ritual de la Luz y la Oscuridad\" en tu mano o Cementerio, y después el ATK de ese monstruo se convierte en 0, y además sus efectos son negados.\nSi esta carta en posesión de su dueño es destruida por una carta del adversario: puedes destruir 1 carta en la mano de tu adversario (al azar) o su Campo. Sólo puedes activar 1 \"Espada Rompedora de Hechizos\" por turno.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "Activez 1 de ces effets ;\n● Détruisez toutes les Magies face recto contrôlées par votre adversaire.\n● Ciblez 1 monstre face recto contrôlé par votre adversaire ; montrez 1 \"Rituel de la Lumière et des Ténèbres\" dans votre main ou Cimetière, puis l'ATK du monstre devient 0, et aussi, ses effets sont annulés.\nSi cette carte en possession de son propriétaire est détruite par une carte de l'adversaire : vous pouvez détruire 1 carte dans la main de votre adversaire (au hasard) ou son Terrain. Vous ne pouvez activer qu'1 \"Épée Brise-Sort\" par tour.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "Attiva 1 di questi effetti;\n● Distruggi tutte le Magie scoperte controllate dal tuo avversario.\n● Scegli come bersaglio 1 mostro scoperto controllato dal tuo avversario; mostra 1 \"Rituale di Luce e Oscurità\" nella tua mano o Cimitero, poi l'ATK di quel mostro diventa 0, inoltre i suoi effetti sono annullati.\nSe questa carta sotto il comando del suo proprietario viene distrutta da una carta dell'avversario: puoi distruggere 1 carta nella mano del tuo avversario (a caso) o nel suo Terreno. Puoi attivare solo 1 \"Spada Spezza-Magia\" per turno.",
+     "source": "yugipedia"
+    },
+    "ja": {
+     "effect": "このカード名のカードは１ターンに１枚しか発動できない。①：以下の効果から１つを選択して発動できる。\n●相手フィールドの表側表示の魔法カードを全て破壊する。\n●相手フィールドの表側表示モンスター１体を対象として発動できる。自分の手札・墓地の「光と闇の儀式」１枚を選び、お互いに確認する。その後、対象のモンスターの攻撃力は０になり、効果は無効化される。\n②：このカードが相手によって破壊された場合に発動できる。相手の手札・フィールドのカード１枚を破壊する（手札からはランダムに選ぶ）。",
+     "source": "yugipedia"
+    },
+    "ko": {
+     "effect": "이 카드명의 카드는 1턴에 1장밖에 발동할 수 없다. ①: 이하의 효과에서 1개를 선택하고 발동할 수 있다.\n●상대 필드의 앞면 표시의 마법 카드를 전부 파괴한다.\n●상대 필드의 앞면 표시 몬스터 1장을 대상으로 하고 발동할 수 있다. 자신의 패 / 묘지의 \"빛과 어둠의 의식\" 1장을 고르고, 서로 확인한다. 그 후, 대상 몬스터의 공격력은 0 이 되고, 효과는 무효화된다.\n②: 이 카드가 상대에 의해 파괴되었을 경우에 발동할 수 있다. 상대의 패 / 필드의 카드 1장을 파괴한다(패에서는 무작위로 고른다).",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "Ative 1 desses efeitos;\n● Destrua todas as Magias com a face para cima que seu oponente controla.\n● Escolha 1 monstro com a face para cima que seu oponente controla; mostre 1 \"Ritual da Luz e das Trevas\" na sua mão ou no Cemitério e, depois, o ATK desse monstro se torna 0 e, além disso, seus efeitos são negados.\nSe este card em posse do seu dono for destruído por um card do oponente: você pode destruir 1 card na mão do seu oponente (aleatoriamente) ou no campo dele. Você só pode ativar 1 \"Espada Destruidora de Magia\" por turno.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "此卡名的卡1回合仅可发动1张。①：可从以下效果中选择1个发动。\n●将对手场上表侧表示的魔法卡全部破坏。\n●以对手场上的1只表侧表示怪兽为对象可以发动。挑选自己手牌・墓地的1张“光与暗的仪式”，给双方确认。然后，对象怪兽的攻击力变为0，效果无效化。\n②：此卡被对手破坏的情况下可以发动。将对手手牌・场上的1张卡破坏（从手牌是随机挑选）。",
+     "source": "yugipedia"
     }
    }
   },
@@ -16777,7 +16925,15 @@
    "monsterType": "Beast-Warrior",
    "name": "Swiftwind Panther Warrior",
    "names": {
-    "en": "Swiftwind Panther Warrior"
+    "de": "Starkwind-Panter-Krieger",
+    "en": "Swiftwind Panther Warrior",
+    "es": "Guerrero Pantera Viento Veloz",
+    "fr": "Guerrier Panthère du Vent Rapide",
+    "it": "Pantera Guerriera Ventoveloce",
+    "ja": "疾風の豹戦士パンサーウォリアー",
+    "ko": "질풍의 표범전사 팬서 워리어",
+    "pt": "Guerreiro Pantera Vento Veloz",
+    "zh-CN": "疾风的豹战士"
    },
    "ocgDate": "2026-07-18",
    "passcode": 77482666,
@@ -16867,8 +17023,40 @@
    ],
    "tcgDate": "2026-10-08",
    "text": {
+    "de": {
+     "effect": "Kann keinen Angriff deklarieren, es sei denn, in diesem Spielzug wurde ein Monster als Tribut angeboten. Während der Main Phase, falls sich diese Karte auf dem Spielfeld befindet (Schnelleffekt): Du kannst 1 anderes Monster von deiner Hand oder Spielfeldseite als Tribut anbieten und dann 1 dieser Effekte aktivieren;\n● Beschwöre 1 Monster, das „Dunkler Zeitzauberer“ erwähnt, als Spezialbeschwörung von deiner Hand oder deinem Deck, außer „Starkwind-Panter-Krieger“.\n● Lege 1 Zauber/Falle, der oder die „Dunkler Zeitzauberer“ erwähnt, von deinem Deck auf den Friedhof.\nDu kannst diesen Effekt von „Starkwind-Panter-Krieger“ nur einmal pro Spielzug verwenden.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "Cannot declare an attack unless a monster was Tributed this turn. During the Main Phase, if this card is on the field (Quick Effect): You can Tribute 1 other monster from your hand or field, then activate 1 of these effects;\r\n● Special Summon 1 monster that mentions \"Dark Time Wizard\" from your hand or Deck, except \"Swiftwind Panther Warrior\".\r\n● Send 1 Spell/Trap that mentions \"Dark Time Wizard\" from your Deck to the GY.\r\nYou can only use this effect of \"Swiftwind Panther Warrior\" once per turn."
+    },
+    "es": {
+     "effect": "No puede declarar un ataque a menos que un monstruo fuera Sacrificado este turno. Durante la Main Phase, si esta carta está en el Campo (Efecto Rápido): puedes Sacrificar otro monstruo en tu mano o Campo, y después activa 1 de estos efectos;\n● Invoca de Modo Especial, desde tu mano o Deck, 1 monstruo que mencione \"Mago del Tiempo Oscuro\", excepto \"Guerrero Pantera Viento Veloz\".\n● Manda al Cementerio 1 Mágica/Trampa en tu Deck que mencione \"Mago del Tiempo Oscuro\".\nSólo puedes usar este efecto de \"Guerrero Pantera Viento Veloz\" una vez por turno.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "Ne peut pas déclarer d'attaque sauf si un monstre a été Sacrifié ce tour. Durant la Main Phase, si cette carte est sur le Terrain (Effet Rapide) : vous pouvez Sacrifier 1 autre monstre depuis votre main ou Terrain, puis activez 1 de ces effets ;\n● Invoquez Spécialement 1 monstre qui mentionne \"Magicien du Temps des Ténèbres\" (\"Guerrier Panthère du Vent Rapide\" exclu) depuis votre main ou Deck.\n● Envoyez 1 Magie/Piège qui mentionne \"Magicien du Temps des Ténèbres\" depuis votre Deck au Cimetière.\nVous ne pouvez utiliser cet effet de \"Guerrier Panthère du Vent Rapide\" qu'une fois par tour.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "Non può dichiarare un attacco a meno che un mostro sia stato offerto come Tributo in questo turno. Durante la Main Phase, se questa carta è sul Terreno (Effetto Rapido): puoi offrire come Tributo 1 altro mostro dalla tua mano o Terreno, poi attivare 1 di questi effetti;\n● Evoca Specialmente 1 mostro che menziona \"Stregone del Tempo Oscuro\" dalla tua mano o Deck, eccetto \"Pantera Guerriera Ventoveloce\".\n● Manda 1 Magia/Trappola che menziona \"Stregone del Tempo Oscuro\" dal tuo Deck al Cimitero.\nPuoi utilizzare questo effetto di \"Pantera Guerriera Ventoveloce\" una sola volta per turno.",
+     "source": "yugipedia"
+    },
+    "ja": {
+     "effect": "このカード名の①の効果は１ターンに１度しか使用できない。①：自分・相手のメインフェイズに、フィールドのこのカード以外の自分の手札・フィールドのモンスター１体をリリースし、以下の効果から１つを選択して発動できる。●「疾風の豹戦士パンサーウォリアー」を除く、「時の黒魔術師」のカード名が記されたモンスター１体を手札・デッキから特殊召喚する。●デッキから「時の黒魔術師」のカード名が記された魔法・罠カード１枚を墓地へ送る。②：このカードはモンスターがリリースされたターンでなければ攻撃宣言できない。",
+     "source": "yugipedia"
+    },
+    "ko": {
+     "effect": "이 카드명의 ①의 효과는 1턴에 1번밖에 사용할 수 없다. ①: 자신 / 상대의 메인 페이즈에, 필드의 이 카드 이외의 자신의 패 / 필드의 몬스터 1장을 릴리스하고, 이하의 효과에서 1개를 선택하여 발동할 수 있다. ●\"질풍의 표범전사 팬서 워리어\"가 아닌, \"시간의 흑마술사\"의 카드명이 쓰여진 몬스터 1장을 패 / 덱에서 특수 소환한다. ●덱에서 \"시간의 흑마술사\"의 카드명이 쓰여진 마법 / 함정 카드 1장을 묘지로 보낸다. ②: 이 카드는 몬스터가 릴리스된 턴이 아니면 공격 선언할 수 없다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "Não pode declarar um ataque a não ser que um monstro tenha sido oferecido como Tributo neste turno. Durante a Fase Principal, se este card estiver no campo (Efeito Rápido): você pode oferecer como Tributo 1 outro monstro da sua mão ou do campo e, depois, ative 1 desses efeitos;\n● Invoque por Invocação-Especial 1 monstro que mencione \"Mago do Tempo Negro\" da sua mão ou do Deck, exceto \"Guerreiro Pantera Vento Veloz\".\n● Envie 1 Magia/Armadilha que mencione \"Mago do Tempo Negro\" do seu Deck para o Cemitério.\nVocê só pode usar este efeito de \"Guerreiro Pantera Vento Veloz\" uma vez por turno.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "此卡名的①效果1回合仅可使用1次。①：在自己・对手的主要阶段，解放场上的此卡以外的、自己手牌・场上的1只怪兽，可从以下效果中选择1个发动。●从手牌・牌组将除“疾风的豹战士”以外的、1只记载有“时间黑魔术师”卡名的怪兽特殊召唤。●从牌组将1张记载有“时间黑魔术师”卡名的魔法・陷阱卡送至墓地。②：此卡必须在有怪兽被解放的回合才可以攻击宣言。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -22911,6 +23099,10 @@
     "en": {
      "effect": "''This warrior's fatal dance is performed with a lethal sickle.''"
     },
+    "fr": {
+     "effect": "Ce guerrier exécute une danse fatale avec une faucille redoutable.",
+     "source": "yugipedia"
+    },
     "ja": {
      "effect": "死のおどりを踊りながら、手にするカマで敵を切りきざむ戦士。"
     }
@@ -27899,8 +28091,14 @@
    "monsterType": "Fairy",
    "name": "Exosister Karmael",
    "names": {
+    "de": "Exoschwester Karmael",
     "en": "Exosister Karmael",
+    "es": "Exormana Karmael",
+    "fr": "Exosœur Karmael",
+    "it": "Esosorella Karmael",
     "ja": "エクソシスター・カルマエル",
+    "ko": "엑소시스터 카르마엘",
+    "pt": "Exoirmã Karmael",
     "zh-CN": "驱魔姐妹・卡尔玛尔"
    },
    "ocgDate": "2025-10-25",
@@ -27992,11 +28190,39 @@
    "rank": 4,
    "tcgDate": "2026-02-05",
    "text": {
+    "de": {
+     "effect": "2 „Exoschwester“-Monster der Stufe 4\nFalls diese Karte als Xyz-Beschwörung beschworen wird: Du kannst diesen Effekt aktivieren; setze während der End Phase dieses Spielzugs 1 „Exoschwester“-Zauber/Falle von deinem Deck, deinem Friedhof oder deinen verbannten Karten. Wenn dein Gegner einen Monstereffekt oder eine Normale Zauber-/Fallenkarte aktiviert (Schnelleffekt): Du kannst alles Material von dieser Karte abhängen und falls du dies tust, wird der aktivierte Effekt zu „Füge der Hand deines Gegners 1 Karte von seinem Friedhof hinzu.“ Du kannst jeden Effekt von „Exoschwester Karmael“ nur einmal pro Spielzug verwenden.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "2 Level 4 \"Exosister\" monsters\r\nIf this card is Xyz Summoned: You can activate this effect; during the End Phase of this turn, Set 1 \"Exosister\" Spell/Trap from your Deck, GY, or banishment. When your opponent activates a monster effect, or a Normal Spell/Trap Card (Quick Effect): You can detach all materials from this card, and if you do, the activated effect becomes \"Add 1 card from your opponent's GY to their hand\". You can only use each effect of \"Exosister Karmael\" once per turn."
     },
+    "es": {
+     "effect": "2 monstruos \"Exormana\" de Nivel 4\nSi esta carta es Invocada Xyz: puedes activar este efecto; durante la End Phase de este turno, Coloca 1 Mágica/Trampa \"Exormana\" desde tu Deck, Cementerio o destierro. Cuando tu adversario activa un efecto de monstruo o una Carta Mágica/de Trampa Normal (Efecto Rápido): puedes desacoplar todos los materiales de esta carta y, si lo haces, el efecto activado se convierte en \"Añade a la mano de tu adversario 1 carta en su Cementerio\". Sólo puedes usar cada efecto de \"Exormana Karmael\" una vez por turno.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "2 monstres \"Exosœur\" de Niveau 4\nSi cette carte est Invoquée par Xyz : vous pouvez activer cet effet ; durant la End Phase de ce tour, Posez 1 Magie/Piège \"Exosœur\" depuis votre Deck, Cimetière ou bannissement. Lorsque votre adversaire active un effet de monstre ou une Carte Magie Normale/Piège Normal (Effet Rapide) : vous pouvez détacher tous les Matériels de cette carte, et si vous le faites, l'effet activé devient \"Ajoutez 1 carte depuis le Cimetière de votre adversaire à sa main\". Vous ne pouvez utiliser chaque effet de \"Exosœur Karmael\" qu'une fois par tour.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "2 mostri \"Esosorella\" di Livello 4\nSe questa carta viene Evocata Xyz: puoi attivare questo effetto; durante la End Phase di questo turno, Posiziona 1 Magia/Trappola \"Esosorella\" dal tuo Deck, Cimitero o carte bandite. Quando il tuo avversario attiva l'effetto di un mostro, o una Carta Magia/Trappola Normale (Effetto Rapido): puoi staccare tutti i materiali da questa carta e, se lo fai, l'effetto attivato diventa \"Aggiungi 1 carta dal Cimitero del tuo avversario alla sua mano\". Puoi utilizzare ogni effetto di \"Esosorella Karmael\" una sola volta per turno.",
+     "source": "yugipedia"
+    },
     "ja": {
      "effect": "レベル４「エクソシスター」モンスター×２\nこのカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。①：このカードがＸ召喚した場合に発動できる。このターンのエンドフェイズに、自分のデッキ・墓地・除外状態の「エクソシスター」魔法・罠カード１枚を自分フィールドにセットする。②：相手がモンスターの効果・通常魔法・通常罠カードを発動した時に発動できる。このカードのＸ素材を全て取り除き、その効果は「相手の墓地からカード１枚を相手の手札に加える」となる。"
+    },
+    "ko": {
+     "effect": "레벨 4 \"엑소시스터\" 몬스터 × 2\n이 카드명의 ①②의 효과는 각각 1턴에 1번밖에 사용할 수 없다. ①: 이 카드를 엑시즈 소환했을 경우에 발동할 수 있다. 이 턴의 엔드 페이즈에, 자신의 덱 / 묘지 / 제외 상태인 \"엑소시스터\" 마법 / 함정 카드 1장을 자신 필드에 세트한다. ②: 상대가 몬스터의 효과 / 일반 마법 / 일반 함정 카드를 발동했을 때에 발동할 수 있다. 이 카드의 엑시즈 소재를 전부 제거하고, 그 효과는 \"상대의 묘지에서 카드 1장을 상대의 패에 넣는다\"가 된다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "2 monstros \"Exoirmã\" de Nível 4\nSe este card for Invocado por Invocação-Xyz: você pode ativar este efeito; durante a Fase Final deste turno, Baixe 1 Magia/Armadilha \"Exoirmã\" do seu Deck, Cemitério ou banimento. Quando seu oponente ativar um efeito de monstro, ou um Card de Magia/Armadilha Normal (Efeito Rápido): você pode desassociar todas as matérias deste card e, se isso acontecer, o efeito ativado se torna \"Adicione 1 card do Cemitério do seu oponente à mão dele\". Você só pode usar cada efeito de \"Exoirmã Karmael\" uma vez por turno.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "等级4“驱魔姐妹”怪兽×2\n此卡名的①②效果1回合仅可各使用1次。①：此卡超量召唤的情况下可以发动。在此回合的结束阶段，将自己牌组・墓地・除外状态的1张“驱魔姐妹”魔法・陷阱卡放置在自己场上。②：对手发动怪兽的效果・通常魔法・通常陷阱卡时可以发动。去除此卡的全部超量素材，该效果变为“从对手墓地将1张卡加入对手手牌”。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -31909,7 +32135,9 @@
    "monsterType": "Sea Serpent",
    "name": "Rampant Wings of Atlantis",
    "names": {
-    "en": "Rampant Wings of Atlantis"
+    "en": "Rampant Wings of Atlantis",
+    "ja": "アトランティスの暴翼",
+    "zh-CN": "亚特兰蒂斯的暴翼"
    },
    "ocgDate": "2026-10-31",
    "passcode": 77823650,
@@ -31917,6 +32145,14 @@
    "text": {
     "en": {
      "effect": "This card's name becomes \"Umi\" while on the field. You can only use each of the following effects of \"Rampant Wings of Atlantis\" once per turn. You can send this card from your hand and 1 Spell/Trap or \"Umi\" from your hand or face-up field to the GY, then target 1 card your opponent controls; send it to the GY. If you control \"Atlantis, City of the Sea Dragon\": You can banish this card from your GY; Special Summon 1 Level 4 or lower Sea Serpent monster from your hand or Deck."
+    },
+    "ja": {
+     "effect": "このカード名の①③の効果はそれぞれ１ターンに１度しか使用できない。①：手札のこのカードと、自分の手札・フィールド（表側表示）の魔法・罠カードか「海」１枚を墓地へ送り、相手フィールドのカード１枚を対象として発動できる。そのカードを墓地へ送る。②：このカードはモンスターゾーンに存在する限り、カード名を「海」として扱う。③：自分フィールドに「竜都アトランティス」が存在する場合、墓地のこのカードを除外して発動できる。手札・デッキからレベル４以下の海竜族モンスター１体を特殊召喚する。",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "此卡名的①③效果1回合仅可各使用1次。①：将手牌的此卡和自己手牌・场上（表侧表示）的1张魔法・陷阱卡或“海”送至墓地，以对手场上的1张卡为对象可以发动。将该卡送至墓地。②：此卡只要存在于怪兽区域，卡名视为“海”。③：自己场上存在“龙都 亚特兰蒂斯”的情况下，将墓地的此卡除外可以发动。从手牌・牌组将1只等级4以下的海龙族怪兽特殊召唤。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -33668,7 +33904,15 @@
    "monsterType": "Machine",
    "name": "Helping Robo for Underwater Combat",
    "names": {
-    "en": "Helping Robo for Underwater Combat"
+    "de": "Unter Wasser kämpfender Hilfsroboter",
+    "en": "Helping Robo for Underwater Combat",
+    "es": "Robot de Ayuda para el Combate Subacuático",
+    "fr": "Drone d'Assistance au Combat Sous-Marin",
+    "it": "Robot Soccorritore per il Combattimento Subacqueo",
+    "ja": "海中戦型お手伝いロボ",
+    "ko": "해중전형 심부름 로봇",
+    "pt": "Robô Ajudante de Combate Subaquático",
+    "zh-CN": "海中战型助手机器人"
    },
    "ocgDate": "2026-07-18",
    "passcode": 77856460,
@@ -33717,8 +33961,40 @@
    ],
    "tcgDate": "2026-10-08",
    "text": {
+    "de": {
+     "effect": "2 Maschine-Monster\nFalls diese Karte als Linkbeschwörung beschworen wird: Du kannst 1 Monster wählen, das dein Gegner kontrolliert; zerstöre jenes Monster, zusätzlich diese Karte, dann kannst du 1 Nicht-WASSER Maschine-Monster mit 1600 oder weniger ATK als Spezialbeschwörung von deinem Friedhof beschwören. Falls diese Karte verbannt wird: Du kannst deiner Hand 1 Maschine-Monster, dessen ATK seinen eigenen DEF entsprechen, von deinem Deck hinzufügen. Du kannst jeden Effekt von „Unter Wasser kämpfender Hilfsroboter“ nur einmal pro Spielzug verwenden, zusätzlich kannst du in dem Spielzug, in dem du einen der Effekte dieser Karte aktivierst, keine Spezialbeschwörungen durchführen, außer von Maschine-Monstern.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "2 Machine monsters\r\nIf this card is Link Summoned: You can target 1 monster your opponent controls; destroy that monster, also this card, then you can Special Summon 1 non-WATER Machine monster with 1600 or less ATK from your GY. If this card is banished: You can add 1 Machine monster whose ATK equals its own DEF from your Deck to your hand. You can only use each effect of \"Helping Robo for Underwater Combat\" once per turn, also you cannot Special Summon the turn you activate either of this card's effects, except Machine monsters."
+    },
+    "es": {
+     "effect": "2 Monstruos Máquina\nSi esta carta es Invocada por Enlace: puedes seleccionar 1 monstruo que controle tu adversario; destruye ese monstruo, y además esta carta, y después puedes Invocar de Modo Especial, desde tu Cementerio, 1 monstruo Máquina que no sea de AGUA con 1600 ATK o menos. Si esta carta es desterrada: puedes añadir a tu mano 1 monstruo Máquina en tu Deck cuyo ATK sea igual a su propia DEF. Sólo puedes usar cada efecto de \"Robot de Ayuda para el Combate Subacuático\" una vez por turno, y además no puedes Invocar de Modo Especial el turno en el que activas cualquiera de los efectos de esta carta, excepto monstruos Máquina.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "2 monstres Machine\nSi cette carte est Invoquée par Lien : vous pouvez cibler 1 monstre contrôlé par votre adversaire ; détruisez le monstre et cette carte aussi, puis vous pouvez Invoquer Spécialement 1 monstre non-EAU Machine avec max. 1600 ATK depuis votre Cimetière. Si cette carte est bannie : vous pouvez ajouter 1 monstre Machine dont l'ATK est égale à sa propre DEF depuis votre Deck à votre main. Vous ne pouvez utiliser chaque effet de \"Drone d'Assistance au Combat Sous-Marin\" qu'une fois par tour, et aussi, vous ne pouvez pas Invoquer Spécialement (monstres Machine exclus) le tour où vous activez un effet de cette carte.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "2 mostri Macchina\nSe questa carta viene Evocata Link: puoi scegliere come bersaglio 1 mostro controllato dal tuo avversario; distruggi quel mostro, inoltre questa carta, poi puoi Evocare Specialmente 1 mostro Macchina non-ACQUA con ATK 1600 o inferiore dal tuo Cimitero. Se questa carta viene bandita: puoi aggiungere 1 mostro Macchina con ATK pari al suo stesso DEF dal tuo Deck alla tua mano. Puoi utilizzare ogni effetto di \"Robot Soccorritore per il Combattimento Subacqueo\" una sola volta per turno, inoltre non puoi Evocare Specialmente nel turno in cui attivi uno dei due effetti di questa carta, eccetto mostri Macchina.",
+     "source": "yugipedia"
+    },
+    "ja": {
+     "effect": "機械族モンスター２体\nこのカード名の①②の効果はそれぞれ１ターンに１度しか使用できず、この効果を発動するターン、自分は機械族モンスターしか特殊召喚できない。①：このカードがＬ召喚した場合、相手フィールドのモンスター１体を対象として発動できる。そのモンスター及びこのカードを破壊する。その後、水属性モンスターを除く、攻撃力１６００以下の機械族モンスター１体を自分の墓地から特殊召喚できる。②：このカードが除外された場合に発動できる。攻撃力と守備力の数値が同じ機械族モンスター１体をデッキから手札に加える。",
+     "source": "yugipedia"
+    },
+    "ko": {
+     "effect": "기계족 몬스터 2장\n이 카드명의 ①②의 효과는 각각 1턴에 1번밖에 사용할 수 없으며, 이 효과를 발동하는 턴에, 자신은 기계족 몬스터밖에 특수 소환할 수 없다. ①: 이 카드를 링크 소환했을 경우, 상대 필드의 몬스터 1장을 대상으로 하고 발동할 수 있다. 그 몬스터 및 이 카드를 파괴한다. 그 후, 물 속성 몬스터가 아닌, 공격력 1600 이하의 기계족 몬스터 1장을 자신 묘지에서 특수 소환할 수 있다. ②: 이 카드가 제외되었을 경우에 발동할 수 있다. 공격력과 수비력의 수치가 같은 기계족 몬스터 1장을 덱에서 패에 넣는다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "2 monstros Máquina\nSe este card for Invocado por Invocação-Link: você pode escolher 1 monstro que seu oponente controla; destrua esse monstro e, além disso, este card e, depois, você pode Invocar por Invocação-Especial 1 monstro Máquina que não seja de ÁGUA com 1600 ou menos de ATK do seu Cemitério. Se este card for banido: você pode adicionar 1 monstro Máquina cujo ATK seja igual à sua própria DEF do seu Deck à sua mão. Você só pode usar cada efeito de \"Robô Ajudante de Combate Subaquático\" uma vez por turno e, além disso, você não pode Invocar por Invocação-Especial no turno em que ativar qualquer um dos efeitos deste card, exceto monstros Máquina.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "机械族怪兽2只\n此卡名的①②效果1回合仅可各使用1次，发动此效果的回合中，自己仅可特殊召唤机械族怪兽。①：此卡连接召唤的情况下，以对手场上的1只怪兽为对象可以发动。将该怪兽及此卡破坏。然后，可从自己墓地将除水属性怪兽以外的、1只攻击力1600以下的机械族怪兽特殊召唤。②：此卡被除外的情况下可以发动。从牌组将1只攻击力和守备力的数值相同的机械族怪兽加入手牌。",
+     "source": "yugipedia"
     }
    },
    "typeline": [

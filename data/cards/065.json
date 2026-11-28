@@ -2638,7 +2638,8 @@
    "monsterType": "Fiend",
    "name": "Ghostrick Spunkie",
    "names": {
-    "en": "Ghostrick Spunkie"
+    "en": "Ghostrick Spunkie",
+    "ja": "ゴーストリック・スパンキー"
    },
    "ocgDate": "2026-11-21",
    "passcode": 65116919,
@@ -2646,6 +2647,10 @@
    "text": {
     "en": {
      "effect": "Cannot be Normal Summoned, unless you control a \"Ghostrick\" monster. When your opponent activates a monster effect on the field (Quick Effect): You can Special Summon this card from your hand in face-down Defense Position, and if you do, place 1 \"Ghostrick\" Field Spell or \"Ghostrick\" Continuous Trap from your hand or Deck face-up on your field, then if your opponent has 5 or more cards in their GY, you can Special Summon 1 monster from your hand in face-down Defense Position. Once per turn: You can change this card to face-down Defense Position."
+    },
+    "ja": {
+     "effect": "自分フィールドに「ゴーストリック」モンスターが存在する場合のみ、このカードは召喚できる。①：相手がフィールドのモンスターの効果を発動した時に発動できる。このカードを手札から裏側守備表示で特殊召喚し、手札・デッキから「ゴーストリック」フィールド魔法・永続罠カード１枚を自分フィールドに表側表示で置く。その後、相手の墓地のカードが５枚以上の場合、手札からモンスター１体を裏側守備表示で特殊召喚できる。②：自分メインフェイズに発動できる。このカードを裏側守備表示にする（１ターンに１度のみ）。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -2677,7 +2682,15 @@
    "monsterType": "Normal",
    "name": "Foolish Graverobber",
    "names": {
-    "en": "Foolish Graverobber"
+    "de": "Törichter Grabräuber",
+    "en": "Foolish Graverobber",
+    "es": "Ladrón de Tumbas Insensato",
+    "fr": "Profanateur de Tombes Inutile",
+    "it": "Predatore delle Tombe Sciocco",
+    "ja": "おろかな墓荒らし",
+    "ko": "어리석은 도굴꾼",
+    "pt": "Ladrão de Túmulos Tolo",
+    "zh-CN": "愚蠢的盗墓者"
    },
    "ocgDate": "2026-07-18",
    "passcode": 65118318,
@@ -2726,8 +2739,40 @@
    ],
    "tcgDate": "2026-10-08",
    "text": {
+    "de": {
+     "effect": "Lege 1 Karte, die „Dunkler Zeitzauberer“ erwähnt, von deinem Deck auf den Friedhof, außer „Törichter Grabräuber“, dann kannst du 1 Monster als Spezialbeschwörung von einem beliebigen Friedhof auf deine Spielfeldseite beschwören. Du kannst diese Karte von deinem Friedhof verbannen; setze 1 der folgenden Karten auf deine Spielfeldseite.\n● Zauber/Falle, der oder die „Dunkler Zeitzauberer“ erwähnt, in deinem Friedhof, außer „Törichter Grabräuber“\n● Zauber/Falle im Friedhof deines Gegners\nDu kannst jeden Effekt von „Törichter Grabräuber“ nur einmal pro Spielzug verwenden.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "Send 1 card that mentions \"Dark Time Wizard\" from your Deck to the GY, except \"Foolish Graverobber\", then you can Special Summon 1 monster from either GY to your field. You can banish this card from your GY; Set 1 of the following cards to your field.\r\n● Spell/Trap that mentions \"Dark Time Wizard\" in your GY, except \"Foolish Graverobber\"\r\n● Spell/Trap in your opponent's GY\r\nYou can only use each effect of \"Foolish Graverobber\" once per turn."
+    },
+    "es": {
+     "effect": "Manda al Cementerio 1 carta que mencione \"Mago del Tiempo Oscuro\" en tu Deck, excepto \"Ladrón de Tumbas Insensato\", y después puedes Invocar de Modo Especial 1 monstruo desde cualquier Cementerio a tu Campo. Puedes desterrar esta carta en tu Cementerio; Coloca 1 de las siguientes cartas a tu Campo.\n● Mágica/Trampa en tu Cementerio que mencione \"Mago del Tiempo Oscuro\", excepto \"Ladrón de Tumbas Insensato\"\n● Mágica/Trampa en el Cementerio de tu adversario\nSólo puedes usar cada efecto de \"Ladrón de Tumbas Insensato\" una vez por turno.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "Envoyez 1 carte qui mentionne \"Magicien du Temps des Ténèbres\" (\"Profanateur de Tombes Inutile\" exclu) depuis votre Deck au Cimetière, puis vous pouvez Invoquer Spécialement 1 monstre depuis l'un des Cimetières sur votre Terrain. Vous pouvez bannir cette carte depuis votre Cimetière ; Posez 1 des cartes suivantes sur votre Terrain.\n● Magie/Piège qui mentionne \"Magicien du Temps des Ténèbres\" (\"Profanateur de Tombes Inutile\" exclu) dans votre Cimetière\n● Magie/Piège dans le Cimetière de votre adversaire\nVous ne pouvez utiliser chaque effet de \"Profanateur de Tombes Inutile\" qu'une fois par tour.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "Manda 1 carta che menziona \"Stregone del Tempo Oscuro\" dal tuo Deck al Cimitero, eccetto \"Predatore delle Tombe Sciocco\", poi puoi Evocare Specialmente 1 mostro da qualsiasi Cimitero sul tuo Terreno. Puoi bandire questa carta dal tuo Cimitero; Posiziona 1 delle seguenti carte sul tuo Terreno.\n● Magia/Trappola che menziona \"Stregone del Tempo Oscuro\" nel tuo Cimitero, eccetto \"Predatore delle Tombe Sciocco\"\n● Magia/Trappola nel Cimitero del tuo avversario\nPuoi utilizzare ogni effetto di \"Predatore delle Tombe Sciocco\" una sola volta per turno.",
+     "source": "yugipedia"
+    },
+    "ja": {
+     "effect": "このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。①：「おろかな墓荒らし」を除く、「時の黒魔術師」のカード名が記されたカード１枚をデッキから墓地へ送る。その後、自分か相手の墓地のモンスター１体を自分フィールドに特殊召喚できる。②：墓地のこのカードを除外して発動できる。以下のいずれかのカード１枚を自分フィールドにセットする。\n●「おろかな墓荒らし」を除く、「時の黒魔術師」のカード名が記された自分の墓地の魔法・罠カード\n●相手の墓地の魔法・罠カード",
+     "source": "yugipedia"
+    },
+    "ko": {
+     "effect": "이 카드명의 ①②의 효과는 각각 1턴에 1번밖에 사용할 수 없다. ①: \"어리석은 도굴꾼\"이 아닌, \"시간의 흑마술사\"의 카드명이 쓰여진 카드 1장을 덱에서 묘지로 보낸다. 그 후, 자신이나 상대의 묘지의 몬스터 1장을 자신 필드에 특수 소환할 수 있다. ②: 묘지의 이 카드를 제외하고 발동할 수 있다. 이하의 어느 카드 1장을 자신 필드에 세트한다.\n●\"어리석은 도굴꾼\"이 아닌, \"시간의 흑마술사\"의 카드명이 쓰여진 자신 묘지의 마법 / 함정 카드\n●상대 묘지의 마법 / 함정 카드",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "Envie 1 card que mencione \"Mago do Tempo Negro\" do seu Deck para o Cemitério, exceto \"Ladrão de Túmulos Tolo\" e, depois, você pode Invocar por Invocação-Especial 1 monstro de qualquer Cemitério no seu campo. Você pode banir este card do seu Cemitério; Baixe 1 dos seguintes cards no seu campo.\n● Magia/Armadilha que mencione \"Mago do Tempo Negro\" no seu Cemitério, exceto \"Ladrão de Túmulos Tolo\"\n● Magia/Armadilha no Cemitério do seu oponente\nVocê só pode usar cada efeito de \"Ladrão de Túmulos Tolo\" uma vez por turno.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "此卡名的①②效果1回合仅可各使用1次。①：从牌组将除“愚蠢的盗墓者”以外的、1张记载有“时间黑魔术师”卡名的卡送至墓地。然后，可将自己或对手墓地的1只怪兽特殊召唤至自己场上。②：将墓地的此卡除外可以发动。将以下的任意1张卡放置在自己场上。\n●除“愚蠢的盗墓者”以外的、记载有“时间黑魔术师”卡名的自己墓地的魔法・陷阱卡\n●对手墓地的魔法・陷阱卡",
+     "source": "yugipedia"
     }
    }
   },
@@ -6636,7 +6681,9 @@
    "monsterType": "Continuous",
    "name": "Trirealm Rift Verdict",
    "names": {
-    "en": "Trirealm Rift Verdict"
+    "en": "Trirealm Rift Verdict",
+    "ja": "異解△審判",
+    "zh-CN": "异解△审判"
    },
    "ocgDate": "2026-09-05",
    "passcode": 65195679,
@@ -6660,6 +6707,14 @@
    "text": {
     "en": {
      "effect": "If your opponent Normal or Special Summons a monster(s) (except during the Damage Step): You can target 1 of them; choose 1 of your face-down banished \"Trirealm Rift\" monsters with the same Attribute, and either add it to your hand or Special Summon it (you cannot choose monsters with that same Attribute by this effect of \"Trirealm Rift Verdict\" again this turn), also you cannot activate non-\"Trirealm Rift\" cards or effects for the rest of this turn. While you have no cards in your Deck, once per battle, during damage calculation, if your \"Trirealm Rift\" monster battles an opponent's monster: You can change the ATK of that opponent's monster to 0."
+    },
+    "ja": {
+     "effect": "①：相手がモンスターを召喚・特殊召喚した場合、その内の１体を対象として発動できる。そのモンスターと同じ属性を持つ自分の除外状態（裏側）の「異解△」モンスター１体を選び、手札に加えるか特殊召喚する（このターン、このカード名のこの効果で同じ属性のモンスターを選べない）。このターン、自分は「異解△」カード以外のカードの効果を発動できない。②：自分のデッキの枚数が０枚の場合、自分の「異解△」モンスターが相手モンスターと戦闘を行うダメージ計算時に１度、発動できる。その相手モンスターの攻撃力を０にする。",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "①：对手将怪兽召唤・特殊召唤的情况下，以其中1只为对象可以发动。挑选自己除外状态（里侧）的、与该怪兽相同属性的1只“异解△”怪兽，加入手牌或特殊召唤（此回合，不可以此卡名的此效果挑选相同属性的怪兽）。此回合，自己不可发动“异解△”卡以外的卡的效果。②：自己牌组的张数为0张的情况下，每次自己的“异解△”怪兽与对手怪兽进行战斗的伤害计算时可以发动1次。将该对手怪兽的攻击力改成0。",
+     "source": "yugipedia"
     }
    }
   },
@@ -9326,7 +9381,8 @@
    "monsterType": "Continuous",
    "name": "B.L.A.C.K. Parfait",
    "names": {
-    "en": "B.L.A.C.K. Parfait"
+    "en": "B.L.A.C.K. Parfait",
+    "ja": "Ｂ・Ｌ・Ａ・Ｃ・Ｋパルフェ"
    },
    "ocgDate": "2026-11-20",
    "passcode": 65276253,
@@ -9334,6 +9390,10 @@
    "text": {
     "en": {
      "effect": "During your Main Phase: You can add 1 \"Magician Girl\" monster from your Deck to your hand. You can only use this effect of \"B.L.A.C.K. Parfait\" once per turn. If your opponent Normal or Special Summons a monster(s) (except during the Damage Step): You can Special Summon 1 \"Magician Girl\" monster from your hand with a different Attribute from the monsters you control, then if you control \"Dark Magician Girl\", you can negate the effects of 1 other face-up card on the field until the end of this turn."
+    },
+    "ja": {
+     "effect": "このカード名の①の効果は１ターンに１度しか使用できない。①：自分メインフェイズに発動できる。デッキから「マジシャン・ガール」モンスター１体を手札に加える。②：相手がモンスターを召喚・特殊召喚した場合に発動できる。同じ属性のモンスターが自分フィールドに存在しない「マジシャン・ガール」モンスター１体を手札から特殊召喚する。その後、自分フィールドに「ブラック・マジシャン・ガール」が存在する場合、フィールドの他の表側表示カード１枚の効果をターン終了時まで無効にできる。",
+     "source": "yugipedia"
     }
    }
   },
@@ -10350,6 +10410,7 @@
     "it": "Maga Alchemica",
     "ja": "アルケミック・マジシャン",
     "ko": "알케믹 매지션",
+    "zh-CN": "炼金魔术师",
     "zh-TW": "鍊金魔術師"
    },
    "ocgDate": "2012-04-14",
@@ -10451,6 +10512,10 @@
     "ko": {
      "effect": "마법사족 레벨 4 몬스터×3\n이 카드의 공격력은 자신 묘지의 마법 카드의 수×200 포인트 올린다. 또한, 자신의 엔드 페이즈시에 1번, 이 카드의 엑시즈 소재를 1개 제거하고, 패를 1장 묘지로 보내어 발동할 수 있다. 덱에서 마법 카드를 1장 고르고, 자신의 마법＆함정 카드 존에 세트 한다."
     },
+    "zh-CN": {
+     "effect": "魔法师族等级4怪兽×3\n①：此卡的攻击力上升自己墓地的魔法卡的数量×200的数值。②：在自己的结束阶段，去除此卡的1个超量素材，将1张手牌送至墓地可以发动。从牌组将1张魔法卡放置在自己的魔法与陷阱区域。",
+     "source": "yugipedia"
+    },
     "zh-TW": {
      "effect": "魔法师族等级4怪兽×3\n此卡的攻击力上升相当于我方墓地的魔法卡数量×200点。此外，我方结束阶段时可移除此卡的1个超量素材1次，将1张手牌送入墓地并发动。从牌组挑选1张魔法卡，盖牌至我方的魔法及陷阱卡区。"
     }
@@ -10489,7 +10554,10 @@
    "monsterType": "Spellcaster",
    "name": "Dominusteer Rosepamela",
    "names": {
-    "en": "Dominusteer Rosepamela"
+    "en": "Dominusteer Rosepamela",
+    "ja": "聖王女ローズパメラ",
+    "ko": "도미나스티아 로즈파멜라",
+    "zh-CN": "圣主王女 萝兹帕梅拉"
    },
    "ocgDate": "2026-08-08",
    "passcode": 65302903,
@@ -10497,6 +10565,18 @@
    "text": {
     "en": {
      "effect": "Face-down cards in your Spell & Trap Zone cannot be destroyed by card effects. You can only use each of the following effects of \"Dominusteer Rosepamela\" once per turn. During your opponent's turn (Quick Effect): You can reveal this card in your hand; add 1 \"Dominus Purge\" card from your Deck to your hand, then discard 1 card. If this card is Normal or Special Summoned: You can Set 1 \"Dominators\" or \"Dominus Purge\" Trap from your Deck or GY. It can be activated this turn."
+    },
+    "ja": {
+     "effect": "このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。①：相手ターンに、手札のこのカードを相手に見せて発動できる。デッキから「ドミナス・パージ」カード１枚を手札に加える。その後、自分の手札を１枚選んで捨てる。②：このカードが召喚・特殊召喚した場合に発動できる。自分のデッキ・墓地から「列王」罠カードか「ドミナス・パージ」罠カード１枚を自分フィールドにセットする。この効果でセットしたカードはセットしたターンでも発動できる。③：自分の魔法＆罠ゾーンの裏側表示カードは効果では破壊されない。",
+     "source": "yugipedia"
+    },
+    "ko": {
+     "effect": "이 카드명의 ①②의 효과는 각각 1턴에 1번밖에 사용할 수 없다. ①: 상대 턴에, 패의 이 카드를 상대에게 보여주고 발동할 수 있다. 덱에서 \"도미나스 퍼지\" 카드 1장을 패에 넣는다. 그 후, 자신의 패를 1장 고르고 버린다. ②: 이 카드를 일반 소환 / 특수 소환했을 경우에 발동할 수 있다. 자신의 덱 / 묘지에서 \"열왕\" 함정 카드나 \"도미나스 퍼지\" 함정 카드 1장을 자신 필드에 세트한다. 이 효과로 세트한 카드는 세트한 턴에도 발동할 수 있다. ③: 자신의 마법 & 함정 존의 뒷면 표시 카드는 효과로는 파괴되지 않는다.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "此卡名的①②效果1回合仅可各使用1次。①：在对手回合中，向对手出示手牌的此卡可以发动。从牌组将1张“圣主王之粉碎”卡加入手牌。然后，挑选自己的1张手牌舍弃。②：此卡召唤・特殊召唤的情况下可以发动。从自己牌组・墓地将1张“列王”陷阱卡或“圣主王之粉碎”陷阱卡放置在自己场上。以此效果放置的卡在放置的回合也可以发动。③：自己的魔法与陷阱区域的里侧表示卡不会因效果被破坏。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -11358,7 +11438,15 @@
    "monsterType": "Insect",
    "name": "Kuzuha the Hex Ashtra",
    "names": {
-    "en": "Kuzuha the Hex Ashtra"
+    "de": "Kuzuha die hexende Ashtra",
+    "en": "Kuzuha the Hex Ashtra",
+    "es": "Kuzuha la Ashtra Bruja",
+    "fr": "Kuzuha l'Ensorceleuse Ashtra",
+    "it": "Kuzuha l'Ashtra Maledizione",
+    "ja": "蠱神の色鬼 クズハ",
+    "ko": "고신의 아슈트라 쿠즈하",
+    "pt": "Kuzuha, a Ashtra Feiticeira",
+    "zh-CN": "蛊神之色艮鬼 葛叶"
    },
    "ocgDate": "2026-07-18",
    "passcode": 65325949,
@@ -11407,8 +11495,40 @@
    ],
    "tcgDate": "2026-10-08",
    "text": {
+    "de": {
+     "effect": "Du kannst diese Karte als Spezialbeschwörung (von deiner Hand) beschwören, indem du 1 verdeckte Karte vorzeigst, die du kontrollierst, und sie auf die Hand oder ins Extra Deck zurückgibst. Du kannst „Kuzuha die hexende Ashtra“ nur einmal pro Spielzug auf diese Art als Spezialbeschwörung beschwören. Du kannst jeden der folgenden Effekte von „Kuzuha die hexende Ashtra“ nur einmal pro Spielzug verwenden. Du kannst für je 2 verdeckte Karten auf dem Spielfeld 1 Karte auf dem Spielfeld wählen; zerstöre sie. Während deiner End Phase: Du kannst 1 „Ashtra“-Falle in deinem Friedhof wählen; setze sie.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "You can Special Summon this card (from your hand) by revealing 1 face-down card you control and returning it to the hand or Extra Deck. You can only Special Summon \"Kuzuha the Hex Ashtra\" once per turn this way. You can only use each of the following effects of \"Kuzuha the Hex Ashtra\" once per turn. You can target 1 card on the field for every 2 face-down cards on the field; destroy it. During your End Phase: You can target 1 \"Ashtra\" Trap in your GY; Set it."
+    },
+    "es": {
+     "effect": "Puedes Invocar esta carta de Modo Especial (desde tu mano) mostrando 1 carta boca abajo que controles y devolviéndola a la mano o Deck Extra. Sólo puedes Invocar de Modo Especial \"Kuzuha la Ashtra Bruja\" una vez por turno de esta forma. Sólo puedes usar cada uno de los siguientes efectos de \"Kuzuha la Ashtra Bruja\" una vez por turno. Puedes seleccionar 1 carta en el Campo por cada 2 cartas boca abajo en el Campo; destrúyela. Durante tu End Phase: puedes seleccionar 1 Trampa \"Ashtra\" en tu Cementerio; Colócala.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "Vous pouvez Invoquer Spécialement cette carte (depuis votre main) en révélant 1 carte face verso que vous contrôlez et en la renvoyant à la main ou Extra Deck. Vous ne pouvez Invoquer Spécialement \"Kuzuha l'Ensorceleuse Ashtra\" qu'une fois par tour de cette façon. Vous ne pouvez utiliser chacun des effets suivants de \"Kuzuha l'Ensorceleuse Ashtra\" qu'une fois par tour. Vous pouvez cibler 1 carte sur le Terrain pour toutes les 2 cartes face verso sur le Terrain ; détruisez-la. Durant votre End Phase : vous pouvez cibler 1 Piège \"Ashtra\" dans votre Cimetière ; Posez-le.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "Puoi Evocare Specialmente questa carta (dalla tua mano) rivelando 1 carta coperta che controlli e facendola ritornare nella mano o Extra Deck. Puoi Evocare Specialmente \"Kuzuha l'Ashtra Maledizione\" una sola volta per turno in questo modo. Puoi utilizzare ognuno dei seguenti effetti di \"Kuzuha l'Ashtra Maledizione\" una sola volta per turno. Puoi scegliere come bersaglio 1 carta sul Terreno per ogni 2 carte coperte sul Terreno; distruggila. Durante la tua End Phase: puoi scegliere come bersaglio 1 Trappola \"Ashtra\" nel tuo Cimitero; Posizionala.",
+     "source": "yugipedia"
+    },
+    "ja": {
+     "effect": "このカード名の、①の方法による特殊召喚は１ターンに１度しかできず、②③の効果はそれぞれ１ターンに１度しか使用できない。①：このカードは自分フィールドの裏側表示カード１枚を相手に見せて手札・ＥＸデッキに戻し、手札から特殊召喚できる。②：フィールドの裏側表示カード２枚につき１枚まで、フィールドのカードを対象として発動できる。そのカードを破壊する。③：自分エンドフェイズに、自分の墓地の「アシュトラ」罠カード１枚を対象として発動できる。そのカードを自分フィールドにセットする。",
+     "source": "yugipedia"
+    },
+    "ko": {
+     "effect": "이 카드명의, ①의 방법에 의한 특수 소환은 1턴에 1번밖에 할 수 없으며, ②③의 효과는 각각 1턴에 1번밖에 사용할 수 없다. ①: 이 카드는 자신 필드의 뒷면 표시 카드 1장을 상대에게 보여주고 패 / 엑스트라 덱으로 되돌리고, 패에서 특수 소환할 수 있다. ②: 필드의 뒷면 표시 카드 2장당 1장까지, 필드의 카드를 대상으로 하고 발동할 수 있다. 그 카드를 파괴한다. ③: 자신 엔드 페이즈에, 자신 묘지의 \"아슈트라\" 함정 카드 1장을 대상으로 하고 발동할 수 있다. 그 카드를 자신 필드에 세트한다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "Você pode Invocar este card por Invocação-Especial (da sua mão) ao revelar 1 card com a face para baixo que você controla e devolvê-lo para a mão ou para o Deck Adicional. Você só pode Invocar \"Kuzuha, a Ashtra Feiticeira\" por Invocação-Especial uma vez por turno desta forma. Você só pode usar cada um dos seguintes efeitos de \"Kuzuha, a Ashtra Feiticeira\" uma vez por turno. Você pode escolher 1 card no campo para cada 2 cards com a face para baixo no campo; destrua-os. Durante sua Fase Final: você pode escolher 1 Armadilha \"Ashtra\" no seu Cemitério; Baixe-a.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "此卡名以①方法的特殊召唤1回合仅可进行1次，且②③效果1回合仅可各使用1次。①：此卡可通过将自己场上的1张里侧表示卡出示给对手并放回手牌・额外牌组，来从手牌特殊召唤。②：场上的里侧表示卡每有2张，就以场上的最多1张卡为对象可以发动。将该卡破坏。③：在自己的结束阶段，以自己墓地的1张“艮鬼”陷阱卡为对象可以发动。将该卡放置在自己场上。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -14539,7 +14659,14 @@
    "monsterType": "Machine",
    "name": "Crystron Halqifibrax Prism",
    "names": {
-    "en": "Crystron Halqifibrax Prism"
+    "de": "Kristron Halqifibrax Prisma",
+    "en": "Crystron Halqifibrax Prism",
+    "es": "Prisma Cristron Halqifibrax",
+    "fr": "Prisme Halqifibrax Crystron",
+    "it": "Crystron Halqifibrax Prisma",
+    "ja": "水晶機巧－ハリファイバーＰ",
+    "pt": "Prisma Cristron Halqifibrax",
+    "zh-CN": "水晶机巧－玻璃光纤 棱彩"
    },
    "ocgDate": "2025-12-20",
    "passcode": 65400671,
@@ -14629,8 +14756,36 @@
    ],
    "tcgDate": "2026-09-03",
    "text": {
+    "de": {
+     "effect": "2+ Monster, darunter ein Empfänger\nFalls diese Karte als Linkbeschwörung beschworen wird: Du kannst 1 Empfänger mit einer Stufe, die kleiner oder gleich der Summe der Grund-Stufen der Monster ist, die als Linkmaterial verwendet wurden, als Spezialbeschwörung von deinem Extra Deck in die Verteidigungsposition beschwören. Während der Main oder Battle Phase deines Gegners (Schnelleffekt): Du kannst diese Karte verbannen, die du kontrollierst; beschwöre 3 „Kristron-Spielmarken“ (Maschine/WASSER/Stufe 1/ATK 0/DEF 0) als Spezialbeschwörung, aber sie können nicht als Tribut angeboten werden. Du kannst jeden Effekt von „Kristron Halqifibrax Prisma“ nur einmal pro Spielzug verwenden.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "2+ monsters, including a Tuner\r\nIf this card is Link Summoned: You can Special Summon 1 Tuner from your Extra Deck in Defense Position, with a Level less than or equal to the total original Levels of the monsters used as material. During your opponent's Main or Battle Phase (Quick Effect): You can banish this card you control; Special Summon 3 \"Crystron Tokens\" (Machine/WATER/Level 1/ATK 0/DEF 0), but they cannot be Tributed. You can only use each effect of \"Crystron Halqifibrax Prism\" once per turn."
+    },
+    "es": {
+     "effect": "2+ monstruos, incluyendo un Cantante\nSi esta carta es Invocada por Enlace: puedes Invocar de Modo Especial 1 Cantante desde tu Deck Extra en Posición de Defensa, con un Nivel igual o menor a los Niveles originales totales de los monstruos usados como Material de Enlace. Durante la Main o Battle Phase de tu adversario (Efecto Rápido): puedes desterrar esta carta que controlas; Invoca de Modo Especial 3 \"Ficha Cristron\" (Máquina/AGUA/Nivel 1/ATK 0/DEF 0), pero no pueden ser Sacrificadas. Sólo puedes usar cada efecto de \"Prisma Cristron Halqifibrax\" una vez por turno.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "2+ monstres (un Syntoniseur inclus)\nSi cette carte est Invoquée par Lien : vous pouvez Invoquer Spécialement 1 Syntoniseur depuis votre Extra Deck en Position de Défense, d'un Niveau inférieur ou égal à la somme des Niveaux d'origine des monstres utilisés comme Matériel Lien. Durant la Main ou Battle Phase de votre adversaire (Effet Rapide) : vous pouvez bannir cette carte que vous contrôlez ; Invoquez Spécialement 3 \"Jeton Crystron\" (Machine/EAU/Niveau 1/ATK 0/DEF 0), mais ils ne peuvent pas être Sacrifiés. Vous ne pouvez utiliser chaque effet de \"Prisme Halqifibrax Crystron\" qu'une fois par tour.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "2+ mostri, compreso un Tuner\nSe questa carta viene Evocata Link: puoi Evocare Specialmente dal tuo Extra Deck in Posizione di Difesa 1 Tuner con un Livello pari o inferiore alla somma dei Livelli originali dei mostri utilizzati come Materiale Link. Durante la Main o Battle Phase del tuo avversario (Effetto Rapido): puoi bandire questa carta che controlli; Evoca Specialmente 3 \"Segna-Crystron\" (Macchina/ACQUA/Livello 1/ATK 0/DEF 0), ma essi non possono essere offerti come Tributo. Puoi utilizzare ogni effetto di \"Crystron Halqifibrax Prisma\" una sola volta per turno.",
+     "source": "yugipedia"
+    },
+    "ja": {
+     "effect": "チューナーを含むモンスター２体以上\nこのカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。①：このカードがＬ召喚した場合に発動できる。そのＬ素材としたモンスターの元々のレベルの合計以下のレベルを持つチューナー１体をＥＸデッキから守備表示で特殊召喚する。②：相手のメインフェイズ及びバトルフェイズに、フィールドのこのカードを除外して発動できる。自分フィールドに「水晶機巧トークン」（機械族・水・星１・攻／守０）３体を特殊召喚する。このトークンはリリースできない。",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "2+ monstros, incluindo um Regulador\nSe este card for Invocado por Invocação-Link: você pode Invocar por Invocação-Especial 1 Regulador do seu Deck Adicional em Posição de Defesa, com um Nível igual ou menor que à soma dos Níveis originais dos monstros usados como Matéria Link. Durante a Fase Principal ou de Batalha do seu oponente (Efeito Rápido): você pode banir este card que você controla; Invoque por Invocação-Especial 3 \"Ficha de Cristron\" (Máquina/ÁGUA/Nível 1/ATK 0/DEF 0), mas elas não podem ser oferecidas como Tributo. Você só pode usar cada efeito de \"Prisma Cristron Halqifibrax\" uma vez por turno.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "包含协调在内的怪兽2只以上\n此卡名的①②效果1回合仅可各使用1次。①：此卡连接召唤的情况下可以发动。从额外牌组将1只等级在作为该连接素材的怪兽的原本等级合计以下的协调以守备表示特殊召唤。②：在对手的主要阶段及战斗阶段，将场上的此卡除外可以发动。将3只“水晶机巧衍生物”（机械族・水・星1・攻/守0）特殊召唤至自己场上。此衍生物不可解放。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -15558,7 +15713,10 @@
    "monsterType": "Dragon",
    "name": "Ekhajar, Descendant Dragon of the Ice Barrier",
    "names": {
-    "en": "Ekhajar, Descendant Dragon of the Ice Barrier"
+    "en": "Ekhajar, Descendant Dragon of the Ice Barrier",
+    "ja": "氷結界の龍胤 エクハジャール",
+    "ko": "빙결계의 용윤 에크하자르",
+    "zh-CN": "冰结界之龙胤 千枪龙"
    },
    "ocgDate": "2026-08-08",
    "passcode": 65424481,
@@ -15566,6 +15724,18 @@
    "text": {
     "en": {
      "effect": "1 Tuner + 1+ non-Tuners\r\nIf this card is Synchro Summoned: You can discard 1 card; banish 2 cards from your opponent's field and/or GY. If your opponent Special Summons a monster(s) (except during the Damage Step): You can banish 1 card from your hand; return 1 card in either field or GY to the hand. If this Synchro Summoned card is sent to the GY during your opponent's turn: You can banish 1 card from your opponent's hand (at random), field, or GY. You can only use each effect of \"Ekhajar, Descendant Dragon of the Ice Barrier\" once per turn."
+    },
+    "ja": {
+     "effect": "チューナー＋チューナー以外のモンスター１体以上\nこのカード名の①②③の効果はそれぞれ１ターンに１度しか使用できない。①：このカードがＳ召喚した場合、手札を１枚捨てて発動できる。相手のフィールド・墓地からカード２枚を除外する。②：相手がモンスターを特殊召喚した場合、手札を１枚除外して発動できる。自分か相手のフィールド・墓地からカード１枚を手札に戻す。③：Ｓ召喚したこのカードが相手ターンに墓地へ送られた場合に発動できる。相手の手札・フィールド・墓地からカード１枚を除外する（手札からはランダムに選ぶ）。",
+     "source": "yugipedia"
+    },
+    "ko": {
+     "effect": "튜너 ＋ 튜너 이외의 몬스터 1장 이상\n이 카드명의 ①②③의 효과는 각각 1턴에 1번밖에 사용할 수 없다. ①: 이 카드를 싱크로 소환했을 경우, 패를 1장 버리고 발동할 수 있다. 상대의 필드 / 묘지에서 카드 2장을 제외한다. ②: 상대가 몬스터를 특수 소환했을 경우, 패를 1장 제외하고 발동할 수 있다. 자신이나 상대의 필드 / 묘지에서 카드 1장을 패로 되돌린다. ③: 싱크로 소환한 이 카드가 상대 턴에 묘지로 보내졌을 경우에 발동할 수 있다. 상대의 패 / 필드 / 묘지에서 카드 1장을 제외한다(패에서는 무작위로 고른다).",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "协调＋协调以外的怪兽1只以上\n此卡名的①②③效果1回合仅可各使用1次。①：此卡同步召唤的情况下，舍弃1张手牌可以发动。从对手场上・墓地将2张卡除外。②：对手将怪兽特殊召唤的情况下，将1张手牌除外可以发动。从自己或对手的、场上・墓地将1张卡放回手牌。③：同步召唤的此卡在对手回合中被送至墓地的情况下可以发动。从对手手牌・场上・墓地将1张卡除外（从手牌是随机挑选）。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -18082,6 +18252,7 @@
     "it": "Codarus",
     "ja": "コダロス",
     "ko": "코다로스",
+    "zh-CN": "小达罗斯",
     "zh-TW": "小達羅斯"
    },
    "ocgDate": "2009-11-14",
@@ -18240,6 +18411,10 @@
     },
     "ko": {
      "effect": "자신 필드 위에 앞면 표시로 존재하는 \"바다\"를 묘지로 보내고 발동할 수 있다. 상대 필드 위의 카드를 2장까지 선택하고 묘지로 보낸다."
+    },
+    "zh-CN": {
+     "effect": "①：将自己场上的1张表侧表示的“海”送至墓地，以对手场上的最多2张卡为对象可以发动。将该对手的卡送至墓地。",
+     "source": "yugipedia"
     },
     "zh-TW": {
      "effect": "可将我方场上以表侧表示存在的「海」送入墓地并发动。选择对手场上最多2张卡牌送入墓地。"
@@ -18859,7 +19034,8 @@
    "monsterType": "Machine",
    "name": "Pritima the Infinity Cubic Vessel",
    "names": {
-    "en": "Pritima the Infinity Cubic Vessel"
+    "en": "Pritima the Infinity Cubic Vessel",
+    "ja": "無窮方界器プリティマ"
    },
    "ocgDate": "2026-11-21",
    "passcode": 65506471,
@@ -18867,6 +19043,10 @@
    "text": {
     "en": {
      "effect": "Once per turn, during the Battle Phase (Quick Effect): You can Fusion Summon 1 \"Cubic\" Fusion Monster from your Extra Deck, using monsters from your hand or field. You can only use each of the following effects of \"Pritima the Infinity Cubic Vessel\" once per turn, also you cannot Special Summon from the Extra Deck the turn you activate either effect, except Fusion Monsters. During your Main Phase: You can Special Summon this card from your hand. If this card is Normal or Special Summoned: You can discard 1 card; add up to 2 \"Cubic\" Spells/Traps from your Deck to your hand."
+    },
+    "ja": {
+     "effect": "このカード名の①②の効果はそれぞれ１ターンに１度しか使用できず、この効果を発動するターン、自分は融合モンスターしかＥＸデッキから特殊召喚できない。①：自分メインフェイズに発動できる。このカードを手札から特殊召喚する。②：このカードが召喚・特殊召喚した場合、手札を１枚捨てて発動できる。デッキから「方界」魔法・罠カードを２枚まで手札に加える。③：１ターンに１度、自分・相手のバトルフェイズに発動できる。自分の手札・フィールドのモンスターを融合素材とし、「方界」融合モンスター１体を融合召喚する。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -18902,8 +19082,15 @@
    "monsterType": "Quick-Play",
    "name": "Magnet Bonding",
    "names": {
+    "de": "Magneto-Verbindung",
     "en": "Magnet Bonding",
-    "ja": "マグネット・ボンディング"
+    "es": "Mezcla - Magnética",
+    "fr": "Liaison Magnétique",
+    "it": "Legame - Magnetico",
+    "ja": "マグネット・ボンディング",
+    "ko": "마그넷 본딩",
+    "pt": "Ligação Ímã",
+    "zh-CN": "磁石键结"
    },
    "ocgDate": "2025-10-25",
    "passcode": 65514302,
@@ -18952,11 +19139,39 @@
    ],
    "tcgDate": "2026-02-05",
    "text": {
+    "de": {
+     "effect": "Während der Main Phase: Aktiviere 1 dieser Effekte (aber du kannst jeden Effekt von „Magneto-Verbindung“ nur einmal pro Spielzug verwenden);\n● Füge deiner Hand 1 „Lineare Magnumkriegerleitung Plus Minus“ oder 1 „Magnetkrieger“-Monster der Stufe 4 oder niedriger von deinem Deck hinzu.\n● Füge deiner Hand 1 „Magnetkrieger“-Monster der Stufe 8 von deinem Deck hinzu.\n● Beschwöre 1 Fels-Fusionsmonster als Fusionsbeschwörung von deinem Extra Deck, indem du Fels-Monster von deiner Hand, deiner Spielfeldseite, deinem Friedhof und/oder deinen verbannten Karten als Material ins Deck mischst.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "During the Main Phase: Activate 1 of these effects (but you can only use each effect of \"Magnet Bonding\" once per turn);\r\n● Add 1 \"Conduction Warrior Linear Magnum Plus Minus\" or 1 Level 4 or lower \"Magnet Warrior\" monster from your Deck to your hand.\r\n● Add 1 Level 8 \"Magna Warrior\" monster from your Deck to your hand.\r\n● Fusion Summon 1 Rock Fusion Monster from your Extra Deck, by shuffling Rock monsters from your hand, field, GY, and/or banishment into the Deck as material."
     },
+    "es": {
+     "effect": "Durante la Main Phase: activa 1 de estos efectos (pero sólo puedes usar cada efecto de \"Mezcla - Magnética\" una vez por turno);\n● Añade a tu mano 1 \"Guerrero Conductor Lineal Magnum Plus Minus\" o 1 monstruo \"Guerrero Magnético\" de Nivel 4 o menor en tu Deck.\n● Añade a tu mano 1 monstruo \"Guerrero Magno\" de Nivel 8 en tu Deck.\n● Invoca por Fusión 1 Monstruo de Fusión Roca desde tu Deck Extra, barajando al Deck monstruos Roca en tu mano, Campo, Cementerio y/o destierro como material.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "Durant la Main Phase : activez 1 de ces effets (mais vous ne pouvez utiliser chaque effet de \"Liaison Magnétique\" qu'une fois par tour) ;\n● Ajoutez 1 \"Magnum Plus Moins, Guerrier Conducteur Linéaire\" ou 1 monstre \"Guerrier Magnétique\" de max. Niveau 4 depuis votre Deck à votre main.\n● Ajoutez 1 monstre \"Guerrier Magnétique\" de Niveau 8 depuis votre Deck à votre main.\n● Invoquez par Fusion 1 Monstre Fusion Rocher depuis votre Extra Deck, en mélangeant des monstres Rocher depuis votre main, Terrain, Cimetière et/ou bannissement dans le Deck comme Matériel.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "Durante la Main Phase: attiva 1 di questi effetti (ma puoi utilizzare ogni effetto di \"Legame - Magnetico\" una sola volta per turno);\n● Aggiungi 1 \"Guerriero Conduttivo Lineare Magnum Più Meno\" o 1 mostro \"Guerriero Magnetico\" di Livello 4 o inferiore dal tuo Deck alla tua mano.\n● Aggiungi 1 mostro \"Guerriero Magnetico\" di Livello 8 dal tuo Deck alla tua mano.\n● Evoca tramite Fusione 1 Mostro Fusione Roccia dal tuo Extra Deck, mischiando mostri Roccia dalla tua mano, Terreno, Cimitero e/o carte bandite nel Deck come materiale.",
+     "source": "yugipedia"
+    },
     "ja": {
      "effect": "①：自分・相手のメインフェイズに、以下の効果から１つを選択して発動できる（このカード名の以下の効果はそれぞれ１ターンに１度しか選択できない）。\n●「超電導戦士 リニア・マグナム±」またはレベル４以下の「マグネット・ウォリアー」モンスター１体をデッキから手札に加える。\n●デッキからレベル８の「磁石の戦士」モンスター１体を手札に加える。\n●自分の手札・フィールド・墓地・除外状態の岩石族モンスターを融合素材としてデッキに戻し、岩石族の融合モンスター１体を融合召喚する。"
+    },
+    "ko": {
+     "effect": "①: 자신 / 상대의 메인 페이즈에, 이하의 효과에서 1개를 선택하고 발동할 수 있다(이 카드명의 이하의 효과는 각각 1턴에 1번밖에 선택할 수 없다).\n●\"초전도전사 리니어 매그넘±(플러스마이너스)\" 또는 레벨 4 이하의 \"마그넷 워리어\" 몬스터 1장을 덱에서 패에 넣는다.\n●덱에서 레벨 8 인 \"자석의 전사\" 몬스터 1장을 패에 넣는다.\n●자신의 패 / 필드 / 묘지 / 제외 상태인 암석족 몬스터를 융합 소재로서 덱으로 되돌리고, 암석족인 융합 몬스터 1장을 융합 소환한다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "Durante a Fase Principal: ative 1 desses efeitos (mas você só pode usar cada efeito de \"Ligação Ímã\" uma vez por turno);\n● Adicione 1 \"Guerreiro Condutor Magnum Plus Minus Linear\" ou 1 monstro \"Guerreiro Ímã\" de Nível 4 ou menos do seu Deck à sua mão.\n● Adicione 1 monstro \"Guerreiro Ímã\" de Nível 8 do seu Deck à sua mão.\n● Invoque por Invocação-Fusão 1 Monstro de Fusão Rocha do seu Deck Adicional, ao embaralhar no Deck monstros Rocha da sua mão, do campo, do Cemitério e/ou do banimento como matéria.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "①：在自己・对手的主要阶段，可从以下效果中选择1个发动（此卡名的以下效果1回合仅可各选择1次）。\n●从牌组将1只“超电导战士 线性麦格农±”或等级4以下的“磁石战士”怪兽加入手牌。\n●从牌组将1只等级8的“磁石之战士”怪兽加入手牌。\n●将自己手牌・场上・墓地・除外状态的岩石族怪兽作为融合素材放回牌组，将1只岩石族融合怪兽融合召唤。",
+     "source": "yugipedia"
     }
    }
   },
@@ -19779,7 +19994,15 @@
    "monsterType": "Dragon",
    "name": "Red Nova Dragon - Burning Soul",
    "names": {
-    "en": "Red Nova Dragon - Burning Soul"
+    "de": "Roter Nova-Drache - Brennende Seele",
+    "en": "Red Nova Dragon - Burning Soul",
+    "es": "Dragón de Nova Roja - Alma Ardiente",
+    "fr": "Dragon Nova Rouge - Âme Enflammée",
+    "it": "Drago Nova Rossa - Anima Bruciante",
+    "ja": "スカーレッド・ノヴァ・ドラゴン－バーニング・ソウル",
+    "ko": "스카레드 노바 드래곤－버닝 소울",
+    "pt": "Dragão Vermelho Nova - Alma Ardente",
+    "zh-CN": "绯暗红新星龙－燃烧之魂"
    },
    "ocgDate": "2026-03-20",
    "passcode": 65541655,
@@ -19917,8 +20140,40 @@
    ],
    "tcgDate": "2026-11-12",
    "text": {
+    "de": {
+     "effect": "2 Empfänger + 1 Nicht-Empfänger\nMuss entweder als Synchrobeschwörung beschworen werden oder als Spezialbeschwörung (von deinem Extra Deck) beschworen werden, indem du 2 Empfänger und 1 „Rotdrachen-Erzunterweltler“ von deinem Friedhof verbannst. Kann nicht durch Karteneffekte zerstört werden. Falls diese Karte als Spezialbeschwörung beschworen wird: Du kannst deiner Hand 1 Karte von deinem Friedhof hinzufügen und falls du dies tust, erhält diese Karte 2000 ATK. Du kannst diesen Effekt von „Roter Nova-Drache - Brennende Seele“ nur einmal pro Duell verwenden und nur, falls du „Rotdrachen-Erzunterweltler“ als Synchrobeschwörung beschworen hast.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "2 Tuners + 1 non-Tuner\r\nMust be either Synchro Summoned, or Special Summoned (from your Extra Deck) by banishing 2 Tuners and 1 \"Red Dragon Archfiend\" from your GY. Cannot be destroyed by card effects. If this card is Special Summoned: You can add 1 card from your GY to your hand, and if you do, this card gains 2000 ATK. You can only use this effect of \"Red Nova Dragon - Burning Soul\" once per Duel, and only if you have Synchro Summoned \"Red Dragon Archfiend\"."
+    },
+    "es": {
+     "effect": "2 Cantantes + 1 no Cantante\nDebe ser ya sea Invocado por Sincronía, o Invocado de Modo Especial (desde tu Deck Extra) desterrando 2 Cantantes y 1 \"Dragón Rojo Archidemonio\" en tu Cementerio. No puede ser destruido por efectos de cartas. Si esta carta es Invocada de Modo Especial: puedes añadir a tu mano 1 carta en tu Cementerio y, si lo haces, esta carta gana 2000 ATK. Sólo puedes usar este efecto de \"Dragón de Nova Roja - Alma Ardiente\" una vez por Duelo, y sólo si has Invocado por Sincronía \"Dragón Rojo Archidemonio\".",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "2 Syntoniseurs + 1 non-Syntoniseur\nUniquement soit Invocable par Synchronisation soit Invocable Spécialement (depuis votre Extra Deck) en bannissant 2 Syntoniseurs et 1 \"Dragon Rouge Archdémon\" depuis votre Cimetière. Non destructible par des effets de carte. Si cette carte est Invoquée Spécialement : vous pouvez ajouter 1 carte depuis votre Cimetière à votre main, et si vous le faites, cette carte gagne 2000 ATK. Vous ne pouvez utiliser cet effet de \"Dragon Nova Rouge - Âme Enflammée\" qu'une fois par Duel, et que si vous avez Invoqué par Synchronisation \"Dragon Rouge Archdémon\".",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "2 Tuner + 1 non-Tuner\nDeve essere Synchro Evocato, oppure Evocato Specialmente (dal tuo Extra Deck) bandendo 2 Tuner e 1 \"Arcidemone Drago Rosso\" dal tuo Cimitero. Non può essere distrutto dagli effetti delle carte. Se questa carta viene Evocata Specialmente: puoi aggiungere dal tuo Cimitero alla tua mano 1 carta e, se lo fai, questa carta guadagna 2000 ATK. Puoi utilizzare questo effetto di \"Drago Nova Rossa - Anima Bruciante\" una sola volta per Duello, e solo se hai Synchro Evocato \"Arcidemone Drago Rosso\".",
+     "source": "yugipedia"
+    },
+    "ja": {
+     "effect": "チューナー２体＋チューナー以外のモンスター１体\nこのカードはＳ召喚及び以下の方法でのみ特殊召喚できる。●自分の墓地からチューナー２体と「レッド・デーモンズ・ドラゴン」１体を除外した場合にＥＸデッキから特殊召喚できる。このカード名の①の効果は自分が「レッド・デーモンズ・ドラゴン」をＳ召喚したデュエル中に１度だけ使用できる。①：このカードが特殊召喚した場合に発動できる。自分の墓地からカード１枚を手札に加え、このカードの攻撃力は２０００アップする。②：フィールドのこのカードは効果では破壊されない。",
+     "source": "yugipedia"
+    },
+    "ko": {
+     "effect": "튜너 2장 ＋ 튜너 이외의 몬스터 1장\n이 카드는 싱크로 소환 및 이하의 방법으로만 특수 소환할 수 있다. ●자신 묘지에서 튜너 2장과 \"레드 데몬즈 드래곤\" 1장을 제외했을 경우에 엑스트라 덱에서 특수 소환할 수 있다. 이 카드명의 ①의 효과는 자신이 \"레드 데몬즈 드래곤\"을 싱크로 소환한 듀얼 중에 1번만 사용할 수 있다. ①: 이 카드를 특수 소환했을 경우에 발동할 수 있다. 자신 묘지에서 카드 1장을 패에 넣고, 이 카드의 공격력은 2000 올린다. ②: 필드의 이 카드는 효과로는 파괴되지 않는다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "2 Reguladores + 1 não-Regulador\nDeve ser Invocado por Invocação-Sincro, ou por Invocação-Especial (do seu Deck Adicional) ao banir 2 Reguladores e 1 \"Dragão Vermelho Arquidemônio\" do seu Cemitério. Não pode ser destruído por efeitos de card. Se este card for Invocado por Invocação-Especial: você pode adicionar 1 card do seu Cemitério à sua mão e, se isso acontecer, este card ganha 2000 de ATK. Você só pode usar este efeito de \"Dragão Vermelho Nova - Alma Ardente\" uma vez por Duelo e apenas se tiver Invocado \"Dragão Vermelho Arquidemônio\" por Invocação-Sincro.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "协调2只＋协调以外的怪兽1只\n此卡仅可通过同步召唤及以下方法特殊召唤。●从自己墓地将2只协调和1只“暗红恶魔龙”除外的情况下，可从额外牌组特殊召唤。此卡名的①效果在决斗中仅可使用1次，且仅可在自己同步召唤过“暗红恶魔龙”的决斗中使用。①：此卡特殊召唤的情况下可以发动。从自己墓地将1张卡加入手牌，此卡的攻击力上升2000。②：场上的此卡不会因效果被破坏。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -27766,7 +28021,15 @@
    "monsterType": "Normal",
    "name": "Call of Atlantis",
    "names": {
-    "en": "Call of Atlantis"
+    "de": "Ruf von Atlantis",
+    "en": "Call of Atlantis",
+    "es": "Llamada de Atlántida",
+    "fr": "Appel d'Atlantis",
+    "it": "Richiamo di Atlantide",
+    "ja": "呼応する伝説の都",
+    "ko": "아틀란티스 콜",
+    "pt": "Chamado da Atlântida",
+    "zh-CN": "响应的亚特兰蒂斯"
    },
    "ocgDate": "2026-07-18",
    "passcode": 65785782,
@@ -27815,8 +28078,40 @@
    ],
    "tcgDate": "2026-10-08",
    "text": {
+    "de": {
+     "effect": "Füge deiner Hand 1 Monster, das „Atlantis, Stadt des Seedrachen“ erwähnt, von deinem Deck hinzu, dann, falls du „Atlantis, Stadt des Seedrachen“ kontrollierst, kannst du bis zum Ende dieses Spielzugs die Effekte von 1 Effektmonster annullieren, das dein Gegner kontrolliert. Falls du „Umi“ kontrollierst: Du kannst diese Karte von deinem Friedhof verbannen; WASSER Monster, die du kontrollierst, erhalten 500 ATK/DEF. Du kannst jeden Effekt von „Ruf von Atlantis“ nur einmal pro Spielzug verwenden.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "Add 1 monster that mentions \"Atlantis, City of the Sea Dragon\" from your Deck to your hand, then if you control \"Atlantis, City of the Sea Dragon\", you can negate the effects of 1 Effect Monster your opponent controls, until the end of this turn. If you control \"Umi\": You can banish this card from your GY; WATER monsters you control gain 500 ATK/DEF. You can only use each effect of \"Call of Atlantis\" once per turn."
+    },
+    "es": {
+     "effect": "Añade a tu mano 1 monstruo en tu Deck que mencione \"Atlántida, Ciudad del Dragón Marino\" y después, si controlas \"Atlántida, Ciudad del Dragón Marino\", puedes negar los efectos de 1 Monstruo de Efecto que controle tu adversario, hasta el final de este turno. Si controlas \"Umi\": puedes desterrar esta carta en tu Cementerio; los monstruos de AGUA que controlas ganan 500 ATK/DEF. Sólo puedes usar cada efecto de \"Llamada de Atlántida\" una vez por turno.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "Ajoutez 1 monstre qui mentionne \"Atlantis, Cité du Dragon des Mers\" depuis votre Deck à votre main, puis si vous contrôlez \"Atlantis, Cité du Dragon des Mers\", vous pouvez annuler les effets d'1 Monstre à Effet contrôlé par votre adversaire jusqu'à la fin de ce tour. Si vous contrôlez \"Umi\" : vous pouvez bannir cette carte depuis votre Cimetière ; les monstres EAU que vous contrôlez gagnent 500 ATK/DEF. Vous ne pouvez utiliser chaque effet de \"Appel d'Atlantis\" qu'une fois par tour.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "Aggiungi 1 mostro che menziona \"Atlantide, Città del Drago del Mare\" dal tuo Deck alla tua mano, poi se controlli \"Atlantide, Città del Drago del Mare\", puoi annullare gli effetti di 1 Mostro con Effetto controllato dal tuo avversario, fino alla fine di questo turno. Se controlli \"Umi\": puoi bandire questa carta dal tuo Cimitero; i mostri ACQUA che controlli guadagnano 500 ATK/DEF. Puoi utilizzare ogni effetto di \"Richiamo di Atlantide\" una sola volta per turno.",
+     "source": "yugipedia"
+    },
+    "ja": {
+     "effect": "このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。①：デッキから「竜都アトランティス」のカード名が記されたモンスター１体を手札に加える。自分フィールドに「竜都アトランティス」が存在する場合、さらに相手フィールドの効果モンスター１体の効果をターン終了時まで無効にできる。②：自分フィールドに「海」が存在する場合、墓地のこのカードを除外して発動できる。自分フィールドの全ての水属性モンスターの攻撃力・守備力は５００アップする。",
+     "source": "yugipedia"
+    },
+    "ko": {
+     "effect": "이 카드명의 ①②의 효과는 각각 1턴에 1번밖에 사용할 수 없다. ①: 덱에서 \"용도 아틀란티스\"의 카드명이 쓰여진 몬스터 1장을 패에 넣는다. 자신 필드에 \"용도 아틀란티스\"가 존재할 경우, 추가로 상대 필드의 효과 몬스터 1장의 효과를 턴 종료시까지 무효로 할 수 있다. ②: 자신 필드에 \"바다\"가 존재할 경우, 묘지의 이 카드를 제외하고 발동할 수 있다. 자신 필드의 모든 물 속성 몬스터의 공격력 / 수비력은 500 올린다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "Adicione 1 monstro que mencione \"Atlântida, a Cidade do Dragão Marinho\" do seu Deck à sua mão e, depois, se você controlar \"Atlântida, a Cidade do Dragão Marinho\", você pode negar os efeitos de 1 Monstro de Efeito que seu oponente controla, até o final deste turno. Se você controlar \"Umi\": você pode banir este card do seu Cemitério; monstros de ÁGUA que você controla ganham 500 de ATK/DEF. Você só pode usar cada efeito de \"Chamado da Atlântida\" uma vez por turno.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "此卡名的①②效果1回合仅可各使用1次。①：从牌组将1只记载有“龙都 亚特兰蒂斯”卡名的怪兽加入手牌。自己场上存在“龙都 亚特兰蒂斯”的情况下，进而可将对手场上的1只效果怪兽的效果直至回合结束时为止无效。②：自己场上存在“海”的情况下，将墓地的此卡除外可以发动。自己场上的所有水属性怪兽的攻击力・守备力上升500。",
+     "source": "yugipedia"
     }
    }
   },
@@ -28252,7 +28547,14 @@
    "monsterType": "Fiend",
    "name": "Wicked Token",
    "names": {
-    "en": "Wicked Token"
+    "de": "Das Böse-Spielmarke",
+    "en": "Wicked Token",
+    "es": "Ficha Vil",
+    "fr": "Jeton Nuisible",
+    "it": "Segna-Malefico",
+    "ja": "邪神トークン",
+    "ko": "사신 토큰",
+    "pt": "Ficha de Perverso"
    },
    "passcode": 65810490,
    "prints": [],
@@ -29216,7 +29518,15 @@
    "monsterType": "Machine",
    "name": "DoomZ XIII Over - Graflareio",
    "names": {
-    "en": "DoomZ XIII Over - Graflareio"
+    "de": "UntergangZ XIII Über - Graflareio",
+    "en": "DoomZ XIII Over - Graflareio",
+    "es": "DoomZ XIII Supremo - Graflareio",
+    "fr": "DoomZ XIII Dépassement - Graflareio",
+    "it": "DoomZ XIII Oltre - Graflareio",
+    "ja": "終刻竜機ⅩⅢ－グラフレイオ",
+    "ko": "둠즈ⅩⅢ－그라플레이오",
+    "pt": "Sobre DoomZ XIII - Graflareio",
+    "zh-CN": "终刻龙机ⅩⅢ－格拉弗雷欧"
    },
    "ocgDate": "2026-01-24",
    "passcode": 65848113,
@@ -29307,8 +29617,40 @@
    "rank": 5,
    "tcgDate": "2026-05-07",
    "text": {
+    "de": {
+     "effect": "3 Monster der Stufe 5\nEinmal pro Spielzug kannst du „UntergangZ XIII Über - Graflareio“ auch als Xyz-Beschwörung beschwören, indem du 1 „UntergangZ“-Xyz-Monster verwendest, das du kontrollierst (transferiere sein Material). Du kannst jeden der folgenden Effekte von „UntergangZ XIII Über - Graflareio“ nur einmal pro Spielzug verwenden. Du kannst 1 Material von dieser Karte abhängen; füge deiner Hand 1 „UntergangZ“-Zauber/Falle von deinem Deck hinzu, dann kannst du 1 Karte auf dem Spielfeld zerstören. Falls diese Karte durch einen Karteneffekt zerstört wird: Du kannst 1 „UntergangZ“-Nicht-Xyz-Monster als Spezialbeschwörung von deinem Deck oder Friedhof beschwören.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "3 Level 5 monsters\r\nOnce per turn, you can also Xyz Summon \"DoomZ XIII Over - Graflareio\" by using 1 \"DoomZ\" Xyz Monster you control (transfer its materials). You can only use each of the following effects of \"DoomZ XIII Over - Graflareio\" once per turn. You can detach 1 material from this card; add 1 \"DoomZ\" Spell/Trap from your Deck to your hand, then you can destroy 1 card on the field. If this card is destroyed by card effect: You can Special Summon 1 non-Xyz \"DoomZ\" monster from your Deck or GY."
+    },
+    "es": {
+     "effect": "3 monstruos de Nivel 5\nUna vez por turno, también puedes Invocar Xyz \"DoomZ XIII Supremo - Graflareio\" usando 1 Monstruo Xyz \"DoomZ\" que controles (transfiere sus materiales). Sólo puedes usar cada uno de los siguientes efectos de \"DoomZ XIII Supremo - Graflareio\" una vez por turno. Puedes desacoplar 1 material de esta carta; añade a tu mano 1 Mágica/Trampa \"DoomZ\" en tu Deck, y después puedes destruir 1 carta en el Campo. Si esta carta es destruida por el efecto de una carta: puedes Invocar de Modo Especial 1 monstruo \"DoomZ\" que no sea Xyz desde tu Deck o Cementerio.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "3 monstres de Niveau 5\nUne fois par tour, vous pouvez aussi Invoquer par Xyz \"DoomZ XIII Dépassement - Graflareio\" en utilisant 1 Monstre Xyz \"DoomZ\" que vous contrôlez (transférez ses Matériels). Vous ne pouvez utiliser chacun des effets suivants de \"DoomZ XIII Dépassement - Graflareio\" qu'une fois par tour. Vous pouvez détacher 1 Matériel de cette carte ; ajoutez 1 Magie/Piège \"DoomZ\" depuis votre Deck à votre main, puis vous pouvez détruire 1 carte sur le Terrain. Si cette carte est détruite par un effet de carte : vous pouvez Invoquer Spécialement 1 monstre non-Xyz \"DoomZ\" depuis votre Deck ou Cimetière.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "3 mostri di Livello 5\nUna volta per turno, puoi anche Evocare Xyz \"DoomZ XIII Oltre - Graflareio\" utilizzando 1 Mostro Xyz \"DoomZ\" che controlli (trasferisci i suoi materiali). Puoi utilizzare ognuno dei seguenti effetti di \"DoomZ XIII Oltre - Graflareio\" una sola volta per turno. Puoi staccare 1 materiale da questa carta; aggiungi 1 Magia/Trappola \"DoomZ\" dal tuo Deck alla tua mano, poi puoi distruggere 1 carta sul Terreno. Se questa carta viene distrutta dall'effetto di una carta: puoi Evocare Specialmente 1 mostro \"DoomZ\" non-Xyz dal tuo Deck o Cimitero.",
+     "source": "yugipedia"
+    },
+    "ja": {
+     "effect": "レベル５モンスター×３\n「終刻竜機ⅩⅢ－グラフレイオ」は１ターンに１度、自分フィールドの「ドゥームズ」Ｘモンスターの上に重ねてＸ召喚する事もできる。このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。①：このカードのＸ素材を１つ取り除いて発動できる。デッキから「ドゥームズ」魔法・罠カード１枚を手札に加える。その後、フィールドのカード１枚を破壊できる。②：このカードが効果で破壊された場合に発動できる。自分のデッキ・墓地からＸモンスター以外の「ドゥームズ」モンスター１体を特殊召喚する。",
+     "source": "yugipedia"
+    },
+    "ko": {
+     "effect": "레벨 5 몬스터 × 3\n\"둠즈ⅩⅢ(오버)－그라플레이오\"는 1턴에 1번, 자신 필드의 \"둠즈\" 엑시즈 몬스터 위에 겹쳐 엑시즈 소환할 수도 있다. 이 카드명의 ①②의 효과는 각각 1턴에 1번밖에 사용할 수 없다. ①: 이 카드의 엑시즈 소재를 1개 제거하고 발동할 수 있다. 덱에서 \"둠즈\" 마법 / 함정 카드 1장을 패에 넣는다. 그 후, 필드의 카드 1장을 파괴할 수 있다. ②: 이 카드가 효과로 파괴되었을 경우에 발동할 수 있다. 자신의 덱 / 묘지에서 엑시즈 몬스터 이외의 \"둠즈\" 몬스터 1장을 특수 소환한다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "3 monstros de Nível 5\nUma vez por turno, você também pode Invocar por Invocação-Xyz \"Sobre DoomZ XIII - Graflareio\" ao usar 1 Monstro Xyz \"DoomZ\" que você controla (transfira as matérias dele). Você só pode usar cada um dos seguintes efeitos de \"Sobre DoomZ XIII - Graflareio\" uma vez por turno. Você pode desassociar 1 matéria deste card; adicione 1 Magia/Armadilha \"DoomZ\" do seu Deck à sua mão e, depois, você pode destruir 1 card no campo. Se este card for destruído por um efeito de card: você pode Invocar por Invocação-Especial 1 monstro \"DoomZ\" que não seja Xyz do seu Deck ou Cemitério.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "等级5怪兽×3\n“终刻龙机ⅩⅢ－格拉弗雷欧”1回合1次，也可重叠在自己场上的“终刻”超量怪兽上面来超量召唤。此卡名的①②效果1回合仅可各使用1次。①：去除此卡的1个超量素材可以发动。从牌组将1张“终刻”魔法・陷阱卡加入手牌。然后，可将场上的1张卡破坏。②：此卡因效果被破坏的情况下可以发动。从自己牌组・墓地将超量怪兽以外的1只“终刻”怪兽特殊召唤。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -29690,7 +30032,15 @@
    "monsterType": "Field",
    "name": "Fallen Paradise of the Sacred Beasts",
    "names": {
-    "en": "Fallen Paradise of the Sacred Beasts"
+    "de": "Verlorenes Paradies der heiligen Ungeheuer",
+    "en": "Fallen Paradise of the Sacred Beasts",
+    "es": "Paraíso Perdido de las Bestias Sagradas",
+    "fr": "Paradis Perdu des Bêtes Sacrées",
+    "it": "Paradiso Perduto delle Bestie Sacre",
+    "ja": "三幻魔の失楽園",
+    "ko": "삼환마의 실락원",
+    "pt": "Paraíso Caído das Bestas Sagradas",
+    "zh-CN": "三幻魔之失乐园"
    },
    "ocgDate": "2026-04-25",
    "passcode": 65861210,
@@ -29780,8 +30130,40 @@
    ],
    "tcgDate": "2026-07-02",
    "text": {
+    "de": {
+     "effect": "Bis zu dreimal pro Spielzug, während deiner Main Phase: Du kannst 3 andere Karten desselben Typs (Monster, Zauber oder Falle) von deiner Hand und/oder offen von deiner Spielfeldseite auf den Friedhof legen, dann kannst du 1 „Heiligen Ungeheuer“-Monster als Spezialbeschwörung von deiner Hand, deinem Deck, deinem Friedhof oder deinen verbannten Karten beschwören und falls du dies tust, bleibt es von aktivierten Zauber-/Falleneffekten deines Gegners unberührt. Falls du ein „Heiligen Ungeheuer“-Monster kontrollierst, dessen Grund-Stufe 10 ist: Du kannst 2 Karten ziehen. Du kannst diesen Effekt von „Verlorenes Paradies der heiligen Ungeheuer“ nur einmal pro Spielzug verwenden.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "Up to thrice per turn, during your Main Phase: You can send 3 other cards of the same type (Monster, Spell, or Trap) from your hand and/or face-up field to the GY, then you can Special Summon 1 \"Sacred Beast\" monster from your hand, Deck, GY, or banishment, and if you do, it is unaffected by your opponent's activated Spell/Trap effects. If you control a \"Sacred Beast\" monster whose original Level is 10: You can draw 2 cards. You can only use this effect of \"Fallen Paradise of the Sacred Beasts\" once per turn."
+    },
+    "es": {
+     "effect": "Hasta tres veces por turno, durante tu Main Phase: puedes mandar al Cementerio otras 3 cartas del mismo tipo (Monstruo, Mágica o Trampa) en tu mano y/o Campo boca arriba, y después puedes Invocar de Modo Especial 1 monstruo \"Bestias Sagradas\" desde tu mano, Deck, Cementerio o destierro y, si lo haces, no es afectado por los efectos activados de Mágicas/Trampas de tu adversario. Si controlas un monstruo \"Bestias Sagradas\" cuyo Nivel original sea 10: puedes robar 2 cartas. Sólo puedes usar este efecto de \"Paraíso Perdido de las Bestias Sagradas\" una vez por turno.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "Max. trois fois par tour, durant votre Main Phase : vous pouvez envoyer 3 autres cartes du même type (Monstre, Magie ou Piège) depuis votre main et/ou Terrain face recto au Cimetière, puis vous pouvez Invoquer Spécialement 1 monstre \"Bêtes Sacrées\" depuis votre main, Deck, Cimetière ou bannissement, et si vous le faites, il n'est pas affecté par les effets de Magie/Piège activés de votre adversaire. Si vous contrôlez un monstre \"Bêtes Sacrées\" dont le Niveau d'origine est 10 : vous pouvez piocher 2 cartes. Vous ne pouvez utiliser cet effet de \"Paradis Perdu des Bêtes Sacrées\" qu'une fois par tour.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "Fino a tre volte per turno, durante la tua Main Phase: puoi mandare altre 3 carte dello stesso tipo (Mostro, Magia o Trappola) dalla tua mano e/o Terreno scoperto al Cimitero, poi puoi Evocare Specialmente 1 mostro \"Bestia Sacra\" dalla tua mano, Deck, Cimitero o carte bandite e, se lo fai, esso è immune agli effetti attivati delle Magie/Trappole del tuo avversario. Se controlli un mostro \"Bestia Sacra\" il cui Livello originale è 10: puoi pescare 2 carte. Puoi utilizzare questo effetto di \"Paradiso Perduto delle Bestie Sacre\" una sola volta per turno.",
+     "source": "yugipedia"
+    },
+    "ja": {
+     "effect": "このカード名の②の効果は１ターンに１度しか使用できない。①：１ターンに３度まで、自分メインフェイズに発動できる。このカード以外の自分の手札・フィールド（表側表示）の同じ種類（モンスター・魔法・罠）のカード３枚を墓地へ送る。その後、自分の手札・デッキ・墓地・除外状態の「三幻魔」モンスター１体を特殊召喚できる。この効果で特殊召喚したモンスターは、相手が発動した魔法・罠カードの効果を受けない。②：自分フィールドに元々のレベルが１０の「三幻魔」モンスターが存在する場合に発動できる。自分は２枚ドローする。",
+     "source": "yugipedia"
+    },
+    "ko": {
+     "effect": "이 카드명의 ②의 효과는 1턴에 1번밖에 사용할 수 없다. ①: 1턴에 3번까지, 자신 메인 페이즈에 발동할 수 있다. 이 카드 이외의 자신의 패 / 필드(앞면 표시)의 같은 종류(몬스터 / 마법 / 함정)의 카드 3장을 묘지로 보낸다. 그 후, 자신의 패 / 덱 / 묘지 / 제외 상태인 \"삼환마\" 몬스터 1장을 특수 소환할 수 있다. 이 효과로 특수 소환한 몬스터는, 상대가 발동한 마법 / 함정 카드의 효과를 받지 않는다. ②: 자신 필드에 원래의 레벨이 10 인 \"삼환마\" 몬스터가 존재할 경우에 발동할 수 있다. 자신은 2장 드로우한다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "Até três vezes por turno, durante sua Fase Principal: você pode enviar 3 outros cards do mesmo tipo (Monstro, Magia ou Armadilha) da sua mão e/ou do campo com a face para cima para o Cemitério e, depois, você pode Invocar por Invocação-Especial 1 monstro \"Bestas Sagradas\" da sua mão, do Deck, do Cemitério ou do banimento e, se isso acontecer, ele não é afetado pelos efeitos ativados de Magias/Armadilhas do seu oponente. Se você controlar um monstro \"Bestas Sagradas\" cujo Nível original seja 10: você pode comprar 2 cards. Você só pode usar este efeito de \"Paraíso Caído das Bestas Sagradas\" uma vez por turno.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "此卡名的②效果1回合仅可使用1次。①：1回合最多3次，在自己的主要阶段可以发动。将此卡以外的自己手牌・场上（表侧表示）的3张种类（怪兽・魔法・陷阱）相同的卡送至墓地。然后，可将自己手牌・牌组・墓地・除外状态的1只“三幻魔”怪兽特殊召唤。以此效果特殊召唤的怪兽，不受对手发动的魔法・陷阱卡效果影响。②：自己场上存在原本等级为10的“三幻魔”怪兽的情况下可以发动。自己抽2张。",
+     "source": "yugipedia"
     }
    }
   },
@@ -29813,7 +30195,9 @@
    "monsterType": "Insect",
    "name": "Reindsurm Giriakarma",
    "names": {
-    "en": "Reindsurm Giriakarma"
+    "en": "Reindsurm Giriakarma",
+    "ja": "リインゼルム・ギリアカルマ",
+    "zh-CN": "轮回虫龙・铜身三戟龙"
    },
    "ocgDate": "2026-10-31",
    "passcode": 65866932,
@@ -29821,6 +30205,14 @@
    "text": {
     "en": {
      "effect": "You can Ritual Summon this card with \"Reindsurm Conquest\". When your opponent activates a monster effect in the field or GY and you control this Ritual Summoned card (Quick Effect): You can negate the activation, then you can shuffle 1 monster each from both your opponent's field and GY into the Deck, also if either of them was a Dragon monster, double this card's ATK. If this card and a LIGHT \"Reindsurm\" monster are in your GY: You can add this card to your hand. You can only use each effect of \"Reindsurm Giriakarma\" once per turn."
+    },
+    "ja": {
+     "effect": "「竜の骸歌」により降臨\nこのカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。①：このカードが儀式召喚されている場合、相手がフィールド・墓地のモンスターの効果を発動した時に発動できる。その発動を無効にする。その後、相手のフィールド及び墓地のモンスターを１体ずつデッキに戻す事ができる。この効果でドラゴン族モンスターを選んだ場合、このカードの攻撃力は倍になる。②：自分の墓地にこのカードと光属性の「リインゼルム」モンスターが存在する場合に発動できる。このカードを手札に加える。",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "以“轮回虫龙之骸歌”降临\n此卡名的①②效果1回合仅可各使用1次。①：此卡是被仪式召唤的情况下，对手发动场上・墓地的怪兽的效果时可以发动。将该发动无效。然后，可将对手场上及墓地的各1只怪兽放回牌组。以此效果挑选龙族怪兽的情况下，此卡的攻击力变为两倍。②：自己墓地存在此卡和光属性的“轮回虫龙”怪兽的情况下可以发动。将此卡加入手牌。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
@@ -33227,7 +33619,15 @@
    "monsterType": "Fiend",
    "name": "Kewl Tune B2B",
    "names": {
-    "en": "Kewl Tune B2B"
+    "de": "Kewl-Empfang B2B",
+    "en": "Kewl Tune B2B",
+    "es": "Canción Kewl B2B",
+    "fr": "B2B du Son Kewl",
+    "it": "Tune Figo B2B",
+    "ja": "キラーチューン Ｂ２Ｂ",
+    "ko": "킬러튠 B2B",
+    "pt": "Kewl Tune B2B",
+    "zh-CN": "杀手旋律・背靠背"
    },
    "ocgDate": "2026-01-24",
    "passcode": 65961304,
@@ -33276,8 +33676,40 @@
    ],
    "tcgDate": "2026-05-07",
    "text": {
+    "de": {
+     "effect": "1 Empfänger + 1+ Synchromonster\nDie Stufen der Monster, die dein Gegner kontrolliert, werden um 2 erhöht. Deine Empfänger können während jeder Battle Phase einen zweiten Angriff durchführen. Wenn dein Gegner einen Monstereffekt aktiviert (Schnelleffekt): Du kannst 1 Empfänger in deinem Friedhof oder von deinen verbannten Karten wählen, außer einem Empfänger der Stufe 10; füge ihn deiner Hand hinzu oder beschwöre ihn als Spezialbeschwörung, dann, sofort nachdem dieser Effekt aufgelöst wurde, kannst du 1 Synchromonster als Synchrobeschwörung beschwören. Du kannst diesen Effekt von „Kewl-Empfang B2B“ nur zweimal pro Spielzug verwenden.",
+     "source": "yugipedia"
+    },
     "en": {
      "effect": "1 Tuner + 1+ Synchro Monsters\r\nThe Levels of monsters your opponent controls are increased by 2. Your Tuners can make a second attack during each Battle Phase. When your opponent activates a monster effect (Quick Effect): You can target 1 Tuner in your GY or banishment, except a Level 10 Tuner; add it to your hand or Special Summon it, then immediately after this effect resolves, you can Synchro Summon 1 Synchro Monster. You can only use this effect of \"Kewl Tune B2B\" twice per turn."
+    },
+    "es": {
+     "effect": "1 Cantante + 1+ Monstruos de Sincronía\nLos Niveles de los monstruos que controla tu adversario aumentan en 2. Tus Cantantes pueden hacer un segundo ataque durante cada Battle Phase. Cuando tu adversario activa un efecto de monstruo (Efecto Rápido): puedes seleccionar 1 Cantante en tu Cementerio o destierro, excepto un Cantante de Nivel 10; añádelo a tu mano o Invócalo de Modo Especial, e inmediatamente después de que se resuelva este efecto, puedes Invocar por Sincronía 1 Monstruo de Sincronía. Sólo puedes usar este efecto de \"Canción Kewl B2B\" dos veces por turno.",
+     "source": "yugipedia"
+    },
+    "fr": {
+     "effect": "1 Syntoniseur + 1+ Monstre Synchro\nLe Niveau des monstres contrôlés par votre adversaire est augmenté de 2. Vos Syntoniseurs peuvent faire une seconde attaque durant chaque Battle Phase. Lorsque votre adversaire active un effet de monstre (Effet Rapide) : vous pouvez cibler 1 Syntoniseur (Syntoniseurs de Niveau 10 exclus) dans votre Cimetière ou bannissement ; ajoutez-le à votre main ou Invoquez-le Spécialement, puis immédiatement après la résolution de cet effet, vous pouvez Invoquer par Synchronisation 1 Monstre Synchro. Vous ne pouvez utiliser cet effet de \"B2B du Son Kewl\" que deux fois par tour.",
+     "source": "yugipedia"
+    },
+    "it": {
+     "effect": "1 Tuner + 1+ Mostri Synchro\nI Livelli dei mostri controllati dal tuo avversario vengono aumentati di 2. I tuoi Tuner possono effettuare un secondo attacco durante ogni Battle Phase. Quando il tuo avversario attiva l'effetto di un mostro (Effetto Rapido): puoi scegliere come bersaglio 1 Tuner nel tuo Cimitero o carte bandite, eccetto un Tuner di Livello 10; aggiungilo alla tua mano o Evocalo Specialmente, poi immediatamente dopo che questo effetto si è risolto, puoi Synchro Evocare 1 Mostro Synchro. Puoi utilizzare questo effetto di \"Tune Figo B2B\" solo due volte per turno.",
+     "source": "yugipedia"
+    },
+    "ja": {
+     "effect": "チューナー＋Ｓモンスター１体以上\nこのカード名の③の効果は１ターンに２度まで使用できる。①：相手フィールドのモンスターのレベルは２つ上がる。②：自分のチューナーは１度のバトルフェイズ中に２回攻撃できる。③：相手がモンスターの効果を発動した時、レベル１０以外の自分の墓地・除外状態のチューナー１体を対象として発動できる。そのモンスターを手札に加えるか特殊召喚する。その後、Ｓモンスター１体のＳ召喚を行う事ができる。",
+     "source": "yugipedia"
+    },
+    "ko": {
+     "effect": "튜너 ＋ 싱크로 몬스터 1장 이상\n이 카드명의 ③의 효과는 1턴에 2번까지 사용할 수 있다. ①: 상대 필드의 몬스터의 레벨은 2개 올라간다. ②: 자신의 튜너는 1번의 배틀 페이즈 중에 2회 공격할 수 있다. ③: 상대가 몬스터의 효과를 발동했을 때, 레벨 10 이외의 자신의 묘지 / 제외 상태인 튜너 1장을 대상으로 하고 발동할 수 있다. 그 몬스터를 패에 넣거나 특수 소환한다. 그 후, 싱크로 몬스터 1장의 싱크로 소환을 실행할 수 있다.",
+     "source": "yugipedia"
+    },
+    "pt": {
+     "effect": "1 Regulador + 1+ Monstros Sincro\nOs Níveis dos monstros que seu oponente controla aumentam em 2. Seus Reguladores podem realizar um segundo ataque durante cada Fase de Batalha. Quando seu oponente ativar um efeito de monstro (Efeito Rápido): você pode escolher 1 Regulador no seu Cemitério ou banimento, exceto um Regulador de Nível 10; adicione-o à sua mão ou Invoque-o por Invocação-Especial e, depois, imediatamente depois que este efeito resolver, você pode Invocar 1 Monstro Sincro por Invocação-Sincro. Você só pode usar este efeito de \"Kewl Tune B2B\" duas vezes por turno.",
+     "source": "yugipedia"
+    },
+    "zh-CN": {
+     "effect": "协调＋同步怪兽1只以上\n此卡名的③效果1回合最多可使用2次。①：对手场上的怪兽的等级上升2。②：自己的协调在1次战斗阶段中可攻击2次。③：对手发动怪兽效果时，以等级10以外的、自己墓地・除外状态的1只协调为对象可以发动。将该怪兽加入手牌或特殊召唤。然后，可进行1只同步怪兽的同步召唤。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
