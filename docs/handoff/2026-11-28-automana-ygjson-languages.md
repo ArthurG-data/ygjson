@@ -15,9 +15,10 @@ Every AutoMana path and line below is on `origin/main` at commit `55e9f1ffe`. Re
 
 ## Why
 
-ygjson 0.5.0 (pull request 42 in the ygjson repository, held until 3670 and the read-0.3.0 change are deployed) adds:
+ygjson 0.5.0 (pull request 42 in the ygjson repository, merged: main already holds it, and the weekly refresh releases
+it; 3670 and the read-0.3.0 change must be deployed before ygjson v0.5.0 is released) adds:
 
-- printings in French, German, Italian, Spanish and Portuguese (`fr`, `de`, `it`, `es`, `pt`), 254,007 of them next to
+- printings in French, German, Italian, Spanish and Portuguese (`fr`, `de`, `it`, `es`, `pt`), 254,004 of them next to
   63,307 English ones;
 - a card's `text` (its effect, and `pendulumEffect` on a Pendulum monster) in ten languages;
 - a `uuid` on every set, card, archetype, sealed product and printing, and an `oracleId` on every card and printing;
@@ -58,9 +59,15 @@ order inside it is the same.
   and no TCGplayer ids or price. Region codes are not the language codes: French is `FR` (and the older `F`), Spanish `SP`
   (and `S`; 85 Spanish printings say `EN`), German `DE` (older `G`), Italian `IT` (older `I`), Portuguese `PT` (older `P`),
   and 16 printings of 4 prints have none (three token cards in each of the five languages, and `PMT-015` in `pt`). Store the code as given; do not derive the language from it.
-- **A print can have no English printing** (144 do). Its printings' `source` is `ygojson` (206 printings; the README allows
-  `yugipedia` too). Its print number is the number of its first language in the order `de`, `es`, `fr`, `it`, `pt` **when it
-  is born**; it does not change when another source later adds a language. The authoritative print number is the third
+- **`language: "en"` is not only English.** 456 Portuguese printings of YGOPRODeck's 13 "OTS Tournament Pack 7–19
+  (POR)" sets (region `PT`), the 2 Spanish Falsebound Kingdom promos `TFK-SP001` and `TFK-SP002` (region `SP`) and 10
+  promos numbered `JP` carry `language: "en"`. They predate 0.5.0 (0.3.0 has them as English printings too), because
+  YGOPRODeck lists them as English prints; folding the (POR) sets into `pt` is later ygjson work. Store `language` as
+  ygjson gives it, and do not "correct" these from their region, for the reason above.
+- **A print can have no English printing** (141 do). Its printings' `source` is `ygojson` (203 printings; the schema
+  also allows `yugipedia`, which no ygjson stage mints: Yugipedia's set card lists only add languages to existing
+  prints). Its print number is the number of its first language in the order `de`, `es`, `fr`, `it`, `pt` **when it is
+  born**; it does not change when another source later adds a language. The authoritative print number is the third
   segment of any printing's `printKey` (`<set>:<card>:<number>:<rarity>`), so read it from there, not from the first
   language's `number` and not from the order.
 - **`Ids.json`** is described in the read-0.3.0 handoff (its shape, its size, how to resolve an id). This handoff needs it
@@ -79,8 +86,8 @@ order inside it is the same.
    a set's or archetype's slug through a rename, and its `uuid` is `uuid5` of that slug. The check fires only on a
    defect in ygjson's data; see "What the `uuid` check catches" in the read-0.3.0 handoff. `NAMESPACE` stays for
    `illustration_id` (line 101).
-2. **The new `source` values.** The 206 printings of the 144 prints with no English printing have `source: "ygojson"`
-   (the README allows `"yugipedia"` too). `PRINT_SOURCES` (`ygjson_build.py:60`) maps `ygoprodeck` and `tcgplayer` only, so
+2. **The new `source` values.** The 203 printings of the 141 prints with no English printing have `source: "ygojson"`
+   (the schema also allows `"yugipedia"`, which none has today). `PRINT_SOURCES` (`ygjson_build.py:60`) maps `ygoprodeck` and `tcgplayer` only, so
    the load raises at lines 299-301, and `print.source` and `printing.source` are `CHECK (source IN ('ygjson', 'tcgplayer'))`
    (`V20261028003059__yugioh_catalog.sql:221, 279`), which would refuse them. Map `ygojson` and `yugipedia` (to `ygjson` and
    `yugipedia`) and widen both CHECKs in the migration. A printing with no `source` field comes from YGOPRODeck, as today.
@@ -99,7 +106,7 @@ order inside it is the same.
    the other languages before that block, so it cannot happen until the skip is lifted.) Write the print from its English
    printing when it has one. A print with none takes its number from the third segment of its printings' `printKey` (all of its printings agree on
    it), its `region` from the printing whose own `number` equals that number (the number's region: `ROD-DE003` is `DE`), and
-   its `source` from that same printing (`ygojson` for all 144 today). If no printing carries that number (another source
+   its `source` from that same printing (`ygojson` for all 141 today). If no printing carries that number (another source
    later added an earlier language), leave `region` null rather than guess. Add `set_number` and `region_code` columns to `yugioh_catalog.printing` (null for an English
    printing, whose number is the print's) and write them for the other languages. The view then reads
    `COALESCE(pr.set_number, p.set_number)`. A print with no English printing still needs a `print` row, written as just described.
@@ -239,7 +246,7 @@ Three things change in `yugioh_catalog.card_search` and `card_catalog.v_printing
    same card, so English first is the recommendation.
 3. **What else reads languages.** Four columns of `card_search` now mix languages and need a rule:
    - `print_count`, `set_count` (`per_card`, lines 125-131) count distinct prints and sets. A print that exists only
-     in French (144 of them) would count; count English-bearing prints only, or count them all and say so on the card page.
+     in French (141 of them) would count; count English-bearing prints only, or count them all and say so on the card page.
    - `first_released_at` and `is_reprint` (lines 129, 151): `released_at` uses the printing's language set release
      (`COALESCE(st.release_date, st_en.release_date, ...)`, line 99), so a French printing released a year after the
      English one is a "reprint" by MTG's rule. Compute `first_released_at` per card **and language** (`GROUP BY card_id,
@@ -355,7 +362,8 @@ Three things change in `yugioh_catalog.card_search` and `card_catalog.v_printing
 
 ## What done means
 
-- The read-0.3.0 handoff and 3670 are deployed (the condition for ygjson's pull request 42), and 0.5.0 is released.
+- The read-0.3.0 handoff and 3670 are deployed before ygjson v0.5.0 is released (main already holds it; the weekly
+  refresh releases it), and 0.5.0 is released.
 - Part 1 is merged and deployed with the setting off; the view (Part 3), the API (Part 2) and the UI (Part 4) are deployed.
 - The setting is on, the first load with 0.5.0 stored the languages (the log line from item 8 shows the counts per language), and
   the grid, search, card page and set page behave as above.

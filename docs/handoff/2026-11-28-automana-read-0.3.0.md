@@ -26,12 +26,14 @@ newest data is 0.2.0 (`docs/pipelines/YGJSON_PIPELINE.md:10`, "Release 0.2.0 hol
 - `upsert_printings` then raises `ReleaseShrankError` (`MAX_REMOVED = 500`, line 343; the check is
   `_require_plausible_retirement`, called at line 585), before anything is written. The daily run fails until the
   release is not `latest` or the code is fixed. It also fails, for a second reason, in `ingest_contents` (below).
-- ygjson 0.5.0 (pull request 42 in the ygjson repository) adds French, German, Italian, Spanish and Portuguese
-  printings and ships the same id layout. It is held until this handoff and 3670 are deployed.
+- ygjson 0.5.0 adds French, German, Italian, Spanish and Portuguese printings and ships the same id layout. Its pull
+  request (42 in the ygjson repository) is merged: ygjson's main already holds 0.5.0, untagged, and the weekly refresh
+  (Mondays 07:00 UTC) releases it as soon as the data changes. Nothing on ygjson's side waits for AutoMana.
 
-**The order, in both this and the languages handoff:** this handoff and 3670 must both be deployed before ygjson's
-pull request 42 merges. The languages handoff comes after. ygjson 0.4.0 (merged, untagged) may become `latest` at any
-time, before or after any of these; nothing here depends on it (see "Which release has which fields").
+**The order, in both this and the languages handoff:** this handoff and 3670 must both be deployed before ygjson v0.5.0
+is released (main already holds it; the weekly refresh releases it). The languages handoff comes after. ygjson 0.4.0
+(merged, untagged) will not be released on its own, as the refresh releases 0.5.0, which includes it; nothing here
+depends on which release is `latest` (see "Which release has which fields").
 
 ## Step 0: the probe
 
@@ -55,9 +57,10 @@ pause the pipeline, until the migration is deployed.
 - **0.3.0** is `releases/latest` today. Its printings are keyed `<print uuid>:en:<edition>`, with `key`, `print` (the
   print's UUID) and `printKey`. It has **no `uuid` field** on any record, and its `Ids.json` has no `oracles` kind and no
   `uuid`.
-- **0.4.0** is merged in ygjson but not yet tagged. It adds `uuid` on sets, cards, archetypes, sealed products and
-  printings, and `oracleId`. It may become `latest` at any time.
-- **0.5.0** adds the languages (the other two handoffs).
+- **0.4.0** is merged in ygjson but not tagged. It adds `uuid` on sets, cards, archetypes, sealed products and
+  printings, and `oracleId`. It will not be released on its own: 0.5.0 includes it.
+- **0.5.0** adds the languages (the other two handoffs). ygjson's main holds it, and the weekly refresh releases it
+  as the next `latest`.
 
 Nothing here may depend on which of them is `latest`. The rules: a print's id is the printing's `print` (a UUID since
 0.3.0). Set, card, archetype and printing ids keep AutoMana's `uuid5` derivations (`set_id`, `card_id`, `archetype_id`,
@@ -467,5 +470,6 @@ ygjson's owner. Do not work around it in AutoMana. The languages handoff refers 
   printing or user row lost.
 - The fixtures have both shapes of Part 3 (0.3.0, and 0.4.0 with `uuid`) and the tests above pass.
 - The card move ("A print that moves to another card") is deployed with item 3's UUID print ids, not after them.
-- It is deployed, with 3670, and the owner has told the ygjson session so. ygjson's pull request 42 will not be merged
-  until the owner confirms both are deployed.
+- It is deployed, with 3670, before ygjson v0.5.0 is released (main already holds it; the weekly refresh releases it),
+  and the owner has told the ygjson session so. ygjson's pull request 42 is already merged, so nothing in ygjson waits
+  for this: deploy before the refresh releases 0.5.0.
