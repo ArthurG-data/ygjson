@@ -249,6 +249,91 @@ A separate design, after 0.4.0. What is known now:
 - They need their own set ids, numbers (`LOB-JP001`), and the OCG rarities `rarities.py` does not know yet.
 - pkmjson keeps two trees, `international` and `asia`. Whether ygjson needs that, or only a language on each set, is
   that design's first question.
+- `write_releases` (`tools/import_languages.py`) rebuilds a set's releases after the English one from the five Western
+  languages only, so a Japanese or Korean release would be dropped on the next run. The Asian work has to keep them.
+
+## Later: what this work left
+
+Found while building and reviewing 0.4.0 and 0.5.0, and left for later. None of it blocks 0.5.0. The items under
+Data change what the data says; the others do not.
+
+### Data
+
+- **The (POR) sets into `pt`.** YGOPRODeck lists the Portuguese OTS Tournament Packs 7 to 19 as thirteen sets of their
+  own (region `PT`), so their 456 printings say `en`. Folding them into `pt` printings of the English OTS packs would
+  also place the 455 Portuguese printings held in review as `number-taken`, whose numbers the (POR) sets hold. The two
+  Falsebound Kingdom promos (`TFK-SP001`, `TFK-SP002`) and the 10 promos numbered `JP` say `en` too; decide whether
+  they move with them.
+- **Lost Art, doubled.** YGOPRODeck lists each Lost Art Promotion card twice in English, as the series' common and as
+  the wave's ultra rare (59 numbers), so their printings in other languages are doubled too: 205 of them. Fold this in
+  with the (POR) work.
+- **Line breaks in Yugipedia text.** `_text` splits only on `<br />`, and `yugipedia.clean` joins the remaining lines
+  with spaces, so a plain newline in the wikitext becomes a space. Seen in Lord of Darkness (`zh-CN`) and Clown Crew
+  Soiree Operations.
+- **Eight cards with no Yugipedia text.** The page under their English name is an archetype, set or disambiguation page
+  (Azamina, Regenesis, Mind Scan, …). Retry `<name> (card)`, and take the page only when its password or database id
+  agrees with the card's.
+- **Art versions in Yugipedia's lists.** 230 rows (46 per language) for an extended-art, stamped or alternate-art
+  printing beside a plain row of the same rarity go to review, though a TCGplayer version print exists for them. No
+  rule places an art version from a list today; one that maps it to its version print would place these.
+- **English scans of prints TCGplayer minted.** The 25th Anniversary and CH01 English prints that `import_tcgcsv` mints
+  get no English scan, because `match_scans` runs in `import_ygojson`, before they exist. This predates this work.
+- **Yugipedia text a card can lose.** A card's page is read only while YGOJSON lacks its text in one of `fr`, `de`,
+  `it`, `es` and `pt`. If YGOJSON later covers all five, the card is no longer read: its Japanese, Korean and Chinese
+  text from Yugipedia goes on the next run, while the names Yugipedia gave it stay, no longer refreshed. YGOJSON has
+  not changed since October 2025, so this waits on YGOJSON. Decide which way it should go, and say so in the README.
+
+### Checks and release files
+
+- **Region against language.** No check compares a printing's region with its language (`FR` for `fr`, `SP` for `es`
+  and so on). It has to allow the printings above that say `en`, and the Spanish Power of the Duelist printings, which
+  both sources number `POTD-EN`.
+- **YGOJSON's id on non-English printings.** A print's language entry keeps YGOJSON's printing id (`ygojsonId`), but a
+  printing in `AllPrintings.json` takes its identifiers from the print, which has none, so the id is not published.
+- **An index on `printings.language`** in the SQLite file. Filtering by language reads the whole table today.
+- **An oracle with two live cards.** A hand successor applied after a rules successor can put two live cards in one
+  oracle. The check accepts it and `review/ids.json` does not list it; a review row would show it.
+- **The ledger's printing files.** `tools/ids.py` reads a printing id's language with `split(":")[1]`, a bare
+  `IndexError` for an id with no `:`, and writes that language as a file name (`ids/printings/<language>.json`) without
+  checking that it is `[a-z-]+`.
+
+### Review files and docs
+
+- **Unclaimed YGOJSON sets.** 1,494 Western printings in 206 YGOJSON sets that no set of ours claims show only as
+  `ygojsonSetsUnclaimed` in `review/ygojson.json`, not as rows in `review/languages.json`.
+- **`ambiguous` means four things:** several cards could take the row, the region rule picks no print, the print has
+  the language already, or the list gives the printing twice. Split the reason, and keep the `// description` a list
+  row gives. A printing YGOJSON lists twice in one locale goes there too, without its second listing's editions (none in
+  the data).
+- **A list row with no rarity and no default rarity** is dropped with no review row (none today).
+- **The rule between the two sources' steps,** that a print YGOJSON gave with no English printing beats a later
+  Yugipedia entry for the same printing, is written only in `yugipedia_languages`' docstring. None occurs today; the
+  README should say a person settles such a row.
+- **README wording.** The intro says every English print carries the TCGplayer product ids that sell it, but 2,160 have
+  none (older wording). The Languages section lists `rarity-unknown`, which has no rows today. Three of its lines run
+  past 120 columns.
+- **`schema/sets.schema.json`:** the descriptions of `releaseDate` and `keyArt` still name the English sources only.
+
+### Code and tests
+
+- **Module size.** `tools/import_ygojson.py` (852 lines) holds about 270 lines of language code that only
+  `import_languages` runs. `tools/import_languages.py` (550 lines) runs three steps, and its card-text step could stand
+  alone (`tools/import_card_text.py`).
+- **Repeated code.** `_DATE_REGIONS` repeats `REGIONS` lower-cased; `yugipedia_languages`' drop loop repeats
+  `apply_languages`'; the choice between a page id and a title is written twice (`page_path`, `card_pages`); and
+  `held=None` turns off the `number-taken` rule without saying so.
+- **A Yugipedia release's `prefix`** never falls back to YGOJSON's release when Yugipedia's numbers give none. YGOJSON's
+  releases that list no printing carry no prefix today, so nothing is lost yet.
+- **`--from` after a legality run.** `legality.py` records Yugipedia in `sources.json` after the pipeline, so a later
+  `--from` run is refused until a full run.
+- **Cases the data does not have:** a Pendulum card whose effect is only whitespace gets no text; `package.py` leaves
+  the `oracles` table empty, without an error, if `oracleId` is missing; `flatten` raises a bare `KeyError` on an
+  inconsistent ledger (the build checks the ledger first); and the check that a set lists English first indexes
+  `releases[0]`, so a set with no releases raises instead of being reported.
+- **Tests.** The pipeline fixture caches every card page as missing, so the card-text step never runs end to end. The
+  release-field tests never tell `fr_release_date`, the slashed key and `eu_release_date` apart, nor test Spanish's `sp`
+  and `es_name`. No test pins that a renamed set or archetype keeps its UUID, or `stamp_uuids`' error for an unknown
+  kind.
 
 ## Left to the builder
 
