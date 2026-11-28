@@ -109,7 +109,9 @@ def counts(d: dict, reviews: Mapping[str, dict]) -> dict[str, int]:
         out[f"match.{m}"] = n
     out["prints_several_products"] = sum(1 for p in prints
                                          if len(p.get("identifiers", {}).get("tcgplayerProductIds", [])) > 1)
-    out["prints_no_product"] = out["prints"] - out["prints_with_product"]
+    # A print with no English printing can never have a product, so it is not one to bring down.
+    out["prints_no_product"] = sum(1 for p in prints if ygjson.has_english(p)
+                                   and not p.get("identifiers", {}).get("tcgplayerProductIds"))
     out["prints_with_scan"] = sum(1 for p in prints if p.get("scans"))
     out["printings_with_scan"] = sum(len(p.get("scans", {}).keys() & set(ygjson.print_editions(
         p, by_id[p["set"]].get("editions", [])))) for p in prints)

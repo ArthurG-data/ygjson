@@ -29,6 +29,15 @@ def test_printings_count_english_ones_and_a_print_with_no_english_printing_adds_
     c = stats.counts({**DATA, "cards": cards}, {})
     assert (c["prints"], c["printings"]) == (3, 3)
 
+
+def test_prints_no_product_leaves_out_prints_with_no_english_printing():
+    cards = json.loads(json.dumps(CARDS))
+    cards["046"]["cards"][0]["prints"].append({
+        "id": "lob:46986414:LOB-PT005:common", "set": SETS[0]["id"], "number": "LOB-PT005", "rarity": "common",
+        "source": "ygojson", "languages": {"pt": {"number": "LOB-PT005", "source": "ygojson"}}})
+    c = stats.counts({**DATA, "cards": cards}, {})
+    assert c["prints"] == 3 and c["prints_no_product"] == 1
+
 def test_render_rewrites_each_marker_and_reports_what_changed():
     text = "Holds <!--n:sets-->9<!--/n--> sets and <!--n:cards-->1<!--/n--> card.\nAlso <!--n:region.EN-->2<!--/n-->."
     new, problems = stats.render(text, {"sets": "1,066", "cards": "1", "region.EN": "2"})
