@@ -54,7 +54,9 @@ def _totals(d: dict) -> dict[str, int]:
     editions = {s["id"]: s.get("editions", []) for s in d["sets"]}
     prints = [p for body in d["cards"].values() for c in body["cards"] for p in c["prints"]]
     return {"sets": len(d["sets"]), "cards": sum(len(b["cards"]) for b in d["cards"].values()), "prints": len(prints),
-            "printings": sum(len(ygjson.print_editions(p, editions.get(p["set"], []))) for p in prints),
+            # English printings: a print minted for its other languages has none (ygjson.has_english).
+            "printings": sum(len(ygjson.print_editions(p, editions.get(p["set"], []))) for p in prints
+                             if ygjson.has_english(p)),
             "archetypes": len(d["archetypes"]), "sealed": len(d["sealed"]), "events": len(d["events"]),
             "prints_with_product": sum(1 for p in prints if p.get("identifiers", {}).get("tcgplayerProductIds"))}
 
