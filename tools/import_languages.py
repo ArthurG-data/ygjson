@@ -16,15 +16,15 @@ written afresh on every run, rewrite data/cards and sets/sets.json in place, add
      fr, de, it, es (YGOJSON's sp) and pt, from those locales of its YGOJSON set, and a print of its own for a printing
      only other languages have (see import_ygojson.match_languages).
   2. Yugipedia (source yugipedia), for each set with a Yugipedia page (identifiers.yugipediaId) and each language
-     YGOJSON lists no printing of the set in (no locale, or one that lists none, as for Burst Protocol, which YGOJSON
-     knew before its cards): the page `Set Card Lists:<the set's page title> (TCG-<FR|DE|IT|SP|PT>)`, fetched 50
-     titles per request. A missing page means no printing in that language. Each row (`number; English name;
-     rarities`) becomes, per rarity, the language entry {number, source} of the print place_rows chooses; with no
-     editions of its own, the set's apply. Then the set's release in each of those languages is Yugipedia's when the
-     page placed a printing (yugipedia_release), else YGOJSON's when YGOJSON has the locale, else none. The pages of
-     a set released in English in the last RECENT_DAYS days (or not yet out) are fetched again on every run, as their
-     lists still change; the others come from the cache. Offline (pipeline.py --offline), every page comes from the
-     cache, and one not cached fails the stage.
+     YGOJSON lists no printing of the set in (no locale, one that lists none, as for Burst Protocol, which YGOJSON knew
+     before its cards, or one whose every printing step 1 refused as english-number, as POTD's Spanish): the page
+     `Set Card Lists:<the set's page title> (TCG-<FR|DE|IT|SP|PT>)`, fetched 50 titles per request. A missing page
+     means no printing in that language. Each row (`number; English name; rarities`) becomes, per rarity, the language
+     entry {number, source} of the print place_rows chooses; with no editions of its own, the set's apply. Then the
+     set's release in each of those languages is Yugipedia's when the page placed a printing (yugipedia_release), else
+     YGOJSON's when YGOJSON has the locale, else none. The pages of a set released in English in the last RECENT_DAYS
+     days (or not yet out) are fetched again on every run, as their lists still change; the others come from the cache.
+     Offline (pipeline.py --offline), every page comes from the cache, and one not cached fails the stage.
 
 The printings no rule places go to review/languages.json, under ygojson and yugipedia, with their reason.
 """
@@ -185,13 +185,32 @@ def place_rows(set_id: str, lang: str, rows: Sequence[tuple[str, str, list[str]]
     return entries, review
 
 
-def listed_languages(g: dict | None) -> set[str]:
-    """Our languages YGOJSON's set `g` lists a printing in. A locale that lists none (Burst Protocol's, made before
-    its cards were known) counts as not given."""
+def english_numbered(rows: Iterable[dict]) -> dict[tuple[str, str], set[str]]:
+    """{(set id, language): the YGOJSON printing ids the YGOJSON step refused as english-number}, from its review
+    rows, for list_titles."""
+    out: dict[tuple[str, str], set[str]] = collections.defaultdict(set)
+    for r in rows:
+        if r["reason"] == "english-number" and r.get("set"):
+            out[(r["set"], r["language"])].add(r["ygojsonId"])
+    return dict(out)
+
+
+def listed_languages(g: dict | None, refused: Mapping[str, Collection[str]] | None = None) -> set[str]:
+    """Our languages YGOJSON's set `g` lists a printing in that the YGOJSON step did not refuse as english-number
+    (`refused`: {language: printing ids}). A locale that lists none (Burst Protocol's, made before its cards were
+    known), or whose every printing has the English region (POTD's Spanish, numbered POTD-EN), counts as not given; one
+    with only some printings refused, or refused for another reason, counts as given."""
     if g is None:
         return set()
-    listed = {code for content in g.get("contents", []) if content.get("cards") for code in content.get("locales", [])}
-    return {lang for code, lang in imp.WESTERN_LOCALES.items() if code in listed and (g.get("locales") or {}).get(code)}
+    out = set()
+    for code, lang in imp.WESTERN_LOCALES.items():
+        if not (g.get("locales") or {}).get(code):
+            continue
+        ids = {e["id"] for content in g.get("contents", []) if code in content.get("locales", [])
+               for e in content.get("cards", [])}
+        if ids - set((refused or {}).get(lang, ())):
+            out.add(lang)
+    return out
 
 
 def set_pages(sets: list[dict], cache: Path = yugipedia.DEFAULT_CACHE) -> dict[str, dict]:
@@ -202,15 +221,19 @@ def set_pages(sets: list[dict], cache: Path = yugipedia.DEFAULT_CACHE) -> dict[s
     return {sid: page for sid, pid in ids.items() if (page := pages[pid])}
 
 
-def list_titles(sets: list[dict], ygo_sets: list[dict], pages: Mapping[str, dict]) -> dict[tuple[str, str], str]:
+def list_titles(sets: list[dict], ygo_sets: list[dict], pages: Mapping[str, dict],
+                refused: Mapping[tuple[str, str], Collection[str]] | None = None) -> dict[tuple[str, str], str]:
     """{(set id, language): the title of its set card list} for each set with a page (`pages`, from set_pages) and
-    each language YGOJSON lists no printing of it in (listed_languages)."""
+    each language YGOJSON lists no printing of it in (listed_languages; `refused` is english_numbered's)."""
     by_id = {g["id"]: g for g in ygo_sets}
+    by_set: dict[str, dict[str, Collection[str]]] = collections.defaultdict(dict)
+    for (sid, lang), ids in (refused or {}).items():
+        by_set[sid][lang] = ids
     out = {}
     for s in sorted(sets, key=lambda s: s["id"]):
         if s["id"] not in pages:
             continue
-        listed = listed_languages(by_id.get((s.get("identifiers") or {}).get("ygojsonId")))
+        listed = listed_languages(by_id.get((s.get("identifiers") or {}).get("ygojsonId")), by_set.get(s["id"]))
         for lang, region in REGIONS.items():
             if lang not in listed:
                 out[(s["id"], lang)] = f"Set Card Lists:{pages[s['id']]['title']} (TCG-{region})"
@@ -350,7 +373,7 @@ def main() -> None:
     _, new, rows = run(sets, cards, ygo_sets)
 
     pages = set_pages(sets)
-    titles = list_titles(sets, ygo_sets, pages)
+    titles = list_titles(sets, ygo_sets, pages, english_numbered(rows))
     uncached = sum(not yugipedia.title_path(t, yugipedia.DEFAULT_CACHE).exists() for t in titles.values())
     lists = set_card_lists(sets, titles, datetime.datetime.now(datetime.UTC).date(),
                            offline=bool(os.environ.get(fetch.OFFLINE)))

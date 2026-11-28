@@ -327,3 +327,57 @@ def test_the_review_file_lists_yugipedias_rows_beside_ygojsons(tmp_path):
     imp.save_language_review(path, [{"b": 2}], ignore={}, source="yugipedia")
     imp.save_language_review(path, [{"a": 3}], ignore={})
     assert json.loads(path.read_text(encoding="utf-8")) == {"ygojson": [{"a": 3}], "yugipedia": [{"b": 2}]}
+
+
+def english_numbered_world():
+    """Three sets YGOJSON numbers in Spanish with the English region: POTD's every printing (its sp prefix is
+    POTD-EN), HALF's one of two (no prefix: the suffix is the number), and ODD's one, beside one of a card YGOJSON
+    does not match."""
+    def g(gid, prefix, suffixes):
+        return {"id": gid, "name": {"en": gid.upper()},
+                "locales": {"en": {"language": "en", "prefix": f"{gid.upper()}-EN"},
+                            "sp": {"language": "es", **({"prefix": prefix} if prefix else {})}},
+                "contents": [{"locales": ["en"], "cards": [{"id": f"{gid}{i}", "card": "dm", "suffix": f"00{i}",
+                                                            "rarity": "ultra"} for i in (1, 2)]},
+                             {"locales": ["sp"], "cards": [{"id": f"{gid}{i}", "card": card, "suffix": suffix,
+                                                            "rarity": "ultra"} for i, card, suffix in suffixes]}]}
+    ygo_sets = [g("potd", "POTD-EN", [(1, "dm", "001"), (2, "dm", "002")]),
+                g("half", None, [(1, "dm", "HALF-EN001"), (2, "dm", "HALF-SP002")]),
+                g("odd", "ODD-EN", [(1, "dm", "001"), (2, "unmatched", "002")])]
+    sets = [{"id": x["id"], "source": "ygoprodeck", "editions": ["first"],
+             "identifiers": {"ygojsonId": x["id"], "yugipediaId": i},
+             "releases": [{"language": "en", "name": x["id"].upper()},
+                          *imp.western_releases(x, en_name=x["id"].upper(), page=None)]}
+            for i, x in enumerate(ygo_sets, 1)]
+    prints = [{"id": ygjson.print_id(s["id"], DM, number, "ultra_rare"), "set": s["id"], "number": number,
+               "region": "EN", "rarity": "ultra_rare"} for s in sets for number in (f"{s['id'].upper()}-EN001",
+                                                                                   f"{s['id'].upper()}-EN002")]
+    cards = [card(DM, "Dark Magician", *prints, identifiers={"ygoprodeckId": int(DM), "ygojsonId": "dm"})]
+    pages = {s["id"]: page(s["id"].upper(), "{{Infobox set\n| es_name = Poder\n| sp_release_date = August 16, 2006\n}}")
+             for s in sets}
+    return sets, cards, ygo_sets, pages
+
+
+def test_a_locale_whose_every_printing_is_refused_as_english_numbered_is_read_from_yugipedia():
+    sets, cards, ygo_sets, pages = english_numbered_world()
+    _, _, rows = lang.run(sets, cards, ygo_sets)
+    assert sorted((r["set"], r["reason"]) for r in rows) == [
+        ("half", "english-number"), ("odd", "card-unmatched"), ("odd", "english-number"),
+        ("potd", "english-number"), ("potd", "english-number")]
+    titles = lang.list_titles(sets, ygo_sets, pages, lang.english_numbered(rows))
+    assert {sid for sid, language in titles if language == "es"} == {"potd"}  # half and odd list some printing still
+    assert titles[("potd", "es")] == "Set Card Lists:POTD (TCG-SP)"
+    assert {sid for sid, language in lang.list_titles(sets, ygo_sets, pages) if language == "es"} == set()
+
+
+def test_a_list_read_for_an_english_numbered_locale_replaces_ygojsons_release_or_restores_it():
+    sets, cards, ygo_sets, pages = english_numbered_world()
+    lang.run(sets, cards, ygo_sets)
+    potd = [s for s in sets if s["id"] == "potd"][0]
+    assert potd["releases"][1] == {"language": "es", "name": "POTD", "prefix": "POTD-EN"}  # YGOJSON's
+    sp = set_list("SP", "Ultra Rare", "POTD-SP001; Dark Magician", "POTD-SP002; Dark Magician")
+    entries, review = lang.yugipedia_languages(sets, cards, ygo_sets, pages, {("potd", "es"): sp})
+    assert len(entries) == 2 and review == []
+    assert potd["releases"][1] == {"language": "es", "name": "Poder", "releaseDate": "2006-08-16", "prefix": "POTD-SP"}
+    lang.yugipedia_languages(sets, cards, ygo_sets, pages, {("potd", "es"): None})
+    assert potd["releases"][1] == {"language": "es", "name": "POTD", "prefix": "POTD-EN"}
