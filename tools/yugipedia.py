@@ -3,9 +3,11 @@
 Pages are fetched through the MediaWiki API (`action=query&prop=revisions&rvprop=content&rvslots=main`, formatversion 2)
 and stored one JSON object per page: `page_<pageid>.json` for a page asked for by id (up to 50 ids per request),
 `title_<slug of the title>-<first 10 hex digits of the sha1 of the exact title>.json` for one asked for by title
-(the hash keeps titles that differ only in case or punctuation apart; an older `title_<slug>.json` is still read when it
-holds this exact title, or the page a redirect in LEGACY_REDIRECTS leads to). A page that does not exist is cached as a
-marker (`{"missing": true, ...}`), so it is asked for once. A cached file is never fetched again unless refresh=True.
+(one at a time, or up to 50 per request through pages_by_title; the hash keeps titles that differ only in case or
+punctuation apart; an older `title_<slug>.json` is still read when it holds this exact title, or the page a redirect in
+LEGACY_REDIRECTS leads to). A page that does not exist is cached as a marker (`{"missing": true, ...}`), so it is asked
+for once. A cached file is never fetched again unless it is refreshed (refresh=True, or the title in pages_by_title's
+`refresh`).
 Requests go through fetch.get_json, one second apart, with the project's User-Agent and maxlag=MAXLAG_S, as Yugipedia
 asks; a maxlag reply is asked again after its Retry-After, and any other API error raises fetch.FetchError.
 
@@ -21,7 +23,7 @@ import html
 import json
 import re
 import urllib.parse
-from collections.abc import Iterable, Mapping
+from collections.abc import Container, Iterable, Mapping
 from pathlib import Path
 from typing import Any
 
@@ -122,6 +124,26 @@ def page_by_title(title: str, cache: Path = DEFAULT_CACHE, refresh: bool = False
     return _read(path)
 
 
+def pages_by_title(titles: Iterable[str], cache: Path = DEFAULT_CACHE,
+                   refresh: Container[str] = ()) -> dict[str, dict | None]:
+    """{title: page object or None (the page does not exist)}, the titles not yet cached, or in `refresh`, fetched 50
+    per request into the files page_by_title reads (title_path). The reply names a page by its final title, so each
+    title asked for is followed through the reply's `normalized` and `redirects` to its page; a missing page is cached
+    as a marker, as page_by_title caches one."""
+    asked = list(dict.fromkeys(titles))
+    todo = [t for t in asked if t in refresh or not _cached(title_path(t, cache))]
+    for start in range(0, len(todo), BATCH):
+        chunk = todo[start:start + BATCH]
+        query = _query({"titles": "|".join(chunk)})["query"]
+        moved = {m["from"]: m["to"] for key in ("normalized", "redirects") for m in query.get(key) or []}
+        found = {p["title"]: p for p in query["pages"] if not p.get("missing") and "pageid" in p}
+        for t in chunk:
+            final = moved.get(t, t)
+            final = moved.get(final, final)  # a normalised title can still be a redirect
+            _write(title_path(t, cache), found.get(final) or {"missing": True, "title": t})
+    return {t: _read(title_path(t, cache)) for t in asked}
+
+
 def wikitext(page: dict) -> str:
     return page["revisions"][0]["slots"]["main"]["content"]
 
@@ -197,6 +219,18 @@ def _split_fields(body: str) -> list[str]:
             i += 1
     fields.append(body[start:])
     return fields
+
+
+def templates(text: str, opener: re.Pattern) -> list[list[str]]:
+    """The fields of each template `opener` matches in `text`, in order, HTML comments dropped: its body split on the
+    `|` outside nested templates and links (`_split_fields`), the first field being what follows the name."""
+    text = _COMMENT.sub("", text)
+    out, pos = [], 0
+    while m := opener.search(text, pos):
+        body = _template_body(text[m.start():], opener) or ""
+        out.append(_split_fields(body))
+        pos = m.end() + len(body) + 2
+    return out
 
 
 def infobox_raw(text: str) -> dict[str, str] | None:

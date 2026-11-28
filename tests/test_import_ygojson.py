@@ -279,6 +279,26 @@ def test_applying_everything_twice_changes_nothing():
     assert card == once
 
 
+def test_a_set_no_longer_matched_loses_its_ygojson_id_and_its_other_releases():
+    en, fr = {"language": "en", "name": "Pack"}, {"language": "fr", "name": "Paquet"}
+    gone = our_set("gone", "Pack", "PAK", identifiers={"ygojsonId": "old", "yugipediaId": 5}, releases=[en, fr])
+    bare = our_set("bare", "Other", "OTH", identifiers={"ygojsonId": "old2"}, releases=[en, fr])
+    kept = our_set("kept", "Kept", "KEP", identifiers={"ygojsonId": "g"}, releases=[en, fr])
+    minted = our_set("minted", "Minted", "MIN", source="tcgplayer", releases=[en, fr])
+    imp.unmatch_sets([gone, bare, kept, minted], {"kept": (their_set("g", "Kept"), "exact_name")})
+    assert (gone["identifiers"], gone["releases"]) == ({"yugipediaId": 5}, [en])
+    assert ("identifiers" not in bare, bare["releases"]) == (True, [en])
+    assert (kept["identifiers"], kept["releases"]) == ({"ygojsonId": "g"}, [en, fr])
+    assert minted["releases"] == [en, fr]  # import_ygojson matches YGOPRODeck's sets only
+
+
+def test_a_card_no_longer_matched_loses_its_ygojson_id():
+    gone, kept = our_card("1", ygojsonId="old", konamiId=9), our_card("2", ygojsonId="c")
+    imp.unmatch_cards([gone, kept], {"2": their_card("c")})
+    assert gone["identifiers"] == {"ygoprodeckId": 1, "konamiId": 9}
+    assert kept["identifiers"] == {"ygoprodeckId": 2, "ygojsonId": "c"}
+
+
 def test_results_validate_against_the_schemas():
     s = our_set("lob", "Legend of Blue Eyes", "LOB", era="dm")  # import_yugipedia gives the era of the date
     imp.apply_set(s, their_set("u", "Legend of Blue Eyes", "LOB-EN", yugipedia="Legend of Blue Eyes",

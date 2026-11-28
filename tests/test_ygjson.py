@@ -416,8 +416,18 @@ def test_a_print_with_no_english_printing_needs_a_language_and_its_first_languag
     two = {"fr": {**FRENCH, "number": "LOB-FR005"}, "de": {**FRENCH, "number": "LOB-DE005"}}
     assert errors(**edit(cards=_no_english(languages=two))) == [
         f"print {SET}:46986414:LOB-FR005:common: its number must be LOB-DE005, the number of its first language"]
-    yugipedia = _no_english({"source": "yugipedia"})
+    yugipedia = _no_english({"source": "yugipedia"}, {"fr": {"number": "LOB-FR005", "source": "yugipedia"}})
     assert errors(**edit(cards=yugipedia)) == []
+
+
+def test_the_number_of_a_print_with_no_english_printing_is_its_own_sources_first_language():
+    # A Portuguese print from YGOJSON keeps its number when Yugipedia's German set list adds a German printing.
+    later = {"pt": {**FRENCH, "number": "LOB-PT005"}, "de": {"number": "LOB-DE005", "source": "yugipedia"}}
+    portuguese = _no_english({"id": f"{SET}:46986414:LOB-PT005:common", "number": "LOB-PT005", "region": "PT"}, later)
+    assert errors(**edit(cards=portuguese)) == []
+    alone = _no_english(languages={"de": {"number": "LOB-FR005", "source": "yugipedia"}})
+    assert errors(**edit(cards=alone)) == [
+        f"print {SET}:46986414:LOB-FR005:common: has no English printing, so it needs a language from ygojson"]
 
 
 def test_a_print_with_no_english_printing_holds_no_tcgplayer_product():

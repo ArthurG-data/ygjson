@@ -5,11 +5,12 @@
     tcgcsv      {"modifiedOn"}                     the latest modifiedOn among the groups import_tcgcsv read
     yugipedia   {"pages", "fetchedThrough"}        the pages cached, and the day (UTC) the newest of them was fetched
 
-Each importer records its own source once it has read it (`record`); legality.py records yugipedia too, since it reads
-the Forbidden & Limited pages into the same cache. `problems` checks the manifest against its schema and, for each
-source whose cache exists, against what the cache holds (`from_cache`). build.py copies the manifest into
-meta.sources. Only YGOJSON can be downloaded again as it was (at its commit); the others serve only today's data, so
-for them the manifest says which cache a release came from, and validate.py tells whether a cache is that one.
+Each importer records its own source once it has read it (`record`); import_languages (the set card lists) and
+legality.py (the Forbidden & Limited pages) record yugipedia too, since they read their pages into the same cache.
+`problems` checks the manifest against its schema and, for each source whose cache exists, against what the cache
+holds (`from_cache`). build.py copies the manifest into meta.sources. Only YGOJSON can be downloaded again as it was
+(at its commit); the others serve only today's data, so for them the manifest says which cache a release came from,
+and validate.py tells whether a cache is that one.
 """
 from __future__ import annotations
 

@@ -521,7 +521,7 @@ uv run python tools/package.py             # dist/*.json.gz, ygjson.sqlite.gz, S
 | `import_ygojson` | editions, ids, names and series |
 | `import_yugipedia` | set types, series, parents and database ids |
 | `import_tcgcsv` | TCGplayer groups and products |
-| `import_languages` | the prints in French, German, Italian, Spanish and Portuguese, from YGOJSON |
+| `import_languages` | the prints in French, German, Italian, Spanish and Portuguese, from YGOJSON, and from Yugipedia's set card lists where YGOJSON lists none |
 | `import_sealed` | sealed products |
 | `ids` | the id ledger (on a rename it exits 3, and the pipeline runs the stages once more) |
 

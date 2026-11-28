@@ -305,12 +305,14 @@ def _check_cards(sets: list[dict], files: dict[str, dict], archetype_slugs: set[
 
 
 def _no_english_errors(p: dict, held: list[int]) -> list[str]:
-    """What is wrong with a print that has no English printing: it needs a language, its number is its first
-    language's, and TCGplayer, which sells English singles, holds none of it. The schema already refuses a language
-    outside LANGUAGES and an empty number."""
+    """What is wrong with a print that has no English printing: it needs a language, its number is the first
+    language's of those its own source gave it (first_language), and TCGplayer, which sells English singles, holds
+    none of it. The schema already refuses a language outside LANGUAGES and an empty number."""
+    if not p.get("languages"):
+        return [f"print {p['id']}: has no English printing, so it needs a language"]
     first = first_language(p)
     if first is None:
-        return [f"print {p['id']}: has no English printing, so it needs a language"]
+        return [f"print {p['id']}: has no English printing, so it needs a language from {p.get('source')}"]
     errors = []
     number = p["languages"][first]["number"]
     if p.get("number") != number:
@@ -413,8 +415,11 @@ def language_editions(entry: dict, set_editions: list[str]) -> list[str]:
 
 
 def first_language(p: dict) -> str | None:
-    """The first of the print's `languages` in LANGUAGES order: its number is a print with no English printing's."""
-    return next((lang for lang in LANGUAGES if lang in p.get("languages", {})), None)
+    """The first, in LANGUAGES order, of the print's `languages` that its own source gave it: a print with no English
+    printing has that language's number. A language another source adds later (Yugipedia's German beside YGOJSON's
+    Portuguese) never renumbers the print, so its key and printing ids stay."""
+    entries = p.get("languages", {})
+    return next((lang for lang in LANGUAGES if lang in entries and entries[lang]["source"] == p.get("source")), None)
 
 
 def price_of(p: dict, edition: str) -> dict | None:

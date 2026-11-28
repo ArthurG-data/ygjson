@@ -60,7 +60,7 @@ def test_the_whole_pipeline_turns_the_snapshot_into_valid_data(repo):
     assert "ygojsonId" in cards["Blue-Eyes White Dragon"]["identifiers"]  # YGOJSON matched the card by password
     assert any(p.get("identifiers", {}).get("tcgplayerProductIds") for p in cards["Dark Magician"]["prints"])
     assert any("fr" in p.get("languages", {}) for c in cards.values() for p in c["prints"])  # import_languages
-    assert "ygojson" in read(repo, "review/languages.json")
+    assert {"ygojson", "yugipedia"} <= set(read(repo, "review/languages.json"))
     assert list((repo / "data" / "sealed").glob("*.json"))
     assert read(repo, "ids/prints.json")["prints"]
 

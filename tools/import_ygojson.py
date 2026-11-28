@@ -16,9 +16,11 @@ sources.json records the commit read. It adds only:
               oc) by five rules, applied in order to the sets still unmatched on both sides: exact English name;
               normalised name plus
               prefix equal to our code; normalised name alone when unique on both sides; Yugipedia page title equal
-              to our name; prefix alone when unique on both sides.
+              to our name; prefix alone when unique on both sides. A YGOPRODeck set no longer matched loses its
+              ygojsonId and its other releases, so the stored id is always this run's match (import_languages reads it).
   cards       identifiers.ygojsonId / yugipediaIds, identifiers.konamiId (only when the card has none), and
-              names.<lang> for every language but en. A card matches by YGOJSON's YGOPRODeck id, else by a password.
+              names.<lang> for every language but en. A card matches by YGOJSON's YGOPRODeck id, else by a password;
+              one no longer matched loses its ygojsonId.
   prints      scans: {edition: url}, the Yugipedia scan of the print in each edition, from the English locales'
               cardImages of the print's matched set (see match_scans). Written afresh on every run.
   archetypes  each YGOJSON series is matched to one of our archetypes by name; a match gets names, isArchetype and
@@ -29,7 +31,8 @@ Everything it does not mention stays as it was, so it is idempotent and can be r
 
 The prints' other languages (fr, de, it, es and pt) are the import_languages stage's, which runs after import_tcgcsv
 so that the prints import_tcgcsv mints are there to receive them. It calls the functions here (place_english,
-match_languages, pick_print, apply_languages, save_language_review), which Yugipedia's set lists use too.
+match_languages, pick_print, apply_languages, save_language_review), and Yugipedia's set lists use pick_print,
+held_numbers, refusal, western_releases and save_language_review too.
 """
 from __future__ import annotations
 
@@ -37,7 +40,7 @@ import argparse
 import collections
 import json
 import re
-from collections.abc import Iterator, Mapping, Sequence
+from collections.abc import Iterable, Iterator, Mapping, Sequence
 from pathlib import Path
 from typing import NamedTuple
 
@@ -174,6 +177,26 @@ def apply_set(s: dict, g: dict) -> None:
     if en.get("image") and yugipedia.get("name") and not release.get("keyArt"):
         release["keyArt"] = {"url": en["image"], "source": page_url(yugipedia["name"])}
     s["releases"][1:] = western_releases(g, en_name=release["name"], page=yugipedia.get("name"))
+
+
+def unmatch_sets(sets: list[dict], found: Mapping[str, tuple[dict, str]]) -> None:
+    """Take YGOJSON's id away from each YGOPRODeck set match_sets no longer matches, with its releases in other
+    languages, so the id a later stage reads (import_languages) is always this run's match."""
+    for s in sets:
+        if s["source"] != "ygoprodeck" or s["id"] in found:
+            continue
+        s["releases"][1:] = []
+        ids = s.get("identifiers", {})
+        ids.pop("ygojsonId", None)
+        if not ids:
+            s.pop("identifiers", None)
+
+
+def unmatch_cards(cards: list[dict], card_found: Mapping[str, dict]) -> None:
+    """Take YGOJSON's id away from each card match_cards no longer matches, as unmatch_sets does for a set."""
+    for c in cards:
+        if c["id"] not in card_found:
+            c["identifiers"].pop("ygojsonId", None)
 
 
 # YGOJSON's Western locale other than English -> our language
@@ -537,6 +560,28 @@ def _western(g: dict) -> Iterator[tuple[str, dict, dict, dict]]:
                     yield lang, locale, content, e
 
 
+def held_numbers(prints: Iterable[tuple[str, dict]]) -> dict[tuple[str, str], set[str]]:
+    """{(card, number): the sets whose prints hold it} over (card id, print) pairs, for `refusal`."""
+    held: dict[tuple[str, str], set[str]] = collections.defaultdict(set)
+    for card, p in prints:
+        if p.get("number"):
+            held[(card, p["number"])].add(p["set"])
+    return dict(held)
+
+
+def refusal(held: Mapping[tuple[str, str], set[str]], card: str, set_id: str, number: str) -> str | None:
+    """Why a printing in another language numbered `number`, of `card` in `set_id`, that would be written is not:
+    english-number when its number's region is EN or E (YGOJSON gives POTD-EN to the Spanish Power of the Duelist),
+    number-taken when a print of the same card in another set holds its number (`held`, from held_numbers: the OTS
+    Tournament Packs' Portuguese printings, which YGOPRODeck lists as sets of their own). A number a print of its own
+    set holds, or another card's, is no obstacle. None when it may be written."""
+    if ygjson.region_of(number) in ("EN", "E"):
+        return "english-number"
+    if held.get((card, number), set()) - {set_id}:
+        return "number-taken"
+    return None
+
+
 def match_languages(found: Mapping[str, tuple[dict, str]], placed: Mapping[str, list[dict]],
                     card_found: Mapping[str, dict], cards: list[dict],
                     no_english: Sequence[dict] = ()) -> tuple[dict[str, dict], list[dict], list[dict]]:
@@ -550,18 +595,12 @@ def match_languages(found: Mapping[str, tuple[dict, str]], placed: Mapping[str, 
     number is its first language's (ygjson.LANGUAGES order). The rest goes to review, one row per printing and
     language, with a reason: card-unmatched, no-print (an English printing we hold no print for, or a printing with no
     suffix), ambiguous (pick_print chose none, or the print already has the language, or the new print's id is
-    taken), rarity-unknown, no-english-locale. An entry that would be written goes instead to review as
-    english-number when its number's region is EN or E (YGOJSON gives POTD-EN to the Spanish Power of the Duelist),
-    and as number-taken when a print of the same card in another set holds its number (the OTS Tournament Packs'
-    Portuguese printings, which YGOPRODeck lists as sets of their own). A number its own print holds, or another
-    card's, is no obstacle."""
+    taken), rarity-unknown, no-english-locale. An entry that would be written goes instead to review with the reason
+    `refusal` gives, english-number or number-taken."""
     card_of = {g["id"]: cid for cid, g in card_found.items()}
     kept = [(c["id"], p) for c in cards for p in c["prints"] if p.get("source") != SOURCE]  # an earlier run's go
     taken = {p["id"] for _, p in kept}
-    held: dict[tuple[str, str], set[str]] = collections.defaultdict(set)  # (card, number) -> the sets holding it
-    for cid, p in kept:
-        if p.get("number"):
-            held[(cid, p["number"])].add(p["set"])
+    held = held_numbers(kept)
     entries: dict[str, dict] = collections.defaultdict(dict)
     new: list[dict] = []
     rows: list[dict] = []
@@ -571,12 +610,7 @@ def match_languages(found: Mapping[str, tuple[dict, str]], placed: Mapping[str, 
                 "rarity": e.get("rarity"), "ygojsonId": e["id"], "reason": reason}
 
     def refused(sid: str, e: dict, number: str) -> str | None:
-        """Why an entry that would be written is not: its number is English, or the card holds it elsewhere."""
-        if ygjson.region_of(number) in ("EN", "E"):
-            return "english-number"
-        if held.get((card_of[e["card"]], number), set()) - {sid}:
-            return "number-taken"
-        return None
+        return refusal(held, card_of[e["card"]], sid, number)
 
     for sid, (g, _) in sorted(found.items()):
         english = {e["id"] for content in g.get("contents", [])
@@ -594,7 +628,7 @@ def match_languages(found: Mapping[str, tuple[dict, str]], placed: Mapping[str, 
             prints = [p for p in placed.get(e["id"], []) if p["set"] == sid]
             if prints:
                 target = pick_print(prints, number)
-                if target is None or lang in entries[target["id"]]:
+                if target is None or lang in entries.get(target["id"], {}):
                     rows.append(row({"set": sid}, lang, number, e, "ambiguous"))
                 elif reason := refused(sid, e, number):
                     rows.append(row({"set": sid}, lang, number, e, reason))
@@ -659,13 +693,13 @@ def apply_languages(cards: list[dict], entries: Mapping[str, dict], new: list[di
         c["prints"].sort(key=lambda p: p["id"])
 
 
-def save_language_review(path: Path, rows: list[dict], ignore: Mapping | None = None) -> None:
-    """Write `rows` as the file's `ygojson` list, keeping the lists another stage wrote there (`yugipedia`) with the
-    items ignore.json had moved out of them, which decisions.save_review moves again."""
+def save_language_review(path: Path, rows: list[dict], ignore: Mapping | None = None, source: str = SOURCE) -> None:
+    """Write `rows` as the file's `source` list (ygojson, or yugipedia for Yugipedia's set lists), keeping the other
+    source's list with the items ignore.json had moved out of it, which decisions.save_review moves again."""
     old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     ignored = old.get(decisions.IGNORED, {})
-    body = {k: [*v, *ignored.get(k, [])] for k, v in old.items() if k not in (SOURCE, decisions.IGNORED)}
-    decisions.save_review(path, {**body, SOURCE: rows}, ignore)
+    body = {k: [*v, *ignored.get(k, [])] for k, v in old.items() if k not in (source, decisions.IGNORED)}
+    decisions.save_review(path, {**body, source: rows}, ignore)
 
 
 def _n(count: int, noun: str) -> str:
@@ -741,11 +775,13 @@ def main() -> None:
     by_id = {s["id"]: s for s in sets}
     for sid, (g, _) in found.items():
         apply_set(by_id[sid], g)
+    unmatch_sets(sets, found)
 
     card_found = match_cards(cards, _read("cards.json"))
     by_card = {c["id"]: c for c in cards}
     for cid, g in card_found.items():
         apply_card(by_card[cid], g)
+    unmatch_cards(cards, card_found)
 
     scans, unplaced = match_scans(found, card_found, cards)
     with_scans = apply_scans(cards, scans)
