@@ -1,5 +1,18 @@
 {
  "_comment": "Hand decisions for the permanent-id ledger (read by tools/ids.py). 'prints' gives a newcomer print key the retired print id it continues (reconcile rule 5); the decision follows the print when its key changes later. 'successors' sets which ids replace a retired print id (UUID) or a retired card id; a card given one successor takes its prints there. Every entry cites its evidence in 'why'. Items to settle are listed in review/ids.json.",
  "prints": {},
- "successors": {}
+ "successors": {
+  "194dbebb-5868-5c85-bd2f-4d2c0102d8b3": {
+   "successors": ["b909451b-a1af-5e7c-9b62-07974fd0f815"],
+   "why": "Exchange in Italian, TSC-I001, unlimited. YGOJSON lists it on the Sacred Cards promo print TSC-E001 (yu-gi-oh-the-sacred-cards-promotional-cards:5556668:TSC-E001:prismatic_secret, YGOJSON printing 53688273-f32e-492e-aff5-101f5f6a20b1) and again as an Italian-only printing of the Yu-Gi-Oh! Double Pack promotional cards (1bfa9da5-01f1-4b8b-b873-347377fe8205). One physical card: import_ygojson.match_languages keeps the entry on the English print and sends the second to review/languages.json as number-taken, so this print, minted on main before 0.5.0 was released, retires to TSC-E001, whose it:unlimited printing is its printing's successor."
+  },
+  "bc5e86ff-2d40-5eb9-8503-3ed44b7db8f2": {
+   "successors": ["681137af-dd82-5485-b62f-fa73e885919a"],
+   "why": "Graceful Dice in Italian, TSC-I002, unlimited. YGOJSON lists it on the Sacred Cards promo print TSC-E002 (yu-gi-oh-the-sacred-cards-promotional-cards:74137509:TSC-E002:prismatic_secret, YGOJSON printing 754dee70-0bc1-48a7-8a40-4d1792b0b68e) and again as an Italian-only printing of the Yu-Gi-Oh! Double Pack promotional cards (2417dba3-c380-40f2-827b-4aa47659f302). One physical card: import_ygojson.match_languages keeps the entry on the English print and sends the second to review/languages.json as number-taken, so this print, minted on main before 0.5.0 was released, retires to TSC-E002, whose it:unlimited printing is its printing's successor."
+  },
+  "fc3a82ab-6710-5ad2-a48c-5482cea138af": {
+   "successors": ["81bcdca0-fc6f-58c9-a4e1-86c494d95fa8"],
+   "why": "Skull Dice in Italian, TSC-I003, unlimited. YGOJSON lists it on the Sacred Cards promo print TSC-E003 (yu-gi-oh-the-sacred-cards-promotional-cards:126218:TSC-E003:prismatic_secret, YGOJSON printing 62f82776-4c6c-4aa3-8ecd-ff82b396314f) and again as an Italian-only printing of the Yu-Gi-Oh! Double Pack promotional cards (aca412ba-7ad7-420e-8988-a0423e793d67). One physical card: import_ygojson.match_languages keeps the entry on the English print and sends the second to review/languages.json as number-taken, so this print, minted on main before 0.5.0 was released, retires to TSC-E003, whose it:unlimited printing is its printing's successor."
+  }
+ }
 }

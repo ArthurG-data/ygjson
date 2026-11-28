@@ -10,9 +10,9 @@ database ids. TCGCSV, a mirror of TCGplayer's catalogue, gives the product ids, 
 in, and the sealed products. Nothing is matched by name order, and a product that no rule can settle goes to a review
 file instead of into a guess.
 
-Release <!--n:release.version-->0.5.0<!--/n--> holds <!--n:release.sets-->1,066<!--/n--> sets, <!--n:release.cards-->14,708<!--/n--> cards, <!--n:release.prints-->48,803<!--/n--> prints, <!--n:release.printings-->63,307<!--/n--> English printings,
+Release <!--n:release.version-->0.5.0<!--/n--> holds <!--n:release.sets-->1,066<!--/n--> sets, <!--n:release.cards-->14,708<!--/n--> cards, <!--n:release.prints-->48,800<!--/n--> prints, <!--n:release.printings-->63,307<!--/n--> English printings,
 <!--n:release.archetypes-->913<!--/n--> archetypes, <!--n:release.sealed-->1,160<!--/n--> sealed products and <!--n:release.events-->3,105<!--/n--> legality events. <!--n:release.prints_with_product-->46,499<!--/n--> prints have a TCGplayer
-product. Beside the English printings come <!--n:printings.fr-->53,993<!--/n--> in French, <!--n:printings.de-->55,256<!--/n--> in German, <!--n:printings.it-->54,202<!--/n--> in Italian, <!--n:printings.es-->51,542<!--/n--> in Spanish and <!--n:printings.pt-->39,014<!--/n--> in Portuguese. The numbers below
+product. Beside the English printings come <!--n:printings.fr-->53,993<!--/n--> in French, <!--n:printings.de-->55,256<!--/n--> in German, <!--n:printings.it-->54,199<!--/n--> in Italian, <!--n:printings.es-->51,542<!--/n--> in Spanish and <!--n:printings.pt-->39,014<!--/n--> in Portuguese. The numbers below
 describe the data on `main`.
 
 ## Using the data
@@ -414,7 +414,7 @@ itself. A print holds its printings in the other five languages as `languages`, 
 `number` and `source` are always there. `editions`, `ygojsonId` and `scans` are optional: with no `editions`, the set's
 apply. A language entry's `source` says who gave it:
 
-- `ygojson`: YGOJSON lists the printing in that locale of the set (<!--n:languages.ygojson-->175,519<!--/n--> entries).
+- `ygojson`: YGOJSON lists the printing in that locale of the set (<!--n:languages.ygojson-->175,516<!--/n--> entries).
 - `yugipedia`: YGOJSON lists none for that language and set, and Yugipedia's set card list for it (`Set Card Lists:<set>
   (TCG-FR)` and so on) does (<!--n:languages.yugipedia-->13,733<!--/n--> entries). Such an entry has only a `number` and a `source`. This
   is how newer sets get their printings before YGOJSON does.
@@ -424,9 +424,9 @@ Each language's printings are a flat list in `AllPrintings.json`. A printing in 
 no `tcgplayerProductIds`, since TCGplayer's catalogue lists English cards. Its `uuid` and `oracleId` are derived as the
 English ones are. Its `source`, when it has one, is its print's: a French printing of a colour version TCGplayer minted
 says `tcgplayer`, so `source` on a non-English printing never says who gave the language, only the entry's `source` does.
-The printings per language are in the table at the top; <!--n:printings.fr-->53,993<!--/n--> are French, <!--n:printings.de-->55,256<!--/n--> German, <!--n:printings.it-->54,202<!--/n--> Italian, <!--n:printings.es-->51,542<!--/n--> Spanish and <!--n:printings.pt-->39,014<!--/n--> Portuguese.
+The printings per language are in the table at the top; <!--n:printings.fr-->53,993<!--/n--> are French, <!--n:printings.de-->55,256<!--/n--> German, <!--n:printings.it-->54,199<!--/n--> Italian, <!--n:printings.es-->51,542<!--/n--> Spanish and <!--n:printings.pt-->39,014<!--/n--> Portuguese.
 
-**Prints with no English printing.** <!--n:prints_no_english-->144<!--/n--> prints exist only because a set was printed in other languages
+**Prints with no English printing.** <!--n:prints_no_english-->141<!--/n--> prints exist only because a set was printed in other languages
 only (a set YGOJSON or Yugipedia lists in French, with no English release). Such a print has `source: "ygojson"` or
 `"yugipedia"`, a `languages` and no English printing, and its `number` is the number of its first language, in the order
 `de`, `es`, `fr`, `it`, `pt`, among the languages its own source gave it. A language another source adds later never
@@ -436,7 +436,7 @@ renumbers the print, so its ids stay. It carries no TCGplayer product, which is 
 `it.json` and `pt.json` are the others', each `{"printings": [...]}` sorted by id, with the same fields. A printing is
 `<print uuid>:<language>:<edition>` in every language, so a print's printings in all six languages share its UUID.
 
-**Review.** `review/languages.json` lists what no rule placed, under `ygojson` (<!--n:review.languages.ygojson-->3,631<!--/n-->) and
+**Review.** `review/languages.json` lists what no rule placed, under `ygojson` (<!--n:review.languages.ygojson-->3,634<!--/n-->) and
 `yugipedia` (<!--n:review.languages.yugipedia-->330<!--/n-->). A row has the card, language, number, rarity and a `reason`. Reasons: `card-unmatched` (no card of ours has
 that name or id), `no-print` (we hold no print for it), `ambiguous` (several prints or cards could take it, or the print has
 that language already), `rarity-unknown`, `number-taken` (another set's print of the same card holds that number) and,
