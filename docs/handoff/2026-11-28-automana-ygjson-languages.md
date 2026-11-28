@@ -74,9 +74,11 @@ order inside it is the same.
 
 1. **Ids.** Done by the read-0.3.0 handoff: a print's id is its UUID, a printing's is `uuid5(NS, "printing:<id>")`, which
    is the printing's `uuid` (checked on 0.5.0's files for every English printing; sets, cards and archetypes hash their
-   unchanged slug or card id to their `uuid`). Keep the derivations. A set or archetype's `uuid` is minted once and kept through a rename, so after a rename it
-   would differ from `uuid5("set:<new slug>")`; the check below then fails the load, rather than letting a second set appear. What the operator does when it fires is in "When a later ygjson release renames a set or archetype" in the read-0.3.0 handoff.
-   Keep a check that fails the load when they differ, only where the record has a `uuid` (0.4.0 and later; 0.3.0 has none). `NAMESPACE` stays for `illustration_id` (line 101).
+   unchanged slug or card id to their `uuid`). Keep the derivations, and keep a check that fails the load when they
+   differ, only where the record has a `uuid` (0.4.0 and later; 0.3.0 has none). A rename does not trip it: ygjson keeps
+   a set's or archetype's slug through a rename, and its `uuid` is `uuid5` of that slug. The check fires only on a
+   defect in ygjson's data; see "What the `uuid` check catches" in the read-0.3.0 handoff. `NAMESPACE` stays for
+   `illustration_id` (line 101).
 2. **The new `source` values.** The 206 printings of the 144 prints with no English printing have `source: "ygojson"`
    (the README allows `"yugipedia"` too). `PRINT_SOURCES` (`ygjson_build.py:60`) maps `ygoprodeck` and `tcgplayer` only, so
    the load raises at lines 299-301, and `print.source` and `printing.source` are `CHECK (source IN ('ygjson', 'tcgplayer'))`
