@@ -484,14 +484,14 @@ def main() -> None:
 
     pages = set_pages(sets)
     titles = list_titles(sets, ygo_sets, pages)
-    uncached = sum(not yugipedia.title_path(t, yugipedia.DEFAULT_CACHE).exists() for t in titles.values())
+    lists_uncached = sum(not yugipedia.title_path(t, yugipedia.DEFAULT_CACHE).exists() for t in titles.values())
     lists = set_card_lists(sets, titles, datetime.datetime.now(datetime.UTC).date(),
                            offline=bool(os.environ.get(fetch.OFFLINE)))
     entries, wiki_rows = yugipedia_languages(sets, cards, ygo_sets, pages, lists)
 
     to_read = cards_to_read(cards, ygo_cards)
     today = datetime.datetime.now(datetime.UTC).date()
-    uncached = sum(not page_path(c, yugipedia.DEFAULT_CACHE).exists() for c in to_read)
+    pages_uncached = sum(not page_path(c, yugipedia.DEFAULT_CACHE).exists() for c in to_read)
     card_pages_found = card_pages(to_read, today, offline=bool(os.environ.get(fetch.OFFLINE)))
     gave = yugipedia_cards(cards, ygo_cards, card_pages_found)
 
@@ -513,10 +513,11 @@ def main() -> None:
               f"printings to review ({', '.join(f'{r} {n}' for r, n in sorted(by_reason.items()))})")
     given = collections.Counter(lang for lang, _ in {(lang, pid.split(":", 1)[0]) for pid, by_language in
                                                        entries.items() for lang in by_language})
-    print(f"set card lists: {len(titles)} asked for in {len({sid for sid, _ in titles})} sets, {uncached} of them not "
-          f"cached before this run, {sum(page is not None for page in lists.values())} exist; sets given a printing "
+    print(f"set card lists: {len(titles)} asked for in {len({sid for sid, _ in titles})} sets, "
+          f"{lists_uncached} of them not cached before this run, {sum(page is not None for page in lists.values())} "
+          f"exist; sets given a printing "
           f"({', '.join(f'{lang} {given[lang]}' for lang in ygjson.LANGUAGES)})")
-    print(f"card pages: {len(to_read)} cards read, {uncached} of their pages not cached before this run, "
+    print(f"card pages: {len(to_read)} cards read, {pages_uncached} of their pages not cached before this run, "
           f"{sum(page is not None for page in card_pages_found.values())} exist; text from Yugipedia "
           f"({', '.join(f'{lang} {n}' for lang, n in gave['texts'].items())}); names "
           f"({', '.join(f'{lang} {n}' for lang, n in gave['names'].items())})")

@@ -505,3 +505,36 @@ def test_a_recent_cards_page_is_fetched_again(monkeypatch, tmp_path):
     assert by_id[1:] == [["101"]] and by_title[1:] == [["Card 3", "Card 4"]]  # only the recent ones, again
     lang.card_pages(cards, today, tmp_path, offline=True)  # offline, the cache serves every page
     assert len(by_id) == 2 and len(by_title) == 2
+
+
+def test_main_prints_each_steps_own_uncached_count(monkeypatch, tmp_path, capsys):
+    cache = tmp_path / "yugipedia"
+    cache.mkdir()
+    (cache / "page_7.json").write_text("{}")  # card 2's page is cached, card 1's is not
+    sets = [{"id": "s", "releases": [{"language": "en", "name": "S"}]}]
+    cards = [our_card("1"), our_card("2", identifiers={"yugipediaIds": [7]})]
+    monkeypatch.setattr(yugipedia, "DEFAULT_CACHE", cache)
+    monkeypatch.setattr(lang.sources, "load", lambda: {})
+    monkeypatch.setattr(lang, "cache_problem", lambda *_: None)
+    monkeypatch.setattr(lang.ygojson_aggregate, "cached_commit", lambda _: "c")
+    monkeypatch.setattr(lang.ygjson, "load_sets", lambda: sets)
+    monkeypatch.setattr(lang.ygjson, "load_cards", lambda: {"000": {"cards": cards}})
+    monkeypatch.setattr(lang.ygjson, "save_json", lambda *_: None)
+    monkeypatch.setattr(imp, "CACHE", tmp_path)
+    monkeypatch.setattr(imp, "save_language_review", lambda *a, **k: None)
+    (tmp_path / "sets.json").write_text("[]")
+    (tmp_path / "cards.json").write_text("[]")
+    monkeypatch.setattr(lang, "run", lambda *_: ({}, [], []))
+    monkeypatch.setattr(lang, "set_pages", lambda _: {})
+    titles = {("s", language): f"List {language}" for language in ("fr", "de", "it")}
+    (cache / yugipedia.title_path("List fr", cache).name).write_text("{}")  # one of the three lists is cached
+    monkeypatch.setattr(lang, "list_titles", lambda *_: titles)
+    monkeypatch.setattr(lang, "set_card_lists", lambda *_, **__: {k: None for k in titles})
+    monkeypatch.setattr(lang, "yugipedia_languages", lambda *_: ({}, []))
+    monkeypatch.setattr(lang, "card_pages", lambda *_, **__: {"1": None, "2": None})
+    monkeypatch.setattr(lang.sources, "yugipedia", lambda _: None)
+    monkeypatch.setattr("sys.argv", ["import_languages.py"])
+    lang.main()
+    out = capsys.readouterr().out
+    assert "set card lists: 3 asked for in 1 sets, 2 of them not cached" in out
+    assert "card pages: 2 cards read, 1 of their pages not cached" in out
