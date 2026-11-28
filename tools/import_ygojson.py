@@ -263,6 +263,25 @@ def match_cards(ours: list[dict], theirs: list[dict]) -> dict[str, dict]:
     return found
 
 
+def ygojson_names(g: dict) -> dict[str, str]:
+    """{language: name} YGOJSON's card `g` gives in the languages but English (see `languages`)."""
+    names = languages({k: (v or {}).get("name") for k, v in (g.get("text") or {}).items()})
+    return {lang: name for lang, name in names.items() if lang != "en"}
+
+
+def ygojson_text(g: dict) -> dict[str, dict]:
+    """{language: {effect?, pendulumEffect?}} YGOJSON's card `g` gives in the languages but English: never a text it
+    marks `official: false`, nor an empty one."""
+    out = {}
+    for lang, t in (g.get("text") or {}).items():
+        if lang == "en" or t.get("official") is False:
+            continue
+        found = {k: t[k] for k in ("effect", "pendulumEffect") if t.get(k) and t[k].strip()}
+        if found and languages({lang: "x"}):
+            out[lang] = found
+    return out
+
+
 def apply_card(card: dict, g: dict) -> None:
     ids = card["identifiers"]
     ids["ygojsonId"] = g["id"]
@@ -272,17 +291,10 @@ def apply_card(card: dict, g: dict) -> None:
     db_id = (g.get("externalIDs") or {}).get("dbID")
     if db_id is not None and "konamiId" not in ids:
         ids["konamiId"] = int(db_id)
-    for lang, name in languages({k: (v or {}).get("name") for k, v in (g.get("text") or {}).items()}).items():
-        if lang != "en":
-            card["names"][lang] = name
+    card["names"].update(ygojson_names(g))
     # YGOJSON's text is rewritten afresh: only what the Yugipedia stage added outlives a run.
     text = {lang: t for lang, t in (card.get("text") or {}).items() if lang == "en" or t.get("source") == "yugipedia"}
-    for lang, t in (g.get("text") or {}).items():
-        if lang == "en" or t.get("official") is False:
-            continue
-        found = {k: t[k] for k in ("effect", "pendulumEffect") if t.get(k) and t[k].strip()}
-        if found and languages({lang: "x"}):
-            text[lang] = found
+    text.update(ygojson_text(g))
     if text:
         card["text"] = text
     else:

@@ -27,6 +27,17 @@ written afresh on every run, rewrite data/cards and sets/sets.json in place, add
      cache, and one not cached fails the stage.
 
 The printings no rule places go to review/languages.json, under ygojson and yugipedia, with their reason.
+
+A third step gives cards what YGOJSON lacks, from their Yugipedia pages (the CardTable2 fields <lang>_text,
+<lang>_pendulum_effect and <lang>_name; `sc` is zh-CN and `tc` zh-TW; English, translated_text and the romanisations
+are never read):
+  3. Card text (`text.<lang>`, marked source yugipedia) in each language the card has no YGOJSON text in, and names
+     (`names.<lang>`) in each language YGOJSON gives the card no name in. The card is read when YGOJSON has no such
+     card, or lacks text in one of fr, de, it, es and pt (cards_to_read). Its page is found by
+     identifiers.yugipediaIds[0], else by its English name. Everything is measured against YGOJSON's coverage and
+     written afresh from the cached pages on every run (what an earlier run took from Yugipedia is dropped first), so
+     a card filled on one run is read on the next, and a text or name a page no longer gives goes. The pages of cards
+     first released in the last RECENT_DAYS days (tcgDate) are fetched again on every run.
 """
 from __future__ import annotations
 
@@ -57,6 +68,12 @@ _EUROPEAN = ("fr", "de", "it", "es")  # the languages eu_release_date stands for
 RECENT_DAYS = 90
 _SET_LIST = re.compile(r"\{\{\s*Set list\b", re.IGNORECASE)
 _NAMED = re.compile(r"^\s*\$?\w+\s*=")  # a template parameter (region=FR, $columns=...), not a row
+_CARD_TABLE = re.compile(r"\{\{\s*CardTable2\b", re.IGNORECASE)
+_BR = re.compile(r"<br\s*/?>", re.IGNORECASE)
+# Yugipedia's language code -> ours, for the fields <code>_name, <code>_text and <code>_pendulum_effect.
+CARD_CODES = {"fr": "fr", "de": "de", "it": "it", "pt": "pt", "es": "es", "ja": "ja", "ko": "ko", "sc": "zh-CN",
+              "tc": "zh-TW"}
+READ_TEXT = ("fr", "de", "it", "es", "pt")  # a card lacking text in one of these has its page read
 _DISAMBIGUATION = re.compile(r"\s*\(card\)$", re.IGNORECASE)  # Mind Scan (card): the page title, not the name
 
 
@@ -112,7 +129,7 @@ def set_list_rows(text: str) -> list[tuple[str, str, list[str]]]:
     return rows
 
 
-def card_names(cards: Iterable[dict]) -> dict[str, list[str]]:
+def names_to_cards(cards: Iterable[dict]) -> dict[str, list[str]]:
     """{English name or alias, compared by ygjson.normalise: the card ids it names}, for place_rows. An alias never
     shadows a card's name: one that normalises to a name is left out."""
     names: dict[str, set[str]] = collections.defaultdict(set)
@@ -138,7 +155,7 @@ def place_rows(set_id: str, lang: str, rows: Sequence[tuple[str, str, list[str]]
                prints: Iterable[dict],
                held: Mapping[tuple[str, str], set[str]] | None = None) -> tuple[dict[str, dict], list[dict]]:
     """({print id: language entry}, review rows) for one set card list of the set `set_id` in `lang`. `cards` is
-    card_names', `prints` the set's prints and `held` import_ygojson.held_numbers' over all of ours.
+    names_to_cards', `prints` the set's prints and `held` import_ygojson.held_numbers' over all of ours.
 
     A row's card is the one card its name names, or of several, the one card of them with a print of the set at the
     row's number. Each of its rarities (rarities.canonical) is one printing, which goes on our print of the set with
@@ -217,10 +234,14 @@ def list_titles(sets: list[dict], ygo_sets: list[dict], pages: Mapping[str, dict
     return out
 
 
+def recent_date(date: str | None, today: datetime.date) -> bool:
+    """Whether the ISO `date` is less than RECENT_DAYS days before `today`, or later."""
+    return date is not None and (today - datetime.date.fromisoformat(date)).days < RECENT_DAYS
+
+
 def is_recent(s: dict, today: datetime.date) -> bool:
     """Whether the set came out in English less than RECENT_DAYS days before `today`, or comes out later."""
-    date = s["releases"][0].get("releaseDate")
-    return date is not None and (today - datetime.date.fromisoformat(date)).days < RECENT_DAYS
+    return recent_date(s["releases"][0].get("releaseDate"), today)
 
 
 def set_card_lists(sets: list[dict], titles: Mapping[tuple[str, str], str], today: datetime.date,
@@ -313,7 +334,7 @@ def yugipedia_languages(sets: list[dict], cards: list[dict], ygo_sets: list[dict
                 p["languages"] = kept
             else:
                 p.pop("languages", None)
-    names = card_names(cards)
+    names = names_to_cards(cards)
     in_set: dict[str, list[dict]] = collections.defaultdict(list)
     for c in cards:
         for p in c["prints"]:
@@ -338,6 +359,117 @@ def yugipedia_languages(sets: list[dict], cards: list[dict], ygo_sets: list[dict
     return dict(entries), rows
 
 
+# --- Yugipedia's card pages --------------------------------------------------------------------------------------
+
+def card_fields(text: str) -> dict[str, str]:
+    """The first {{CardTable2}} of a card page as {key: value}, keys lower-cased and values as written; empty when the
+    page has none."""
+    tables = yugipedia.templates(text, _CARD_TABLE)
+    fields: dict[str, str] = {}
+    for field in tables[0] if tables else []:
+        key, eq, value = field.partition("=")
+        if eq and key.strip():
+            fields[key.strip().lower()] = value.strip()
+    return fields
+
+
+def _text(value: str) -> str:
+    """A card text without its markup, a line break (<br />) being a newline."""
+    return "\n".join(line for part in _BR.split(value) if (line := yugipedia.clean(part)))
+
+
+def card_texts(text: str) -> dict[str, dict]:
+    """{language: {effect?, pendulumEffect?}} from the card page's `<code>_text` and `<code>_pendulum_effect`, an empty
+    one left out. English (`text`) and translated_text, an unofficial translation, are not read."""
+    fields = card_fields(text)
+    out: dict[str, dict] = {}
+    for code, lang in CARD_CODES.items():
+        found = {key: cleaned for key, suffix in (("effect", "text"), ("pendulumEffect", "pendulum_effect"))
+                 if (cleaned := _text(fields.get(f"{code}_{suffix}", "")))}
+        if found:
+            out[lang] = found
+    return out
+
+
+def card_names(text: str) -> dict[str, str]:
+    """{language: name} from the card page's `<code>_name`, an empty one left out. `ko_rr_name`, `romaji_name` and
+    `sc_pinyin_name` are romanisations, not names."""
+    fields = card_fields(text)
+    return {lang: name for code, lang in CARD_CODES.items()
+            if (name := ygjson.clean_name(yugipedia.clean(fields.get(f"{code}_name", ""))))}
+
+
+def cards_to_read(cards: list[dict], ygo_cards: list[dict]) -> list[dict]:
+    """The cards whose Yugipedia page is read: those with no YGOJSON card, and those YGOJSON gives no text in one of
+    READ_TEXT. Measured against YGOJSON's cards, not the card's own text, so that a card a run filled is read again."""
+    by_id = {g["id"]: g for g in ygo_cards}
+    out = []
+    for c in cards:
+        g = by_id.get((c.get("identifiers") or {}).get("ygojsonId"))
+        if g is None or not set(READ_TEXT) <= set(imp.ygojson_text(g)):
+            out.append(c)
+    return out
+
+
+def page_path(c: dict, cache: Path) -> Path:
+    """The cache file of the card's Yugipedia page: by its first yugipediaId, else by its English name."""
+    ids = (c.get("identifiers") or {}).get("yugipediaIds")
+    return cache / f"page_{ids[0]}.json" if ids else yugipedia.title_path(c["name"], cache)
+
+
+def card_pages(cards: list[dict], today: datetime.date, cache: Path = yugipedia.DEFAULT_CACHE,
+               offline: bool = False) -> dict[str, dict | None]:
+    """{card id: its Yugipedia page, or None when it does not exist} for `cards`: by identifiers.yugipediaIds[0], else
+    by the English name, 50 per request. From the cache, but the page of a card first released (tcgDate) in the last
+    RECENT_DAYS days is fetched again, unless `offline`."""
+    page_ids = {c["id"]: c["identifiers"]["yugipediaIds"][0] for c in cards
+                if (c.get("identifiers") or {}).get("yugipediaIds")}
+    titled = {c["id"]: c["name"] for c in cards if c["id"] not in page_ids}
+    recent = {c["id"] for c in cards if recent_date(c.get("tcgDate"), today)} if not offline else set()
+    cached = {i for i in page_ids.values() if (cache / f"page_{i}.json").exists()}
+    by_id = yugipedia.pages_by_id(page_ids.values(), cache)
+    again = [page_ids[cid] for cid in recent if cid in page_ids and page_ids[cid] in cached]
+    by_id.update(yugipedia.pages_by_id(again, cache, refresh=True))
+    by_title = yugipedia.pages_by_title(titled.values(), cache, {titled[cid] for cid in recent if cid in titled})
+    return {**{cid: by_id[pid] for cid, pid in page_ids.items()}, **{cid: by_title[t] for cid, t in titled.items()}}
+
+
+def yugipedia_cards(cards: list[dict], ygo_cards: list[dict], pages: Mapping[str, dict | None]) -> dict[str, dict]:
+    """Give `cards` the text and names YGOJSON lacks, from `pages` ({card id: page or None}, from card_pages), in
+    place and afresh. The text an earlier run took from Yugipedia is dropped from every card. Then each card in
+    `pages` gains, in each language it has no text in, the page's text marked source yugipedia; and its names in the
+    languages YGOJSON gives it no name in are the page's, a name the page does not give being removed. Returns
+    {"texts": {language: count}, "names": {language: count}} of what Yugipedia gave."""
+    by_id = {g["id"]: g for g in ygo_cards}
+    given: dict[str, collections.Counter] = {"texts": collections.Counter(), "names": collections.Counter()}
+    for c in cards:
+        kept = {lang: t for lang, t in (c.get("text") or {}).items() if t.get("source") != YUGIPEDIA}
+        if kept:
+            c["text"] = kept
+        else:
+            c.pop("text", None)
+        if c["id"] not in pages:
+            continue
+        page = pages[c["id"]]
+        wikitext = yugipedia.wikitext(page) if page else ""
+        g = by_id.get((c.get("identifiers") or {}).get("ygojsonId"))
+        for lang, t in card_texts(wikitext).items():
+            if lang not in kept:
+                c.setdefault("text", {})[lang] = {**t, "source": YUGIPEDIA}
+                given["texts"][lang] += 1
+        theirs = imp.ygojson_names(g) if g else {}
+        names = card_names(wikitext)
+        for lang in CARD_CODES.values():
+            if lang in theirs:
+                continue
+            if lang in names:
+                c["names"][lang] = names[lang]
+                given["names"][lang] += 1
+            else:
+                c["names"].pop(lang, None)
+    return {kind: dict(sorted(counts.items())) for kind, counts in given.items()}
+
+
 def main() -> None:
     argparse.ArgumentParser(description=__doc__.splitlines()[0]).parse_args()
     problem = cache_problem(ygojson_aggregate.cached_commit(imp.CACHE), sources.load())
@@ -347,6 +479,7 @@ def main() -> None:
     files = ygjson.load_cards()
     cards = [c for body in files.values() for c in body["cards"]]
     ygo_sets = json.loads((imp.CACHE / "sets.json").read_text(encoding="utf-8"))
+    ygo_cards = json.loads((imp.CACHE / "cards.json").read_text(encoding="utf-8"))
     _, new, rows = run(sets, cards, ygo_sets)
 
     pages = set_pages(sets)
@@ -355,6 +488,12 @@ def main() -> None:
     lists = set_card_lists(sets, titles, datetime.datetime.now(datetime.UTC).date(),
                            offline=bool(os.environ.get(fetch.OFFLINE)))
     entries, wiki_rows = yugipedia_languages(sets, cards, ygo_sets, pages, lists)
+
+    to_read = cards_to_read(cards, ygo_cards)
+    today = datetime.datetime.now(datetime.UTC).date()
+    uncached = sum(not page_path(c, yugipedia.DEFAULT_CACHE).exists() for c in to_read)
+    card_pages_found = card_pages(to_read, today, offline=bool(os.environ.get(fetch.OFFLINE)))
+    gave = yugipedia_cards(cards, ygo_cards, card_pages_found)
 
     ygjson.save_json(ygjson.SETS, sets)
     for bucket, body in files.items():
@@ -377,6 +516,10 @@ def main() -> None:
     print(f"set card lists: {len(titles)} asked for in {len({sid for sid, _ in titles})} sets, {uncached} of them not "
           f"cached before this run, {sum(page is not None for page in lists.values())} exist; sets given a printing "
           f"({', '.join(f'{lang} {given[lang]}' for lang in ygjson.LANGUAGES)})")
+    print(f"card pages: {len(to_read)} cards read, {uncached} of their pages not cached before this run, "
+          f"{sum(page is not None for page in card_pages_found.values())} exist; text from Yugipedia "
+          f"({', '.join(f'{lang} {n}' for lang, n in gave['texts'].items())}); names "
+          f"({', '.join(f'{lang} {n}' for lang, n in gave['names'].items())})")
 
 
 if __name__ == "__main__":

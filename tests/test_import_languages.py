@@ -114,7 +114,7 @@ def bpro_world(fr=None, de=None):
 
 def place(rows, cards, language="fr", held=None):
     prints = [p for c in cards for p in c["prints"] if p["set"] == BPRO]
-    return lang.place_rows(BPRO, language, rows, lang.card_names(cards), prints, held)
+    return lang.place_rows(BPRO, language, rows, lang.names_to_cards(cards), prints, held)
 
 
 def bpro_lists(fr=BPRO_FR):
@@ -328,3 +328,180 @@ def test_the_review_file_lists_yugipedias_rows_beside_ygojsons(tmp_path):
     imp.save_language_review(path, [{"a": 3}], ignore={})
     assert json.loads(path.read_text(encoding="utf-8")) == {"ygojson": [{"a": 3}], "yugipedia": [{"b": 2}]}
 
+
+
+# --- Yugipedia's card pages --------------------------------------------------------------------------------------
+
+ASH = json.loads((FIXTURES / "card-ash-blossom.json").read_text(encoding="utf-8"))
+ASH_ID = 480286
+
+
+def card_page(*fields, title="Some Card"):
+    return page(title, "{{CardTable2\n" + "\n".join(f"| {k} = {v}" for k, v in fields) + "\n}}")
+
+
+def test_card_texts_reads_each_language_and_maps_sc_and_tc():
+    texts = lang.card_texts(yugipedia.wikitext(ASH))
+    assert sorted(texts) == ["de", "es", "fr", "it", "ja", "ko", "pt", "zh-CN"]
+    assert texts["fr"] == {"effect": "Lorsqu'une carte ou un effet qui inclut n'importe lequel de ces effets est activé "
+                                     "(Effet Rapide) : vous pouvez défausser cette carte ; annulez l'effet.\n"
+                                     "● Ajouter une carte depuis le Deck à la main.\n"
+                                     "● Invoquer Spécialement depuis le Deck.\n"
+                                     "● Envoyer une carte depuis le Deck au Cimetière.\n"
+                                     "Vous ne pouvez utiliser cet effet de \"Floraison de Cendres et Joyeux Printemps\" "
+                                     "qu'une fois par tour."}
+    assert texts["zh-CN"]["effect"].startswith("此卡名的效果1回合仅可使用1次。")
+    tc = card_page(("tc_text", "繁體"), ("tc_pendulum_effect", "<br />靈擺"), ("fr_text", "  "), ("de_text", ""))
+    assert lang.card_texts(yugipedia.wikitext(tc)) == {"zh-TW": {"effect": "繁體", "pendulumEffect": "靈擺"}}
+
+
+def test_card_texts_gives_a_pendulum_monsters_effect_and_pendulum_effect_and_cleans_the_markup():
+    pend = card_page(("fr_pendulum_effect", "Vous pouvez [[cibler|viser]] 1 [[Monstre Pendule]].<ref>x</ref>"),
+                     ("fr_text", "Si ce monstre [[Attaque]] :<br />● ''Gagne'' 1000 ATK.<br>● Rien."),
+                     ("de_pendulum_effect", "Nur Pendel"))
+    assert lang.card_texts(yugipedia.wikitext(pend)) == {
+        "fr": {"effect": "Si ce monstre Attaque :\n● Gagne 1000 ATK.\n● Rien.",
+               "pendulumEffect": "Vous pouvez viser 1 Monstre Pendule."},
+        "de": {"pendulumEffect": "Nur Pendel"}}
+
+
+def test_card_texts_never_reads_translated_text_or_english():
+    texts = lang.card_texts(yugipedia.wikitext(ASH))
+    assert "en" not in texts and not any("Special Summon" in t["effect"] for t in texts.values())
+    only = card_page(("text", "English"), ("translated_text", "Unofficial"), ("en_pendulum_effect", "x"))
+    assert lang.card_texts(yugipedia.wikitext(only)) == {}
+    assert lang.card_texts("no card table here") == {}
+
+
+def test_card_names_skips_romanisations():
+    names = lang.card_names(yugipedia.wikitext(ASH))
+    assert names == {"fr": "Floraison de Cendres et Joyeux Printemps", "de": "Aschenblüte & Freudiger Frühling",
+                     "it": "Fioritura di Cenere & Gioiosa Primavera", "pt": "Florescer de Cinzas & Primavera Feliz",
+                     "es": "Flor de Ceniza & Primavera Feliz", "ja": "灰流うらら", "ko": "하루 우라라", "zh-CN": "灰流丽"}
+    more = card_page(("tc_name", "繁名"), ("en_name", "English"), ("romaji_name", "R"), ("ko_rr_name", "K"),
+                     ("sc_pinyin_name", "P"), ("fr_name", " "))
+    assert lang.card_names(yugipedia.wikitext(more)) == {"zh-TW": "繁名"}
+
+
+def ygo_card(gid, **texts):
+    """A YGOJSON card: `texts` is {language: {name?, effect?, ...}}."""
+    return {"id": gid, "text": {"en": {"name": "N", "effect": "e"}, **texts}}
+
+
+def our_card(card_id, name="Ash", ygojson=None, **over):
+    ids = {"ygoprodeckId": int(card_id), **({"ygojsonId": ygojson} if ygojson else {}), **over.pop("identifiers", {})}
+    return {"id": card_id, "name": name, "names": {"en": name}, "identifiers": ids, "prints": [],
+            "text": {"en": {"effect": "English"}}, **over}
+
+
+def fr_only():
+    return ygo_card("g1", fr={"name": "Cendre", "effect": "Texte"})
+
+
+def test_which_cards_are_read_those_with_no_ygojson_card_or_missing_text_in_a_western_language():
+    full = {lang_: {"name": "n", "effect": "t"} for lang_ in ("fr", "de", "it", "es", "pt")}
+    ygo = [ygo_card("full", **full), ygo_card("official", **{**full, "de": {"name": "n", "effect": "t", "official": False}}),
+           ygo_card("empty", **{**full, "it": {"name": "n", "effect": "  "}}),
+           ygo_card("nopt", **{k: v for k, v in full.items() if k != "pt"}),
+           ygo_card("pendulum", **{**full, "es": {"pendulumEffect": "p"}})]
+    cards = [our_card("1", ygojson="full"), our_card("2", ygojson="official"), our_card("3", ygojson="empty"),
+             our_card("4", ygojson="nopt"), our_card("5", ygojson="pendulum"), our_card("6"),
+             our_card("7", ygojson="not-in-the-cache")]
+    assert [c["id"] for c in lang.cards_to_read(cards, ygo)] == ["2", "3", "4", "6", "7"]
+    # It is YGOJSON's coverage that counts, not the card's: a language Yugipedia filled does not take it out.
+    cards[3]["text"]["pt"] = {"effect": "filled", "source": "yugipedia"}
+    assert [c["id"] for c in lang.cards_to_read(cards, ygo)] == ["2", "3", "4", "6", "7"]
+
+
+def test_a_card_with_ygojson_text_keeps_it_and_gains_only_missing_languages():
+    cards = [our_card("1", ygojson="g1", text={"en": {"effect": "English"}, "fr": {"effect": "Texte"}}),
+             our_card("2")]
+    cards[0]["names"]["fr"] = "Cendre"
+    ygo = [fr_only()]
+    pages = {"1": ASH, "2": ASH}
+    counts = lang.yugipedia_cards(cards, ygo, pages)
+    ash_fr = lang.card_texts(yugipedia.wikitext(ASH))["fr"]
+    assert cards[0]["text"]["fr"] == {"effect": "Texte"}  # YGOJSON's, with no source
+    assert cards[0]["text"]["de"] == {**lang.card_texts(yugipedia.wikitext(ASH))["de"], "source": "yugipedia"}
+    assert sorted(cards[0]["text"]) == ["de", "en", "es", "fr", "it", "ja", "ko", "pt", "zh-CN"]
+    assert cards[1]["text"]["fr"] == {**ash_fr, "source": "yugipedia"}
+    assert cards[0]["text"]["en"] == {"effect": "English"}  # English is never read
+    # YGOJSON gives the fr name of card 1, so it stays; card 2 gets every name.
+    assert cards[0]["names"]["fr"] == "Cendre" and cards[0]["names"]["de"] == "Aschenblüte & Freudiger Frühling"
+    assert cards[1]["names"]["fr"] == "Floraison de Cendres et Joyeux Printemps"
+    assert counts == {"texts": {"de": 2, "es": 2, "fr": 1, "it": 2, "ja": 2, "ko": 2, "pt": 2, "zh-CN": 2},
+                      "names": {"de": 2, "es": 2, "fr": 1, "it": 2, "ja": 2, "ko": 2, "pt": 2, "zh-CN": 2}}
+
+
+def test_a_second_run_changes_nothing_and_what_yugipedia_stops_giving_disappears():
+    cards = [our_card("1", ygojson="g1", text={"en": {"effect": "English"}, "fr": {"effect": "Texte"}}),
+             our_card("2")]
+    cards[0]["names"]["fr"] = "Cendre"
+    ygo = [fr_only()]
+    pages = {"1": ASH, "2": ASH}
+    lang.yugipedia_cards(cards, ygo, pages)
+    once = copy.deepcopy(cards)
+    lang.yugipedia_cards(cards, ygo, pages)
+    assert cards == once
+    # The page of card 2 stops giving its German text and name, and gives French text with a pendulum effect.
+    shrunk = card_page(("fr_text", "Nouveau"), ("fr_pendulum_effect", "Pendule"), ("fr_name", "Nouveau nom"))
+    lang.yugipedia_cards(cards, ygo, {"1": ASH, "2": shrunk})
+    assert cards[1]["text"] == {"en": {"effect": "English"},
+                                "fr": {"effect": "Nouveau", "pendulumEffect": "Pendule", "source": "yugipedia"}}
+    assert cards[1]["names"] == {"en": "Ash", "fr": "Nouveau nom"}
+    # The page is gone: nothing of Yugipedia's stays, and a card with no text at all keeps its English.
+    lang.yugipedia_cards(cards, ygo, {"1": ASH, "2": None})
+    assert cards[1]["text"] == {"en": {"effect": "English"}} and cards[1]["names"] == {"en": "Ash"}
+    assert cards[0]["names"]["fr"] == "Cendre" and cards[0]["text"]["fr"] == {"effect": "Texte"}  # YGOJSON's stay
+
+
+def test_a_name_ygojson_gives_is_never_overwritten_or_removed():
+    cards = [our_card("1", ygojson="g1")]
+    cards[0]["names"]["ja"] = "YGOJSON"
+    ygo = [ygo_card("g1", ja={"name": "YGOJSON"})]  # gives a ja name but no text
+    lang.yugipedia_cards(cards, ygo, {"1": ASH})
+    assert cards[0]["names"]["ja"] == "YGOJSON"
+    assert cards[0]["text"]["ja"]["source"] == "yugipedia"
+    lang.yugipedia_cards(cards, ygo, {"1": None})
+    assert cards[0]["names"] == {"en": "Ash", "ja": "YGOJSON"} and "ja" not in cards[0]["text"]
+    cards[0].pop("text")
+    lang.yugipedia_cards(cards, ygo, {"1": None})
+    assert "text" not in cards[0]
+
+
+def test_yugipedia_text_of_a_card_ygojson_now_covers_is_dropped():
+    cards = [our_card("1", ygojson="g1", text={"en": {"effect": "E"}, "fr": {"effect": "Texte"},
+                                               "de": {"effect": "alt", "source": "yugipedia"}})]
+    full = {lang_: {"name": "n", "effect": "t"} for lang_ in ("fr", "de", "it", "es", "pt")}
+    lang.yugipedia_cards(cards, [ygo_card("g1", **full)], {})
+    assert cards[0]["text"] == {"en": {"effect": "E"}, "fr": {"effect": "Texte"}}
+
+
+def test_a_recent_cards_page_is_fetched_again(monkeypatch, tmp_path):
+    by_id, by_title = [], []
+
+    def fake(params):
+        if "pageids" in params:
+            ids = params["pageids"].split("|")
+            by_id.append(sorted(ids))
+            return {"query": {"pages": [{"pageid": int(i), "title": f"T{i}", "revisions": []} for i in ids]}}
+        titles = params["titles"].split("|")
+        by_title.append(sorted(titles))
+        return {"query": {"pages": [{"title": t, "missing": True} for t in titles]}}
+
+    monkeypatch.setattr(yugipedia, "_query", fake)
+    today = datetime.date(2026, 11, 28)
+
+    def dated(card_id, days_ago, **ids):
+        date = {"tcgDate": (today - datetime.timedelta(days=days_ago)).isoformat()} if days_ago is not None else {}
+        return our_card(card_id, name=f"Card {card_id}", identifiers=ids, **date)
+
+    cards = [dated("1", 89, yugipediaIds=[101, 102]), dated("2", 90, yugipediaIds=[103]), dated("3", -5),
+             dated("4", 10), dated("5", 400), dated("6", None)]
+    found = lang.card_pages(cards, today, tmp_path)
+    assert by_id == [["101", "103"]] and by_title == [["Card 3", "Card 4", "Card 5", "Card 6"]]
+    assert sorted(k for k, v in found.items() if v) == ["1", "2"]
+    lang.card_pages(cards, today, tmp_path)
+    assert by_id[1:] == [["101"]] and by_title[1:] == [["Card 3", "Card 4"]]  # only the recent ones, again
+    lang.card_pages(cards, today, tmp_path, offline=True)  # offline, the cache serves every page
+    assert len(by_id) == 2 and len(by_title) == 2
