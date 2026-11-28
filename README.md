@@ -150,7 +150,7 @@ and `Ids.json` ships it.
 #### Migrating from 0.4.0
 
 Everything is additive: nothing is removed or renamed, every id 0.4.0 published is still live with the same key, and
-every English printing is as it was. 0.4.0 was never tagged, so a consumer coming from 0.3.0 should read both sections.
+every English printing is as it was. 0.5.0 includes 0.4.0's changes, whether or not 0.4.0 was released on its own, so a consumer coming from 0.3.0 should read both sections.
 
 - New: printings in French, German, Italian, Spanish and Portuguese. `AllPrintings.json` grows from about 63,000
   printings to about 317,000. A printing's `language` says which language it is in (`fr`, `de`, `it`, `es`, `pt`), and

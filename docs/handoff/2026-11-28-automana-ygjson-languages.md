@@ -75,7 +75,7 @@ order inside it is the same.
 1. **Ids.** Done by the read-0.3.0 handoff: a print's id is its UUID, a printing's is `uuid5(NS, "printing:<id>")`, which
    is the printing's `uuid` (checked on 0.5.0's files for every English printing; sets, cards and archetypes hash their
    unchanged slug or card id to their `uuid`). Keep the derivations. A set or archetype's `uuid` is minted once and kept through a rename, so after a rename it
-   would differ from `uuid5("set:<new slug>")`; the check below then fails the load, rather than letting a second set appear.
+   would differ from `uuid5("set:<new slug>")`; the check below then fails the load, rather than letting a second set appear. What the operator does when it fires is in "When a later ygjson release renames a set or archetype" in the read-0.3.0 handoff.
    Keep a check that fails the load when they differ, only where the record has a `uuid` (0.4.0 and later; 0.3.0 has none). `NAMESPACE` stays for `illustration_id` (line 101).
 2. **The new `source` values.** The 206 printings of the 144 prints with no English printing have `source: "ygojson"`
    (the README allows `"yugipedia"` too). `PRINT_SOURCES` (`ygjson_build.py:60`) maps `ygoprodeck` and `tcgplayer` only, so
@@ -139,7 +139,7 @@ French printing has no price. Nothing else needs to change for that; the grid sh
 - `tests/unit/core/services/yugioh_catalog/test_ygjson_build.py`: with languages on, a `fr` printing of an English
   print gives a printing row with `language_code` `fr`, its own number and region, and no new print row; the print row
   keeps the English number (key order puts `de` first, so test that case); a print with no English printing is
-  written from its first language; every id equals the record's `uuid` when it has one (0.4.0 and later) and a mismatch raises; `source` `ygojson` loads. With languages
+  written as item 4 says (number from `printKey`, region and source from the printing carrying that number); every id equals the record's `uuid` when it has one (0.4.0 and later) and a mismatch raises; `source` `ygojson` loads. With languages
   off, 3670's tests still pass.
 - Card text: a card with `text` in two languages gives two `card_translation` rows with their effects; a Pendulum
   card gives `pendulum_effect`; a language with a name and no text gives a null effect.

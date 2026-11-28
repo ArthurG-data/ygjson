@@ -120,29 +120,50 @@ first load of a 0.3.0 or later release.
    to several), but not one-to-one:
    - **94 live printings are the target of 193 stored printings.** Example: `f6e955ed...:en:first` is the target of both
      `MAMO-EN009` `en:first` and `en:unlimited`; the second was retired with the first as its successor.
-   - **4 live prints are the target of 2 stored prints each:** `SOD-EN049` in common and short print, `MAMS-EN114` and
-     `MAMS-EN117`, and `25LP-EN000` under two set slugs.
-   - **2 prints changed card:** `90740329` became `90740330` (`DR3-EN049` and `SOD-EN049`).
+   - **4 live prints are the target of 2 stored prints each:** `SOD-EN049` short print (from `SOD-EN049` common and short
+     print), `MAMS-EN114` ultra rare (from `MAMS-EN114` and `MAMS-EN117`), and `25LP-EN000` in ultra rare and in secret
+     rare (each from its two set slugs, `limited-pack-world-championship-2025` and `wcs-2025-limited-pack`).
+   - **3 stored prints changed card** (`90740329` became `90740330`): `DR3-EN049` common, `SOD-EN049` common and
+     `SOD-EN049` short print. They hold 5 printings. (`SOD-EN049` common reaches the moved print through its retired
+     successor.) Two of the 94 shared printing targets have only such printings stored.
 
    The required outcome: after the migration no two rows share a key, no user row is lost, and every stored print and
    printing either carries its ygjson id or is deliberately left for the loader's retire-and-merge path (item 5), counted
-   and listed in the log. Three rules decide which:
-   - **Which stored printing keeps a shared target id:** the one whose 0.2.0 id equals the target's `key`, else the one in
-     the same edition as the target; a tie goes to the smallest stored `printing_id`, so the choice is deterministic.
-     The same rule picks the stored print for a shared print target (the one whose 0.2.0 print key equals the target's
-     `key`, else the one whose printings keep the most targets).
-   - **The others are not renamed.** They stay under their old ids and are absent from the release, so the existing
-     retire path finds them (`_STAGE_ABSENT`, `ingest_repository.py:268-270`). What that path does with them is the
-     thing to check in your code and not assume: `_STAGE_PRICE_MERGE` moves prices of a priced printing nothing holds
-     to the one printing of the same print and language (`ingest_repository.py:302-322`), a printing a user row holds
-     is kept and counted (`absent_printings`), and neither moves user rows. So decide, for the 99 or so stored printings
-     in this case, whether their user rows are moved to the keeper (new work) or the printings stay as counted orphans;
-     the count is well under `MAX_REMOVED`.
-   - **A print that moved to another card is not renamed.** `print.card_id` cannot be updated
-     (`tr_print_card_immutable`, `V20261028003059__yugioh_catalog.sql:237-239`, blocks it), and a printing whose
-     `card_id` differs from its print's is refused (`tr_printing_card_matches_print`, lines 288-302). Leave both the print
-     and its printings under their old ids and absent; the loader creates the new print under the new card, and the
-     retire path handles the old ones as above. Do not disable the triggers.
+   and listed in the log. The rules apply **in this order**; the order matters, and a different one gives a key violation
+   (below):
+   1. **Prints that moved card are not renamed.** `print.card_id` cannot be updated (`tr_print_card_immutable`,
+      `V20261028003059__yugioh_catalog.sql:237-239`, blocks it), and a printing whose `card_id` differs from its print's is
+      refused (`tr_printing_card_matches_print`, lines 288-302). Leave each such stored print and all its printings under
+      their old ids and absent; the loader creates the new print under the new card. Do not disable the triggers. Take
+      them out of every later step.
+   2. **Which stored print keeps a shared print target id** (among those left): the one whose 0.2.0 print key equals the
+      target's `key`; else the one whose printings are the target of the most printing targets; a tie goes to the smallest
+      stored `print_id`.
+   3. **Which stored printing keeps a shared printing target id**, chosen **only among the printings of the print that
+      keeps its target** (a printing of a stored print that lost rule 2, or lost rule 1, is never a keeper): the one whose
+      0.2.0 id equals the target's `key`, else the one in the same edition as the target, else the smallest stored
+      `printing_id`.
+   4. **Everything else is not renamed.** It stays under its old ids and is absent from the release, so the existing
+      retire path finds it (`_STAGE_ABSENT`, `ingest_repository.py:268-270`). What that path does with it is the thing to
+      check in your code and not assume: `_STAGE_PRICE_MERGE` moves prices of a priced printing nothing holds to the one
+      printing of the same print and language (`ingest_repository.py:302-322`), a printing a user row holds is kept and
+      counted (`absent_printings`), and neither moves user rows. So decide, for the printings in this case, whether their
+      user rows are moved to the keeper (new work) or the printings stay as counted orphans.
+
+   **Why the order.** The two stored printings `MAMS-EN114:...:en:unlimited` and `MAMS-EN117:...:en:unlimited` both resolve
+   to `5ef281e8...:en:first`. Neither matches that printing's `key` or edition, so choosing printing keepers first, by
+   the smallest id, picks the `MAMS-EN117` printing, while the print rule (item 2) keeps `MAMS-EN114`, whose key matches the
+   target print's. Both printings then sit under print `5ef281e8...` with stored edition `unlimited`, which violates
+   `printing UNIQUE (print_id, language_id, edition_promo_id)` (`V20261028003059__yugioh_catalog.sql:282`). Choosing
+   printing keepers only inside the keeper print avoids it. Likewise rule 1 first matters because both stored `SOD-EN049`
+   prints moved card: picking keepers first would rename rows that rule 1 says to leave alone.
+
+   **Result, simulated on the real data** (the 63,155 printing ids of 0.2.0 resolved through 0.5.0's `Ids.json`, these
+   rules in this order): 63,053 printings renamed, **102 left alone** (97 shared-target losers and the 5 printings of the
+   moved prints, which is the count the shrink guard sees, well under `MAX_REMOVED`); no key violation after the
+   migration or after the first 0.3.0 load (which creates 254 printings, new to the release or left alone); and 293 renamed
+   printings are in a different edition from their target, which the load corrects because it rewrites a printing's edition
+   from its id. Those numbers are for 0.5.0's ledger; rerun the resolution against the release you load.
 
    The constraints the rename must respect, whatever the mechanism: `print_id` and `printing_id` are primary keys;
    `print_natural_key UNIQUE NULLS NOT DISTINCT (set_id, card_id, set_number, rarity_id, variant)`
@@ -167,21 +188,25 @@ first load of a 0.3.0 or later release.
    call `yugioh_catalog.refresh_card_search()` so the views see the new ids.
 6. **Who runs the rename.** The pipeline runs as `app_celery`. It reads no user table (`22_pokemon_catalog.sql:675-683`),
    its grants on `printing_ref` are SELECT, INSERT, DELETE and UPDATE (`card_id`) only (`02_card_schema.sql:970`,
-   `22_pokemon_catalog.sql:673`), and dropping and re-adding a foreign key needs table ownership. So the rewrite is
+   `22_pokemon_catalog.sql:673`; `app_celery` is a member of `app_rw`, `docs/infrastructure/DATABASE_ROLES.md:98`, and on a
+   database built by the bootstrap `apply_schema_grants.sql:148-151` also grants `app_rw` SELECT, INSERT and UPDATE
+   in some schemas, so the privileges can differ between environments), and dropping and re-adding a foreign key needs table ownership. So the rewrite is
    either (a) a migration or command run by the owner role, fed by a mapping the pipeline stages (the pipeline resolves
    against `Ids.json`; the owner-run step applies the mapping), or (b) a `SECURITY DEFINER` function the pipeline calls.
    `card_catalog.repoint_retired_versions()` (`02_card_schema.sql:1829`, `SECURITY DEFINER`, `EXECUTE` limited to
-   `app_celery` and `app_admin`) is the precedent. **Tests that run as the owner hide this**: run at least one test of
-   the rewrite as `app_celery`.
-7. **Report.** Return and log the counts: printings and prints renamed, kept as shared-target losers, left alone
-   (several or no successor), left alone because their card changed, and user rows touched per table.
+   `app_celery` and `app_admin`) is the precedent. The conclusion holds in every environment, because only the table
+   owner can drop and re-add a foreign key. **Tests that run as the owner hide this**: run at least one test of the
+   rewrite as `app_celery`.
+7. **Report.** Return and log the counts: prints and printings renamed, left alone as shared-target losers, left alone
+   (several or no successor), left alone because their print's card changed (counted in stored prints, 3, and in
+   printings, 5), and user rows touched per table.
 
 ### When to run it and the shrink guard
 
 Run it as a separate pipeline step, or a command, before the first load of a release whose printings are keyed by UUID,
 and only when Step 0 says the database holds 0.2.0 ids. After it runs, a 0.3.0 load finds every renamed printing present, so `_STAGE_ABSENT` holds only the printings left alone
-by the rules in item 4 (about 100, plus the 2 moved prints' printings) and what the release really dropped, which is under
-`MAX_REMOVED`. Do not
+by the rules in item 4 (102 on 0.5.0's ledger: 97 shared-target losers and 5 printings of the 3 prints that moved card)
+and what the release really dropped, which is under `MAX_REMOVED`. Do not
 raise `MAX_REMOVED` to get through the first load: before the migration the guard is doing its job (it stops 63,000
 printings from being retired by mistake), and after the migration it is not near its limit. If a release does legitimately
 retire more than 500, raise it for that run, with a note.
@@ -207,11 +232,15 @@ retire more than 500, raise it for that run, with a note.
   move is a UUID in every case (a readable `v` never reaches `uuid.UUID(...)`). One test per many-to-one case of item 4:
   two stored printings with one target (the `key` match keeps it, else the same edition, else the smallest id; the other
   is untouched), two stored prints with one target (as for printings), a print whose card changed (not renamed, its
-  printings untouched, no trigger fires).
+  printings untouched, no trigger fires). **The MAMS case:** two stored prints `MAMS-EN114` and `MAMS-EN117`, each with an
+  `en:unlimited` printing, both resolving to one print and one `en:first` printing. Assert that the print of `MAMS-EN114`
+  is the keeper, that its printing (not the smaller-id `MAMS-EN117` one) is the keeper, that `MAMS-EN117`'s print and
+  printing stay under their old ids, and that no unique key is violated after the migration or after the load. Also assert
+  the order: with both stored `SOD-EN049` prints moved, no keeper is chosen for their targets.
 - Integration, with a database seeded in the 0.2.0 shape: print rows with `uuid5("print:<readable key>")` ids, printings
   with `uuid5("printing:<readable key>")` ids, ref 97 values that are readable keys, a collection row, an alert, a
-  listing, a price in each tier, and a sealed-contents edge. Run the migration and assert: every printing and print id is
-  the one `Ids.json` names; every user row of a renamed printing still points at a live printing (same row count) and
+  listing, a price in each tier, and a sealed-contents edge. Run the migration and assert: every renamed printing and print id
+  is the one `Ids.json` names; every user row of a renamed printing still points at a live printing (same row count) and
   the tiers moved; the printings left alone are exactly those of item 4, with their user rows where item 4 says; a second
   run does nothing; then load the 0.3.0-shaped fixture and assert it creates a printing only for the ones left alone
   and for ones new to the release, and retires only what item 4 lists. Run the rename as `app_celery` once (item 6). Add a check that fails when a column that holds a printing id, with or without a foreign key
@@ -275,12 +304,22 @@ tests `test_ygjson_load.py`, `test_ygjson_retire.py`, `test_ygjson_price_retired
 `tests/integration/repositories/test_tcgplayer_history_worklists.py`. Test: the existing suite passes on the new
 fixtures, with the ids in its assertions changed to the UUID ones.
 
+## When a later ygjson release renames a set or archetype
+
+Once a release with `uuid` fields (0.4.0 or later) is loaded, the importer compares each set's, card's and archetype's
+`uuid` with its derivation (`uuid5(NS, "set:<slug>")` and so on). ygjson keeps a record's `uuid` through a rename, so the
+first rename of a set or archetype makes the check fail, and then fail on every daily run until it is handled. What the
+operator does when it fires: look the record up in `Ids.json` (its `id` is the old slug, its `uuid` is what AutoMana
+stored), switch that record to its `uuid` field instead of the derivation (the stored row keeps its id, and the new slug
+becomes its slug), and run the ledger step of Part 1 for anything else the release retired. Do not let the load create a
+second set. The languages handoff refers to this paragraph.
+
 ## What done means
 
 - The probe's result is recorded in the issue; if it showed 0.2.0 ids, the migration ran on a rehearsal copy and then
   on production, with its counts.
 - A load of the latest release succeeds: no `ReleaseShrankError`, no `YgjsonMappingError` in `ingest_contents`, no
   printing or user row lost.
-- The fixtures have the 0.3.0 shape and the tests above pass.
+- The fixtures have both shapes of Part 3 (0.3.0, and 0.4.0 with `uuid`) and the tests above pass.
 - It is deployed, with 3670, and the owner has told the ygjson session so. ygjson's pull request 42 will not be merged
   until the owner confirms both are deployed.
