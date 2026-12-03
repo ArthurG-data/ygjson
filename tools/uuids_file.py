@@ -16,6 +16,10 @@ entry is {"status": "retired", "successors": [UUIDs of its kind], "id": ...}, it
 `aliases` are a print's formerKeys, its readable keys before the current one. A printing's formerIds are readable
 keys, not ids of the form `id` has, so they are left out; Ids.json keeps them.
 
+An id names one entry of a kind. The ledger lets a retired print keep a key its successor holds now, and several
+retired prints share a key, so a live entry keeps its id, and then a live entry's aliases, a retired entry's id and a
+retired entry's aliases, in that order and each by UUID, keep only what no entry before them has (_name_once).
+
 errors() is the build check: the document against dataset_uuids.schema.json and ygjson's own kinds against its
 kind, every live record in it once, live, under its kind, with its id (and a printing its oracleId), no UUID in two
 kinds, every successor a UUID of its kind, and no id on two entries of a kind.
@@ -89,8 +93,36 @@ def document(ledger: dict[str, dict[str, dict]], flat: dict[str, dict], meta: di
             if aliases:
                 entry["aliases"] = aliases
             out[uuids[i]] = entry
+        _name_once(out)
         data[kind] = dict(sorted(out.items()))
     return {"meta": {**meta, "uuidsVersion": UUIDS_VERSION}, "data": data}
+
+
+def _name_once(entries: dict[str, dict]) -> None:
+    """Leave each id of a kind on one entry of ``entries`` ({UUID: entry}): see the module docstring."""
+    ordered = sorted(entries.items())
+    live = [e for _, e in ordered if e.get("status") != "retired"]
+    retired = [e for _, e in ordered if e.get("status") == "retired"]
+    taken = {e["id"] for e in live}
+
+    def keep(name: str) -> bool:
+        if name in taken:
+            return False
+        taken.add(name)
+        return True
+
+    def aliases(entry: dict) -> None:
+        kept = [a for a in entry.pop("aliases", []) if keep(a)]
+        if kept:
+            entry["aliases"] = kept
+
+    for e in live:
+        aliases(e)
+    for e in retired:
+        if "id" in e and not keep(e["id"]):
+            del e["id"]
+    for e in retired:
+        aliases(e)
 
 
 def live(flat: dict[str, dict]) -> dict[str, dict[str, dict]]:
@@ -152,10 +184,12 @@ def errors(doc: dict, flat: dict[str, dict]) -> list[str]:
         out += _capped(mine)
     cards = {e["id"] for e in data["cards"].values() if "id" in e}  # a retired entry may have lost its id
     oracle_of = {cid: c["oracleId"] for cid, c in flat["cards"].items()}
+    # a retired oracle's card may be on its successor now, so only a live oracle's name is held to its card
+    named = sorted((u, e) for u, e in data["oracles"].items() if e.get("status") != "retired")
     out += _capped([f"Uuids.json oracles: {u} is named {e['id']}, which is no card's id"
-                    for u, e in sorted(data["oracles"].items()) if e.get("id") not in cards]
+                    for u, e in named if e["id"] not in cards]
                    + [f"Uuids.json oracles: {u} is named {e['id']}, a card on the oracle {oracle_of[e['id']]}"
-                      for u, e in sorted(data["oracles"].items()) if oracle_of.get(e.get("id"), u) != u])
+                      for u, e in named if oracle_of.get(e["id"], u) != u])
     where: dict[str, list[str]] = collections.defaultdict(list)
     for kind, entries in data.items():
         for u in entries:

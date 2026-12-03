@@ -158,3 +158,44 @@ def first(records, key):
 def test_the_build_check_finds(change, message):
     found = mutate(change)
     assert any(message in e for e in found), found
+
+
+def test_a_retired_print_whose_key_its_successor_holds_now_keeps_no_id():
+    # the ledger allows it (ids._both_ways): the live print that took the key is among its successors
+    led = ledger()
+    live = next(e for e in led["prints"].values() if e["key"] == PRINT_A)
+    led["prints"][OLD_PRINT]["key"] = PRINT_A
+    found = doc(led)
+    assert found["data"]["prints"][OLD_PRINT] == {"status": "retired", "successors": [live["id"]]}
+    assert found["data"]["prints"][live["id"]]["id"] == PRINT_A
+    assert uuids_file.errors(found, flat(led)) == []
+
+
+def test_two_retired_prints_that_had_one_key_name_it_once_on_the_smaller_uuid():
+    led = ledger()
+    later = "00000000-0000-5000-8000-000000000009"
+    led["prints"][later] = {**copy.deepcopy(led["prints"][OLD_PRINT]), "id": later}
+    found = doc(led)
+    assert found["data"]["prints"][OLD_PRINT]["id"] == led["prints"][OLD_PRINT]["key"]
+    assert "id" not in found["data"]["prints"][later]
+    assert uuids_file.errors(found, flat(led)) == []
+
+
+def test_an_alias_a_live_print_holds_as_its_key_stays_off_the_other_print():
+    led = ledger()
+    live = next(e for e in led["prints"].values() if e["key"] == PRINT_A)
+    other = next(e for e in led["prints"].values() if e["status"] == "live" and e["id"] != live["id"])
+    live["formerKeys"].append(other["key"])
+    found = doc(led)
+    assert other["key"] not in found["data"]["prints"][live["id"]].get("aliases", [])
+    assert uuids_file.errors(found, flat(led)) == []
+
+
+def test_a_retired_oracle_whose_card_moved_to_its_successor_leaves_it_the_name():
+    led = ledger()
+    card = next(iter(flat(led)["cards"].values()))
+    old = "00000000-0000-5000-8000-00000000000a"
+    led["oracles"][old] = {"id": old, "cards": [card["id"]], "status": "retired", "successors": [card["oracleId"]]}
+    found = doc(led)
+    assert found["data"]["oracles"][old] == {"status": "retired", "successors": [card["oracleId"]]}
+    assert uuids_file.errors(found, flat(led)) == []

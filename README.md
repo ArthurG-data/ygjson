@@ -196,6 +196,9 @@ pkmjson publish too, so one reader handles all four. `Ids.json` stays as it is b
   oracle holds one card, so it is that card's id in `AllCards.json`. A live printing also has its `oracleId`.
 - A retired entry has `"status": "retired"`, the `id` it had, and `successors`: the UUIDs of its kind that replaced
   it, empty when nothing did. A live entry has no `status`.
+- An id or alias names one entry of its kind. When a retired print's key belongs to its successor now, or several
+  retired prints had one key, the live entry keeps it, then the retired entry with the smallest UUID; the others
+  leave it out.
 - `aliases` lists the readable keys a print had before (its `formerKeys`). A printing's `formerIds` are readable keys,
   not ids of the form its `id` has, so they are not aliases: `Ids.json` and the `former_keys` table hold them.
 - Every UUID is the ledger's: a set's, card's, archetype's or product's `uuid`, a print's or oracle's id, and a
@@ -706,7 +709,8 @@ and refuses to write anything if one fails. It needs nothing from `.cache/`, so 
 data and copies `sources.json` into `meta.sources`. Before it writes, it also checks the four record files against
 their release schemas (`tools/release_schema.py`, built from `schema/` so the two cannot drift apart) and
 `Uuids.json` against `dataset_uuids.schema.json` and the records (`tools/uuids_file.py`). The schema check of
-`AllPrintings.json` takes about a minute, so `validate.py` checks only that every record's `id` is its key.
+`AllPrintings.json` takes about a minute, so `validate.py` checks only that every record's `id` is its key, and CI
+runs `build.py` as well.
 
 `build.py` and `changelog.py` take `meta.date` from git: the UTC day of the last commit that changed `sets/`, `data/`,
 `ids/` or `legality/`. That needs the whole history, so both refuse a shallow clone (`git fetch --unshallow`), unless
@@ -743,7 +747,7 @@ uv run python tools/validate.py --online   # also checks product ids against TCG
 uv run python tools/legality.py --check    # compares with YGOPRODeck's live list
 ```
 
-CI runs only the offline checks (ruff, mypy, pytest, `validate.py`, `stats.py`, and the id ledger check against the previous state)
+CI runs only the offline checks (ruff, mypy, pytest, `validate.py`, `build.py`, `stats.py`, and the id ledger check against the previous state)
 on every pull request, every push to `main` and every `v*` tag. Every count this README quotes sits between two HTML
 comments, `n:<key>` before it and `/n` after it, which do not show once rendered; `tools/stats.py` computes them from the committed data and fails
 when one differs, and `--write` rewrites them. The release paragraph names the version in `pyproject.toml` and the counts
