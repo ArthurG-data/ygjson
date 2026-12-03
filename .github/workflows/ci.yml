@@ -28,6 +28,9 @@ jobs:
       - run: uv run mypy
       - run: uv run pytest -q
       - run: uv run python tools/validate.py
+      # build.py refuses a record file its release schema rejects and a Uuids.json the records contradict, so a pull
+      # request finds what would otherwise fail a tag's release job. About two minutes.
+      - run: uv run python tools/build.py
       - run: uv run python tools/stats.py  # the README's numbers match the data
       - name: Check the id ledger against the previous state
         env:

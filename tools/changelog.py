@@ -1,6 +1,6 @@
 """What changed in the id ledger since an earlier release: the ids added, retired and renamed, for a release to publish.
 
-    uv run python tools/changelog.py [--since REV] [--version 0.3.0]
+    uv run python tools/changelog.py [--since REV] [--version 0.3.0] [--date 2026-11-28]
 
 Compares ids/ with the ledger committed at git REV (the previous release tag) and writes dist/Changes.json and
 dist/CHANGES.md, which the release attaches and opens its notes with. Without --since, or when REV holds no ledger,
@@ -16,7 +16,7 @@ For each kind (prints, printings, cards, sets, archetypes, sealed, oracles):
 
 An id that is new and already retired counts as added only. Changes.json is {"meta": {"version", "date", "since"},
 "data": {kind: {"added": [id], "retired": [{"id", "successors"}], "renamed": [{"id", "from", "to"}]}}}, each list
-sorted by id.
+sorted by id. Its date is the date of the data, as build.py gives it (build.data_date), unless --date sets it.
 """
 from __future__ import annotations
 
@@ -25,6 +25,7 @@ import datetime
 import json
 from collections.abc import Mapping
 
+import build
 import ids
 import ygjson
 
@@ -89,12 +90,14 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--since", metavar="REV", help="the previous release tag; omit for the first release")
     ap.add_argument("--version", default="0.0.0-dev")
+    ap.add_argument("--date", type=datetime.date.fromisoformat,
+                    help="meta.date; default: the UTC day sets/, data/, ids/ or legality/ last changed")
     args = ap.parse_args()
     before = ids.ledger_at(args.since) if args.since else {}
     first = not any(before.values())
     data = changes(before, ids.load_ledger())
     DIST.mkdir(exist_ok=True)
-    meta = {"version": args.version, "date": datetime.date.today().isoformat(), "since": None if first else args.since}
+    meta = {"version": args.version, "date": build.date_arg(args.date), "since": None if first else args.since}
     (DIST / "Changes.json").write_text(json.dumps({"meta": meta, "data": data}, ensure_ascii=False, sort_keys=True),
                                        encoding="utf-8")
     (DIST / "CHANGES.md").write_text(markdown(data, args.since, first), encoding="utf-8")

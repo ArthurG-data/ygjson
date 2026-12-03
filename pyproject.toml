@@ -35,8 +35,8 @@ select = ["E", "F", "W", "I", "B", "UP"]
 [tool.ruff.lint.isort]
 known-first-party = ["build", "changelog", "coverage_report", "decisions", "fetch", "ids", "import_languages", "import_sealed", "import_tcgcsv",
                      "import_ygojson", "import_ygoprodeck", "import_yugipedia", "legality", "package", "pipeline", "rarities",
-                     "reconcile", "refresh_summary", "seed_ids", "sources", "stats", "tcgcsv", "validate", "ygjson",
-                     "ygojson_aggregate", "ygoprodeck", "yugipedia"]
+                     "reconcile", "refresh_summary", "release_schema", "seed_ids", "sources", "stats", "tcgcsv",
+                     "uuids_file", "validate", "ygjson", "ygojson_aggregate", "ygoprodeck", "yugipedia"]
 
 [tool.mypy]
 python_version = "3.11"
