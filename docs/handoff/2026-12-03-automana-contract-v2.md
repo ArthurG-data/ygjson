@@ -28,7 +28,8 @@ New files:
   ledger's `sealed`), and ygjson adds `cards`, `prints` and `archetypes`. A live entry has `id`, the record's key (a
   printing's `<print uuid>:<language>:<edition>`, a print's readable key, an oracle's first card), and a printing also
   its `oracleId`. A retired entry is `{"status": "retired", "successors": [...], "id": ...}`, its ledger successors
-  turned into UUIDs. A print's `formerKeys` are its `aliases`. No UUID is in two kinds. On the data of `main` today:
+  turned into UUIDs. A print's `formerKeys` are its `aliases`. No UUID is in two kinds, and an id or alias names one
+  entry of its kind: a retired entry leaves out an id a live entry, or a retired entry with a smaller UUID, has. On the data of `main` today:
 
   | Kind | Live | Retired | Retired with successors |
   |---|---|---|---|
@@ -60,8 +61,8 @@ set, printing and product a `uuid`, and a card and printing an `oracleId`; `tool
 
 - `src/automana/core/services/yugioh_catalog/ygjson_release.py:21` lists the six stems the loader downloads.
   `Uuids.json`, the schemas and `SHA256SUMS` are files it never asks for.
-- `src/automana/core/services/app_integration/shared/release_files.py:87` checks that `meta` has a `version` and
-  nothing else, so `contractVersion` and the new date pass.
+- `src/automana/core/services/app_integration/shared/release_files.py:87` checks only that `meta.version` is a
+  non-empty string, so `contractVersion` and the new date pass.
 - `_checked_ids` (`src/automana/core/services/yugioh_catalog/ygjson_service.py:219`) checks the `Ids` file's
   `meta.version` and its `printings` and `prints` kinds. Both are as they were.
 - `src/automana/core/services/yugioh_catalog/ygjson_build.py:171` writes `ygjson_set_uuid` from each set's `uuid`, and
