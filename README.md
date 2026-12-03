@@ -17,7 +17,7 @@ describe the data on `main`.
 
 ## Using the data
 
-Each tagged release attaches eight JSON files to a GitHub release:
+Each tagged release attaches nine JSON files to a GitHub release:
 
 ```
 https://github.com/ArthurG-data/ygjson/releases/latest/download/AllSets.json
@@ -27,13 +27,26 @@ https://github.com/ArthurG-data/ygjson/releases/latest/download/AllArchetypes.js
 https://github.com/ArthurG-data/ygjson/releases/latest/download/AllProducts.json
 https://github.com/ArthurG-data/ygjson/releases/latest/download/Legality.json
 https://github.com/ArthurG-data/ygjson/releases/latest/download/Ids.json
+https://github.com/ArthurG-data/ygjson/releases/latest/download/Uuids.json
 https://github.com/ArthurG-data/ygjson/releases/latest/download/Changes.json
 ```
 
-Every file is `{"meta": {"version": "X.Y.Z", "date": "YYYY-MM-DD", "sources": {...}, "idsVersion": 2, "reviewCounts": {...}}, "data": {...}}`, except `Changes.json`, whose `meta` is
-`{"version", "date", "since"}`. All eight come from one build, so a reader that downloads them separately can check that the versions agree. `meta.sources` is the
-committed [`sources.json`](sources.json): the snapshot of each source the data was imported from (see
-[Rebuilding a release](#rebuilding-a-release)).
+Every file is `{"meta": {"version": "X.Y.Z", "date": "YYYY-MM-DD", "contractVersion": 2, "sources": {...}, "idsVersion": 2,
+"reviewCounts": {...}}, "data": {...}}` with no other top-level key, except `Uuids.json`, whose `meta` is
+`{"version", "date", "uuidsVersion": 1}`, and `Changes.json`, whose `meta` is `{"version", "date", "since"}`. All nine
+come from one build, so a reader that downloads them separately can check that the versions agree.
+
+- `meta.version` is the release version, without a leading `v`.
+- `meta.date` is the date of the data, not of the build: the UTC day of the last commit that changed `sets/`, `data/`,
+  `ids/` or `legality/`. A release that changes only code keeps the earlier date, so building one commit twice gives
+  the same bytes.
+- `meta.contractVersion` is the version of the contract the four datasets ygjson, opjson, rbjson and pkmjson share
+  (`docs/architecture/DATASET_UUID_CONTRACT.md` in [AutoMana](https://github.com/ArthurG-data/AutoMana)): the same
+  release files, wrapper and record ids, so one reader handles all four. It is `2`.
+- `meta.sources` is the committed [`sources.json`](sources.json): the snapshot of each source the data was imported
+  from (see [Rebuilding a release](#rebuilding-a-release)).
+
+In `AllSets.json`, `AllCards.json`, `AllPrintings.json` and `AllProducts.json`, a record's `id` is its key in `data`.
 
 | File | Keyed by | Holds |
 |---|---|---|
@@ -43,6 +56,7 @@ committed [`sources.json`](sources.json): the snapshot of each source the data w
 | `AllArchetypes.json` | archetype slug (`blue-eyes`) | name, names by language, whether Konami calls it an archetype, and the ids of its member cards |
 | `AllProducts.json` | sealed product id (`legend-of-blue-eyes-white-dragon-booster-box`) | category, set, TCGplayer product id, release date, contents and the sources that state them |
 | `Ids.json` | kind (`prints`, `printings`, `cards`, `sets`, `archetypes`, `sealed`, `oracles`), then permanent id | the id ledger: each id's readable `key`, its `formerKeys` or `formerIds`, `successors` and `status` (see [Ids](#ids)) |
+| `Uuids.json` | kind (`printings`, `oracles`, `sets`, `products`, `cards`, `prints`, `archetypes`), then UUID | every UUID ygjson has published, in the shape the four datasets share: its record's `id`, a printing's `oracleId`, and a retired UUID's `successors` (see [Uuids.json](#uuidsjson)) |
 | `Legality.json` | `formats`, `events` | the four formats and every change of a card's status in them |
 | `Changes.json` | kind, then `added`, `retired`, `renamed` | the ids added since `meta.since` (the previous release), the ids retired with the live ids they lead to, and the ids whose readable name changed, `from` and `to`. The release notes open with the same counts. `since` is `null` in the first release to publish the ledger, where every id is added |
 
@@ -54,6 +68,13 @@ Beside them the release attaches:
   `legality_events`, `ids` and `former_keys`, and `meta` holds the build's `meta`. The fields most queries filter on
   are columns (`printings` has `card`, `set`, `number`, `rarity`, `edition`, `tcgplayer_product_id`,
   `tcgplayer_subtype` and so on), and `data` holds the record's other fields as JSON. `tools/package.py` lists them all.
+- `AllSets.schema.json`, `AllCards.schema.json`, `AllPrintings.schema.json` and `AllProducts.schema.json`, the JSON
+  Schema (draft 2020-12) each of the four record files was checked against before the release was written. Each
+  extends a record of `dataset_release.schema.json` and allows no field it does not name.
+- `dataset_release.schema.json` and `dataset_uuids.schema.json`, copies of the two schemas the four datasets share.
+  Neither has an `$id`: a validator finds them by file name. In Python, register both under their file names in a
+  `referencing.Registry` and pass it to `Draft202012Validator(schema, registry=...)`. `Uuids.json` validates against
+  `dataset_uuids.schema.json`.
 - `SHA256SUMS`, the SHA-256 of every file above. `sha256sum -c SHA256SUMS` checks the ones you downloaded
   (add `--ignore-missing` when you did not download them all).
 
@@ -92,7 +113,8 @@ UNION SELECT id FROM former_keys WHERE kind = 'prints' AND key = :key;
   [Hand decisions](#hand-decisions)).
 - `review/` lists what the tools could not decide, file by file (see [Review files](#review-files)).
 - `schema/` holds a JSON Schema (draft 2020-12) for sets, eras, cards, archetypes, sealed products and legality events.
-  None allows a property it does not name.
+  None allows a property it does not name. `schema/release/` holds unchanged copies of the two schemas the four
+  datasets share (from AutoMana's `docs/architecture/`), which the release schemas extend and a release ships.
 
 ### Ids
 
@@ -148,6 +170,38 @@ and `Ids.json` ships it.
   `Ids.json`'s `oracles` lists each oracle and its cards.
 - `meta.idsVersion` is the version of this layout. It is `2`.
 
+#### Uuids.json
+
+`Uuids.json` lists every UUID ygjson has published, keyed by kind and then by UUID, in the shape opjson, rbjson and
+pkmjson publish too, so one reader handles all four. `Ids.json` stays as it is beside it.
+
+```json
+{"meta": {"version": "0.5.0", "date": "2026-11-28", "uuidsVersion": 1},
+ "data": {"printings": {"<uuid>": {"id": "<print uuid>:en:first", "oracleId": "<uuid>"},
+                        "<uuid>": {"status": "retired", "successors": ["<uuid>"], "id": "<print uuid>:en:unlimited"}},
+          "oracles": {"<uuid>": {"id": "89631139"}},
+          "sets": {"<uuid>": {"id": "legend-of-blue-eyes-white-dragon"}},
+          "products": {"<uuid>": {"id": "legend-of-blue-eyes-white-dragon-booster-box"}},
+          "cards": {"<uuid>": {"id": "89631139"}},
+          "prints": {"<uuid>": {"id": "legend-of-blue-eyes-white-dragon:89631139:LOB-001:ultra_rare",
+                                "aliases": ["..."]}},
+          "archetypes": {"<uuid>": {"id": "blue-eyes"}}}}
+```
+
+- The contract's kinds are `printings`, `oracles`, `sets` and `products` (the ledger's `sealed`). `cards`, `prints` and
+  `archetypes` are ygjson's own; a reader that does not know a kind ignores it. No UUID is in two kinds.
+- A live entry's `id` is the record's key: a printing's in `AllPrintings.json`, a set's, card's or product's in its
+  file, an archetype's slug. A print's is its readable key, the `printKey` of its printings. An oracle has no record
+  of its own, so its `id` is its first card, the card its UUID was minted from, which never changes; today every
+  oracle holds one card, so it is that card's id in `AllCards.json`. A live printing also has its `oracleId`.
+- A retired entry has `"status": "retired"`, the `id` it had, and `successors`: the UUIDs of its kind that replaced
+  it, empty when nothing did. A live entry has no `status`.
+- `aliases` lists the readable keys a print had before (its `formerKeys`). A printing's `formerIds` are readable keys,
+  not ids of the form its `id` has, so they are not aliases: `Ids.json` and the `former_keys` table hold them.
+- Every UUID is the ledger's: a set's, card's, archetype's or product's `uuid`, a print's or oracle's id, and a
+  printing's UUID derived from its id, as `AllPrintings.json` has it. `build.py` checks that every record's UUID is
+  in the file once, live, under its kind and with its key as `id`, and that every successor is a UUID of its kind.
+
 #### Migrating from 0.4.0
 
 Everything is additive: nothing is removed or renamed, every id 0.4.0 published is still live with the same key, and
@@ -172,6 +226,10 @@ a consumer coming from 0.3.0 should read both sections.
   (POR) sets into `pt` is later work. Until then, a consumer that must leave them out picks them by set or number,
   not by reading a language from every printing's `region`: a number's region is not its language (the Spanish Power
   of the Duelist cards carry `POTD-EN`).
+- New: `Uuids.json`, the UUID registry the four datasets share (see [Uuids.json](#uuidsjson)), the release schema of
+  each record file, and copies of the two shared schemas (see [Using the data](#using-the-data)).
+- New: `meta.contractVersion`, `2`.
+- Changed: `meta.date` is the UTC day of the last commit that changed the data, no longer the day of the build.
 - `meta.idsVersion` is still `2`.
 
 #### Migrating from 0.3.0
@@ -594,7 +652,7 @@ uv run python tools/pipeline.py [--from STAGE] [--refresh SOURCE] [--offline]   
 uv run python tools/coverage_report.py [--strict] # where every TCGplayer product went
 uv run python tools/legality.py            # ban list events
 uv run python tools/validate.py [--online]
-uv run python tools/build.py --version 0.2.0   # dist/AllSets, AllCards, AllPrintings, AllArchetypes, AllProducts, Legality, Ids
+uv run python tools/build.py --version 0.2.0 [--date 2026-11-28]   # dist/: the data files, Uuids.json, the schemas
 uv run python tools/changelog.py --since v0.2.0 --version 0.3.0   # dist/Changes.json, CHANGES.md
 uv run python tools/package.py             # dist/*.json.gz, ygjson.sqlite.gz, SHA256SUMS
 ```
@@ -645,7 +703,14 @@ a print or a sealed product still exists in category 2. It downloads the catalog
 `validate.py` also checks `sources.json` against its schema and against each cache under `.cache/` that exists, and
 names the importer to rerun when a cache holds another snapshot. `build.py` runs the same checks, except the caches,
 and refuses to write anything if one fails. It needs nothing from `.cache/`, so CI builds the release from the committed
-data and copies `sources.json` into `meta.sources`.
+data and copies `sources.json` into `meta.sources`. Before it writes, it also checks the four record files against
+their release schemas (`tools/release_schema.py`, built from `schema/` so the two cannot drift apart) and
+`Uuids.json` against `dataset_uuids.schema.json` and the records (`tools/uuids_file.py`). The schema check of
+`AllPrintings.json` takes about a minute, so `validate.py` checks only that every record's `id` is its key.
+
+`build.py` and `changelog.py` take `meta.date` from git: the UTC day of the last commit that changed `sets/`, `data/`,
+`ids/` or `legality/`. That needs the whole history, so both refuse a shallow clone (`git fetch --unshallow`), unless
+`--date` gives the date.
 
 ### Rebuilding a release
 
