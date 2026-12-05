@@ -8,16 +8,19 @@ import_yugipedia), .cache/tcgcsv, mappings/tcgplayer_groups.json ({groupId: {"se
 mappings/tcgplayer_products.json (see rule 4 below), and rewrites the first two in place, adding only:
 
   sets    tcgplayerGroupIds (each group on the one set this run matched or minted for it, and taken off any other an
-          earlier run gave it, unless the input lacks its products or the listing lacks it), editions (union with the
-          price subtypes of the set's singles: 1st Edition is first, Unlimited unlimited, Limited limited), and one
+          earlier run gave it, unless the input lacks its products or the listing lacks it), editions (the ones
+          import_ygojson or import_yugipedia stated, united with the price subtypes of the set's singles: 1st Edition
+          is first, Unlimited unlimited, Limited limited; a guess when nothing states any; exactly the ones a set
+          decision in mappings/set_overrides.json gives, see Importer.merge_editions), and one
           new set for each "(2020 Date Reprint)" or "(2020 Reprint)" group (id "<parent id>-2020-reprint", source
           tcgplayer, the parent's code, type and era, and the editions its own group's singles are priced in, else the
           parent's as this run leaves them). A set this tool mints takes the slug the set ledger (ids/sets.json) holds
           for its name, else a free one that the ledger does not hold. A reprint set left with no group goes, with its
           prints.
   prints  identifiers.tcgplayerProductIds, tcgplayer {name, match}, editions (when a print's own products are priced
-          in other editions than its set, or, for a print with no product in a set mixing Limited with others, the
-          editions most of the set's priced prints have), and the prints of a reprint set (copies of the parent's prints
+          in other editions than its set; for a print whose products are priced in none, the ones it has a scan in;
+          for a print with no priced product in a set mixing Limited with others, the editions most of the set's
+          priced prints have), and the prints of a reprint set (copies of the parent's prints
           that the group's singles name). A print whose YGOPRODeck rarity was unknown takes TCGplayer's. A print
           with no English printing (one import_languages made for another language) is not one TCGplayer sells: no
           product lands on it and it gets no editions here.
@@ -73,7 +76,7 @@ import rarities
 import sources
 import tcgcsv
 import ygjson
-from import_ygoprodeck import era_of, set_type
+from import_ygoprodeck import era_of, set_editions, set_type
 from ygjson import normalise
 
 CACHE = ygjson.ROOT / ".cache" / "tcgcsv"
@@ -455,8 +458,13 @@ class Ambiguous:
 
 class Importer:
     def __init__(self, sets, files, groups, products, prices, mapping, eras=None, held: Mapping[str, str] = {},
-                 reserved: Container[str] = frozenset(), product_mapping: Mapping[str, dict] = {}):
+                 reserved: Container[str] = frozenset(), product_mapping: Mapping[str, dict] = {},
+                 set_overrides: Mapping[str, dict] = {}):
         self.sets = {s["id"]: s for s in sets}
+        for s in self.sets.values():
+            s.setdefault("editions", [])  # no source stated any: merge_editions settles them
+        # set id -> the editions a hand decision gives it (mappings/set_overrides.json, see decisions.py)
+        self.set_overrides = {sid: list(e["editions"]) for sid, e in set_overrides.items() if "editions" in e}
         self.held = held  # the set ledger's {name: slug}: a minted set takes the slug held for its name
         self.reserved = reserved  # every slug in the set ledger: a minted set never takes one
         self.groups = {g["groupId"]: g for g in groups}
@@ -933,47 +941,94 @@ class Importer:
         return with_aliases
 
     def merge_editions(self) -> int:
-        """Union each set's editions with the subtypes priced on the products that landed in it, then give a print
-        its own editions when its products are priced in other editions than its set, and take them away when they are
-        not. Nothing else writes a print's editions (ygoprodeck only carries an earlier run's over), so this is the one
-        owner. A reprint set's editions are the ones its own group's singles are priced in, else its parent's once
-        merged: never its own earlier editions, so a run alone gives what the pipeline gives, and never another group's
-        product that landed in it by number-other-set, whose print says its own editions instead. A print with no
-        product has its set's editions, or in a set mixing Limited with others the ones most of its priced prints have
-        (see _productless_editions). A print holding a product, or a reprint set of a group, whose products or prices
-        are missing from the input keeps the editions it had. Returns the number of sets whose editions changed."""
-        changed = 0
-        for set_id, product_ids in self.landed_in.items():
-            if "parent" in self.sets[set_id] and self.sets[set_id]["source"] == SOURCE:
-                continue  # a reprint set: set below, or left as it was while its group is undecided
-            s = self.sets[set_id]
-            seen = set().union(*(self.subtypes.get(i, set()) for i in product_ids))
-            merged = _edition_list(set(s["editions"]) | seen)
-            if merged != s["editions"]:
-                s["editions"] = merged
-                changed += 1
-        for set_id, (gid, parent_id, before) in sorted(self.reprint_of.items()):
-            if self._editions_unknown(gid) and before is not None:
-                self.sets[set_id]["editions"] = before
-                continue
-            self.sets[set_id]["editions"] = self._priced_editions(gid) or list(self.sets[parent_id]["editions"])
-            changed += self.sets[set_id]["editions"] != before
+        """Settle every set's editions, then its prints'. Nothing else writes a print's editions, so this is the one
+        owner. A set's editions are the ones a source stated (import_ygojson, else import_yugipedia; none when neither
+        did) united with the subtypes priced on the products that landed in it, and with the editions of its prints
+        kept as they were (below). A set left with none takes the guess of import_ygoprodeck.set_editions, so a guess
+        never stands beside an edition a source or a price states. A set decision (mappings/set_overrides.json) gives
+        the set its editions outright, and no print of it keeps an edition the decision leaves out. A reprint set's
+        editions are the ones its own group's singles are priced in, else its parent's once merged: never its own
+        earlier editions, so a run alone gives what the pipeline gives, and never another group's product that landed
+        in it by number-other-set, whose print says its own editions instead.
+
+        A print has its own editions when its products are priced in other editions than its set, and none when they
+        are not. A print with no product priced in an edition has its set's, or the ones it has a scan in when it holds
+        a product TCGplayer prices in nothing (see _productless_editions). A print holding a product, or a reprint set
+        of a group, whose products or prices are missing from the input keeps the editions it had (import_ygoprodeck
+        spells a print's out), and a print's editions equal to its set's are left off it. Returns the number of sets
+        whose editions changed."""
         by_set: dict[str, list[dict]] = collections.defaultdict(list)
         for body in self.catalog.files.values():
             for card in body["cards"]:
                 for p in card["prints"]:
                     by_set[p["set"]].append(p)
-                    if not _product_ids(p) or self._print_editions_unknown(p):
-                        continue  # no product (below), or its products' prices are not all in the input: it stays
-                    own = set().union(*(self.subtypes.get(i, set()) for i in _product_ids(p)))
-                    set_editions = set(self.sets[p["set"]]["editions"])
-                    if own and own != set_editions:
-                        p["editions"] = _edition_list(own)
-                    else:
-                        p.pop("editions", None)  # an earlier run's editions, which no product backs any more
+        changed = 0
+        for set_id, s in sorted(self.sets.items()):
+            if "parent" in s and s["source"] == SOURCE:
+                continue  # a reprint set: set below, or left as it was while its group is undecided
+            seen = set().union(*(self.subtypes.get(i, set()) for i in self.landed_in.get(set_id, ())))
+            merged = (self.set_overrides.get(set_id)
+                      or _edition_list(set(s["editions"]) | seen | self._kept_editions(by_set.get(set_id, [])))
+                      or set_editions(s["name"]))
+            if merged != s["editions"]:
+                s["editions"] = merged
+                changed += 1
+        for set_id, (gid, parent_id, before) in sorted(self.reprint_of.items()):
+            if set_id in self.set_overrides:
+                self.sets[set_id]["editions"] = list(self.set_overrides[set_id])
+            elif self._editions_unknown(gid) and before is not None:
+                self.sets[set_id]["editions"] = before
+                continue
+            else:
+                self.sets[set_id]["editions"] = self._priced_editions(gid) or list(self.sets[parent_id]["editions"])
+            changed += self.sets[set_id]["editions"] != before
+        for p in (p for prints in by_set.values() for p in prints):
+            if not _product_ids(p) or self._print_editions_unknown(p):
+                continue  # no product (below), or its products' prices are not all in the input: it stays
+            own = self._priced(p)
+            if not own:
+                continue  # its products are priced in no edition: like a print with no product (below)
+            if own != set(self.sets[p["set"]]["editions"]):
+                p["editions"] = _edition_list(own)
+            else:
+                p.pop("editions", None)  # an earlier run's editions, which no product backs any more
         for set_id, prints in sorted(by_set.items()):
             self._productless_editions(self.sets[set_id]["editions"], prints)
+            allowed = self.set_overrides.get(set_id)
+            for p in prints:
+                if "editions" in p and allowed is not None:
+                    p["editions"] = [e for e in p["editions"] if e in allowed]
+                if "editions" in p and p["editions"] in ([], self.sets[set_id]["editions"]):
+                    del p["editions"]
         return changed
+
+    def _priced(self, p: dict) -> set[str]:
+        """The editions the print's products are priced in, less any its set's decision leaves out."""
+        own = set().union(*(self.subtypes.get(i, set()) for i in _product_ids(p)))
+        allowed = self.set_overrides.get(p["set"])
+        return own if allowed is None else own & set(allowed)
+
+    def _kept_editions(self, prints: list[dict]) -> set[str]:
+        """The editions of a set's prints that keep what they had while their products or prices are missing: a print
+        holding such a product, and while one is, the set's prints with no priced product (see _productless_editions).
+        """
+        unknown = [self._print_editions_unknown(p) for p in prints]
+        return set().union(*(p.get("editions", []) for p, u in zip(prints, unknown, strict=True)
+                             if u or (any(unknown) and not self._priced(p))))
+
+    def unpriced_editions(self) -> list[dict]:
+        """For review: each edition of a set that no product landing in it is priced in, while some product is priced
+        and every one is decided. A set decision settles its set, so it has none."""
+        out = []
+        for set_id, s in sorted(self.sets.items()):
+            product_ids = self.landed_in.get(set_id, set())
+            seen = set().union(*(self.subtypes.get(i, set()) for i in product_ids))
+            if not seen or set_id in self.set_overrides or any(
+                    self._editions_unknown(self.by_id[i].group_id) for i in product_ids if i in self.by_id):
+                continue
+            out += [{"set": set_id, "edition": e, "pricedIn": _edition_list(seen)}
+                    for e in s["editions"] if e not in seen]
+        return out
 
     def record_edition_products(self) -> None:
         """Name, on a print holding several products, the product that prices each of its editions
@@ -1002,35 +1057,44 @@ class Importer:
                    for i in _product_ids(p))
 
     def _productless_editions(self, set_editions: list[str], prints: list[dict]) -> None:
-        """Give the prints of one set that hold no product their editions. No source states a print's editions, so such
-        a print has its set's, except in a set that mixes Limited with other editions, where Limited is usually a few
-        special prints (the God cards of Yugi's Legendary Decks) or every print (a Duel Terminal set the placeholder
-        also calls Unlimited): there it has the editions most of the set's priced prints have, unless that is a tie.
-        While a product of the set is undecided, they keep the editions they had."""
+        """Give the prints of one set that hold no product priced in an edition (none at all, or ones with no price)
+        their editions. A print holding a product that TCGplayer prices in nothing has the editions of the set it has
+        a scan in (YGOJSON's card images, by edition): The Sacred Cards' Graceful Dice has an Unlimited scan only. A
+        print with no product is not judged by its scans, because a scan nobody uploaded proves nothing (most European
+        prints of the early sets have a 1st Edition scan alone). Otherwise such a print has its set's editions, except
+        in a set that mixes Limited with other editions, where Limited is usually a few special prints (the God cards
+        of Yugi's Legendary Decks) or every print (a Duel Terminal set): there it has the editions most of the set's
+        priced prints have, unless that is a tie. While a product of the set is undecided, they keep the editions they
+        had."""
         if any(self._print_editions_unknown(p) for p in prints):
             return
-        priced = [p for p in prints if any(self.subtypes.get(i) for i in _product_ids(p))]
+        priced = [p for p in prints if self._priced(p)]
         common = None
         if "limited" in set_editions and len(set_editions) > 1:
             counts = collections.Counter(tuple(p.get("editions", set_editions)) for p in priced).most_common(2)
             if counts and (len(counts) == 1 or counts[0][1] > counts[1][1]):
                 common = list(counts[0][0])
         for p in prints:
-            if _product_ids(p) or not ygjson.has_english(p):  # editions of English printings only
+            if self._priced(p) or not ygjson.has_english(p):  # editions of English printings only
                 continue
-            if common and common != set_editions:
-                p["editions"] = common
+            scanned = [e for e in set_editions if e in p.get("scans", {})] if _product_ids(p) else []
+            editions = scanned or common or set_editions
+            if editions != set_editions:
+                p["editions"] = editions
             else:
                 p.pop("editions", None)
 
 
 def run(groups, products, prices, sets, files, mapping, eras=None, held: Mapping[str, str] = {},
-        reserved: Container[str] = frozenset(), product_mapping: Mapping[str, dict] = {}) -> dict:
+        reserved: Container[str] = frozenset(), product_mapping: Mapping[str, dict] = {},
+        set_overrides: Mapping[str, dict] = {}) -> dict:
     """Everything the tool does, on in-memory data: {"sets", "files", "review", "stats"}. ``held`` and ``reserved`` are
-    the set ledger's {name: slug} and slugs, for the sets this tool mints."""
+    the set ledger's {name: slug} and slugs, for the sets this tool mints. ``set_overrides`` are the set decisions of
+    mappings/set_overrides.json ({set id: {"editions": [...], "why": ...}})."""
     _start_aliases(files)
     _remove_minted(files, _undecided(products, _complete(groups, products, sets, mapping)))
-    imp = Importer(sets, files, groups, products, prices, mapping, eras, held, reserved, product_mapping)
+    imp = Importer(sets, files, groups, products, prices, mapping, eras, held, reserved, product_mapping,
+                   set_overrides)
     unmatched_groups = imp.match_groups()
     imp.match_singles()
     imp.settle_shared_editions()
@@ -1048,7 +1112,8 @@ def run(groups, products, prices, sets, files, mapping, eras=None, held: Mapping
     aliases = [{"groupId": gid, "name": imp.groups[gid]["name"], "setsHit": dict(sorted(hits.items()))}
                for gid, hits in sorted(imp.aliases.items())]
     review = {"groups": group_review, "unmatched": sorted(imp.unmatched, key=lambda r: r["productId"]),
-              "groupAliases": aliases, "conflicts": sorted(imp.conflicts, key=lambda r: r["productId"])}
+              "groupAliases": aliases, "conflicts": sorted(imp.conflicts, key=lambda r: r["productId"]),
+              "unpricedEditions": imp.unpriced_editions()}
     stats = {"matches": dict(sorted(imp.stats.items())), "groupRules": dict(imp.group_rules),
              "groupsUnmatched": len(unmatched_groups), "setsEditionsChanged": editions_changed,
              "rekeyed": imp.rekeyed, "minted": imp.minted, "mintedPrints": imp.minted_prints,
@@ -1084,7 +1149,8 @@ def main() -> None:
         prices = {g["groupId"]: tcgcsv.prices(g["groupId"], cache) for g in groups}
     ledger = ids.load_ledger()
     out = run(groups, products, prices, ygjson.load_sets(), ygjson.load_cards(), load_mapping(), ygjson.load_eras(),
-              ids.held_names(ledger, "sets"), ids.reserved(ledger, "sets"), load_mapping(PRODUCT_MAPPING))
+              ids.held_names(ledger, "sets"), ids.reserved(ledger, "sets"), load_mapping(PRODUCT_MAPPING),
+              decisions.load_set_overrides())
     set_editions = {s["id"]: s.get("editions", []) for s in out["sets"]}
     overridden, stale = decisions.apply_print_overrides(out["files"], set_editions, decisions.load_print_overrides())
     ygjson.save_json(ygjson.SETS, out["sets"])
@@ -1103,7 +1169,7 @@ def main() -> None:
     print(f"print overrides: {overridden} prints changed" + (f", {len(stale)} name no print: {', '.join(stale)}"
                                                              if stale else ""))
     print(f"review: {s['groups']} groups, {s['unmatched']} unmatched singles, {s['groupAliases']} aliased groups, "
-          f"{s['conflicts']} conflicts")
+          f"{s['conflicts']} conflicts, {s['unpricedEditions']} set editions no product is priced in")
 
 
 if __name__ == "__main__":

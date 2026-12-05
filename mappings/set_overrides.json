@@ -1,0 +1,37 @@
+{
+ "_comment": "Set-level facts a source gets wrong (read by tools/decisions.py, applied by tools/import_tcgcsv.py). 'sets': {'<set id>': {'editions': [...], 'why': evidence}}. The set gets exactly these editions, in the order first, unlimited, limited, and no print of it keeps another: a TCGplayer SKU in an edition left out prices nothing. validate.py reports an entry whose set does not exist or does not carry it. See issue #51.",
+ "sets": {
+  "2014-mega-tin-mega-pack": {
+   "editions": ["first"],
+   "why": "Yugipedia's set page links an English 1st Edition gallery only, and YGOJSON states 1st only. TCGplayer has an Unlimited SKU on 185 of the 247 singles, 45 of them with a sale, beside 1st Edition on all 247."
+  },
+  "battle-pack-3-monster-league": {
+   "editions": ["first"],
+   "why": "Yugipedia's set page links an English 1st Edition gallery only, and YGOJSON states 1st only. TCGplayer has a Limited SKU on one single, BP03-EN234 Unbreakable Spirit, with no sale, beside 1st Edition on all 457."
+  },
+  "duel-terminal-3": {
+   "editions": ["limited"],
+   "why": "Duel Terminal cards carry no edition: Yugipedia's English gallery is a Duel Terminal list (TCG-EN-DT), and TCGplayer prices the other 99 singles Limited only. DT03-EN033 Ultimate Ancient Gear Golem alone has a 1st Edition SKU beside Limited."
+  },
+  "duel-terminal-5a": {
+   "editions": ["limited"],
+   "why": "Duel Terminal cards carry no edition, and TCGplayer prices the Duel Terminal 5 singles Limited only, except DT05-EN013 Card Ejector, which lands in this set and also has a 1st Edition SKU."
+  },
+  "maximum-gold-el-dorado": {
+   "editions": ["first"],
+   "why": "Yugipedia's set page links an English 1st Edition gallery only, and YGOJSON states 1st only. TCGplayer has an Unlimited SKU on 26 of the 161 singles, 5 of them with a sale, beside 1st Edition on all 161."
+  },
+  "starstrike-blast": {
+   "editions": ["first"],
+   "why": "Yugipedia: 'This is the only Core Booster that does not have an English Unlimited Edition release', and its set page links an English 1st Edition gallery only; YGOJSON states 1st only. TCGplayer has an Unlimited SKU on 47 of the 111 singles, 5 of them with a sale."
+  },
+  "super-starter-power-up-pack": {
+   "editions": ["first", "unlimited"],
+   "why": "TCGplayer prices all 15 singles in 1st Edition and Unlimited (9 Unlimited SKUs with a sale), and YS13-ENV06 and YS13-ENV13 in Limited too, with no sale. Limited is refused; Unlimited is kept on TCGplayer's sales, though Yugipedia links an English 1st Edition gallery only."
+  },
+  "war-of-the-giants-round-2": {
+   "editions": ["first"],
+   "why": "Yugipedia's set page links a North American English 1st Edition gallery only. TCGplayer has a Limited SKU on one single, BPW2-EN069 Megamorph, beside 1st Edition on all 103."
+  }
+ }
+}

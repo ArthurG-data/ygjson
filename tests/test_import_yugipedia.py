@@ -269,6 +269,34 @@ def test_build_end_to_end_is_idempotent_and_reviews():
     assert again == sets
 
 
+def gallery_page(pageid, title, gallery, infobox="| type = [[Booster pack]]"):
+    text = "{{Infobox set\n" + infobox + "\n}}\n" if infobox else "text only\n"
+    return {"pageid": pageid, "title": title,
+            "revisions": [{"slots": {"main": {"content": text + "<gallery>\n" + gallery + "\n</gallery>\n"}}}]}
+
+
+FIRST_ONLY = "M.png | English<br />[[Set Card Galleries:M (TCG-EN-1E)|1st Edition]]"
+
+
+def test_a_set_ygojson_gave_no_editions_takes_the_english_editions_its_page_links():
+    sets = [our_set("mamo", "Magnificent Monsters", "MAMO"), our_set("nobox", "No Box", "NBX"),
+            our_set("dt03", "Duel Terminal 3", "DT03"), our_set("lob", "Legend of Blue Eyes", "LOB", editions=["first"])]
+    for s in sets[:3]:
+        del s["editions"]  # import_ygoprodeck writes none, and YGOJSON stated none
+    pages = {"mamo": (gallery_page(1, "Magnificent Monsters", FIRST_ONLY), False),
+             "nobox": (gallery_page(2, "No Box", FIRST_ONLY, infobox=None), False),
+             "dt03": (gallery_page(3, "Duel Terminal 3", "DT.png | [[Set Card Galleries:DT3 (TCG-EN-DT)|English]]"), False),
+             "lob": (gallery_page(4, "Legend of Blue Eyes", "L.png | English<br />[[Set Card Galleries:L (TCG-EN-UE)|"
+                                  "Unlimited Edition]]"), False)}
+    review, stats, _ = imp.build(sets, pages, ERAS, MAPPING)
+    by_id = {s["id"]: s for s in sets}
+    assert by_id["mamo"]["editions"] == ["first"]
+    assert by_id["nobox"]["editions"] == ["first"]  # a page with no infobox still states its editions
+    assert "editions" not in by_id["dt03"]  # its page links no edition: import_tcgcsv decides
+    assert by_id["lob"]["editions"] == ["first"]  # YGOJSON's stand
+    assert stats["editions"] == 2
+
+
 def test_built_sets_validate():
     sets = [our_set("dcr", "Dark Crisis", "DCR"), our_set("dcr-se", "Dark Crisis: Special Edition", "DCRS")]
     pages = {"dcr": (page(1, "Dark Crisis", "| type = Booster pack\n| image = A b.png\n| na_release_date = June 6, 2005"), True),

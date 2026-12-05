@@ -120,3 +120,39 @@ def test_an_override_naming_no_print_is_reported():
 
 def test_an_override_equal_to_the_set_s_editions_is_applied_when_the_print_has_none():
     assert problems(overrides={PID: {"editions": ["first", "unlimited"], "why": "w"}}) == []
+
+
+# --- set overrides ----------------------------------------------------------------------------------------------
+
+def set_problems(set_overrides, data=None, sets=SETS):
+    return decisions.problems({}, {}, {}, data or files(), sets, set_overrides=set_overrides)
+
+
+def test_load_set_overrides_reads_the_sets_and_skips_comments(tmp_path):
+    path = tmp_path / "set_overrides.json"
+    path.write_text(json.dumps({"_comment": "x", "sets": {"lob": {"editions": ["first"], "why": "w"}}}))
+    assert decisions.load_set_overrides(path) == {"lob": {"editions": ["first"], "why": "w"}}
+    assert decisions.load_set_overrides(tmp_path / "missing.json") == {}
+
+
+def test_an_applied_set_override_is_not_a_problem():
+    assert set_problems({"lob": {"editions": ["first", "unlimited"], "why": "Yugipedia"}}) == []
+
+
+@pytest.mark.parametrize("override, data, message", [
+    ({"editions": ["first", "unlimited"]}, None, "no why"),
+    ({"editions": ["first", "unlimited"], "type": "promo", "why": "w"}, None, "type cannot be overridden (only editions)"),
+    ({"editions": [], "why": "w"}, None, "editions must be first, unlimited or limited, in that order, at least one"),
+    ({"editions": ["unlimited", "first"], "why": "w"}, None, "in that order"),
+    ({"editions": ["first"], "why": "w"}, None, "the set's editions are not the override's: rerun import_tcgcsv"),
+    ({"editions": ["first", "unlimited"], "why": "w"}, files(editions=["limited"]),
+     f"print {PID} holds limited, which the override leaves out: rerun import_tcgcsv"),
+])
+def test_a_bad_or_unapplied_set_override_is_reported(override, data, message):
+    (problem,) = set_problems({"lob": override}, data)
+    assert problem.startswith("set_overrides.json: lob: ") and message in problem
+
+
+def test_a_set_override_naming_no_set_is_reported():
+    (problem,) = set_problems({"gone": {"editions": ["first"], "why": "w"}})
+    assert problem == "set_overrides.json: gone: no such set: remove the entry, or move it to the set's new id"

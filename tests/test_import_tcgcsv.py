@@ -46,10 +46,11 @@ def sealed(group_id, name, product_id=None):
                           image_url="", url="https://tcg/x", extended={"Description": "x"})
 
 
-def go(groups=(), products=None, prices=None, sets=(), cards=(), mapping=None, product_mapping=None):
+def go(groups=(), products=None, prices=None, sets=(), cards=(), mapping=None, product_mapping=None,
+       set_overrides=None):
     files = {"000": {"cards": copy.deepcopy(list(cards))}}
     out = imp.run(list(groups), products or {}, prices or {}, copy.deepcopy(list(sets)), files, mapping or {},
-                  product_mapping=product_mapping or {})
+                  product_mapping=product_mapping or {}, set_overrides=set_overrides or {})
     out["cards"] = {c["id"]: c for c in out["files"]["000"]["cards"]}
     out["sets_by_id"] = {s["id"]: s for s in out["sets"]}
     return out
@@ -1206,6 +1207,130 @@ def test_a_sealed_product_prices_do_not_touch_editions():
     out = go([mkgroup(1, "Legend of Blue Eyes", "LOB")], products, {1: [price(5, "1st Edition"), price(7, "Unlimited")]},
              [LOB], cards)
     assert out["sets_by_id"]["lob"]["editions"] == ["unlimited"]
+
+
+# --- set editions no source states, set decisions, scans ----------------------------------------------------------
+
+def unstated(set_id, name, code, **over):
+    """A set no source states editions for: import_ygoprodeck writes none, and YGOJSON and Yugipedia gave none."""
+    s = mkset(set_id, name, code, **over)
+    del s["editions"]
+    return s
+
+
+def one_print_world(set_, subtypes, number="MAMO-EN001", **print_over):
+    """Set `set_` matched to group 1, card 100 with one print of `number` holding product 7 priced in `subtypes`."""
+    cards = [mkcard("100", "Alpha", [mkprint(set_["id"], "100", number, "rare", **print_over)])]
+    return dict(groups=[mkgroup(1, set_["name"], set_["code"])], products={1: [single(1, "Alpha", number, "Rare", 7)]},
+                prices={1: [price(7, sub) for sub in subtypes]}, sets=[set_], cards=cards)
+
+
+def test_a_set_no_source_states_editions_for_takes_its_products_editions_and_no_guess_beside_them():
+    out = go(**one_print_world(unstated("mamo", "Magnificent Monsters", "MAMO"), ["1st Edition"]))
+    assert out["sets_by_id"]["mamo"]["editions"] == ["first"]
+    assert "editions" not in prints_of(out, "100")["mamo:100:MAMO-EN001:rare"]
+
+
+@pytest.mark.parametrize("name, editions", [("Glorious Victors", ["unlimited"]), ("Limited Edition 3", ["limited"])])
+def test_a_set_no_source_states_editions_for_and_no_product_prices_takes_the_guess(name, editions):
+    out = go(sets=[unstated("s", name, "SSS")], cards=[mkcard("100", "Alpha", [mkprint("s", "100", "SSS-EN001", "rare")])])
+    assert out["sets_by_id"]["s"]["editions"] == editions == imp.set_editions(name)
+
+
+def test_a_reprint_of_a_set_no_source_states_editions_for_takes_the_parents_after_the_run():
+    groups, products, prices, sets, cards = reprint_editions_world([])
+    sets = [unstated("ret", "Retro Pack", "RP01")]
+    out = go(groups, products, prices, sets, cards)
+    assert out["sets_by_id"]["ret"]["editions"] == ["first", "unlimited"]
+    assert out["sets_by_id"]["ret-2020-reprint"]["editions"] == ["first", "unlimited"]
+
+
+def test_a_print_kept_while_its_prices_are_missing_keeps_its_editions_and_its_set_holds_them():
+    # import_ygoprodeck spelt out the editions the print had; this run lacks group 1's prices.
+    kept = {"identifiers": {"tcgplayerProductIds": [7]}, "tcgplayer": {"name": "Alpha", "match": "number+rarity"}}
+    w = one_print_world(unstated("mamo", "Magnificent Monsters", "MAMO", tcgplayerGroupIds=[1]), [],
+                        editions=["first", "unlimited"], **kept)
+    out = go(w["groups"], w["products"], {}, w["sets"], w["cards"])
+    assert out["sets_by_id"]["mamo"]["editions"] == ["first", "unlimited"]  # not a guess
+    assert "editions" not in prints_of(out, "100")["mamo:100:MAMO-EN001:rare"]  # the set's: spelt out no more
+
+
+def bp03_world():
+    """BP03, whose English release is 1st Edition only: every single is priced 1st Edition, BP03-EN234 Limited too."""
+    bp03 = mkset("bp03", "Battle Pack 3: Monster League", "BP03", editions=("first",))
+    cards = [mkcard("100", "Alpha", [mkprint("bp03", "100", "BP03-EN001", "common"),
+                                     mkprint("bp03", "100", "BP03-EN234", "rare")])]
+    products = {1: [single(1, "Alpha", "BP03-EN001", "Common", 7), single(1, "Alpha", "BP03-EN234", "Rare", 8)]}
+    prices = {1: [price(7, "1st Edition"), price(8, "1st Edition"), price(8, "Limited")]}
+    return dict(groups=[mkgroup(1, "Battle Pack 3: Monster League", "BP03")], products=products, prices=prices,
+                sets=[bp03], cards=cards)
+
+
+def test_a_set_decision_refuses_editions_tcgplayer_prices_that_the_set_never_had():
+    without = go(**bp03_world())
+    assert without["sets_by_id"]["bp03"]["editions"] == ["first", "limited"]  # TCGplayer's word alone
+    out = go(**bp03_world(), set_overrides={"bp03": {"editions": ["first"], "why": "Yugipedia: 1st Edition only"}})
+    assert out["sets_by_id"]["bp03"]["editions"] == ["first"]
+    assert all("editions" not in p for p in prints_of(out, "100").values())
+
+
+def test_a_set_decision_leaves_a_refused_edition_out_of_a_prints_edition_products():
+    dt = mkset("dt03", "Duel Terminal 3", "DT03", kind="duel_terminal", editions=("limited",))
+    cards = [mkcard("100", "Alpha", [mkprint("dt03", "100", "DT03-EN033", "rare")])]
+    products = {1: [single(1, "Alpha", "DT03-EN033", "Rare", 7), single(1, "Alpha (Alt)", "DT03-EN033", "Rare", 8)]}
+    prices = {1: [price(7, "1st Edition"), price(8, "Limited")]}
+    out = go([mkgroup(1, "Duel Terminal 3", "DT03")], products, prices, [dt], cards,
+             set_overrides={"dt03": {"editions": ["limited"], "why": "x"}})
+    p = prints_of(out, "100")["dt03:100:DT03-EN033:rare"]
+    assert out["sets_by_id"]["dt03"]["editions"] == ["limited"] and "editions" not in p
+    assert p["tcgplayer"]["editionProducts"] == {"limited": 8}
+
+
+def test_a_print_whose_products_have_no_price_takes_the_editions_of_its_scans():
+    # The Sacred Cards promotional cards: one product per edition, and Graceful Dice's product has no price row.
+    tsc = mkset("tsc", "The Sacred Cards promotional cards", "TSC", kind="promo",
+                editions=("first", "unlimited", "limited"))
+    numbers = {"TSC-001": "Limited", "TSC-E001": "1st Edition", "TSC-E003": "Unlimited", "TSC-E002": None}
+    cards = [mkcard("100", "Alpha", [mkprint("tsc", "100", n, "rare", scans={"unlimited": "https://x"})
+                                     for n in numbers])]
+    products = {1: [single(1, "Alpha", n, "Rare", 10 + i) for i, n in enumerate(numbers)]}
+    prices = {1: [price(10 + i, sub) for i, sub in enumerate(numbers.values()) if sub]}
+    out = go([mkgroup(1, "The Sacred Cards promotional cards", "TSC")], products, prices, [tsc], cards)
+    assert prints_of(out, "100")["tsc:100:TSC-E002:rare"]["editions"] == ["unlimited"]
+    assert prints_of(out, "100")["tsc:100:TSC-E001:rare"]["editions"] == ["first"]  # its price beats its scan
+
+
+@pytest.mark.parametrize("scans, editions", [
+    ({"first": "x"}, ["first"]),
+    ({"first": "x", "unlimited": "y"}, None),  # the set's
+    ({"limited": "x"}, None),  # an edition the set lacks says nothing
+])
+def test_a_print_whose_products_have_no_price_takes_the_editions_of_its_scans_that_its_set_has(scans, editions):
+    lob = mkset("lob", "Legend of Blue Eyes", "LOB", editions=("first", "unlimited"))
+    out = go(**one_print_world(lob, [], number="LOB-EN001", scans=scans))
+    assert prints_of(out, "100")["lob:100:LOB-EN001:rare"].get("editions") == editions
+
+
+def test_a_print_with_no_product_keeps_its_sets_editions_whatever_its_scans():
+    # A European LON-E print with no product and a 1st Edition scan only: a scan nobody uploaded proves nothing.
+    lob = mkset("lob", "Legend of Blue Eyes", "LOB", editions=("first", "unlimited"))
+    out = go(sets=[lob], cards=[mkcard("100", "Alpha", [mkprint("lob", "100", "LOB-E001", "rare", scans={"first": "x"})])])
+    assert "editions" not in prints_of(out, "100")["lob:100:LOB-E001:rare"]
+
+
+def test_a_set_edition_no_product_of_the_set_is_priced_in_goes_to_review():
+    wcpp = mkset("wcpp", "World Championship 2010 Card Pack", "WCPP", kind="promo", editions=("unlimited",))
+    out = go(**one_print_world(wcpp, ["Limited"], number="WCPP-EN001"))
+    assert out["sets_by_id"]["wcpp"]["editions"] == ["unlimited", "limited"]
+    assert out["review"]["unpricedEditions"] == [{"set": "wcpp", "edition": "unlimited", "pricedIn": ["limited"]}]
+    # A set decision settles it, and a set with no priced product, or one whose prices are missing, says nothing.
+    decided = go(**one_print_world(wcpp, ["Limited"], number="WCPP-EN001"),
+                 set_overrides={"wcpp": {"editions": ["limited"], "why": "x"}})
+    assert decided["review"]["unpricedEditions"] == []
+    unpriced = one_print_world(wcpp, [], number="WCPP-EN001")
+    assert go(**unpriced)["review"]["unpricedEditions"] == []
+    assert go(unpriced["groups"], unpriced["products"], {}, unpriced["sets"], unpriced["cards"])[
+        "review"]["unpricedEditions"] == []
 
 
 # --- the whole run ----------------------------------------------------------------------------------------------

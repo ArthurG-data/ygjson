@@ -23,9 +23,12 @@ import_ygojson), else by title (the set's name, then the name without a leading 
               infoboxes' other_sets name (the child's lists the booster in italics or a link, the booster's lists the
               child). Two or more boosters go to review. A parent already on the set is kept.
   era         a set with no era takes the era of its release date, else its parent's.
+  editions    a set with none (YGOJSON stated none) takes the English card galleries the page links, by edition
+              (yugipedia.english_editions); a page with no infobox gives them too. A set no page states any for is
+              left with none, for import_tcgcsv to settle.
 
 Everything else on a set stays as it was, so the tool is idempotent and survives a rerun of import_ygoprodeck and
-import_ygojson, which keep type, series, parent, identifiers and editions.
+import_ygojson, which keep type, series, parent and identifiers.
 """
 from __future__ import annotations
 
@@ -287,6 +290,9 @@ def build(sets: list[dict], pages: dict, eras: list[dict], mapping: dict) -> tup
         if by_title and not write_id:
             shared.append({"id": s["id"], "name": s["name"], "page": page["title"], "pageid": page["pageid"],
                            "ownedBy": owner[page["pageid"]]})
+        if "editions" not in s and (editions := yugipedia.english_editions(yugipedia.wikitext(page))):
+            s["editions"] = editions  # YGOJSON stated none
+            stats["editions"] += 1
         raw = yugipedia.infobox_raw(yugipedia.wikitext(page))
         if raw is None:
             no_infobox.append({"id": s["id"], "name": s["name"]})
@@ -328,7 +334,8 @@ def main() -> None:
     print("types: " + ", ".join(f"{k} {v}" for k, v in sorted(types.items(), key=lambda kv: (-kv[1], kv[0]))))
     print(f"parents set: {stats['parents']} (" + ", ".join(f"{k} {v}" for k, v in sorted(evidence.items())) +
           f"), {len(review['parentCandidates'])} ambiguous, {sum('parent' in s for s in sets)} sets have one")
-    print(f"dates filled: {stats['dates']}, key art filled: {stats['keyArt']}, codes filled: {stats['codes']}, "
+    print(f"editions stated: {stats['editions']} (sets YGOJSON gave none), dates filled: {stats['dates']}, "
+          f"key art filled: {stats['keyArt']}, codes filled: {stats['codes']}, "
           f"eras inherited: {stats['erasInherited']}, unmapped types: {len(review['unmappedType'])}")
 
 

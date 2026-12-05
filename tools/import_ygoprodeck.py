@@ -5,7 +5,9 @@
 YGOPRODeck is the lead source: a set is one distinct set name, a card is one YGOPRODeck card id, a print is one
 (set, card, set number, rarity). The files are merged with what is already on disk by id: this tool owns the facts
 YGOPRODeck states, and keeps what the later tools add (identifiers, names in other languages, TCGplayer matches,
-parents, series, refined types and editions), so it can be rerun after any of them.
+parents, series and refined types), so it can be rerun after any of them. A set's editions are not kept: YGOPRODeck
+states none, and import_ygojson, import_yugipedia and import_tcgcsv state them afresh on every run, so a guess or a
+price an earlier run saw cannot outlive its source. A print keeps the editions it had, spelt out (see merge_card).
 
 A YGOPRODeck placeholder is not a card: "???" (149694341) stands in for the cards a player left unrevealed in a
 tournament deck list. It is left out (is_placeholder).
@@ -67,7 +69,7 @@ def set_type(name: str) -> str:
 
 
 def set_editions(name: str) -> list[str]:
-    """Placeholder until import_ygojson and import_tcgcsv state the real editions."""
+    """The editions import_tcgcsv guesses for a set that no source states any for (see Importer.merge_editions)."""
     return ["limited"] if "limited edition" in name.lower() else ["unlimited"]
 
 
@@ -121,11 +123,11 @@ def build_sets(card_list: list[dict], set_list: list[dict], eras: list[dict], ex
         info = listed.get(raw_name, {})
         name = decoded[raw_name]
         code = info.get("set_code") or prefixes.get(raw_name) or "UNKNOWN"
-        s = {"id": set_id, "code": code, "name": name, "source": SOURCE,
-             "type": set_type(name), "editions": set_editions(name)}
+        s = {"id": set_id, "code": code, "name": name, "source": SOURCE, "type": set_type(name)}
         prev = old.get(set_id, {})
-        # What an earlier run or a later tool decided wins over the placeholder defaults.
-        for key in ("type", "editions", "series", "parent", "tcgplayerGroupIds", "identifiers"):
+        # What an earlier run or a later tool decided wins over the placeholder type. Editions are not kept: the tools
+        # after this one state them on every run (see the module docstring).
+        for key in ("type", "series", "parent", "tcgplayerGroupIds", "identifiers"):
             if key in prev:
                 s[key] = prev[key]
         release = dict(prev["releases"][0]) if prev.get("releases") else {"language": "en"}
@@ -243,10 +245,13 @@ def build_prints(raw: dict, set_ids: dict[str, str]) -> tuple[list[dict], int, l
     return [prints[k] for k in sorted(prints)], duplicates, unknown
 
 
-def merge_card(card: dict, prev: dict | None, tcgplayer_sets: Set[str], foreign_slugs: Set[str] = frozenset()) -> dict:
+def merge_card(card: dict, prev: dict | None, tcgplayer_sets: Set[str], foreign_slugs: Set[str] = frozenset(),
+               set_editions: Mapping[str, list[str]] = {}) -> dict:
     """Fold what other tools added to the card on disk into the freshly built one. foreign_slugs are the
     archetypes another tool owns (source ygojson): their memberships on the card are kept, YGOPRODeck's own
-    archetype is taken fresh."""
+    archetype is taken fresh. A print an earlier run wrote keeps the editions it had, spelt out: its own, else its
+    set's as that run left them (set_editions), because the set's are stated afresh and may change before
+    import_tcgcsv, which keeps a print's editions while its products' prices are missing and otherwise settles them."""
     if prev is None:
         return card
     card["names"] = {**{k: v for k, v in prev.get("names", {}).items() if k != "en"}, **card["names"]}
@@ -258,20 +263,27 @@ def merge_card(card: dict, prev: dict | None, tcgplayer_sets: Set[str], foreign_
         card["archetypes"] = sorted(set(card.get("archetypes", [])) | set(kept))
     old_prints = {p["id"]: p for p in prev.get("prints", [])}
     for p in card["prints"]:
-        for key in ("identifiers", "tcgplayer", "editions"):
+        for key in ("identifiers", "tcgplayer"):
             if key in old_prints.get(p["id"], {}):
                 p[key] = old_prints[p["id"]][key]
     ours = {p["id"] for p in card["prints"]}
     card["prints"] += [p for p in prev.get("prints", []) if p["id"] not in ours
                        and (p["set"] in tcgplayer_sets or p.get("source") == "tcgplayer")]
+    for p in card["prints"]:
+        old_p = old_prints.get(p["id"])
+        if old_p is not None and ygjson.has_english(old_p) and (
+                editions := old_p.get("editions", set_editions.get(old_p["set"]))):
+            p["editions"] = list(editions)
     card["prints"].sort(key=lambda p: p["id"])
     return card
 
 
 def build_cards(card_list: list[dict], set_ids: dict[str, str], archetype_slugs: dict[str, str],
                 existing: dict[str, dict], tcgplayer_sets: Set[str] = frozenset(),
-                foreign_slugs: Set[str] = frozenset()) -> tuple[dict[str, dict], dict]:
-    """Returns {bucket: file body} and the counts: duplicates and the unknown rarity strings."""
+                foreign_slugs: Set[str] = frozenset(),
+                set_editions: Mapping[str, list[str]] = {}) -> tuple[dict[str, dict], dict]:
+    """Returns {bucket: file body} and the counts: duplicates and the unknown rarity strings. set_editions are the
+    sets' editions on disk, before this run (see merge_card)."""
     old = {c["id"]: c for body in existing.values() for c in body["cards"]}
     files: dict[str, list[dict]] = collections.defaultdict(list)
     duplicates, unknown = 0, collections.Counter[str]()
@@ -285,7 +297,7 @@ def build_cards(card_list: list[dict], set_ids: dict[str, str], archetype_slugs:
         duplicates += dup
         unknown.update(unk)
         files[ygjson.card_bucket(card["id"])].append(merge_card(card, old.get(card["id"]), tcgplayer_sets,
-                                                                foreign_slugs))
+                                                                foreign_slugs, set_editions))
     # A card YGOPRODeck no longer lists is gone (it was a placeholder id, replaced by a passcode), unless a print
     # of it came from TCGplayer: that print is not ours to drop.
     seen = {c["id"] for cards in files.values() for c in cards}
@@ -355,7 +367,7 @@ def main() -> None:
     tcgplayer_sets = {s["id"] for s in sets if s["source"] != SOURCE}
     foreign_slugs = {a["slug"] for a in archetypes["archetypes"] if a.get("source") != SOURCE}
     files, counts = build_cards(card_list, set_ids, archetype_slugs, load_existing_cards(), tcgplayer_sets,
-                                foreign_slugs)
+                                foreign_slugs, {s["id"]: s["editions"] for s in existing_sets if "editions" in s})
 
     ygjson.save_json(ygjson.SETS, sets)
     write_cards(files)
