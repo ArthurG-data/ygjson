@@ -21,7 +21,9 @@ mappings/tcgplayer_products.json (see rule 4 below), and rewrites the first two 
           in other editions than its set; for a print whose products are priced in none, the ones it has a scan in;
           for a print with no priced product in a set mixing Limited with others, the editions most of the set's
           priced prints have), and the prints of a reprint set (copies of the parent's prints
-          that the group's singles name). A print whose YGOPRODeck rarity was unknown takes TCGplayer's. A print
+          that the group's singles name). A print whose YGOPRODeck rarity was unknown takes TCGplayer's; one that no
+          product takes goes when its card has a print of a known rarity at its set and number (drop_unknown_duplicates,
+          unless a group of its set is undecided). A print
           with no English printing (one import_languages made for another language) is not one TCGplayer sells: no
           product lands on it and it gets no editions here.
 
@@ -749,6 +751,27 @@ class Importer:
         elif p["tcgplayer"]["name"] == prod.name and remaining[0] in self.by_id:
             p["tcgplayer"]["name"] = self.by_id[remaining[0]].name
 
+    def drop_unknown_duplicates(self) -> int:
+        """Drop each print still of unknown rarity that holds no product, when its card has a print of a known rarity
+        at its set and number, and return how many went. YGOPRODeck lists such a row with a note for a rarity: "New"
+        beside the Ultra, Starlight and Grand Master Rare of each new card of Magnificent Monsters, "Reprint" beside
+        the Rare of WCPP-EN009. The note names the card, not another print of it, and one left in ships a printing
+        nobody sells. A print whose set holds a group this run cannot decide stays: its products may yet re-key it."""
+        undecided = {sid for sid, s in self.sets.items()
+                     if any(self.undecided_group(gid) for gid in s.get("tcgplayerGroupIds", []))}
+        dropped = 0
+        for body in self.catalog.files.values():
+            for card in body["cards"]:
+                known = {(p["set"], p.get("number")) for p in card["prints"] if p["rarity"] != rarities.UNKNOWN}
+                gone = {p["id"] for p in card["prints"]
+                        if p["rarity"] == rarities.UNKNOWN and not _product_ids(p) and ygjson.has_english(p)
+                        and p["set"] not in undecided and p.get("number") and (p["set"], p["number"]) in known}
+                for pid in gone:
+                    del self.catalog.by_id[pid]
+                card["prints"] = [p for p in card["prints"] if p["id"] not in gone]
+                dropped += len(gone)
+        return dropped
+
     def settle_shared_editions(self) -> None:
         """Leave each print one product per edition, because a print has one price per edition. The product pricing the
         most editions goes first, then the oldest; a product refused here goes to review `conflicts`."""
@@ -1099,6 +1122,7 @@ def run(groups, products, prices, sets, files, mapping, eras=None, held: Mapping
     imp.match_singles()
     imp.settle_shared_editions()
     _drop_empty_minted_prints(imp.catalog.files)
+    unknown_dropped = imp.drop_unknown_duplicates()
     editions_changed = imp.merge_editions()
     imp.record_edition_products()
     cards_with_aliases = imp.merge_aliases()
@@ -1116,8 +1140,9 @@ def run(groups, products, prices, sets, files, mapping, eras=None, held: Mapping
               "unpricedEditions": imp.unpriced_editions()}
     stats = {"matches": dict(sorted(imp.stats.items())), "groupRules": dict(imp.group_rules),
              "groupsUnmatched": len(unmatched_groups), "setsEditionsChanged": editions_changed,
-             "rekeyed": imp.rekeyed, "minted": imp.minted, "mintedPrints": imp.minted_prints,
-             "mintedVariants": imp.minted_variants, "cardsWithAliases": cards_with_aliases,
+             "rekeyed": imp.rekeyed, "unknownDropped": unknown_dropped, "minted": imp.minted,
+             "mintedPrints": imp.minted_prints, "mintedVariants": imp.minted_variants,
+             "cardsWithAliases": cards_with_aliases,
              **{k: len(v) for k, v in review.items()}}
     kept_sets = _drop_empty_minted_sets(_drop_reprint_sets_without_a_group(list(imp.sets.values()), imp.catalog.files),
                                         imp.catalog.files)
@@ -1163,7 +1188,8 @@ def main() -> None:
           + f", {s['groupsUnmatched']} unmatched")
     singles = sum(1 for ps in products.values() for p in ps if p.is_single)
     print(f"{singles} singles: " + ", ".join(f"{n} {kind}" for kind, n in s["matches"].items()))
-    print(f"{s['rekeyed']} prints re-keyed to TCGplayer's rarity, {s['setsEditionsChanged']} sets' editions changed, "
+    print(f"{s['rekeyed']} prints re-keyed to TCGplayer's rarity, {s['unknownDropped']} of unknown rarity dropped "
+          f"beside one of known rarity, {s['setsEditionsChanged']} sets' editions changed, "
           f"{s['minted']} reprint prints, {s['mintedPrints']} prints and {s['mintedVariants']} variants minted, "
           f"{s['cardsWithAliases']} cards with aliases")
     print(f"print overrides: {overridden} prints changed" + (f", {len(stale)} name no print: {', '.join(stale)}"
