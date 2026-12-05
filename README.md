@@ -10,9 +10,9 @@ Konami database ids. TCGCSV, a mirror of TCGplayer's catalogue, gives the produc
 priced in, and the sealed products. Nothing is matched by name order, and a product that no rule can settle goes to a
 review file instead of into a guess.
 
-Release <!--n:release.version-->0.5.0<!--/n--> holds <!--n:release.sets-->1,066<!--/n--> sets, <!--n:release.cards-->14,708<!--/n--> cards, <!--n:release.prints-->48,800<!--/n--> prints, <!--n:release.printings-->63,307<!--/n--> English printings,
+Release <!--n:release.version-->0.5.0<!--/n--> holds <!--n:release.sets-->1,066<!--/n--> sets, <!--n:release.cards-->14,708<!--/n--> cards, <!--n:release.prints-->48,800<!--/n--> prints, <!--n:release.printings-->62,905<!--/n--> English printings,
 <!--n:release.archetypes-->913<!--/n--> archetypes, <!--n:release.sealed-->1,160<!--/n--> sealed products and <!--n:release.events-->3,105<!--/n--> legality events. <!--n:release.prints_with_product-->46,499<!--/n--> prints have a TCGplayer
-product. Beside the English printings come <!--n:printings.fr-->53,993<!--/n--> in French, <!--n:printings.de-->55,256<!--/n--> in German, <!--n:printings.it-->54,199<!--/n--> in Italian, <!--n:printings.es-->51,542<!--/n--> in Spanish and <!--n:printings.pt-->39,014<!--/n--> in Portuguese. The numbers below
+product. Beside the English printings come <!--n:printings.fr-->51,605<!--/n--> in French, <!--n:printings.de-->52,868<!--/n--> in German, <!--n:printings.it-->51,811<!--/n--> in Italian, <!--n:printings.es-->49,154<!--/n--> in Spanish and <!--n:printings.pt-->36,626<!--/n--> in Portuguese. The numbers below
 describe the data on `main`.
 
 ## Using the data
@@ -316,18 +316,29 @@ All sets but `summoned-skull-sample-promotional-card` have one.
 | `vrains` | VRAINS | Link | 2017-08-04 | 2020-08-06 | 169 |
 | `sevens` | SEVENS and beyond | None | 2020-08-07 | | 202 |
 
-**Editions.** A set lists the editions it was printed in: `first`, `unlimited` and `limited`. They come from three
-places, in this order. YGOPRODeck states none, so the first import guesses `limited` for a name that holds "Limited
-Edition" and `unlimited` for the rest. YGOJSON states the editions of a set it matches (`1st`, `unlimited`,
-`limited`), which replace the guess. TCGCSV then adds every edition its prices show for the set's singles, where
-TCGplayer names the subtypes `1st Edition`, `Unlimited` and `Limited`.
+**Editions.** A set lists the editions it was printed in: `first`, `unlimited` and `limited`. Every run states them
+afresh, so nothing an earlier run wrote stays. YGOPRODeck states none. YGOJSON states the editions of a set it matches
+(`1st`, `unlimited`, `limited`). For a set YGOJSON gives none, Yugipedia's set page does: the English card galleries it
+links, by their edition (`(TCG-EN-1E)`, and the `NA`, `EU` and `AU` regions alike). TCGCSV then adds every edition its
+prices show for the set's singles, where TCGplayer names the subtypes `1st Edition`, `Unlimited` and `Limited`. A set
+none of the three gives an edition is guessed: `limited` for a name that holds "Limited Edition", `unlimited` for the
+rest. A guess never stands beside an edition a source states.
 
-A print lists its own `editions` only when they differ from its set's: <!--n:prints_own_editions-->10,664<!--/n--> prints do. A print holding products
+TCGplayer sometimes prices a set's singles in an edition the set never had: Starstrike Blast has Unlimited SKUs, though
+Yugipedia calls it the only core booster with no English Unlimited release. A hand decision in
+`mappings/set_overrides.json` then gives the set its editions, and a SKU in another edition prices nothing (see [Hand
+decisions](#hand-decisions)). `review/tcgplayer-2.json` lists in `unpricedEditions` each edition of a set that none of
+its priced products is priced in, for a person to check.
+
+A print lists its own `editions` only when they differ from its set's: <!--n:prints_own_editions-->6,677<!--/n--> prints do. A print holding products
 has the editions they are priced in. That is mostly fewer than its set's, but a product of another group that lands in
-a 2020 reprint set keeps the original's editions on its print. A print with no product has its set's editions, except
-in a set that mixes `limited` with other editions. There Limited is usually a few special prints (the God cards of
-Yugi's Legendary Decks) or all of them (a Duel Terminal set), so the print has the editions most of the set's priced
-prints have, unless two lists tie. <!--n:prints_voted_editions-->109<!--/n--> prints get their editions this way.
+a 2020 reprint set keeps the original's editions on its print. A print whose products TCGplayer prices in no edition
+has the editions of the set it has a scan in (The Sacred Cards' Graceful Dice is Unlimited). Otherwise a print with
+no priced product has its set's editions, except in a set that mixes `limited` with other editions. There Limited is
+usually a few special prints (the God cards of Yugi's Legendary Decks) or all of them (a Duel Terminal set), so the
+print has the editions most of the set's priced prints have, unless two lists tie. <!--n:prints_voted_editions-->90<!--/n--> prints get their editions
+this way. A scan alone does not narrow a print with no product: most European prints of the early sets have a 1st
+Edition scan and no Unlimited one, though both were printed.
 
 **Key art.** `releases[0].keyArt` links to YGOPRODeck's set image (<!--n:keyart.ygoprodeck-->911<!--/n--> sets), else to the pack art YGOJSON gives from
 Yugipedia (<!--n:keyart.ygojson-->128<!--/n--> sets). The `source` is the page the image is on. The images are links and are never copied. No source
@@ -384,7 +395,7 @@ are `ultra_rare` and `secret_rare`: Emblazoned is a treatment, and the product's
 (see [Variants](#cards-and-prints)).
 
 **Finish.** A printing is `nonfoil` for four rarities, `common`, `short_print`, `super_short_print` and `rare`.
-Every other code is `foil`. An `unknown` rarity gives `null`: <!--n:printings_no_finish-->84<!--/n--> printings have no finish. TCGplayer prices a single
+Every other code is `foil`. An `unknown` rarity gives `null`: <!--n:printings_no_finish-->48<!--/n--> printings have no finish. TCGplayer prices a single
 by edition and not by finish, so the finish is a property of the rarity.
 
 **Tier.** `rarityTier` is a value ladder from 1 to 5, with a parallel rarity ranking with its base. The printing has
@@ -497,7 +508,7 @@ Each language's printings are a flat list in `AllPrintings.json`. A printing in 
 no `tcgplayerProductIds`, since TCGplayer's catalogue lists English cards. Its `uuid` and `oracleId` are derived as the
 English ones are. Its `source`, when it has one, is its print's: a French printing of a colour version TCGplayer minted
 says `tcgplayer`, so `source` on a non-English printing never says who gave the language, only the entry's `source` does.
-Today <!--n:printings.fr-->53,993<!--/n--> printings are French, <!--n:printings.de-->55,256<!--/n--> German, <!--n:printings.it-->54,199<!--/n--> Italian, <!--n:printings.es-->51,542<!--/n--> Spanish and <!--n:printings.pt-->39,014<!--/n--> Portuguese.
+Today <!--n:printings.fr-->51,605<!--/n--> printings are French, <!--n:printings.de-->52,868<!--/n--> German, <!--n:printings.it-->51,811<!--/n--> Italian, <!--n:printings.es-->49,154<!--/n--> Spanish and <!--n:printings.pt-->36,626<!--/n--> Portuguese.
 
 **Prints with no English printing.** <!--n:prints_no_english-->141<!--/n--> prints have no English printing. Each is in a set with an English
 release (most in the OTS Tournament Packs 20 to 29, the others in Collectible Tins 2006 Wave 1, promotional sets and
@@ -621,7 +632,7 @@ today. `speed_duel` needs `.cache/ygojson` and is skipped without it.
 | `review/rarities.json` | rarity strings that mapped to `unknown`, with the number of prints, and the count of duplicate rows YGOPRODeck repeats |
 | `review/ygojson.json` | YGOPRODeck sets with no YGOJSON match, YGOJSON English sets no set of ours claimed, sets matched by the weaker rules, cards with no match, skipped series, scans that land on no single print |
 | `review/yugipedia.json` | sets with no page or infobox, infobox types the mapping lacks, pages shared by several sets, ambiguous parents |
-| `review/tcgplayer-2.json` | TCGplayer products no rule could tie to a print (`unmatched`), products that would share a print (`conflicts`), groups with no set (`groups`), and groups matched through an alias (`groupAliases`) |
+| `review/tcgplayer-2.json` | TCGplayer products no rule could tie to a print (`unmatched`), products that would share a print (`conflicts`), groups with no set (`groups`), groups matched through an alias (`groupAliases`), and set editions none of the set's priced products is priced in (`unpricedEditions`) |
 | `review/sealed.json` | sealed products in a group with no set (`noSet`), products with category `other`, and YGOJSON products no TCGplayer product matched (`ygojsonUnmatched`) |
 | `review/languages.json` | the printings in other languages no rule could place: `ygojson` (YGOJSON's) and `yugipedia` (Yugipedia's set card lists), each row with a `reason` (`card-unmatched`, `no-print`, `ambiguous`, `rarity-unknown`, `number-taken`, `no-english-locale`) |
 | `review/ids.json` | retired prints and cards whose successors lead to no live id or to several, and the sets and archetypes the last run renamed, for a person to settle in `mappings/ids.json` |
@@ -637,10 +648,14 @@ A review item that is settled by hand is recorded once and honoured on every reb
 - `mappings/print_overrides.json` sets a print fact a source gets wrong:
   `{"prints": {"<print id>": {"editions": ["first"], "why": "..."}}}`. `import_tcgcsv.py` applies it last. Only
   `editions` can be set, since a print's set, number, rarity and variant make its id.
+- `mappings/set_overrides.json` sets a set fact a source gets wrong, today the editions TCGplayer prices a set in when
+  it was never printed in one of them: `{"sets": {"<set id>": {"editions": ["first"], "why": "..."}}}`.
+  `import_tcgcsv.py` gives the set exactly those editions, and no print of it keeps another.
 
 `validate.py` reports an entry with no `why`, an ignore entry that matches nothing (the item is gone: remove the
-entry), an item still listed or still ignored after its entry changed (rerun the pipeline), and an override whose
-print does not exist or does not carry its values. `pipeline.py` and `build.py` print how many items the review lists
+entry), an item still listed or still ignored after its entry changed (rerun the pipeline), an override whose
+print does not exist or does not carry its values, and a set override whose set does not exist, does not carry its
+editions, or has a print in an edition it leaves out. `pipeline.py` and `build.py` print how many items the review lists
 still hold, and every release records them per list in `meta.reviewCounts`: the number to bring down.
 
 `uv run python tools/coverage_report.py` reports where every TCGplayer product in category 2 ended up: on a print, on a
@@ -666,8 +681,8 @@ uv run python tools/package.py             # dist/*.json.gz, ygjson.sqlite.gz, S
 |---|---|
 | `import_ygoprodeck` | sets, cards, prints and archetypes |
 | `import_ygojson` | editions, ids, names and series |
-| `import_yugipedia` | set types, series, parents and database ids |
-| `import_tcgcsv` | TCGplayer groups and products |
+| `import_yugipedia` | set types, series, parents and database ids, and the editions of a set YGOJSON gives none |
+| `import_tcgcsv` | TCGplayer groups and products, and every set's and print's editions |
 | `import_languages` | the prints in French, German, Italian, Spanish and Portuguese, from YGOJSON, and from Yugipedia's set card lists where YGOJSON lists none; then the card text and names YGOJSON lacks, from the cards' Yugipedia pages |
 | `import_sealed` | sealed products |
 | `ids` | the id ledger (on a rename it exits 3, and the pipeline runs the stages once more) |
