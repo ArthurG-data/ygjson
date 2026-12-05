@@ -8,6 +8,236 @@
     },
     "why": "YGOPRODeck's '???' placeholder for unrevealed cards in deck lists (ygoprodeck.com/card/placeholder-15961): not a card, so it has no successor. import_ygoprodeck leaves placeholders out."
    }
+  ],
+  "prints": [
+   {
+    "match": {
+     "id": "d5371b7b-d9f6-5d4c-8360-3978efe796a3"
+    },
+    "why": "YGOPRODeck lists 25LP-EN000 (Exodia the Forbidden One) a third time at rarity 'New artwork', a note on its art, beside its Ultra Rare and Secret Rare rows, the two TCGplayer sells. import_tcgcsv drops it (Importer.drop_unknown_duplicates), as no TCGplayer product gives it a rarity. The row named none of the card's prints, so every live print at the number is its successor."
+   },
+   {
+    "match": {
+     "id": "e3758b3d-9490-5499-b804-378693127566"
+    },
+    "why": "YGOPRODeck lists L5DD-ENY20 (Tuning) a second time at rarity '2', the copies in the deck, beside its Common row; TCGplayer sells the Common and its Alternate Art. import_tcgcsv drops it (Importer.drop_unknown_duplicates), as no TCGplayer product gives it a rarity. The row named none of the card's prints, so every live print at the number is its successor."
+   },
+   {
+    "match": {
+     "id": "3bd44799-3f85-542e-8e98-0eed1c630126"
+    },
+    "why": "YGOPRODeck lists MAMO-EN001 (Dark Magician, the Pharaoh's Servant) a fourth time at rarity 'New', a note that the card is new to Magnificent Monsters, beside its Ultra Rare, Starlight Rare and Grand Master Rare rows. import_tcgcsv drops it (Importer.drop_unknown_duplicates), as no TCGplayer product gives it a rarity. The row named none of the card's prints, so every live print at the number is its successor."
+   },
+   {
+    "match": {
+     "id": "a732d2fc-1e27-5784-bd68-d80f76fbdbdd"
+    },
+    "why": "YGOPRODeck lists MAMO-EN002 (Kuriboh - Multiply!) a fourth time at rarity 'New', a note that the card is new to Magnificent Monsters, beside its Ultra Rare, Starlight Rare and Grand Master Rare rows. import_tcgcsv drops it (Importer.drop_unknown_duplicates), as no TCGplayer product gives it a rarity. The row named none of the card's prints, so every live print at the number is its successor."
+   },
+   {
+    "match": {
+     "id": "e9eeb595-c733-5fa2-882e-daeb5953fd4d"
+    },
+    "why": "YGOPRODeck lists MAMO-EN003 (Dark Magical Curtain) a fourth time at rarity 'New', a note that the card is new to Magnificent Monsters, beside its Ultra Rare, Starlight Rare and Grand Master Rare rows. import_tcgcsv drops it (Importer.drop_unknown_duplicates), as no TCGplayer product gives it a rarity. The row named none of the card's prints, so every live print at the number is its successor."
+   },
+   {
+    "match": {
+     "id": "1822e16a-92e2-5f0f-8940-b5e12a8d0bbe"
+    },
+    "why": "YGOPRODeck lists MAMO-EN004 (Favorite HERO Shining Flare Wingman) a fourth time at rarity 'New', a note that the card is new to Magnificent Monsters, beside its Ultra Rare, Starlight Rare and Grand Master Rare rows. import_tcgcsv drops it (Importer.drop_unknown_duplicates), as no TCGplayer product gives it a rarity. The row named none of the card's prints, so every live print at the number is its successor."
+   },
+   {
+    "match": {
+     "id": "5603670a-9a7d-5f09-a74f-22321c924496"
+    },
+    "why": "YGOPRODeck lists MAMO-EN005 (Favorite HERO Flame Wingman) a fourth time at rarity 'New', a note that the card is new to Magnificent Monsters, beside its Ultra Rare, Starlight Rare and Grand Master Rare rows. import_tcgcsv drops it (Importer.drop_unknown_duplicates), as no TCGplayer product gives it a rarity. The row named none of the card's prints, so every live print at the number is its successor."
+   },
+   {
+    "match": {
+     "id": "c3f4a99b-a7b1-5fbc-bc9d-e19e4430044a"
+    },
+    "why": "YGOPRODeck lists MAMO-EN006 (Winged Kuriboh Sabatiel LV10) a fourth time at rarity 'New', a note that the card is new to Magnificent Monsters, beside its Ultra Rare, Starlight Rare and Grand Master Rare rows. import_tcgcsv drops it (Importer.drop_unknown_duplicates), as no TCGplayer product gives it a rarity. The row named none of the card's prints, so every live print at the number is its successor."
+   },
+   {
+    "match": {
+     "id": "521fe954-2223-52ce-8d97-1fd016d0510c"
+    },
+    "why": "YGOPRODeck lists MAMO-EN007 (Stardust Dragon - Victim Sanctuary) a fourth time at rarity 'New', a note that the card is new to Magnificent Monsters, beside its Ultra Rare, Starlight Rare and Grand Master Rare rows. import_tcgcsv drops it (Importer.drop_unknown_duplicates), as no TCGplayer product gives it a rarity. The row named none of the card's prints, so every live print at the number is its successor."
+   },
+   {
+    "match": {
+     "id": "198d7284-7391-50d6-9d03-680fca094986"
+    },
+    "why": "YGOPRODeck lists MAMO-EN008 (Starjunk Synchron) a fourth time at rarity 'New', a note that the card is new to Magnificent Monsters, beside its Ultra Rare, Starlight Rare and Grand Master Rare rows. import_tcgcsv drops it (Importer.drop_unknown_duplicates), as no TCGplayer product gives it a rarity. The row named none of the card's prints, so every live print at the number is its successor."
+   },
+   {
+    "match": {
+     "id": "8aaa3a52-801d-5443-a698-a917a9aca248"
+    },
+    "why": "YGOPRODeck lists MAMO-EN009 (Synchro Emergency) a fourth time at rarity 'New', a note that the card is new to Magnificent Monsters, beside its Ultra Rare, Starlight Rare and Grand Master Rare rows. import_tcgcsv drops it (Importer.drop_unknown_duplicates), as no TCGplayer product gives it a rarity. The row named none of the card's prints, so every live print at the number is its successor."
+   },
+   {
+    "match": {
+     "id": "5b7a9b5b-0a90-5e70-a245-cddb68a61bfb"
+    },
+    "why": "YGOPRODeck lists MAMO-EN010 (Number 39: Utopia, Emissary of Light) a fourth time at rarity 'New', a note that the card is new to Magnificent Monsters, beside its Ultra Rare, Starlight Rare and Grand Master Rare rows. import_tcgcsv drops it (Importer.drop_unknown_duplicates), as no TCGplayer product gives it a rarity. The row named none of the card's prints, so every live print at the number is its successor."
+   },
+   {
+    "match": {
+     "id": "1d7b5b45-4629-5804-b360-84ffdeecf9c7"
+    },
+    "why": "YGOPRODeck lists MAMO-EN011 (Gagaga Magician - Gagaga Magic) a fourth time at rarity 'New', a note that the card is new to Magnificent Monsters, beside its Ultra Rare, Starlight Rare and Grand Master Rare rows. import_tcgcsv drops it (Importer.drop_unknown_duplicates), as no TCGplayer product gives it a rarity. The row named none of the card's prints, so every live print at the number is its successor."
+   },
+   {
+    "match": {
+     "id": "ed6edbba-c43b-5949-aa7c-9adc1440950c"
+    },
+    "why": "YGOPRODeck lists MAMO-EN012 (Gagaga Girl - Cell Phone Subtraction) a fourth time at rarity 'New', a note that the card is new to Magnificent Monsters, beside its Ultra Rare, Starlight Rare and Grand Master Rare rows. import_tcgcsv drops it (Importer.drop_unknown_duplicates), as no TCGplayer product gives it a rarity. The row named none of the card's prints, so every live print at the number is its successor."
+   },
+   {
+    "match": {
+     "id": "f66acf95-b8f8-52ac-acb8-8c1085525660"
+    },
+    "why": "YGOPRODeck lists MAMO-EN013 (Odd-Eyes Pendulum Dragon, Four Heavenly Dragons) a fourth time at rarity 'New', a note that the card is new to Magnificent Monsters, beside its Ultra Rare, Starlight Rare and Grand Master Rare rows. import_tcgcsv drops it (Importer.drop_unknown_duplicates), as no TCGplayer product gives it a rarity. The row named none of the card's prints, so every live print at the number is its successor."
+   },
+   {
+    "match": {
+     "id": "ec8a35f0-5347-52d8-a11a-dfa6fca2b706"
+    },
+    "why": "YGOPRODeck lists MAMO-EN014 (Horoscope Sorcerer, the Stargazer Magician) a fourth time at rarity 'New', a note that the card is new to Magnificent Monsters, beside its Ultra Rare, Starlight Rare and Grand Master Rare rows. import_tcgcsv drops it (Importer.drop_unknown_duplicates), as no TCGplayer product gives it a rarity. The row named none of the card's prints, so every live print at the number is its successor."
+   },
+   {
+    "match": {
+     "id": "62091321-23ad-53cf-967d-b84f8252a58d"
+    },
+    "why": "YGOPRODeck lists MAMO-EN015 (Astrograph Sorcerer, the Starfrost Magician) a fourth time at rarity 'New', a note that the card is new to Magnificent Monsters, beside its Ultra Rare, Starlight Rare and Grand Master Rare rows. import_tcgcsv drops it (Importer.drop_unknown_duplicates), as no TCGplayer product gives it a rarity. The row named none of the card's prints, so every live print at the number is its successor."
+   },
+   {
+    "match": {
+     "id": "b39aef8c-b4d3-5b37-bd3a-6c3dc09b3c18"
+    },
+    "why": "YGOPRODeck lists MAMO-EN016 (Decode Talker Integration) a fourth time at rarity 'New', a note that the card is new to Magnificent Monsters, beside its Ultra Rare, Starlight Rare and Grand Master Rare rows. import_tcgcsv drops it (Importer.drop_unknown_duplicates), as no TCGplayer product gives it a rarity. The row named none of the card's prints, so every live print at the number is its successor."
+   },
+   {
+    "match": {
+     "id": "48da1d2a-c1ba-587d-aa1c-1061df522c37"
+    },
+    "why": "YGOPRODeck lists MAMO-EN017 (Cyberse Code Magician) a fourth time at rarity 'New', a note that the card is new to Magnificent Monsters, beside its Ultra Rare, Starlight Rare and Grand Master Rare rows. import_tcgcsv drops it (Importer.drop_unknown_duplicates), as no TCGplayer product gives it a rarity. The row named none of the card's prints, so every live print at the number is its successor."
+   },
+   {
+    "match": {
+     "id": "b6690d07-6125-59ba-83fd-018d0c7de11d"
+    },
+    "why": "YGOPRODeck lists MAMO-EN018 (Cyberse Contract Witch) a fourth time at rarity 'New', a note that the card is new to Magnificent Monsters, beside its Ultra Rare, Starlight Rare and Grand Master Rare rows. import_tcgcsv drops it (Importer.drop_unknown_duplicates), as no TCGplayer product gives it a rarity. The row named none of the card's prints, so every live print at the number is its successor."
+   },
+   {
+    "match": {
+     "id": "94d2e1e3-dbc7-555a-8b17-3cb6c55bf6ef"
+    },
+    "why": "YGOPRODeck lists MAMS-EN001 (Blue-Eyes White Dragon, the White Phantom Beast) a fourth time at rarity 'New', a note that the card is new to Magnificent Maestros, beside its Ultra Rare, Starlight Rare and Grand Master Rare rows. import_tcgcsv drops it (Importer.drop_unknown_duplicates), as no TCGplayer product gives it a rarity. The row named none of the card's prints, so every live print at the number is its successor."
+   },
+   {
+    "match": {
+     "id": "2e01e36b-011b-57aa-8b99-17b7a9e99feb"
+    },
+    "why": "YGOPRODeck lists MAMS-EN002 (Deep-Eyes White Dragon, the Blue Abyss) a fourth time at rarity 'New', a note that the card is new to Magnificent Maestros, beside its Ultra Rare, Starlight Rare and Grand Master Rare rows. import_tcgcsv drops it (Importer.drop_unknown_duplicates), as no TCGplayer product gives it a rarity. The row named none of the card's prints, so every live print at the number is its successor."
+   },
+   {
+    "match": {
+     "id": "fd01a835-cf5f-5e8e-a8a2-1973b18644a6"
+    },
+    "why": "YGOPRODeck lists MAMS-EN003 (The Guiding Flute of Summoning Dragons) a fourth time at rarity 'New', a note that the card is new to Magnificent Maestros, beside its Ultra Rare, Starlight Rare and Grand Master Rare rows. import_tcgcsv drops it (Importer.drop_unknown_duplicates), as no TCGplayer product gives it a rarity. The row named none of the card's prints, so every live print at the number is its successor."
+   },
+   {
+    "match": {
+     "id": "3e0611c9-0c49-56e7-9b1b-41f3f8fc74b6"
+    },
+    "why": "YGOPRODeck lists MAMS-EN004 (Cyber End Dragon, the Final Strike Dragon) a fourth time at rarity 'New', a note that the card is new to Magnificent Maestros, beside its Ultra Rare, Starlight Rare and Grand Master Rare rows. import_tcgcsv drops it (Importer.drop_unknown_duplicates), as no TCGplayer product gives it a rarity. The row named none of the card's prints, so every live print at the number is its successor."
+   },
+   {
+    "match": {
+     "id": "c1016ad5-16ce-57c0-98a9-00e141a728ee"
+    },
+    "why": "YGOPRODeck lists MAMS-EN005 (Cyber Dragon, the Luminous Mech Dragon) a fourth time at rarity 'New', a note that the card is new to Magnificent Maestros, beside its Ultra Rare, Starlight Rare and Grand Master Rare rows. import_tcgcsv drops it (Importer.drop_unknown_duplicates), as no TCGplayer product gives it a rarity. The row named none of the card's prints, so every live print at the number is its successor."
+   },
+   {
+    "match": {
+     "id": "5114dd47-c5af-5afa-89ca-f6f9189342df"
+    },
+    "why": "YGOPRODeck lists MAMS-EN006 (Future Fusion Nova) a fourth time at rarity 'New', a note that the card is new to Magnificent Maestros, beside its Ultra Rare, Starlight Rare and Grand Master Rare rows. import_tcgcsv drops it (Importer.drop_unknown_duplicates), as no TCGplayer product gives it a rarity. The row named none of the card's prints, so every live print at the number is its successor."
+   },
+   {
+    "match": {
+     "id": "b62e6d69-0143-5d20-b99a-c37230952a49"
+    },
+    "why": "YGOPRODeck lists MAMS-EN007 (Crimson Dragon Quetzalcoatl) a fourth time at rarity 'New', a note that the card is new to Magnificent Maestros, beside its Ultra Rare, Starlight Rare and Grand Master Rare rows. import_tcgcsv drops it (Importer.drop_unknown_duplicates), as no TCGplayer product gives it a rarity. The row named none of the card's prints, so every live print at the number is its successor."
+   },
+   {
+    "match": {
+     "id": "e22980e3-32ee-53c7-a9b1-821048a9e4e7"
+    },
+    "why": "YGOPRODeck lists MAMS-EN008 (Red Nova Dragon - Burning Soul) a fourth time at rarity 'New', a note that the card is new to Magnificent Maestros, beside its Ultra Rare, Starlight Rare and Grand Master Rare rows. import_tcgcsv drops it (Importer.drop_unknown_duplicates), as no TCGplayer product gives it a rarity. The row named none of the card's prints, so every live print at the number is its successor."
+   },
+   {
+    "match": {
+     "id": "79dddd59-f36e-56e4-9fea-78e0d26383d6"
+    },
+    "why": "YGOPRODeck lists MAMS-EN009 (Red Dragon Archfiend's Chains) a fourth time at rarity 'New', a note that the card is new to Magnificent Maestros, beside its Ultra Rare, Starlight Rare and Grand Master Rare rows. import_tcgcsv drops it (Importer.drop_unknown_duplicates), as no TCGplayer product gives it a rarity. The row named none of the card's prints, so every live print at the number is its successor."
+   },
+   {
+    "match": {
+     "id": "a7337212-6daa-53ef-a4bf-441a3300fa93"
+    },
+    "why": "YGOPRODeck lists MAMS-EN010 (Neo Galaxy-Eyes Photon Dragon - Photon Howling) a fourth time at rarity 'New', a note that the card is new to Magnificent Maestros, beside its Ultra Rare, Starlight Rare and Grand Master Rare rows. import_tcgcsv drops it (Importer.drop_unknown_duplicates), as no TCGplayer product gives it a rarity. The row named none of the card's prints, so every live print at the number is its successor."
+   },
+   {
+    "match": {
+     "id": "87048896-ee6a-5fb2-b3f7-d260de7f2ecf"
+    },
+    "why": "YGOPRODeck lists MAMS-EN011 (Galaxy-Eyes Photon Change Dragon) a fourth time at rarity 'New', a note that the card is new to Magnificent Maestros, beside its Ultra Rare, Starlight Rare and Grand Master Rare rows. import_tcgcsv drops it (Importer.drop_unknown_duplicates), as no TCGplayer product gives it a rarity. The row named none of the card's prints, so every live print at the number is its successor."
+   },
+   {
+    "match": {
+     "id": "1a81e54c-4b6d-5422-8928-4b200ea4b6e5"
+    },
+    "why": "YGOPRODeck lists MAMS-EN012 (Galaxy Defense Robot Orbital 7) a fourth time at rarity 'New', a note that the card is new to Magnificent Maestros, beside its Ultra Rare, Starlight Rare and Grand Master Rare rows. import_tcgcsv drops it (Importer.drop_unknown_duplicates), as no TCGplayer product gives it a rarity. The row named none of the card's prints, so every live print at the number is its successor."
+   },
+   {
+    "match": {
+     "id": "1bd38a16-e919-5a3d-bbbd-2fe47346ed3f"
+    },
+    "why": "YGOPRODeck lists MAMS-EN013 (Starving Venom Fusion Dragon, Four Heavenly Dragons) a fourth time at rarity 'New', a note that the card is new to Magnificent Maestros, beside its Ultra Rare, Starlight Rare and Grand Master Rare rows. import_tcgcsv drops it (Importer.drop_unknown_duplicates), as no TCGplayer product gives it a rarity. The row named none of the card's prints, so every live print at the number is its successor."
+   },
+   {
+    "match": {
+     "id": "465836fa-e144-53e6-a9ea-381b439402f0"
+    },
+    "why": "YGOPRODeck lists MAMS-EN014 (Clear Wing Synchro Dragon, Four Heavenly Dragons) a fourth time at rarity 'New', a note that the card is new to Magnificent Maestros, beside its Ultra Rare, Starlight Rare and Grand Master Rare rows. import_tcgcsv drops it (Importer.drop_unknown_duplicates), as no TCGplayer product gives it a rarity. The row named none of the card's prints, so every live print at the number is its successor."
+   },
+   {
+    "match": {
+     "id": "4099d6ad-5d1c-5418-b2d3-3fc50c236897"
+    },
+    "why": "YGOPRODeck lists MAMS-EN015 (Dark Rebellion Xyz Dragon, Four Heavenly Dragons) a fourth time at rarity 'New', a note that the card is new to Magnificent Maestros, beside its Ultra Rare, Starlight Rare and Grand Master Rare rows. import_tcgcsv drops it (Importer.drop_unknown_duplicates), as no TCGplayer product gives it a rarity. The row named none of the card's prints, so every live print at the number is its successor."
+   },
+   {
+    "match": {
+     "id": "64abbbbd-e04a-5b75-931c-807a30ca7268"
+    },
+    "why": "YGOPRODeck lists MAMS-EN016 (Borreload Liberator Dragon) a fourth time at rarity 'New', a note that the card is new to Magnificent Maestros, beside its Ultra Rare, Starlight Rare and Grand Master Rare rows. import_tcgcsv drops it (Importer.drop_unknown_duplicates), as no TCGplayer product gives it a rarity. The row named none of the card's prints, so every live print at the number is its successor."
+   },
+   {
+    "match": {
+     "id": "bfc1581f-a60f-5d29-b1c4-e23d30f09657"
+    },
+    "why": "YGOPRODeck lists MAMS-EN017 (Rokket Barrage) a fourth time at rarity 'New', a note that the card is new to Magnificent Maestros, beside its Ultra Rare, Starlight Rare and Grand Master Rare rows. import_tcgcsv drops it (Importer.drop_unknown_duplicates), as no TCGplayer product gives it a rarity. The row named none of the card's prints, so every live print at the number is its successor."
+   },
+   {
+    "match": {
+     "id": "f8b633b2-bef3-5c0e-95fe-8b2b7319ee3c"
+    },
+    "why": "YGOPRODeck lists MAMS-EN018 (Triple Borrel Launch) a fourth time at rarity 'New', a note that the card is new to Magnificent Maestros, beside its Ultra Rare, Starlight Rare and Grand Master Rare rows. import_tcgcsv drops it (Importer.drop_unknown_duplicates), as no TCGplayer product gives it a rarity. The row named none of the card's prints, so every live print at the number is its successor."
+   }
   ]
  }
 }

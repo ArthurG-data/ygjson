@@ -481,6 +481,37 @@ def test_an_exact_match_is_made_before_a_fuzzy_one_can_take_the_print():
     assert prints["lob:100:LOB-EN001:ultra_rare"]["identifiers"]["tcgplayerProductIds"] == [5]
 
 
+def test_an_unknown_rarity_print_no_product_takes_goes_beside_a_print_of_its_card_and_number():
+    # Magnificent Monsters: YGOPRODeck lists MAMO-EN001 at "New" beside its Grand Master Rare. The note names no print.
+    w = world([mkprint("lob", "100", "LOB-EN001", "unknown", rawRarity="New", region="EN"),
+               mkprint("lob", "100", "LOB-EN001", "grand_master_rare", region="EN")])
+    products = {1: [single(1, "Alpha (GMR)", "LOB-EN001", "Grand Master Rare", 7)]}
+    out = go(products=products, **w)
+    assert list(prints_of(out, "100")) == ["lob:100:LOB-EN001:grand_master_rare"]
+    assert out["stats"]["unknownDropped"] == 1
+    again = imp.run(w["groups"], products, {}, copy.deepcopy(out["sets"]), copy.deepcopy(out["files"]), {})
+    assert again["files"] == out["files"] and again["stats"]["unknownDropped"] == 0
+
+
+def test_an_unknown_rarity_print_stays_alone_at_its_number_or_beside_another_cards_print():
+    alone = world([mkprint("lob", "100", "LOB-EN001", "unknown", rawRarity="New"),
+                   mkprint("lob", "100", "LOB-EN002", "rare")])
+    assert "lob:100:LOB-EN001:unknown" in prints_of(go(**alone), "100")
+    other_card = dict(alone, cards=[mkcard("100", "Alpha", [mkprint("lob", "100", "LOB-EN001", "unknown",
+                                                                    rawRarity="New")]),
+                                    mkcard("200", "Beta", [mkprint("lob", "200", "LOB-EN001", "rare")])])
+    assert "lob:100:LOB-EN001:unknown" in prints_of(go(**other_card), "100")
+
+
+def test_an_unknown_rarity_print_stays_while_its_sets_group_is_undecided():
+    # Group 1's products are missing from the input, so one of them may yet give the print TCGplayer's rarity.
+    lob = mkset("lob", "Legend of Blue Eyes", "LOB", tcgplayerGroupIds=[1])
+    w = dict(world([mkprint("lob", "100", "LOB-EN001", "unknown", rawRarity="New"),
+                    mkprint("lob", "100", "LOB-EN001", "rare")]), sets=[lob])
+    out = go(products={}, **w)
+    assert "lob:100:LOB-EN001:unknown" in prints_of(out, "100") and out["stats"]["unknownDropped"] == 0
+
+
 def test_rule_4_a_number_in_exactly_one_other_set_is_an_alias():
     tins = mkset("tins", "Collectible Tins 2012 Wave 1", "CT09")
     cards = [mkcard("100", "Alpha", [mkprint("tins", "100", "CT09-EN001", "ultra_rare")])]

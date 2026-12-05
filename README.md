@@ -10,7 +10,7 @@ Konami database ids. TCGCSV, a mirror of TCGplayer's catalogue, gives the produc
 priced in, and the sealed products. Nothing is matched by name order, and a product that no rule can settle goes to a
 review file instead of into a guess.
 
-Release <!--n:release.version-->0.5.0<!--/n--> holds <!--n:release.sets-->1,066<!--/n--> sets, <!--n:release.cards-->14,708<!--/n--> cards, <!--n:release.prints-->48,800<!--/n--> prints, <!--n:release.printings-->62,905<!--/n--> English printings,
+Release <!--n:release.version-->0.5.0<!--/n--> holds <!--n:release.sets-->1,066<!--/n--> sets, <!--n:release.cards-->14,708<!--/n--> cards, <!--n:release.prints-->48,752<!--/n--> prints, <!--n:release.printings-->62,857<!--/n--> English printings,
 <!--n:release.archetypes-->913<!--/n--> archetypes, <!--n:release.sealed-->1,160<!--/n--> sealed products and <!--n:release.events-->3,105<!--/n--> legality events. <!--n:release.prints_with_product-->46,499<!--/n--> prints have a TCGplayer
 product. Beside the English printings come <!--n:printings.fr-->51,605<!--/n--> in French, <!--n:printings.de-->52,868<!--/n--> in German, <!--n:printings.it-->51,811<!--/n--> in Italian, <!--n:printings.es-->49,154<!--/n--> in Spanish and <!--n:printings.pt-->36,626<!--/n--> in Portuguese. The numbers below
 describe the data on `main`.
@@ -330,13 +330,13 @@ Yugipedia calls it the only core booster with no English Unlimited release. A ha
 decisions](#hand-decisions)). `review/tcgplayer-2.json` lists in `unpricedEditions` each edition of a set that none of
 its priced products is priced in, for a person to check.
 
-A print lists its own `editions` only when they differ from its set's: <!--n:prints_own_editions-->6,677<!--/n--> prints do. A print holding products
+A print lists its own `editions` only when they differ from its set's: <!--n:prints_own_editions-->6,667<!--/n--> prints do. A print holding products
 has the editions they are priced in. That is mostly fewer than its set's, but a product of another group that lands in
 a 2020 reprint set keeps the original's editions on its print. A print whose products TCGplayer prices in no edition
 has the editions of the set it has a scan in (The Sacred Cards' Graceful Dice is Unlimited). Otherwise a print with
 no priced product has its set's editions, except in a set that mixes `limited` with other editions. There Limited is
 usually a few special prints (the God cards of Yugi's Legendary Decks) or all of them (a Duel Terminal set), so the
-print has the editions most of the set's priced prints have, unless two lists tie. <!--n:prints_voted_editions-->90<!--/n--> prints get their editions
+print has the editions most of the set's priced prints have, unless two lists tie. <!--n:prints_voted_editions-->80<!--/n--> prints get their editions
 this way. A scan alone does not narrow a print with no product: most European prints of the early sets have a 1st
 Edition scan and no Unlimited one, though both were printed.
 
@@ -374,7 +374,7 @@ name them, and gain prints once a set lists them. YGOPRODeck's placeholder for u
 A print has `id`, `set`, `number` (`LOB-001`), `region`, `rarity`, `editions` where they differ from the set's,
 `identifiers.tcgplayerProductIds` and `tcgplayer`. `region` is the letters between the set prefix and the digits of the
 number: `LOB-EN001` has `EN`, `LOB-001` has none, and `LAVD-ENS05` has `EN` because the letter after the region is a
-slot, and `TDIL-ENSE3` has `EN` because `SE` marks a special edition. The commonest regions are `EN` (<!--n:region.EN-->45,617<!--/n--> prints), `E` (<!--n:region.E-->732<!--/n-->) and `PT` (<!--n:region.PT-->560<!--/n-->).
+slot, and `TDIL-ENSE3` has `EN` because `SE` marks a special edition. The commonest regions are `EN` (<!--n:region.EN-->45,569<!--/n--> prints), `E` (<!--n:region.E-->732<!--/n-->) and `PT` (<!--n:region.PT-->560<!--/n-->).
 
 **Scans.** A print's `scans` links Yugipedia's picture of that print in each edition (`{"first": ..., "unlimited":
 ...}`), so it shows which of the card's artworks the print carries; a printing has the one of its edition as `scan`.
@@ -388,14 +388,17 @@ lands on no single print goes to `review/ygojson.json` `scansUnplaced`.
 **Rarity.** A print's `rarity` is a code from `tools/rarities.py`, which maps YGOPRODeck's and TCGplayer's free text
 onto <!--n:rarity_codes-->41<!--/n--> codes (`common`, `rare`, `super_rare`, `ultra_rare`, `secret_rare`, `qc_secret_rare`, `starlight_rare`,
 `dt_normal_parallel` and so on). Text the table does not know becomes `unknown`, and the print keeps the source's
-string as `rawRarity`, also once TCGplayer's rarity replaces `unknown` (`number+rarity-from-tcgplayer` below). <!--n:prints_unknown-->48<!--/n--> prints
-are `unknown`; `review/rarities.json` counts each raw string. The table is the one
+string as `rawRarity`, also once TCGplayer's rarity replaces `unknown` (`number+rarity-from-tcgplayer` below). The text
+is often a note rather than a rarity: YGOPRODeck lists each new card of Magnificent Monsters a fourth time at `New`,
+beside its Ultra, Starlight and Grand Master Rare. A print still `unknown` after TCGplayer, holding no product, is
+dropped when its card has a print of a known rarity at the same set and number, because the note names no print of its
+own. <!--n:prints_unknown-->0<!--/n--> prints are `unknown`; `review/rarities.json` counts each raw string. The table is the one
 place that decides a rarity, its finish and its tier. TCGplayer's `Emblazoned Ultra Rare` and `Emblazoned Secret Rare`
 are `ultra_rare` and `secret_rare`: Emblazoned is a treatment, and the product's `(EUR)` or `(ESR)` makes it a version
 (see [Variants](#cards-and-prints)).
 
 **Finish.** A printing is `nonfoil` for four rarities, `common`, `short_print`, `super_short_print` and `rare`.
-Every other code is `foil`. An `unknown` rarity gives `null`: <!--n:printings_no_finish-->48<!--/n--> printings have no finish. TCGplayer prices a single
+Every other code is `foil`. An `unknown` rarity gives `null`: <!--n:printings_no_finish-->0<!--/n--> printings have no finish. TCGplayer prices a single
 by edition and not by finish, so the finish is a property of the rarity.
 
 **Tier.** `rarityTier` is a value ladder from 1 to 5, with a parallel rarity ranking with its base. The printing has
@@ -470,7 +473,7 @@ run of `import_tcgcsv` starts a card's aliases from its `betaName` and adds TCGp
 in that run, so a name it wrote before never mints a print by itself, and a beta name TCGplayer spells the same way
 stays when the product moves.
 
-<!--n:prints_no_product-->2,160<!--/n--> prints have no product. A single no rule settles goes to `review/tcgplayer-2.json`: `unmatched` has the product
+<!--n:prints_no_product-->2,112<!--/n--> prints have no product. A single no rule settles goes to `review/tcgplayer-2.json`: `unmatched` has the product
 and the reason, and `conflicts` lists a product that would share a print with another card, another rarity, or an edition
 another product already prices.
 `tools/coverage_report.py` accounts for every product in category 2.
