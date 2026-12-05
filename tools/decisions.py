@@ -1,4 +1,5 @@
-"""The hand decisions the tools honour on every run: mappings/ignore.json and mappings/print_overrides.json.
+"""The hand decisions the tools honour on every run: mappings/ignore.json, mappings/print_overrides.json and
+mappings/set_overrides.json.
 
 ignore.json records review items that are known and accepted, so they stop being re-decided on every rebuild:
 
@@ -16,10 +17,20 @@ print_overrides.json records print-level facts a source gets wrong:
 import_tcgcsv applies them last (`apply_print_overrides`). Only OVERRIDABLE fields can be set: a print's set, number,
 rarity and variant make its id, so they are not overridden here.
 
+set_overrides.json records set-level facts a source gets wrong, today the editions TCGplayer prices a set's singles in
+when the set was never printed in one of them (Starstrike Blast has Unlimited SKUs, though Yugipedia says it is the
+only core booster with no English Unlimited release):
+
+    {"sets": {"<set id>": {"editions": [...], "why": "..."}}}
+
+import_tcgcsv gives the set exactly those editions, and no print of it keeps another (Importer.merge_editions). Only
+SET_OVERRIDABLE fields can be set.
+
 `problems` is what validate.py reports: an entry with no `why`, an ignore entry that matches nothing in its review
 list or its ignored items, an ignore entry whose item is still in the list (the importer has not run since), an
-ignored item no entry accepts any more (the same), and an override whose print does not exist or does not carry the
-override's values. `review_counts` counts what each review list still holds, the number to bring down.
+ignored item no entry accepts any more (the same), an override whose print does not exist or does not carry the
+override's values, and a set override whose set does not exist, does not carry its editions, or holds a print in an
+edition it leaves out. `review_counts` counts what each review list still holds, the number to bring down.
 """
 from __future__ import annotations
 
@@ -31,9 +42,12 @@ import ygjson
 
 IGNORE = ygjson.ROOT / "mappings" / "ignore.json"
 PRINT_OVERRIDES = ygjson.ROOT / "mappings" / "print_overrides.json"
+SET_OVERRIDES = ygjson.ROOT / "mappings" / "set_overrides.json"
 REVIEW = ygjson.ROOT / "review"
 IGNORED = "ignored"
 OVERRIDABLE = ("editions",)
+SET_OVERRIDABLE = ("editions",)
+EDITION_ORDER = ("first", "unlimited", "limited")
 
 
 def _load(path: Path) -> dict:
@@ -48,6 +62,10 @@ def load_ignore(path: Path = IGNORE) -> dict:
 
 def load_print_overrides(path: Path = PRINT_OVERRIDES) -> dict[str, dict]:
     return _load(path).get("prints", {})
+
+
+def load_set_overrides(path: Path = SET_OVERRIDES) -> dict[str, dict]:
+    return _load(path).get("sets", {})
 
 
 def matches(entry: Mapping, item) -> bool:
@@ -108,7 +126,7 @@ def apply_print_overrides(files: dict[str, dict], set_editions: Mapping[str, lis
 
 
 def problems(ignore: Mapping, overrides: Mapping[str, dict], reviews: Mapping[str, dict], files: dict[str, dict],
-             sets: list[dict]) -> list[str]:
+             sets: list[dict], set_overrides: Mapping[str, dict] = {}) -> list[str]:
     """One message per hand decision that is malformed, stale or not yet applied."""
     errors = []
     for stem, rules in sorted(ignore.items()):
@@ -146,4 +164,29 @@ def problems(ignore: Mapping, overrides: Mapping[str, dict], reviews: Mapping[st
             errors.append(f"{where}: no such print: remove the entry, or move it to the print's new id")
         elif "editions" in entry and ygjson.print_editions(p, set_editions.get(p["set"], [])) != entry["editions"]:
             errors.append(f"{where}: the print's editions are not the override's: rerun import_tcgcsv")
+    return errors + _set_override_problems(set_overrides, by_id.values(), set_editions)
+
+
+def _set_override_problems(set_overrides: Mapping[str, dict], prints, set_editions: Mapping[str, list[str]]) -> list:
+    errors = []
+    for sid, entry in sorted(set_overrides.items()):
+        where = f"set_overrides.json: {sid}"
+        extra = sorted(set(entry) - {*SET_OVERRIDABLE, "why"})
+        editions = entry.get("editions")
+        if not str(entry.get("why", "")).strip():
+            errors.append(f"{where}: no why")
+        if extra:
+            errors.append(f"{where}: {', '.join(extra)} cannot be overridden (only {', '.join(SET_OVERRIDABLE)})")
+        if not editions or editions != [e for e in EDITION_ORDER if e in editions]:
+            errors.append(f"{where}: editions must be first, unlimited or limited, in that order, at least one")
+        elif sid not in set_editions:
+            errors.append(f"{where}: no such set: remove the entry, or move it to the set's new id")
+        elif set_editions[sid] != editions:
+            errors.append(f"{where}: the set's editions are not the override's: rerun import_tcgcsv")
+        else:
+            for p in prints:
+                left_out = [e for e in p.get("editions", []) if e not in editions] if p["set"] == sid else []
+                if left_out:
+                    errors.append(f"{where}: print {p['id']} holds {', '.join(left_out)}, which the override leaves "
+                                  f"out: rerun import_tcgcsv")
     return errors

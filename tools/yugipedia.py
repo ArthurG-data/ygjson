@@ -13,6 +13,7 @@ asks; a maxlag reply is asked again after its Retry-After, and any other API err
 
 `infobox(wikitext)` parses the first `{{Infobox set ...}}` template into {key: value} with the markup stripped, and
 `parse_date` turns a release date into an ISO date. A date given to the month only is put on the 1st of the month.
+`english_editions(wikitext)` reads the editions of the English card galleries a set page links.
 `limitation_lists(title)` follows a Forbidden & Limited list page's `next` links and parses each `{{Limitation list}}`.
 """
 from __future__ import annotations
@@ -321,6 +322,34 @@ def named_in(raw: str) -> list[str]:
     for m in re.finditer(r"\[\[([^\[\]]*)\]\]", raw):
         names += [part.strip() for part in m.group(1).split("|")]
     return list(dict.fromkeys(clean(n) for n in names if n.strip()))
+
+
+_GALLERY = re.compile(r"<gallery\b[^>]*>(.*?)</gallery>", re.DOTALL | re.IGNORECASE)
+# A gallery caption names the region before its links: "English", "North American English", "Europe", or nothing when
+# the link's label names it ("[[...|English]]"). Another language's caption ("French") never counts, even when a typo
+# on the page links it to an English gallery.
+_ENGLISH_CAPTION = re.compile(r"(?:(?:north america(?:n)?|europe(?:an)?|worldwide|oceanic)(?: english)?|english)?",
+                              re.IGNORECASE)
+# An English TCG region's card gallery, by its edition: TCG-EN, -NA, -EU or -AU, then 1E, UE or LE. Asian-English is
+# OCG-AE, and a Duel Terminal list (TCG-EN-DT) names no edition.
+_ENGLISH_GALLERY = re.compile(r"\(TCG-(?:EN|NA|EU|AU)-(1E|UE|LE)\)\s*(?:\||\]\])")
+_GALLERY_EDITIONS = {"1E": "first", "UE": "unlimited", "LE": "limited"}
+
+
+def english_editions(text: str) -> list[str]:
+    """The editions a set page's galleries link an English card gallery for, in edition order (first, unlimited,
+    limited): `English<br />[[Set Card Galleries:X (TCG-EN-1E)|1st Edition]]` -> ["first"]. Empty when no gallery
+    line with an English or regional caption links one."""
+    found = set()
+    for gallery in _GALLERY.findall(_COMMENT.sub("", text)):
+        for line in gallery.splitlines():
+            _, bar, caption = line.partition("|")
+            if not bar:
+                continue
+            region = re.split(r"<br|\[\[", caption, maxsplit=1, flags=re.IGNORECASE)[0].strip()
+            if _ENGLISH_CAPTION.fullmatch(region):
+                found |= {_GALLERY_EDITIONS[code] for code in _ENGLISH_GALLERY.findall(caption)}
+    return [e for e in ("first", "unlimited", "limited") if e in found]
 
 
 # --- limitation lists ------------------------------------------------------------------------------------------

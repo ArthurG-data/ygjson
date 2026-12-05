@@ -129,7 +129,8 @@ def test_sets_code_dates_art_and_slug_collisions():
     by_id = {s["id"]: s for s in sets}
     assert [s["id"] for s in sets] == sorted(by_id) and len(sets) == 5
     lob = by_id[LOB_ID]
-    assert (lob["code"], lob["era"], lob["type"], lob["editions"], lob["source"]) == ("LOB", "dm", "booster", ["unlimited"], "ygoprodeck")
+    assert (lob["code"], lob["era"], lob["type"], lob["source"]) == ("LOB", "dm", "booster", "ygoprodeck")
+    assert "editions" not in lob  # YGOPRODeck states none: import_ygojson, import_yugipedia and import_tcgcsv do
     assert lob["releases"] == [{"language": "en", "name": LOB, "releaseDate": "2002-03-08",
                                 "keyArt": {"url": "https://x/LOB.jpg", "source": "https://ygoprodeck.com/sets/LOB"}}]
     assert by_id["unlisted-set"]["code"] == "UNL" and "era" not in by_id["unlisted-set"]
@@ -165,7 +166,8 @@ def test_rerun_keeps_what_later_tools_added_to_a_set():
     second, _ = imp.build_sets([raw_card()], listed, ERAS, first)
     s = second[0]
     assert s["identifiers"] == {"ygojsonId": "abc"} and s["type"] == "special_edition"
-    assert s["editions"] == ["first", "unlimited"] and s["parent"] == "p" and s["series"] == "Core Booster"
+    assert s["parent"] == "p" and s["series"] == "Core Booster"
+    assert "editions" not in s  # stated afresh on every run, so a guess or a price an earlier run saw cannot stay
     assert s["tcgplayerGroupIds"] == [7] and s["code"] == "LOB"  # code is this tool's
     assert s["releases"][0]["keyArt"]["url"] == "https://y/a.jpg"  # no set_image here, so the other tool's art stays
 
@@ -185,6 +187,21 @@ def test_rerun_keeps_what_later_tools_added_to_a_card_and_its_prints():
     assert c["identifiers"] == {"ygoprodeckId": 46986414, "konamiId": 4041, "ygojsonId": "u1", "yugipediaIds": [5]}
     assert c["prints"][0]["identifiers"] == {"tcgplayerProductIds": [10]}
     assert c["prints"][0]["tcgplayer"] == {"name": "x", "match": "number"} and c["prints"][0]["editions"] == ["first"]
+
+
+def test_a_carried_print_keeps_the_editions_it_had_and_its_sets_when_it_had_none_of_its_own():
+    set_ids = {LOB: LOB_ID}
+    two = raw_card(card_sets=[{"set_name": LOB, "set_code": "LOB-EN005", "set_rarity": "Ultra Rare"},
+                              {"set_name": LOB, "set_code": "LOB-EN005", "set_rarity": "Common"}])
+    files, _ = imp.build_cards([two], set_ids, {}, {})
+    own, inherits = files["046"]["cards"][0]["prints"]
+    own["editions"] = ["first"]
+    again, _ = imp.build_cards([two], set_ids, {}, files, set_editions={LOB_ID: ["first", "unlimited"]})
+    own, inherits = again["046"]["cards"][0]["prints"]
+    # import_tcgcsv takes the editions off again where its prices settle them, or where they are the set's
+    assert own["editions"] == ["first"] and inherits["editions"] == ["first", "unlimited"]
+    fresh, _ = imp.build_cards([two], set_ids, {}, {}, set_editions={LOB_ID: ["first", "unlimited"]})
+    assert all("editions" not in p for p in fresh["046"]["cards"][0]["prints"])  # no earlier print, nothing to keep
 
 
 def _old_card(cid, prints=()):
@@ -245,6 +262,8 @@ def test_output_validates():
     sets, ids = imp.build_sets([raw_card(archetype="Blue-Eyes")], listed, ERAS, [])
     arch, slugs = imp.build_archetypes([raw_card(archetype="Blue-Eyes")], [], {})
     files, _ = imp.build_cards([raw_card(archetype="Blue-Eyes")], ids, slugs, {})
+    for s in sets:  # the tools after this one state a set's editions, import_tcgcsv guessing the rest
+        s["editions"] = imp.set_editions(s["name"])
     assert ygjson.validate(sets, ERAS, files, arch) == []
 
 

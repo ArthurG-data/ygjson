@@ -83,6 +83,43 @@ def test_parse_date(text, iso):
     assert y.parse_date(text) == iso
 
 
+GALLERIES = """==Gallery==
+<gallery heights="175px">
+MAMO-BoxEN.png | English<br />[[Set Card Galleries:Magnificent Monsters (TCG-EN-1E)|1st Edition]]
+MAMO-BoxFR.png | French<br />[[Set Card Galleries:Magnificent Monsters (TCG-FR-1E)|1st Edition]] / [[Set Card Galleries:Magnificent Monsters (TCG-FR-UE)|Unlimited Edition]]
+MAMO-Poster-EN.png | English promotional poster
+</gallery>
+"""
+
+
+def test_english_editions_read_the_english_gallery_links_in_edition_order():
+    assert y.english_editions(GALLERIES) == ["first"]
+    text = ("<gallery>\nX.png | English<br />[[Set Card Galleries:X (TCG-EN-UE)|Unlimited Edition]] / "
+            "[[Set Card Galleries:X (TCG-EN-1E)|1st Edition]]\n</gallery>")
+    assert y.english_editions(text) == ["first", "unlimited"]
+
+
+@pytest.mark.parametrize("line, editions", [
+    ("BPW2.png | North American English<br />[[Set Card Galleries:W (TCG-NA-1E)|1st Edition]]", ["first"]),
+    ("YS15.png | European English<br />[[Set Card Galleries:Y (TCG-EU-1E)|1st Edition]]", ["first"]),
+    ("LOB.png | Oceanic English<br />[[Set Card Galleries:L (TCG-AU-1E)|1st Edition]]", ["first"]),
+    ("DL.jpg | Worldwide English<br />[[Set Card Galleries:D (TCG-EN-UE)|Unlimited Edition]]", ["unlimited"]),
+    ("DCR.png | North American<br />[[Set Card Galleries:D (TCG-NA-1E)|1st Edition]]", ["first"]),
+    ("DOR.jpg | Europe<br />[[Set Card Galleries:D (TCG-EU-UE)|Unlimited Edition]]", ["unlimited"]),
+    ("CT10.png | [[Set Card Galleries:C (TCG-EN-LE)|English]]", ["limited"]),  # the region is the link's label
+    ("DT.png | [[Set Card Galleries:Duel Terminal 3 (TCG-EN-DT)|English]]", []),  # a Duel Terminal list: no edition
+    ("AST.png | Asian-English<br />[[Set Card Galleries:A (OCG-AE-1E)|1st Edition]]", []),  # OCG, not English TCG
+    ("TOCH.png | French<br />[[Set Card Galleries:T (TCG-FR-1E)|1st Edition]] / [[Set Card Galleries:T (TCG-EN-UE)|Unlimited Edition]]", []),
+])
+def test_english_editions_take_any_english_region_and_nothing_under_another_language(line, editions):
+    assert y.english_editions(f"<gallery>\n{line}\n</gallery>") == editions
+
+
+def test_english_editions_read_only_galleries():
+    assert y.english_editions("See [[Set Card Galleries:X (TCG-EN-UE)|Unlimited Edition]].\n" + GALLERIES) == ["first"]
+    assert y.english_editions("no gallery here") == []
+
+
 def test_page_urls():
     assert y.page_url("Duelist Pack: Yusei 2") == "https://yugipedia.com/wiki/Duelist_Pack:_Yusei_2"
     assert y.page_url("Yu-Gi-Oh! 5D's Volume 1") == "https://yugipedia.com/wiki/Yu-Gi-Oh!_5D%27s_Volume_1"
