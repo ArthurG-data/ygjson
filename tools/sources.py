@@ -15,6 +15,7 @@ and validate.py tells whether a cache is that one.
 from __future__ import annotations
 
 import datetime
+import re
 from collections.abc import Mapping
 from pathlib import Path
 
@@ -28,6 +29,11 @@ PATH = ygjson.ROOT / "sources.json"
 CACHE = ygjson.ROOT / ".cache"
 IMPORTER = {"ygoprodeck": "import_ygoprodeck.py", "ygojson": "import_ygojson.py", "tcgcsv": "import_tcgcsv.py",
             "yugipedia": "import_yugipedia.py", "konami": "import_konami.py", "babelcdb": "import_konami.py"}
+CACHE_DIR = {"konami": "konami_db"}
+
+_KONAMI_PAGE_RE = re.compile(
+    rf"^(?:packs_en|search_({'|'.join(konami_db.LOCALES)})_rp{konami_db.SEARCH_RP}_p\d+|card_ja_\d+)\.html$"
+)
 
 
 def ygoprodeck(dbver: Mapping) -> dict:
@@ -52,10 +58,10 @@ def yugipedia(cache: Path) -> dict | None:
 
 
 def konami(cache: Path) -> dict | None:
-    """The locales and HTML pages in a Konami Card DB cache directory and the newest UTC fetch day, or None."""
+    """The locales and HTML pages read by import_konami in a Konami Card DB cache directory, or None when empty."""
     if not cache.exists():
         return None
-    pages = [p for p in cache.glob("*.html") if not p.name.startswith(".")]
+    pages = [p for p in cache.glob("*.html") if _KONAMI_PAGE_RE.match(p.name)]
     if not pages:
         return None
     locales = sorted({
@@ -68,13 +74,14 @@ def konami(cache: Path) -> dict | None:
 
 
 def babelcdb_snapshot(cache: Path) -> dict | None:
-    """The pinned commit and row counts of a BabelCDB cache directory, or None when absent."""
+    """The pinned commit and row counts of a BabelCDB cache directory, or None when absent or uncommitted."""
     cdb_path = cache / "cards.cdb"
     skills_path = cache / "cards-skills.cdb"
-    if not cdb_path.exists() or not skills_path.exists():
+    commit = babelcdb.cached_commit(cache)
+    if not commit or not cdb_path.exists() or not skills_path.exists():
         return None
     return {
-        "commit": babelcdb.cached_commit(cache),
+        "commit": commit,
         "cards": len(babelcdb.read_cdb(cdb_path)),
         "skills": len(babelcdb.read_cdb(skills_path)),
     }
@@ -90,8 +97,8 @@ def record(name: str, snapshot: dict, path: Path = PATH) -> None:
 
 
 def from_cache(cache: Path = CACHE) -> dict:
-    """{source: snapshot} for each source whose cache is there. A YGOJSON or BabelCDB cache not downloaded at a commit
-    has commit None."""
+    """{source: snapshot} for each source whose cache is there. A YGOJSON cache not downloaded at a commit has
+    commit None."""
     out: dict = {}
     if isinstance(dbver := fetch.read_json(cache / "ygoprodeck" / "dbver.json"), list) and dbver:
         out["ygoprodeck"] = ygoprodeck(dbver[0])
@@ -116,6 +123,7 @@ def problems(manifest: dict, cache: Path | None = CACHE) -> list[str]:
         return errors
     for name, held in from_cache(cache).items():
         if name not in manifest or held != manifest[name]:
-            errors.append(f"sources.json: {name} is {manifest.get(name)}, but .cache/{name} holds {held}: "
+            cache_dir = CACHE_DIR.get(name, name)
+            errors.append(f"sources.json: {name} is {manifest.get(name)}, but .cache/{cache_dir} holds {held}: "
                           f"rerun {IMPORTER[name]}")
     return errors

@@ -75,7 +75,7 @@ def test_a_second_run_changes_nothing_and_from_runs_only_the_later_stages(repo):
     before = pipeline.outputs_hash(repo)
     again = run(repo, "--offline", "--from", "import_tcgcsv")
     assert again.returncode == 0, again.stdout + again.stderr
-    assert stages_run(again.stdout) == ["import_tcgcsv", "import_languages", "import_sealed", "ids"]
+    assert stages_run(again.stdout) == ["import_tcgcsv", "import_konami", "import_languages", "import_sealed", "ids"]
     assert pipeline.outputs_hash(repo) == before  # the languages land as in the whole run
     assert run(repo, "--offline").returncode == 0
     assert pipeline.outputs_hash(repo) == before
@@ -85,13 +85,13 @@ def test_a_failing_stage_stops_the_run(repo):
     (repo / ".cache" / "tcgcsv" / "2_330_prices.json").unlink()  # offline, it cannot be fetched
     done = run(repo, "--offline")
     assert done.returncode == 1
-    assert stages_run(done.stdout) == ["import_ygoprodeck", "import_ygojson", "import_yugipedia", "import_konami", "import_tcgcsv"]
+    assert stages_run(done.stdout) == ["import_ygoprodeck", "import_ygojson", "import_yugipedia", "import_tcgcsv"]
     assert "not downloaded, YGJSON_OFFLINE is set" in done.stderr
-    assert "stopped: import_tcgcsv failed; not run: import_languages, import_sealed, ids" in done.stdout
+    assert "stopped: import_tcgcsv failed; not run: import_konami, import_languages, import_sealed, ids" in done.stdout
     assert not (repo / "ids").exists()
     refused = run(repo, "--offline", "--from", "import_sealed")
     assert refused.returncode == 1
-    assert "the last run completed only import_konami" in refused.stderr
+    assert "the last run completed only import_yugipedia" in refused.stderr
     assert "run --from import_tcgcsv" in refused.stderr
 
 
@@ -137,7 +137,8 @@ def stages(monkeypatch):
 def test_a_rename_runs_the_stages_once_more(stages):
     stages.status = {"ids": [pipeline.RENAMED]}
     assert pipeline.run("import_tcgcsv", ["tcgcsv"], offline=True) == 0
-    assert [s for s, _ in stages.ran] == ["import_tcgcsv", "import_languages", "import_sealed", "ids", *pipeline.STAGES]
+    assert [s for s, _ in stages.ran] == ["import_tcgcsv", "import_konami", "import_languages", "import_sealed", "ids",
+                                          *pipeline.STAGES]
     assert stages.ran[0] == ("import_tcgcsv", ["--refresh"])
     assert all(args == [] for _, args in stages.ran[1:])  # the refresh is not repeated
 
@@ -151,8 +152,9 @@ def test_a_second_rename_stops_the_run(stages):
 def test_refresh_passes_each_source_s_flag_to_its_stage(stages):
     assert pipeline.run("import_ygoprodeck", ["ygojson", "ygoprodeck", "konami", "babelcdb"], offline=False) == 0
     assert dict(stages.ran) == {"import_ygoprodeck": ["--refresh"], "import_ygojson": ["--update"],
-                                "import_yugipedia": [], "import_konami": ["--refresh", "--update-babelcdb"],
-                                "import_tcgcsv": [], "import_languages": [], "import_sealed": [], "ids": []}
+                                "import_yugipedia": [], "import_tcgcsv": [],
+                                "import_konami": ["--refresh", "--update-babelcdb"],
+                                "import_languages": [], "import_sealed": [], "ids": []}
 
 
 MANIFEST = {"ygoprodeck": {"databaseVersion": "1"}}
@@ -163,7 +165,8 @@ MANIFEST = {"ygoprodeck": {"databaseVersion": "1"}}
     ("import_sealed", ["tcgcsv"], {"completed": "ids", "outputs": "h"}, "--refresh tcgcsv: its stage import_tcgcsv"),
     ("import_tcgcsv", [], {}, "no record of an earlier pipeline run"),
     ("import_tcgcsv", [], {"completed": "import_ygojson", "outputs": "h"}, "run --from import_yugipedia"),
-    ("import_tcgcsv", [], {"completed": "import_konami", "outputs": "h"}, None),
+    ("import_tcgcsv", [], {"completed": "import_yugipedia", "outputs": "h"}, None),
+    ("import_konami", [], {"completed": "import_tcgcsv", "outputs": "h"}, None),
     ("import_tcgcsv", [], {"completed": "ids", "outputs": "h"}, None),
     ("import_tcgcsv", [], {"completed": "ids", "outputs": "other"}, "the data changed"),
 ])

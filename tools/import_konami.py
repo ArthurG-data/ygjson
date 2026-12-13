@@ -2,24 +2,27 @@
 
     uv run python tools/import_konami.py [--refresh] [--update-babelcdb | --babelcdb-commit SHA]
 
-Pipeline stage after import_yugipedia (before import_tcgcsv). Reads sets/sets.json, sets/eras.json, and
+Pipeline stage after import_tcgcsv (before import_languages). Reads sets/sets.json, sets/eras.json, and
 data/cards/*.json, enriches them in place, records `konami` and `babelcdb` in sources.json, and writes
 review/konami.json.
 
 What it adds/updates (idempotently on every run):
   sets   identifiers.konamiDatabaseIds (matched against Konami `en` card_list.action by exact or normalised name)
-         and releases[0].releaseDate + era when still missing.
+         and releases[0].releaseDate + era when still missing (ignoring Konami's 1990-01-01 placeholder date).
   cards  identifiers.konamiId (for non-token/non-skill cards lacking one, by unique exact EN or JA name);
          authoritative names.<lang> and text.<lang> (marked source konami) for de, fr, it, es, pt, ja, ko, zh-CN
-         from Konami's ope=1 card search pages (superseding stalled YGOJSON and wiki fallbacks);
+         from Konami's ope=1 card search pages (superseding stalled YGOJSON and wiki fallbacks, skipping English
+         fallback stubs served under CJK locales);
          missing Spell/Trap monsterType from Konami's spell/trap icon or BabelCDB's type bitmask;
-         missing tcgDate from the earliest non-OCG print's set releaseDate;
+         missing tcgDate on monster/spell/trap cards from the earliest non-OCG print's set releaseDate;
          missing ocgDate for Konami JA cards via their JA card detail page.
 """
 from __future__ import annotations
 
 import argparse
 import collections
+import re
+import sys
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 
@@ -35,7 +38,11 @@ SOURCE = "konami"
 # The 9 Konami locales with distinct languages (ae is Asian-English; its sets/printings are handled in #56).
 TEXT_LOCALES: tuple[str, ...] = ("en", "de", "fr", "it", "es", "pt", "ja", "ko", "cn")
 NON_EN_LOCALES: tuple[str, ...] = ("de", "fr", "it", "es", "pt", "ja", "ko", "cn")
+CJK_LOCALES: frozenset[str] = frozenset({"ja", "ko", "cn"})
 OCG_REGIONS: frozenset[str] = frozenset({"JP", "KR", "AE", "SC", "TC"})
+# Yu-Gi-Oh! OCG launched 1999-02-04; Konami uses 1990-01-01 as a sentinel for undated packs.
+MIN_RELEASE_DATE = "1999-01-01"
+_CJK_RE = re.compile(r"[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af\u1100-\u11ff]")
 
 # BabelCDB `datas.type` bitmask -> Spell/Trap property string.
 _CDB_SPELL_TRAP_BITS: tuple[tuple[int, str], ...] = (
@@ -119,7 +126,7 @@ def enrich_sets(
             ids["konamiDatabaseIds"] = sorted({*old_pids, pack.pid})
             counts["pidsAdded"] += 1
         release = s["releases"][0]
-        if pack.release_date and not release.get("releaseDate"):
+        if pack.release_date and pack.release_date >= MIN_RELEASE_DATE and not release.get("releaseDate"):
             release["releaseDate"] = pack.release_date
             counts["datesAdded"] += 1
             if era := ygjson.era_of(pack.release_date, eras):
@@ -158,7 +165,7 @@ def backfill_konami_ids(cards: list[dict], by_locale: Mapping[str, Mapping[int, 
 
 def _konami_text_entry(row: konami_db.CardRow) -> dict[str, str] | None:
     entry: dict[str, str] = {}
-    if row.effect:
+    if row.effect and not row.effect.lstrip().lower().startswith("<hr"):
         entry["effect"] = row.effect
     if row.pendulum_effect:
         entry["pendulumEffect"] = row.pendulum_effect
@@ -168,17 +175,32 @@ def _konami_text_entry(row: konami_db.CardRow) -> dict[str, str] | None:
     return entry
 
 
+def _is_english_fallback(loc: str, row: konami_db.CardRow, en_name: str | None) -> bool:
+    """True when Konami serves an English placeholder under a CJK locale for a card without an OCG print."""
+    if loc not in CJK_LOCALES:
+        return False
+    if en_name and row.name != en_name:
+        return False
+    blob = " ".join(part for part in (row.name, row.effect or "", row.pendulum_effect or "") if part)
+    return not _CJK_RE.search(blob)
+
+
 def enrich_cards(
     cards: list[dict],
     sets: list[dict],
     by_locale: Mapping[str, Mapping[int, konami_db.CardRow]],
     cdb_cards: Mapping[int, babelcdb.CdbCard] = {},
     ja_details: Mapping[int, konami_db.CardDetail] = {},
+    *,
+    backfill_ids: bool = True,
 ) -> dict[str, int]:
     """Enrich `cards` in place with official Konami names/text, missing monsterType, and missing tcgDate/ocgDate."""
     set_dates = {s["id"]: s["releases"][0].get("releaseDate") for s in sets}
+    loaded_non_en = [loc for loc in NON_EN_LOCALES if loc in by_locale]
+    loaded_langs = {konami_db.LOCALE_TO_LANG[loc] for loc in loaded_non_en}
+    en_rows = by_locale.get("en") or {}
     stats = {
-        "konamiIdsAdded": backfill_konami_ids(cards, by_locale),
+        "konamiIdsAdded": backfill_konami_ids(cards, by_locale) if backfill_ids else 0,
         "namesUpdated": 0,
         "textsUpdated": 0,
         "monsterTypesAdded": 0,
@@ -187,9 +209,12 @@ def enrich_cards(
     }
 
     for card in cards:
-        # Drop any earlier Konami text first so a rerun is strictly idempotent.
-        if "text" in card:
-            kept = {lang: t for lang, t in card["text"].items() if t.get("source") != SOURCE}
+        # Drop earlier Konami text only for languages loaded in this run so a subset --locales never wipes others.
+        if "text" in card and loaded_langs:
+            kept = {
+                lang: t for lang, t in card["text"].items()
+                if not (lang in loaded_langs and t.get("source") == SOURCE)
+            }
             if kept:
                 card["text"] = kept
             else:
@@ -197,9 +222,11 @@ def enrich_cards(
 
         kid = (card.get("identifiers") or {}).get("konamiId")
         if kid is not None:
-            for loc in NON_EN_LOCALES:
-                row = (by_locale.get(loc) or {}).get(kid)
-                if row is None:
+            en_row = en_rows.get(kid)
+            en_name = en_row.name if en_row is not None else card.get("name")
+            for loc in loaded_non_en:
+                row = by_locale[loc].get(kid)
+                if row is None or _is_english_fallback(loc, row, en_name):
                     continue
                 lang = konami_db.LOCALE_TO_LANG[loc]
                 if row.name:
@@ -225,8 +252,8 @@ def enrich_cards(
                 card["monsterType"] = prop
                 stats["monsterTypesAdded"] += 1
 
-        # Backfill missing tcgDate from earliest non-OCG print whose set has a release date.
-        if not card.get("tcgDate") and card.get("prints"):
+        # Backfill missing tcgDate on playable cards from earliest non-OCG print whose set has a release date.
+        if card["kind"] in ("monster", "spell", "trap") and not card.get("tcgDate") and card.get("prints"):
             tcg_dates = [
                 d for p in card["prints"]
                 if p.get("region") not in OCG_REGIONS and (d := set_dates.get(p["set"]))
@@ -237,7 +264,7 @@ def enrich_cards(
 
         # Backfill missing ocgDate from Konami JA card detail when fetched.
         if not card.get("ocgDate") and kid is not None and (detail := ja_details.get(kid)) is not None:
-            ja_dates = [p.release_date for p in detail.prints if p.release_date]
+            ja_dates = [p.release_date for p in detail.prints if p.release_date and p.release_date >= MIN_RELEASE_DATE]
             if ja_dates:
                 card["ocgDate"] = min(ja_dates)
                 stats["ocgDatesAdded"] += 1
@@ -245,14 +272,51 @@ def enrich_cards(
     return stats
 
 
-def cards_needing_ocg_date(cards: list[dict], ja_cards: Mapping[int, konami_db.CardRow]) -> list[int]:
-    """Konami CIDs of cards lacking ocgDate that exist on Konami JA (fetched via ope=2 for their earliest JA date)."""
-    return sorted({
-        kid for c in cards
-        if not c.get("ocgDate")
-        and (kid := (c.get("identifiers") or {}).get("konamiId")) is not None
-        and kid in ja_cards
-    })
+def cards_needing_ocg_date(
+    cards: list[dict],
+    ja_cards: Mapping[int, konami_db.CardRow],
+    en_cards: Mapping[int, konami_db.CardRow] = {},
+) -> list[int]:
+    """Konami CIDs of cards lacking ocgDate that have a real Japanese Konami DB entry (not an EN fallback stub)."""
+    out: set[int] = set()
+    for c in cards:
+        if c.get("ocgDate"):
+            continue
+        kid = (c.get("identifiers") or {}).get("konamiId")
+        if kid is None or (row := ja_cards.get(kid)) is None:
+            continue
+        en_row = en_cards.get(kid)
+        en_name = en_row.name if en_row is not None else c.get("name")
+        if not _is_english_fallback("ja", row, en_name):
+            out.add(kid)
+    return sorted(out)
+
+
+def check_locale_counts(
+    cards: list[dict], by_locale: Mapping[str, Mapping[int, konami_db.CardRow]]
+) -> list[str]:
+    """Refuse empty or severely truncated Konami locale parses before they can wipe existing Konami texts."""
+    errors: list[str] = []
+    if not cards:
+        return errors
+    existing_by_lang = collections.Counter(
+        lang
+        for c in cards
+        for lang, t in (c.get("text") or {}).items()
+        if t.get("source") == SOURCE
+    )
+    for loc, rows in sorted(by_locale.items()):
+        if not rows:
+            errors.append(f"konami_db [{loc}]: parsed 0 cards; refusing to overwrite existing data")
+            continue
+        lang = konami_db.LOCALE_TO_LANG[loc]
+        prev = existing_by_lang.get(lang, 0)
+        if prev > 100 and len(rows) < int(prev * 0.75):
+            errors.append(
+                f"konami_db [{loc}]: parsed {len(rows):,} cards, less than 75% of existing {prev:,} "
+                f"{lang} Konami texts; refusing to wipe"
+            )
+    return errors
 
 
 def review_body(
@@ -335,13 +399,16 @@ def main(argv: Sequence[str] | None = None) -> None:
     files = ygjson.load_cards()
     cards = [c for body in files.values() for c in body["cards"]]
 
+    if count_errors := check_locale_counts(cards, by_locale):
+        sys.exit("\n".join(count_errors))
+
     matched_sets, unclaimed_packs, set_stats = enrich_sets(sets, eras, en_packs)
     # Resolve missing konamiIds first so cards_needing_ocg_date sees them too.
     pre_ids = backfill_konami_ids(cards, by_locale)
-    need_ocg = cards_needing_ocg_date(cards, by_locale.get("ja", {}))
+    need_ocg = cards_needing_ocg_date(cards, by_locale.get("ja", {}), by_locale.get("en", {}))
     ja_details = {cid: konami_db.fetch_card_detail(cid, "ja", refresh=args.refresh) for cid in need_ocg}
-    card_stats = enrich_cards(cards, sets, by_locale, cdb_cards, ja_details)
-    card_stats["konamiIdsAdded"] += pre_ids
+    card_stats = enrich_cards(cards, sets, by_locale, cdb_cards, ja_details, backfill_ids=False)
+    card_stats["konamiIdsAdded"] = pre_ids
 
     ygjson.save_json(ygjson.SETS, sets)
     for bucket, body in files.items():

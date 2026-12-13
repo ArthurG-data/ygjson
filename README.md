@@ -359,7 +359,7 @@ A card has an `id`, an optional `passcode`, a `name` that equals `names.en`, and
 - `hasEffect`, `isTuner` and `typeline`, the tokens of the type line in order (`Cyberse`, `Link`, `Effect`).
 - `text`: the card's effect text by language (see Card text below).
 - `archetypes`: archetype slugs.
-- `tcgDate` and `ocgDate`: the card's first release in each, per YGOPRODeck.
+- `tcgDate` and `ocgDate`: the card's first release in each (YGOPRODeck, backfilled from dated TCG prints and Konami's Card Database).
 - `images`: links to YGOPRODeck's full image, small image and cropped art, one entry per artwork.
 - `identifiers`: `ygoprodeckId`, and `konamiId` (<!--n:cards_konami-->14,523<!--/n--> cards), `ygojsonId` (<!--n:cards_ygojson-->13,991<!--/n-->) and `yugipediaIds` where known.
 - `prints`: every print of the card.

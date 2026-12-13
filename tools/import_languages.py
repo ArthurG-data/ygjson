@@ -474,17 +474,20 @@ def yugipedia_cards(cards: list[dict], ygo_cards: list[dict], pages: Mapping[str
             c["text"] = kept
         else:
             c.pop("text", None)
+        g = by_id.get((c.get("identifiers") or {}).get("ygojsonId"))
+        konami_langs = {lang for lang, t in kept.items() if t.get("source") == "konami"}
+        theirs = imp.ygojson_names(g) if g else {}
         if c["id"] not in pages:
+            for lang in CARD_CODES.values():
+                if lang not in konami_langs and lang not in theirs:
+                    c["names"].pop(lang, None)
             continue
         page = pages[c["id"]]
         wikitext = yugipedia.wikitext(page) if page else ""
-        g = by_id.get((c.get("identifiers") or {}).get("ygojsonId"))
         for lang, t in card_texts(wikitext).items():
             if lang not in kept:
                 c.setdefault("text", {})[lang] = {**t, "source": YUGIPEDIA}
                 given["texts"][lang] += 1
-        konami_langs = {lang for lang, t in kept.items() if t.get("source") == "konami"}
-        theirs = imp.ygojson_names(g) if g else {}
         names = card_names(wikitext)
         for lang in CARD_CODES.values():
             if lang in konami_langs or lang in theirs:

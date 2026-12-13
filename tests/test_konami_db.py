@@ -346,3 +346,31 @@ def test_check_html_retries_truncated_pages():
 def test_invalid_locale_is_rejected():
     with pytest.raises(ValueError, match="unsupported Konami locale"):
         konami_db.pack_list_url("zz")
+
+
+def test_parse_search_page_skips_biko_remark_strips_rename_annotation_and_reads_gif_icons():
+    sample = """<!DOCTYPE html><html><body><div id="card_list">
+    <div class="t_row c_normal">
+      <div class="box_card_name"><span class="card_name">Blutsaugendes Knabenkraut (Geändert von: Vampir-Knabenkraut)</span></div>
+      <div class="box_card_spec">
+        <span class="box_card_attribute"><img src="/yugiohdb/external/image/parts/attribute/attribute_icon_spell.gif"></span>
+      </div>
+      <dd class="box_card_text c_text flex_1">Real effect text.</dd>
+      <dd class="box_card_text c_text flex_1 biko text_linebreak">&lt;hr&gt;Kartenname geändert von Vampir-Knabenkraut.</dd>
+      <input type="hidden" class="link_value" value="/yugiohdb/card_search.action?ope=2&cid=5555">
+    </div>
+    </div></body></html>"""
+    page = konami_db.parse_search_page(sample)
+    assert len(page.cards) == 1
+    row = page.cards[0]
+    assert row.name == "Blutsaugendes Knabenkraut"
+    assert row.kind == "spell"
+    assert row.effect == "Real effect text."
+
+    assert konami_db.strip_name_annotation("Amazoness Archer (Updated from: Amazon Archer)") == "Amazoness Archer"
+    assert konami_db.strip_name_annotation("Cimetière Silencieux (Actualisé de : Cimetière Interdit)") == "Cimetière Silencieux"
+    assert konami_db.strip_name_annotation("B.E.S. Nucleo Potente (Aggiornato da: Grande Nucleo)") == "B.E.S. Nucleo Potente"
+    assert konami_db.strip_name_annotation("Alpacaribú (Actualizado de: Viejo)") == "Alpacaribú"
+    assert konami_db.strip_name_annotation("Orchis Vampírica (Atualizado de: Vampiro Orchis)") == "Orchis Vampírica"
+    assert konami_db.strip_name_annotation("A-Assault Core (A)") == "A-Assault Core (A)"
+

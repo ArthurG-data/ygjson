@@ -128,3 +128,126 @@ def test_rarities_konami_maps_numeric_ids_and_falls_back_to_canonical():
     assert rarities.konami(999, "Ultra Rare") == "ultra_rare"
     assert rarities.konami(999, "Unknown Foil") == "unknown"
     assert set(rarities.KONAMI.values()) <= set(rarities.CODES)
+
+
+def test_enrich_sets_prefers_existing_pid_and_ignores_1990_placeholder():
+    sets = [
+        {"id": "by-pid", "name": "Different Local Name", "code": "PID", "type": "promo",
+         "editions": ["limited"], "source": "ygoprodeck", "identifiers": {"konamiDatabaseIds": [12345]},
+         "releases": [{"language": "en", "name": "Different Local Name"}]},
+        {"id": "shonen", "name": "Shonen Jump Promo", "code": "JMP", "type": "promo",
+         "editions": ["limited"], "source": "ygoprodeck",
+         "releases": [{"language": "en", "name": "Shonen Jump Promo"}]},
+    ]
+    packs = [
+        konami_db.PackEntry(12345, "KONAMI OFFICIAL NAME", "2003-05-01", "packc11", "Promos", "2003"),
+        konami_db.PackEntry(99999, "SHONEN JUMP PROMO", "1990-01-01", "packc11", "Magazines", "1990"),
+    ]
+    matched, unclaimed, stats = imp.enrich_sets(sets, ERAS, packs)
+    assert matched["by-pid"][1] == "pid"
+    assert sets[0]["releases"][0]["releaseDate"] == "2003-05-01" and sets[0]["era"] == "dm"
+    assert matched["shonen"][1] == "exact_name"
+    assert "releaseDate" not in sets[1]["releases"][0]
+    assert "era" not in sets[1]
+    assert unclaimed == [] and stats["datesAdded"] == 1
+
+
+def test_english_fallback_in_cjk_hr_remarks_tokens_and_subset_locales():
+    sets = [{"id": "tok", "releases": [{"language": "en", "name": "Tokens", "releaseDate": "2006-07-20"}]}]
+    cards = [
+        # Prize card with real Japanese name that Konami JA serves only in English.
+        {"id": "501000006", "name": "Chimaera, the Master of Beasts",
+         "names": {"en": "Chimaera, the Master of Beasts", "ja": "獣王キマイラ"},
+         "kind": "monster", "frame": "effect", "hasEffect": True, "isTuner": False,
+         "identifiers": {"ygoprodeckId": 501000006, "konamiId": 7374},
+         "text": {"de": {"effect": "Bestehender Text.", "source": "konami"}}, "prints": []},
+        # Token with dated print must NOT gain tcgDate.
+        {"id": "100", "name": "Rose Token", "names": {"en": "Rose Token"},
+         "kind": "token", "frame": "token", "hasEffect": False, "isTuner": False,
+         "identifiers": {"ygoprodeckId": 100},
+         "prints": [{"id": "tok:100:TOK-001:common", "set": "tok", "number": "TOK-001", "rarity": "common"}]},
+        # Card with remark-only <hr> text must not overwrite existing text.
+        {"id": "200", "name": "Alpha", "names": {"en": "Alpha"},
+         "kind": "monster", "frame": "effect", "hasEffect": True, "isTuner": False,
+         "identifiers": {"ygoprodeckId": 200, "konamiId": 2000},
+         "text": {"es": {"effect": "Real YGOJSON text."}}, "prints": []},
+    ]
+    by_locale = {
+        "en": {7374: _card_row(7374, "Chimaera, the Master of Beasts", effect="Must be Special Summoned.")},
+        "ja": {7374: _card_row(7374, "Chimaera, the Master of Beasts", effect="Must be Special Summoned.")},
+        "es": {2000: _card_row(2000, "Alfa", effect="<hr>Nombre actualizado.")},
+    }
+    assert imp.cards_needing_ocg_date(cards, by_locale["ja"], by_locale["en"]) == []
+
+    imp.enrich_cards(cards, sets, by_locale)
+    prize, token, alpha = cards
+    assert prize["names"]["ja"] == "獣王キマイラ"
+    assert "ja" not in prize["text"]
+    # de was not in by_locale, so its Konami text was preserved.
+    assert prize["text"]["de"] == {"effect": "Bestehender Text.", "source": "konami"}
+    assert "tcgDate" not in token
+    assert alpha["text"]["es"] == {"effect": "Real YGOJSON text."}
+
+
+def test_check_locale_counts_refuses_empty_or_severely_truncated_parses():
+    cards = [
+        {"id": str(i), "text": {"de": {"effect": "x", "source": "konami"}}}
+        for i in range(1, 201)
+    ]
+    assert imp.check_locale_counts(cards, {"de": {i: _card_row(i, f"C{i}") for i in range(1, 201)}}) == []
+    assert imp.check_locale_counts(cards, {"de": {}}) != []
+    assert imp.check_locale_counts(cards, {"de": {i: _card_row(i, f"C{i}") for i in range(1, 50)}}) != []
+
+
+def test_pinned_babelcdb_respects_manifest_override_and_update(tmp_path, monkeypatch):
+    downloaded: list[str] = []
+    sha_manifest = "a" * 40
+    sha_head = "b" * 40
+    sha_override = "c" * 40
+
+    monkeypatch.setattr(babelcdb, "head", lambda: sha_head)
+    monkeypatch.setattr(babelcdb, "cached_commit", lambda cache: downloaded[-1] if downloaded else None)
+    monkeypatch.setattr(babelcdb, "download", lambda commit, cache: downloaded.append(commit))
+
+    assert imp.pinned_babelcdb(cache=tmp_path, manifest={"babelcdb": {"commit": sha_manifest}}) == sha_manifest
+    assert downloaded == [sha_manifest]
+    # Already cached at manifest commit -> no second download.
+    assert imp.pinned_babelcdb(cache=tmp_path, manifest={"babelcdb": {"commit": sha_manifest}}) == sha_manifest
+    assert downloaded == [sha_manifest]
+    # --update-babelcdb takes HEAD.
+    assert imp.pinned_babelcdb(update=True, cache=tmp_path, manifest={"babelcdb": {"commit": sha_manifest}}) == sha_head
+    assert downloaded == [sha_manifest, sha_head]
+    # Explicit commit overrides both.
+    assert imp.pinned_babelcdb(commit=sha_override, cache=tmp_path, manifest={"babelcdb": {"commit": sha_manifest}}) == sha_override
+    assert downloaded == [sha_manifest, sha_head, sha_override]
+
+
+def test_konami_aware_import_ygojson_and_import_languages():
+    import import_ygojson
+
+    card = {
+        "id": "100", "name": "Alpha",
+        "names": {"en": "Alpha", "de": "Konami DE", "zh-TW": "Stale Yugipedia TW"},
+        "identifiers": {"ygoprodeckId": 100, "ygojsonId": "g-1"},
+        "text": {
+            "de": {"effect": "Konami DE text", "source": "konami"},
+            "fr": {"effect": "Konami FR text", "source": "konami"},
+            "it": {"effect": "Konami IT text", "source": "konami"},
+            "es": {"effect": "Konami ES text", "source": "konami"},
+            "pt": {"effect": "Konami PT text", "source": "konami"},
+        },
+    }
+    ygo = {"id": "g-1", "text": {"de": {"name": "Old YGOJSON DE", "effect": "Old"}, "ja": {"name": "YGO JA"}}}
+    import_ygojson.apply_card(card, ygo)
+    assert card["names"]["de"] == "Konami DE"
+    assert card["names"]["ja"] == "YGO JA"
+    assert card["text"]["de"] == {"effect": "Konami DE text", "source": "konami"}
+
+    # All 5 Western texts come from Konami -> cards_to_read skips this card.
+    assert import_languages.cards_to_read([card], [ygo]) == []
+    # Even though it is not in pages, stale Yugipedia-only zh-TW name is cleaned while Konami + YGOJSON stay.
+    import_languages.yugipedia_cards([card], [ygo], {})
+    assert card["names"]["de"] == "Konami DE"
+    assert card["names"]["ja"] == "YGO JA"
+    assert "zh-TW" not in card["names"]
+
