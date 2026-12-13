@@ -36,11 +36,12 @@ import fetch
 import sources
 import ygjson
 
-STAGES = ("import_ygoprodeck", "import_ygojson", "import_yugipedia", "import_tcgcsv", "import_languages",
-          "import_sealed", "ids")
+STAGES = ("import_ygoprodeck", "import_ygojson", "import_yugipedia", "import_konami", "import_tcgcsv",
+          "import_languages", "import_sealed", "ids")
 SOURCE_STAGE = {"ygoprodeck": "import_ygoprodeck", "ygojson": "import_ygojson", "yugipedia": "import_yugipedia",
-                "tcgcsv": "import_tcgcsv"}
-REFRESH_ARGS = {"ygoprodeck": ["--refresh"], "ygojson": ["--update"], "tcgcsv": ["--refresh"]}
+                "konami": "import_konami", "babelcdb": "import_konami", "tcgcsv": "import_tcgcsv"}
+REFRESH_ARGS = {"ygoprodeck": ["--refresh"], "ygojson": ["--update"], "konami": ["--refresh"],
+                "babelcdb": ["--update-babelcdb"], "tcgcsv": ["--refresh"]}
 RENAMED = 3  # ids.py's exit status after a rename
 TOOLS = Path(__file__).resolve().parent
 STATE = ygjson.ROOT / ".cache" / "pipeline.json"
@@ -105,7 +106,9 @@ def run_stage(stage: str, args: Sequence[str], env: dict[str, str]) -> int:
 def run(start: str, refresh: Sequence[str], offline: bool) -> int:
     """Run the stages from `start`; the exit status of the first that fails, else 0."""
     env = {**os.environ, **({fetch.OFFLINE: "1"} if offline else {})}
-    pending = {SOURCE_STAGE[s]: REFRESH_ARGS[s] for s in refresh}
+    pending: dict[str, list[str]] = {}
+    for s in refresh:
+        pending.setdefault(SOURCE_STAGE[s], []).extend(REFRESH_ARGS[s])
     for attempt in (1, 2):
         for stage in STAGES[STAGES.index(start):]:
             status = run_stage(stage, pending.pop(stage, []), env)

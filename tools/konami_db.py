@@ -994,7 +994,10 @@ def pack_list_url(locale: str) -> str:
     return f"{BASE}/card_list.action?request_locale={loc}"
 
 
-def search_page_url(locale: str, page: int, *, rp: int = 100) -> str:
+SEARCH_RP = 2000
+
+
+def search_page_url(locale: str, page: int, *, rp: int = SEARCH_RP) -> str:
     loc = _validate_locale(locale)
     params = urllib.parse.urlencode({
         "ope": 1,
@@ -1033,15 +1036,15 @@ def fetch_pack_list(locale: str, cache: Path = CACHE, *, refresh: bool = False) 
     return parse_pack_list(raw)
 
 
-def fetch_search_page(locale: str, page: int, cache: Path = CACHE, *, rp: int = 100,
+def fetch_search_page(locale: str, page: int, cache: Path = CACHE, *, rp: int = SEARCH_RP,
                       refresh: bool = False) -> SearchPage:
     loc = _validate_locale(locale)
     raw = _cached_html(search_page_url(loc, page, rp=rp), cache / f"search_{loc}_p{page:03d}.html", refresh=refresh)
     return parse_search_page(raw, page=page)
 
 
-def fetch_all_cards(locale: str, cache: Path = CACHE, *, rp: int = 100, refresh: bool = False) -> list[CardRow]:
-    """Fetch every card page for `locale` (100 cards/page) and return all rows deduplicated by `cid`."""
+def fetch_all_cards(locale: str, cache: Path = CACHE, *, rp: int = SEARCH_RP, refresh: bool = False) -> list[CardRow]:
+    """Fetch every card page for `locale` (`rp` cards/page) and return all rows deduplicated by `cid`."""
     first = fetch_search_page(locale, 1, cache, rp=rp, refresh=refresh)
     seen: dict[int, CardRow] = {row.cid: row for row in first.cards}
     for page in range(2, first.total_pages + 1):

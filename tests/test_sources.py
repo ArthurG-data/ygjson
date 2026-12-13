@@ -64,7 +64,7 @@ def test_a_ygojson_cache_not_downloaded_at_a_commit_does_not_match(cache):
     ({}, "'ygoprodeck' is a required property"),
     ({**MANIFEST, "ygojson": {"commit": "latest", "increment": 1559}}, "does not match"),
     ({**MANIFEST, "tcgcsv": {"modifiedOn": "2026-10-27T18:09:35"}}, "is not a 'date'"),
-    ({**MANIFEST, "konami": {}}, "Additional properties"),
+    ({**MANIFEST, "unknown_source": {}}, "Additional properties"),
 ])
 def test_the_manifest_is_checked_against_its_schema_without_the_cache(manifest, error):
     problems = sources.problems(manifest, cache=None)

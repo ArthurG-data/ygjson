@@ -89,6 +89,37 @@ YGOJSON: dict[str, str] = {
     "10000secret": "10000_secret_rare", "milleniumsecret": "millennium_secret",
 }
 
+# Konami Card Database numeric rarity IDs (`rid_<N>` / `t_rid_<N>`), language-independent across TCG and OCG.
+KONAMI: dict[int, str] = {
+    1: "common",
+    2: "rare",
+    3: "super_rare",
+    4: "ultra_rare",
+    5: "secret_rare",
+    6: "ultimate_rare",
+    7: "ghost_rare",
+    8: "gold_rare",
+    9: "normal_parallel_rare",
+    11: "ultra_parallel_rare",
+    12: "super_parallel_rare",
+    14: "gold_secret_rare",
+    15: "platinum_secret_rare",
+    16: "collectors_rare",
+    17: "platinum_rare",
+    18: "starfoil_rare",
+    20: "shatterfoil_rare",
+    28: "millennium_super",
+    29: "millennium_ultra",
+    30: "millennium_secret",
+    34: "secret_parallel_rare",
+    36: "prismatic_secret",
+    37: "10000_secret_rare",
+    38: "premium_gold_rare",
+    44: "pharaohs_rare",
+    47: "starlight_rare",
+    51: "qc_secret_rare",
+}
+
 UNKNOWN = "unknown"
 CODES: tuple[str, ...] = (*sorted(set(ALIASES.values())), UNKNOWN)
 
@@ -111,6 +142,13 @@ def canonical(raw: str | None) -> str:
         return UNKNOWN
     raw = raw.strip()
     return ALIASES.get(raw) or _FOLDED.get(raw.casefold(), UNKNOWN)
+
+
+def konami(rid: int | None, raw_name: str | None = None) -> str:
+    """The code for a Konami Card DB rarity ID (`rid_<N>`), falling back to `canonical(raw_name)` when unmapped."""
+    if rid is not None and rid in KONAMI:
+        return KONAMI[rid]
+    return canonical(raw_name)
 
 
 def is_foil(code: str | None) -> bool | None:

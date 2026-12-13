@@ -423,13 +423,16 @@ def card_names(text: str) -> dict[str, str]:
 
 
 def cards_to_read(cards: list[dict], ygo_cards: list[dict]) -> list[dict]:
-    """The cards whose Yugipedia page is read: those with no YGOJSON card, and those YGOJSON gives no text in one of
-    READ_TEXT. Measured against YGOJSON's cards, not the card's own text, so that a card a run filled is read again."""
+    """The cards whose Yugipedia page is read: those missing text in one of READ_TEXT from both Konami DB and
+    YGOJSON. Measured against Konami's text and YGOJSON's cards, not Yugipedia's own text, so a card filled by
+    Yugipedia on one run is still read on the next."""
     by_id = {g["id"]: g for g in ygo_cards}
     out = []
     for c in cards:
+        konami_langs = {lang for lang, t in (c.get("text") or {}).items() if t.get("source") == "konami"}
         g = by_id.get((c.get("identifiers") or {}).get("ygojsonId"))
-        if g is None or not set(READ_TEXT) <= set(imp.ygojson_text(g)):
+        ygo_langs = set(imp.ygojson_text(g)) if g is not None else set()
+        if not set(READ_TEXT) <= (konami_langs | ygo_langs):
             out.append(c)
     return out
 
@@ -458,11 +461,11 @@ def card_pages(cards: list[dict], today: datetime.date, cache: Path = yugipedia.
 
 
 def yugipedia_cards(cards: list[dict], ygo_cards: list[dict], pages: Mapping[str, dict | None]) -> dict[str, dict]:
-    """Give `cards` the text and names YGOJSON lacks, from `pages` ({card id: page or None}, from card_pages), in
-    place and afresh. The text an earlier run took from Yugipedia is dropped from every card. Then each card in
-    `pages` gains, in each language it has no text in, the page's text marked source yugipedia; and its names in the
-    languages YGOJSON gives it no name in are the page's, a name the page does not give being removed. Returns
-    {"texts": {language: count}, "names": {language: count}} of what Yugipedia gave."""
+    """Give `cards` the text and names Konami and YGOJSON lack, from `pages` ({card id: page or None}, from
+    card_pages), in place and afresh. The text an earlier run took from Yugipedia is dropped from every card. Then
+    each card in `pages` gains, in each language it has no text in, the page's text marked source yugipedia; and its
+    names in the languages neither Konami nor YGOJSON gave it are the page's, a name the page does not give being
+    removed. Returns {"texts": {language: count}, "names": {language: count}} of what Yugipedia gave."""
     by_id = {g["id"]: g for g in ygo_cards}
     given: dict[str, collections.Counter] = {"texts": collections.Counter(), "names": collections.Counter()}
     for c in cards:
@@ -480,10 +483,11 @@ def yugipedia_cards(cards: list[dict], ygo_cards: list[dict], pages: Mapping[str
             if lang not in kept:
                 c.setdefault("text", {})[lang] = {**t, "source": YUGIPEDIA}
                 given["texts"][lang] += 1
+        konami_langs = {lang for lang, t in kept.items() if t.get("source") == "konami"}
         theirs = imp.ygojson_names(g) if g else {}
         names = card_names(wikitext)
         for lang in CARD_CODES.values():
-            if lang in theirs:
+            if lang in konami_langs or lang in theirs:
                 continue
             if lang in names:
                 c["names"][lang] = names[lang]

@@ -65,7 +65,7 @@ def test_the_whole_pipeline_turns_the_snapshot_into_valid_data(repo):
     assert read(repo, "ids/prints.json")["prints"]
 
     manifest = read(repo, "sources.json")
-    assert set(manifest) == {"ygoprodeck", "ygojson", "tcgcsv", "yugipedia"}
+    assert set(manifest) == {"ygoprodeck", "ygojson", "tcgcsv", "yugipedia", "konami", "babelcdb"}
     checked = run(repo, tool="validate.py")
     assert checked.returncode == 0, checked.stdout + checked.stderr  # sources.json matches the cache too
 
@@ -85,13 +85,13 @@ def test_a_failing_stage_stops_the_run(repo):
     (repo / ".cache" / "tcgcsv" / "2_330_prices.json").unlink()  # offline, it cannot be fetched
     done = run(repo, "--offline")
     assert done.returncode == 1
-    assert stages_run(done.stdout) == ["import_ygoprodeck", "import_ygojson", "import_yugipedia", "import_tcgcsv"]
+    assert stages_run(done.stdout) == ["import_ygoprodeck", "import_ygojson", "import_yugipedia", "import_konami", "import_tcgcsv"]
     assert "not downloaded, YGJSON_OFFLINE is set" in done.stderr
     assert "stopped: import_tcgcsv failed; not run: import_languages, import_sealed, ids" in done.stdout
     assert not (repo / "ids").exists()
     refused = run(repo, "--offline", "--from", "import_sealed")
     assert refused.returncode == 1
-    assert "the last run completed only import_yugipedia" in refused.stderr
+    assert "the last run completed only import_konami" in refused.stderr
     assert "run --from import_tcgcsv" in refused.stderr
 
 
@@ -149,9 +149,10 @@ def test_a_second_rename_stops_the_run(stages):
 
 
 def test_refresh_passes_each_source_s_flag_to_its_stage(stages):
-    assert pipeline.run("import_ygoprodeck", ["ygojson", "ygoprodeck"], offline=False) == 0
+    assert pipeline.run("import_ygoprodeck", ["ygojson", "ygoprodeck", "konami", "babelcdb"], offline=False) == 0
     assert dict(stages.ran) == {"import_ygoprodeck": ["--refresh"], "import_ygojson": ["--update"],
-                                "import_yugipedia": [], "import_tcgcsv": [], "import_languages": [], "import_sealed": [], "ids": []}
+                                "import_yugipedia": [], "import_konami": ["--refresh", "--update-babelcdb"],
+                                "import_tcgcsv": [], "import_languages": [], "import_sealed": [], "ids": []}
 
 
 MANIFEST = {"ygoprodeck": {"databaseVersion": "1"}}
@@ -162,7 +163,7 @@ MANIFEST = {"ygoprodeck": {"databaseVersion": "1"}}
     ("import_sealed", ["tcgcsv"], {"completed": "ids", "outputs": "h"}, "--refresh tcgcsv: its stage import_tcgcsv"),
     ("import_tcgcsv", [], {}, "no record of an earlier pipeline run"),
     ("import_tcgcsv", [], {"completed": "import_ygojson", "outputs": "h"}, "run --from import_yugipedia"),
-    ("import_tcgcsv", [], {"completed": "import_yugipedia", "outputs": "h"}, None),
+    ("import_tcgcsv", [], {"completed": "import_konami", "outputs": "h"}, None),
     ("import_tcgcsv", [], {"completed": "ids", "outputs": "h"}, None),
     ("import_tcgcsv", [], {"completed": "ids", "outputs": "other"}, "the data changed"),
 ])

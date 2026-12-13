@@ -54,6 +54,25 @@ _TYPE_PATTERNS = tuple((re.compile(p, re.IGNORECASE), t) for p, t in _TYPE_RULES
 
 _KINDS = {"Spell Card": "spell", "Trap Card": "trap", "Token": "token", "Skill Card": "skill"}
 _RANK_FRAMES = {"xyz", "xyz_pendulum"}
+# YGOPRODeck's `race` column was VARCHAR(13), truncating 13 Speed Duel Skill character names and leaving one blank.
+_SKILL_CHARACTER_FIXES: dict[str, str] = {
+    "Abidos the Th": "Abidos the Third",
+    "Bastion Misaw": "Bastion Misawa",
+    "Chazz Princet": "Chazz Princeton",
+    "Chumley Huffi": "Chumley Huffington",
+    "Dr. Vellian C": "Dr. Vellian Crowler",
+    "Jesse Anderso": "Jesse Anderson",
+    "Lumis and Umb": "Lumis and Umbra",
+    "Paradox Broth": "Paradox Brothers",
+    "Syrus Truesda": "Syrus Truesdale",
+    "The Supreme K": "The Supreme King",
+    "Thelonious Vi": "Thelonious Viper",
+    "Tyranno Hassl": "Tyranno Hassleberry",
+    "Zane Truesdal": "Zane Truesdale",
+}
+_SKILL_CHARACTER_BY_ID: dict[str, str] = {
+    "300302044": "Jaden & Syrus",  # Believe in your Bro (SGX2-ENS11)
+}
 _PREFIX = re.compile(r"^([^-]+)-")
 # What a print id can hold for a set number; YGOPRODeck's one placeholder (MF03-EN0??) is treated as no number.
 _NUMBER = re.compile(r"^[A-Za-z0-9-]+$")
@@ -177,7 +196,10 @@ def card_entry(raw: dict) -> dict:
     if raw.get("attribute"):
         card["attribute"] = raw["attribute"].lower()
     if raw.get("race"):
-        card["monsterType"] = raw["race"]
+        race = _SKILL_CHARACTER_FIXES.get(raw["race"], raw["race"]) if kind == "skill" else raw["race"]
+        card["monsterType"] = race
+    elif kind == "skill" and card_id in _SKILL_CHARACTER_BY_ID:
+        card["monsterType"] = _SKILL_CHARACTER_BY_ID[card_id]
     if _present(raw.get("level")):
         card["rank" if frame in _RANK_FRAMES else "level"] = raw["level"]
     if _present(raw.get("linkval")):
