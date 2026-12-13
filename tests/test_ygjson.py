@@ -22,6 +22,7 @@ ERAS = [{"code": "dm", "name": "Duel Monsters", "mechanic": "Fusion", "from": "2
 CARD = {"id": "46986414", "passcode": 46986414, "name": "Dark Magician", "names": {"en": "Dark Magician"},
         "kind": "monster", "frame": "normal", "attribute": "dark", "monsterType": "Spellcaster", "level": 7,
         "atk": 2500, "def": 2100, "hasEffect": False, "isTuner": False, "typeline": ["Spellcaster", "Normal"],
+        "isTournamentLegal": True, "isMatchWinner": False, "isPhysical": True, "games": ["paper"],
         "archetypes": ["dark-magician"], "tcgDate": "2002-03-08", "identifiers": {"ygoprodeckId": 46986414},
         "text": {"en": {"effect": "The ultimate wizard."}},
         "prints": [{"id": PRINT_A, "set": SET, "number": "LOB-EN005", "region": "EN", "rarity": "ultra_rare",
@@ -34,9 +35,25 @@ SEALED = {SET: {"products": [{
     "id": "lob-booster-pack", "set": SET, "category": "booster_pack", "name": "LOB Booster Pack",
     "identifiers": {"tcgplayerProductIds": [20]}, "contentsStatus": "partial",
     "contents": {"pool": [{"set": SET}]}, "sources": ["https://example.com/p/20"]}]}}
-LEGALITY = {"formats": [{"id": "tcg", "name": "Advanced Format (TCG)", "source": "https://example.com"}],
+LEGALITY = {"formats": [{"id": "tcg", "name": "Advanced Format (TCG)", "source": "https://example.com",
+                         "pool": {"market": "tcg"}}],
             "events": [{"card": "46986414", "format": "tcg", "status": "limited", "effective": "2005-03-01",
                         "source": "ygojson"}]}
+ALL_FORMATS = [
+    {"id": "tcg", "name": "Advanced Format (TCG)", "source": "https://example.com", "pool": {"market": "tcg"}},
+    {"id": "ocg", "name": "OCG", "source": "https://example.com", "pool": {"market": "ocg"}},
+    {"id": "traditional", "name": "Traditional Format (TCG)", "source": "https://example.com",
+     "derivesFrom": "tcg", "statusMap": {"banned": "limited"}, "pool": {"market": "tcg"}},
+    {"id": "goat", "name": "GOAT Format", "source": "https://example.com",
+     "pool": {"market": "tcg", "releaseCutoff": "2005-08-27"}},
+    {"id": "edison", "name": "Edison Format", "source": "https://example.com",
+     "pool": {"market": "tcg", "releaseCutoff": "2010-04-24"}},
+    {"id": "speed_duel", "name": "Speed Duel", "source": "https://example.com",
+     "pool": {"allowKinds": ["monster", "spell", "trap", "skill"],
+              "requireTournamentLegalExceptKinds": ["skill"], "setTypes": ["speed_duel"]}},
+    {"id": "master_duel", "name": "Yu-Gi-Oh! Master Duel", "source": "https://example.com",
+     "pool": {"game": "master_duel"}},
+]
 
 
 def errors(sets=SETS, eras=ERAS, cards=CARDS, archetypes=ARCHETYPES, sealed=SEALED, legality=LEGALITY):
@@ -137,7 +154,9 @@ def test_the_committed_eras_and_formats_are_valid():
     eras, legality = ygjson.load_eras(), ygjson.load_legality()
     assert ygjson._check_eras(eras) == []
     assert ygjson._schema_errors("eras.schema.json", "eras.json", eras) == []
-    assert {f["id"] for f in legality["formats"]} == {"tcg", "ocg", "speed_duel", "goat"}
+    assert {f["id"] for f in legality["formats"]} == {
+        "tcg", "ocg", "traditional", "goat", "edison", "speed_duel", "master_duel"
+    }
 
 
 def test_duplicate_ids_are_errors():
@@ -515,7 +534,8 @@ def _print(cards, **fields):
      f"sealed/{SET}.json"),
     (dict(sealed=lambda s: s[SET]["products"][0]["contents"].update(sealed=[{"product": "LOB Box"}])),
      f"sealed/{SET}.json"),
-    (dict(legality=lambda g: g["formats"].append({"id": "edison", "name": "Edison", "source": "https://x"})),
+    (dict(legality=lambda g: g["formats"].append(
+        {"id": "rush_duel", "name": "Rush Duel", "source": "https://x", "pool": {"market": "ocg"}})),
      "formats.json"),
 ])
 def test_a_value_outside_the_tighter_schemas_is_a_schema_error(change, where):
@@ -617,3 +637,60 @@ def test_validate_refuses_two_releases_in_one_language():
     fr = {"language": "fr", "name": "Legende"}
     out = errors(**edit(sets=lambda s: s[0]["releases"].extend([fr, dict(fr)])))
     assert out == [f"sets.json: set {SET} has two fr releases"]
+
+
+def test_sync_playability_handles_match_winners_biko_illegal_ids_and_keep_illegal():
+    # Match winner with "the controller of this card wins the Match" + Konami biko remark -> not tournament legal
+    wcs = {"id": "501000000", "kind": "monster", "tcgDate": "2008-08-10", "prints": [],
+           "text": {"en": {"effect": "If this card attacks directly, the controller of this card wins the Match."}}}
+    ygjson.sync_playability(wcs, cannot_use_in_official_duels=True)
+    assert wcs["isMatchWinner"] is True and wcs["isPhysical"] is True and wcs["isTournamentLegal"] is False
+    assert wcs["games"] == ["paper"]
+    # Later stage (import_ocg) calling keep_illegal=True preserves Konami biko illegality
+    ygjson.sync_playability(wcs, keep_illegal=True)
+    assert wcs["isTournamentLegal"] is False
+
+    # Victory Dragon: Match Winner without biko remark -> tournament legal
+    vd = {"id": "44910027", "kind": "monster", "tcgDate": "2006-08-01", "prints": [],
+          "text": {"en": {"effect": "If this card attacks your opponent directly, you win the Match."}}}
+    ygjson.sync_playability(vd)
+    assert vd["isMatchWinner"] is True and vd["isTournamentLegal"] is True
+
+    # Digital-only card becoming physical after OCG import (was_physical=False -> True flips to legal)
+    ocg = {"id": "999999", "kind": "monster", "prints": [], "text": {"en": {"effect": "Normal."}}}
+    ygjson.sync_playability(ocg, digital_games=("master_duel",))
+    assert ocg["isPhysical"] is False and ocg["isTournamentLegal"] is False and ocg["games"] == ["master_duel"]
+    ocg["ocgDate"] = "2026-10-01"
+    ygjson.sync_playability(ocg, keep_illegal=True)
+    assert ocg["isPhysical"] is True and ocg["isTournamentLegal"] is True and ocg["games"] == ["paper", "master_duel"]
+
+    # Hardcoded 1-of-1 gifts & illegal text
+    for cid, text in (("68811206", "Normal."), ("20240828", "Normal."), ("111000561", "This card cannot be used in a Duel.")):
+        c = {"id": cid, "kind": "monster", "tcgDate": "2005-01-01", "prints": [], "text": {"en": {"effect": text}}}
+        ygjson.sync_playability(c)
+        assert c["isPhysical"] is True and c["isTournamentLegal"] is False
+
+
+def test_validate_catches_playability_and_format_pool_invariants():
+    bad_paper = edit(cards=lambda c: c["046"]["cards"][0].update(isPhysical=False, isTournamentLegal=False, games=["paper"]))
+    assert any("disagrees with isPhysical=False" in e for e in errors(**bad_paper))
+
+    bad_token = edit(cards=lambda c: c["046"]["cards"][0].update(kind="token", isTournamentLegal=True))
+    assert any("token cannot be tournament legal" in e for e in errors(**bad_token))
+
+    bad_derive = edit(legality=lambda g: g["formats"].append(
+        {"id": "traditional", "name": "Traditional", "source": "https://x", "derivesFrom": "ocg",
+         "pool": {"market": "tcg"}}))
+    assert any("derivesFrom ocg" in e for e in errors(**bad_derive))
+
+    bad_exclude = edit(legality=lambda g: g["formats"][0]["pool"].update(excludePrintSets=["no-such-set"]))
+    assert any("excludePrintSets names unknown set no-such-set" in e for e in errors(**bad_exclude))
+
+
+def test_flatten_emits_evaluated_legalities_when_legality_is_passed():
+    out = ygjson.flatten(SETS, CARDS, ARCHETYPES, SEALED, legality={"formats": ALL_FORMATS, "events": LEGALITY["events"]},
+                         as_of="2026-11-28")
+    assert out["cards"]["46986414"]["legalities"] == {
+        "tcg": "limited", "ocg": "not_legal", "traditional": "limited",
+        "goat": "legal", "edison": "legal", "speed_duel": "not_legal", "master_duel": "not_legal",
+    }

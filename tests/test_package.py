@@ -12,7 +12,7 @@ import ygjson
 
 def docs():
     ledger = ids.run({k: {} for k in ids.KINDS}, SETS, CARDS, ARCHETYPES, SEALED, ({}, {}), {})[0]
-    flat = ygjson.flatten(SETS, CARDS, ARCHETYPES, SEALED, ledger)
+    flat = ygjson.flatten(SETS, CARDS, ARCHETYPES, SEALED, ledger, legality=LEGALITY, as_of="2026-11-27")
     meta = {"version": "1.2.3", "date": "2026-11-27"}
     data = {"AllSets": flat["sets"], "AllCards": flat["cards"], "AllPrintings": flat["printings"],
             "AllArchetypes": flat["archetypes"], "AllProducts": flat["products"], "Legality": LEGALITY, "Ids": ledger}
@@ -30,8 +30,10 @@ def test_the_database_holds_each_record_as_columns_and_the_rest_as_json(tmp_path
     db = sqlite3.connect(path)
     q = lambda sql, *a: db.execute(sql, a).fetchall()  # noqa: E731
     assert q("SELECT value FROM meta WHERE key = 'version'") == [('"1.2.3"',)]
-    assert q("SELECT name, monster_type, atk, json_extract(data, '$.typeline') FROM cards") == [
-        ("Dark Magician", "Spellcaster", 2500, '["Spellcaster","Normal"]')]
+    assert q("SELECT name, monster_type, atk, is_tournament_legal, is_match_winner, is_physical, json_extract(data, '$.typeline') FROM cards") == [
+        ("Dark Magician", "Spellcaster", 2500, 1, 0, 1, '["Spellcaster","Normal"]')]
+    assert "legalities" not in q("SELECT data FROM cards")[0][0]
+    assert q("SELECT card, format, status FROM card_legalities") == [("46986414", "tcg", "limited")]
     assert q("SELECT language, name FROM card_names") == [("en", "Dark Magician")]
     assert q("SELECT card, language, effect, pendulum_effect FROM card_texts") == [
         ("46986414", "en", "The ultimate wizard.", None)]

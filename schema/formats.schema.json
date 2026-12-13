@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/ArthurG-data/ygjson/schema/formats.schema.json",
   "title": "ygjson formats",
-  "description": "legality/formats.json: the formats a legality event can name, each with the page its list is published on.",
+  "description": "legality/formats.json: the formats legality events and evaluated card legalities name, each with its source URL, card-pool eligibility rule, and optional derivation from another format.",
   "type": "object",
   "additionalProperties": false,
   "required": ["formats"],
@@ -13,11 +13,40 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "name", "source"],
+        "required": ["id", "name", "source", "pool"],
         "properties": {
-          "id": {"enum": ["tcg", "ocg", "speed_duel", "goat"], "description": "The format id legality events name (legality.schema.json lists the same)."},
+          "id": {"enum": ["tcg", "ocg", "traditional", "goat", "edison", "speed_duel", "master_duel"],
+                 "description": "The format id legality events and evaluated card legalities name (legality.schema.json lists the same)."},
           "name": {"type": "string", "minLength": 1},
-          "source": {"type": "string", "format": "uri"}
+          "source": {"type": "string", "format": "uri"},
+          "derivesFrom": {"enum": ["tcg", "ocg", "traditional", "goat", "edison", "speed_duel", "master_duel"],
+                          "description": "Base format whose active F&L status applies when this format has no explicit event of its own (e.g. traditional derives from tcg)."},
+          "statusMap": {"type": "object",
+                        "propertyNames": {"enum": ["banned", "limited", "semi_limited", "legal"]},
+                        "additionalProperties": {"enum": ["banned", "limited", "semi_limited", "legal"]},
+                        "description": "Remaps statuses inherited from derivesFrom (e.g. traditional maps banned -> limited)."},
+          "pool": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "Card-pool eligibility rule: a card outside the pool evaluates as not_legal regardless of banlist events.",
+            "properties": {
+              "market": {"enum": ["tcg", "ocg"], "description": "Card must have been released in this market on or before the evaluation date (or releaseCutoff)."},
+              "releaseCutoff": {"type": "string", "format": "date", "description": "Latest release date (inclusive) eligible for historical formats such as GOAT and Edison."},
+              "excludePrintSets": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+                                   "description": "Set ids whose prints are ignored when finding a card's earliest legal release date (e.g. non-playable 2003 GBI promos)."},
+              "setTypes": {"type": "array", "minItems": 1, "uniqueItems": true,
+                           "items": {"enum": ["booster", "structure_deck", "starter_deck", "tin", "special_edition", "sneak_peek", "duel_terminal", "speed_duel", "promo", "box_set", "other"]},
+                           "description": "Card must have at least one print in a set of one of these types (e.g. speed_duel)."},
+              "game": {"enum": ["paper", "master_duel", "duel_links"], "description": "Card must be available in this game/platform (e.g. master_duel)."},
+              "allowKinds": {"type": "array", "minItems": 1, "uniqueItems": true,
+                             "items": {"enum": ["monster", "spell", "trap", "token", "skill"]},
+                             "description": "Eligible card kinds. Defaults to monster, spell, trap when absent."},
+              "requireTournamentLegal": {"type": "boolean", "description": "When true (default), cards with isTournamentLegal=false are not_legal unless exempted by requireTournamentLegalExceptKinds."},
+              "requireTournamentLegalExceptKinds": {"type": "array", "uniqueItems": true,
+                                                    "items": {"enum": ["monster", "spell", "trap", "token", "skill"]},
+                                                    "description": "Card kinds exempt from requireTournamentLegal in this format (e.g. skill in speed_duel)."}
+            }
+          }
         }
       }
     }

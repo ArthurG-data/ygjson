@@ -3,13 +3,14 @@ import json
 
 import pytest
 from jsonschema import Draft202012Validator, FormatChecker
-from test_ygjson import ARCHETYPES, CARDS, PRINT_A, SEALED, SETS
+from test_ygjson import ALL_FORMATS, ARCHETYPES, CARDS, LEGALITY, PRINT_A, SEALED, SETS
 
 import ids
 import release_schema
 import ygjson
 
 META = {"version": "1.2.3", "date": "2026-11-28", "contractVersion": 2}
+FULL_LEGALITY = {"formats": ALL_FORMATS, "events": LEGALITY["events"]}
 
 
 def ledger():
@@ -19,7 +20,7 @@ def ledger():
 def docs(sealed=SEALED):
     led = ledger() if sealed is SEALED else ids.run({k: {} for k in ids.KINDS}, SETS, CARDS, ARCHETYPES, sealed,
                                                     ({}, {}), {})[0]
-    flat = ygjson.flatten(SETS, CARDS, ARCHETYPES, sealed, led)
+    flat = ygjson.flatten(SETS, CARDS, ARCHETYPES, sealed, led, legality=FULL_LEGALITY, as_of=META["date"])
     return {name: {"meta": META, "data": flat[key]} for name, key in release_schema.RECORD_FILES.items()}
 
 
@@ -70,7 +71,8 @@ def test_a_field_the_schema_does_not_declare_is_refused():
 
 
 @pytest.mark.parametrize("name,field", [("AllPrintings", "oracleId"), ("AllPrintings", "uuid"),
-                                        ("AllCards", "oracleId"), ("AllSets", "uuid"), ("AllProducts", "uuid")])
+                                        ("AllCards", "oracleId"), ("AllCards", "legalities"),
+                                        ("AllSets", "uuid"), ("AllProducts", "uuid")])
 def test_a_record_without_its_contract_field_is_refused(name, field):
     found = docs()
     key = next(iter(found[name]["data"]))

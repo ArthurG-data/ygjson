@@ -53,24 +53,26 @@ In `AllSets.json`, `AllCards.json`, `AllPrintings.json` and `AllProducts.json`, 
 | File | Keyed by | Holds |
 |---|---|---|
 | `AllSets.json` | set id (`legend-of-blue-eyes-white-dragon`, `phantom-nightmare-jp`) | `uuid`, `market` (`tcg` or `ocg`), optional `counterpart` (TCG↔OCG link), name, code, type, series, parent, era, editions, TCGplayer group ids, identifiers, and its releases (English + fr/de/it/es/pt for TCG sets, or the set's primary OCG language `ja`/`ko`/`en-AE`/`zh-CN`/`zh-TW`) with their dates and key art |
-| `AllCards.json` | card id (`89631139`) | the card's `uuid` and `oracleId`, the facts every print of the card shares, its name and its text in each language, and the permanent ids of its prints |
+| `AllCards.json` | card id (`89631139`) | the card's `uuid` and `oracleId`, the facts every print of the card shares, playability flags (`isTournamentLegal`, `isMatchWinner`, `isPhysical`, `games`), evaluated `legalities` across all seven formats as of `meta.date`, its name and its text in each language, and the permanent ids of its prints |
 | `AllPrintings.json` | printing id, `<print uuid>:<language>:<edition>` (`7fb2b3b7-22d1-5e78-8f11-31cfa734fbe9:en:first`) | its `market` (`tcg` or `ocg`), `language` (`en`, `fr`, `de`, `it`, `es`, `pt`, `ja`, `ko`, `en-AE`, `zh-CN` or `zh-TW`), its readable `key`, `print` (the print's UUID), `printKey`, set, number, region, rarity and its tier, edition (`first`, `unlimited`, `limited`, or `standard` for OCG), finish, TCGplayer product ids, `tcgplayerPrice`: the product and price subtype of its edition, and `scan`: Yugipedia's picture of it. Non-English TCG printings and OCG printings carry no TCGplayer product (see [Languages](#languages) and [OCG sets](#sets)) |
 | `AllArchetypes.json` | archetype slug (`blue-eyes`) | name, names by language, whether Konami calls it an archetype, and the ids of its member cards |
 | `AllProducts.json` | sealed product id (`legend-of-blue-eyes-white-dragon-booster-box`) | category, set, TCGplayer product id, release date, contents and the sources that state them |
 | `Ids.json` | kind (`prints`, `printings`, `cards`, `sets`, `archetypes`, `sealed`, `oracles`), then permanent id | the id ledger: each id's readable `key`, its `formerKeys` or `formerIds`, `successors` and `status` (see [Ids](#ids)) |
 | `Uuids.json` | kind (`printings`, `oracles`, `sets`, `products`, `cards`, `prints`, `archetypes`), then UUID | every UUID ygjson has published, in the shape the four datasets share: its record's `id`, a printing's `oracleId`, and a retired UUID's `successors` (see [Uuids.json](#uuidsjson)) |
-| `Legality.json` | `formats`, `events` | the four formats and every change of a card's status in them |
+| `Legality.json` | `formats`, `events` | the seven formats (with their card-pool rules) and every change of a card's status in them |
 | `Changes.json` | kind, then `added`, `retired`, `renamed` | the ids added since `meta.since` (the previous release), the ids retired with the live ids they lead to, and the ids whose readable name changed, `from` and `to`. The release notes open with the same counts. `since` is `null` in the first release to publish the ledger, where every id is added |
 
 Beside them the release attaches:
 
 - `<file>.json.gz` for each JSON file, gzipped: `AllPrintings.json` is about 270 MB and `AllPrintings.json.gz` about 36 MB.
 - `ygjson.sqlite.gz`, the same data as one SQLite database (about 135 MB, 579 MB unpacked). Each table is a kind of
-  record: `sets`, `cards`, `card_names`, `card_texts`, `printings`, `archetypes`, `archetype_members`, `products`, `formats`,
-  `legality_events`, `ids` and `former_keys`, and `meta` holds the build's `meta`. The fields most queries filter on
-  are columns (`sets` has `market`, `counterpart`, `type`, `era`, `release_date`; `printings` has `card`, `set`,
-  `market`, `language`, `number`, `rarity`, `edition`, `tcgplayer_product_id`, `tcgplayer_subtype` and so on), and
-  `data` holds the record's other fields as JSON. `tools/package.py` lists them all.
+  record: `sets`, `cards`, `card_names`, `card_texts`, `card_legalities`, `printings`, `archetypes`, `archetype_members`,
+  `products`, `formats`, `legality_events`, `ids` and `former_keys`, and `meta` holds the build's `meta`. The fields most
+  queries filter on are columns (`sets` has `market`, `counterpart`, `type`, `era`, `release_date`; `cards` has
+  `is_tournament_legal`, `is_match_winner`, `is_physical`; `card_legalities` holds `(card, format, status)` indexed by
+  `(format, status)`; `printings` has `card`, `set`, `market`, `language`, `number`, `rarity`, `edition`,
+  `tcgplayer_product_id`, `tcgplayer_subtype` and so on), and `data` holds the record's other fields as JSON.
+  `tools/package.py` lists them all.
 - `AllSets.schema.json`, `AllCards.schema.json`, `AllPrintings.schema.json` and `AllProducts.schema.json`, the JSON
   Schema (draft 2020-12) each of the four record files was checked against before the release was written. Each
   extends a record of `dataset_release.schema.json` and allows no field it does not name.
@@ -374,6 +376,14 @@ A card has an `id`, an optional `passcode`, a `name` that equals `names.en`, and
   `level`, `rank`, `linkRating`, `linkArrows`, `scale`, `atk` and `def`. `rank` is the level of a Xyz monster,
   which YGOPRODeck reports as `level`. A card that prints `?` has no `atk` or `def`, and a Link monster has no `def`.
 - `hasEffect`, `isTuner` and `typeline`, the tokens of the type line in order (`Cyberse`, `Link`, `Effect`).
+- `isTournamentLegal`, `isMatchWinner`, `isPhysical` and `games`: whether the card is legal for official tournament play
+  (<!--n:cards_tournament_legal-->14,462<!--/n--> cards; false for Tokens, Skill Cards, Konami-marked illegal prize Match
+  Winners, illegal promos such as `Get Your Game On!`, 1-of-1 gifts `Tyler the Great Warrior` and `Decoy`, and
+  non-physical cards), whether its text has a Match-winning condition (<!--n:cards_match_winner-->12<!--/n--> cards,
+  including tournament-legal-but-banned `Victory Dragon` plus the 11 WCS prize cards), whether it has a physical paper
+  release (<!--n:cards_non_physical-->71<!--/n--> digital-only/unprinted cards have `isPhysical: false`), and the games
+  it exists in (`paper`, `master_duel`, `duel_links`). `AllCards.json` also adds evaluated `legalities` across all seven
+  formats (see [Legality](#legality)).
 - `text`: the card's effect text by language (see Card text below).
 - `archetypes`: archetype slugs.
 - `tcgDate` and `ocgDate`: the card's first release in each (YGOPRODeck, backfilled from dated TCG prints, Konami's Card Database and OCG sets).
@@ -605,47 +615,58 @@ TCGplayer's product page and the YGOJSON record.
 
 ## Legality
 
-`legality/formats.json` lists four formats: `tcg`, `ocg`, `speed_duel` and `goat`. `legality/bans.json` holds events,
-sorted by card id, format and date. An event says a card's status in a format changed. A status is copies allowed:
-`banned` 0, `limited` 1, `semi_limited` 2 and `legal` 3. The status in force on a date is the card's last event on or
-before it, and before its first event the card is legal.
+`legality/formats.json` defines seven formats: `tcg`, `ocg`, `traditional`, `goat`, `edison`, `speed_duel` and
+`master_duel`. Each format carries a declarative `pool` object specifying which cards belong to its playable card pool
+(allowed card `kind`s, `requireTournamentLegal`, release `market` and optional `releaseCutoff`/`excludePrintSets`,
+required `setTypes` for Speed Duel, or digital `game` for Master Duel). `traditional` derives from `tcg` via
+`derivesFrom` and `statusMap: {"banned": "limited"}`.
+
+`legality/bans.json` holds events, sorted by card id, format and date. An event says a card's status in a format
+changed. Stored event statuses are copies allowed: `banned` 0, `limited` 1, `semi_limited` 2 and `legal` 3. `not_legal`
+is never stored as an event: at build time `build.py` evaluates every card against every format's `pool` and replays
+events as of `meta.date`, emitting five-state `legalities` (`legal`, `limited`, `semi_limited`, `banned`, `not_legal`)
+on every card in `AllCards.json` and in the SQLite `card_legalities` table. A card outside a format's card pool
+(unreleased in that market, after a historical cutoff, non-tournament-legal, missing from Speed Duel sets, or absent
+from Master Duel) evaluates as `not_legal`.
 
 An event has `effective`, the date a source states, or `inForceBy`, the date the tool first saw the status. An
 `inForceBy` date is a latest date: the change may have started earlier, and no source says when.
 
-- **History.** YGOJSON dates every change in a card's `tcg`, `ocg` and `speed` history. Each dated entry is an event
-  with source `ygojson` (<!--n:events.ygojson-->2,847<!--/n--> events). YGOJSON's `forbidden`, `limited`, `semilimited` and `unlimited` are `banned`,
-  `limited`, `semi_limited` and `legal`. Speed Duel also uses `limit1`, `limit2` and `limit3`, which are `limited`,
-  `semi_limited` and `legal`. `unreleased` is not a status and makes no event.
-- **Dated lists.** YGOJSON's dates end with the October 2025 lists. From those lists onward, `tools/legality.py` reads
-  Yugipedia's list pages, such as `October 2026 Lists (TCG)`, and follows each page's `next` link. Each change a list
-  makes is an event with the page's `start_date` and source `yugipedia` (<!--n:events.yugipedia-->185<!--/n--> events). A list names every limited card,
-  so a card it leaves out is legal, unless a name on that list matches no single card here. Such a list moves only the
-  cards it names, and the tool prints the name. The walk stops at a page of another medium or format, at a date that
-  does not move forward, or at a page that drops over a quarter of the last list, and the tool prints the last date it read.
-- **Current status.** YGOPRODeck's `banlist_info` leads for `tcg`, `ocg` and `goat`, and a card with no entry for a
-  format is legal. YGOPRODeck gives no status to any name with `<` or `>`, including cards Konami's list limits, so its
-  silence on such a name says nothing. YGOJSON leads for `speed_duel`. The lead source's current status becomes an event
-  only when it differs from the card's last event, or from legal when there is none. That event has `inForceBy`, and
-  the source is `ygoprodeck` or `ygojson` (<!--n:events.in_force_by-->73<!--/n--> events). YGOPRODeck has no history and YGOJSON has no GOAT list, so every
-  GOAT event is of this kind. In `tcg` and `ocg` such an event means a list reached YGOPRODeck before Yugipedia.
+- **History.** YGOJSON dates every change in a card's `tcg`, `ocg` and `speed` history through October 2025. Each dated
+  entry is an event with source `ygojson` (<!--n:events.ygojson-->2,847<!--/n--> events). YGOJSON's `forbidden`, `limited`,
+  `semilimited` and `unlimited` are `banned`, `limited`, `semi_limited` and `legal`. Speed Duel also uses `limit1`,
+  `limit2` and `limit3`, which are `limited`, `semi_limited` and `legal`. `unreleased` is not a status and makes no
+  event.
+- **Official Konami F&L lists.** For `tcg` (`en`) and `ocg` (`ja`), `tools/legality.py` reads Konami's official
+  Forbidden & Limited pages (`db.yugioh-card.com/yugiohdb/forbidden_limited.action`), mapping cards directly by
+  `identifiers.konamiId` with zero name matching (source `konami`, <!--n:events.konami-->0<!--/n--> events) and serving
+  as the authoritative lead source for `tcg` and `ocg`.
+- **Yugipedia dated lists.** From October 2025 onward for `tcg` and `ocg`, July 2025 onward for `speed_duel`, January
+  2022 onward for `master_duel`, and on the static historical pages `April 2005 Lists` (`goat`, `2005-04-01`) and
+  `March 2010 Lists (TCG)` (`edison`, `2010-03-01`), `tools/legality.py` parses Yugipedia's limitation list pages and
+  follows each page's `next` link (source `yugipedia`, <!--n:events.yugipedia-->1,050<!--/n--> events). A complete list
+  moves cards it leaves out back to `legal`; a list with an unmatched name moves only the cards it names (including
+  explicit `limited_3` and `no_longer_on_list` entries in Speed Duel). The walk stops at a page of another medium or
+  format, at a date that does not move forward, or at a page that drops over a quarter of the last list.
 - **Exact dates replace undated ones.** `tools/legality.py` loads `bans.json` first and never rewrites or removes an
-  event with `effective`. It removes an `inForceBy` event once the dated events give the same status on its date. A
-  `legal` one also goes once the lead source no longer states the card. A restriction never goes because a source went
-  silent, and an `inForceBy` event the dated events contradict otherwise stays, so a difference between the sources
-  stays visible.
+  event with `effective`. It removes an `inForceBy` event once the dated events give the same status on its date
+  (<!--n:events.in_force_by-->0<!--/n--> undated rows remain). A restriction never goes because a source went silent,
+  and an `inForceBy` event the dated events contradict stays visible.
 
-The file holds <!--n:events-->3,105<!--/n--> events: <!--n:events.ocg-->1,572<!--/n--> in `ocg`, <!--n:events.tcg-->1,395<!--/n--> in `tcg`, <!--n:events.goat-->73<!--/n--> in `goat` and <!--n:events.speed_duel-->65<!--/n--> in
-`speed_duel`; <!--n:events.banned-->503<!--/n--> `banned`, <!--n:events.limited-->1,095<!--/n--> `limited`, <!--n:events.semi_limited-->738<!--/n--> `semi_limited` and <!--n:events.legal-->769<!--/n--> `legal`.
+The file holds <!--n:events-->3,897<!--/n--> events: <!--n:events.ocg-->1,572<!--/n--> in `ocg`, <!--n:events.tcg-->1,395<!--/n--> in
+`tcg`, <!--n:events.master_duel-->647<!--/n--> in `master_duel`, <!--n:events.edison-->132<!--/n--> in `edison`,
+<!--n:events.speed_duel-->78<!--/n--> in `speed_duel` and <!--n:events.goat-->73<!--/n--> in `goat`;
+<!--n:events.banned-->699<!--/n--> `banned`, <!--n:events.limited-->1,356<!--/n--> `limited`,
+<!--n:events.semi_limited-->917<!--/n--> `semi_limited` and <!--n:events.legal-->925<!--/n--> `legal`.
 
 The history before October 2025 can miss a list. Konami's TCG lists of April 14, 2021 and March 10, 2023 have no events
 here, so an event in the weeks after one of those dates reads as the list before it.
 
-`uv run python tools/legality.py --check` replays the events to today and compares each card and format with the lead
-source's current status. It prints each difference and exits 1 if there is any. A difference means a ban list changed
-since the last run: run `tools/legality.py` and commit `bans.json`. The check does not read Yugipedia. It needs YGOPRODeck's card list and
-downloads it into `.cache/ygoprodeck` when it is missing, so CI checks the committed events against the list as it is
-today. `speed_duel` needs `.cache/ygojson` and is skipped without it.
+`uv run python tools/legality.py --check` replays the events to today and compares each card and format with the live
+lead sources: Konami's official F&L lists for `tcg` and `ocg`, Yugipedia's current chains for `speed_duel` and
+`master_duel`, and the static Yugipedia pages for `goat` and `edison`. It needs no `.cache/ygojson`, prints each
+difference and exits 1 if there is any. A difference means a ban list changed since the last run: run
+`tools/legality.py --refresh` and commit `bans.json`.
 
 ## Review files
 
@@ -788,7 +809,7 @@ uv run pytest
 uv run python tools/validate.py            # offline
 uv run python tools/stats.py [--write]     # the README's numbers against the data; --write updates them
 uv run python tools/validate.py --online   # also checks product ids against TCGCSV
-uv run python tools/legality.py --check    # compares with YGOPRODeck's live list
+uv run python tools/legality.py --check    # compares with live Konami and Yugipedia lists
 ```
 
 CI runs only the offline checks (ruff, mypy, pytest, `validate.py`, `build.py`, `stats.py`, and the id ledger check against the previous state)
@@ -804,7 +825,7 @@ that it matches the version in `pyproject.toml`, builds the release files and at
 
 `refresh.yml` runs every Monday, and on demand, and releases the data on its own. It downloads YGOPRODeck, TCGCSV and
 Konami Card DB again and takes YGOJSON's and BabelCDB's current commits (`pipeline.py --refresh ygoprodeck --refresh
-tcgcsv --refresh ygojson --refresh konami --refresh babelcdb`), updates the ban lists (`legality.py`), and runs pytest, `validate.py` and the ledger check against `main`.
+tcgcsv --refresh ygojson --refresh konami --refresh babelcdb --refresh ocg`), updates the ban lists (`legality.py --refresh`), and runs pytest, `validate.py` and the ledger check against `main`.
 When they pass and something in `sets/`, `data/`, `ids/` or `legality/` changed, it takes the next version
 (`tools/next_version.py`: the next patch number once the version in `pyproject.toml` is tagged, else that version as
 it is, so a version bumped by hand is released first), sets it with `uv version` and rewrites the README's numbers. It

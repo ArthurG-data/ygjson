@@ -168,7 +168,11 @@ def counts(d: dict, reviews: Mapping[str, dict]) -> dict[str, int]:
 
     out["events.ygojson"] = sum(1 for e in events if e["source"] == "ygojson" and "effective" in e)
     out["events.yugipedia"] = sum(1 for e in events if e["source"] == "yugipedia")
+    out["events.konami"] = sum(1 for e in events if e["source"] == "konami")
     out["events.in_force_by"] = sum(1 for e in events if "inForceBy" in e)
+    out["cards_tournament_legal"] = sum(1 for c in cards if c.get("isTournamentLegal"))
+    out["cards_match_winner"] = sum(1 for c in cards if c.get("isMatchWinner"))
+    out["cards_non_physical"] = sum(1 for c in cards if not c.get("isPhysical"))
     for k in ("format", "status"):
         for v, n in collections.Counter(e[k] for e in events).items():
             out[f"events.{v}"] = n

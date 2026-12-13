@@ -759,7 +759,7 @@ def build(
             cards_by_id[cid]["prints"].extend(ps)
             prints_added += len(ps)
 
-    # Sort prints on every card and backfill missing ocgDate from earliest dated OCG print.
+    # Sort prints on every card, backfill missing ocgDate from earliest dated OCG print, and refresh playability.
     ocg_dates_added = 0
     for c in cards:
         c["prints"].sort(key=lambda p: p["id"])
@@ -768,6 +768,7 @@ def build(
             if dates:
                 c["ocgDate"] = min(dates)
                 ocg_dates_added += 1
+        ygjson.sync_playability(c, keep_illegal=True)
 
     review = {
         "unmappedType": sorted(unmapped_types, key=lambda r: r["id"]),
