@@ -32,8 +32,8 @@ SUMS = "SHA256SUMS"
 
 SCHEMA = """
 CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);  -- the build's meta, each value as JSON
-CREATE TABLE sets (id TEXT PRIMARY KEY, uuid TEXT, code TEXT, name TEXT NOT NULL, type TEXT, series TEXT, parent TEXT,
-                   era TEXT, release_date TEXT, data TEXT NOT NULL);
+CREATE TABLE sets (id TEXT PRIMARY KEY, uuid TEXT, code TEXT, name TEXT NOT NULL, market TEXT, type TEXT, series TEXT,
+                   parent TEXT, counterpart TEXT, era TEXT, release_date TEXT, data TEXT NOT NULL);
 CREATE TABLE cards (id TEXT PRIMARY KEY, uuid TEXT, oracle_id TEXT,
                     passcode INTEGER, name TEXT NOT NULL, kind TEXT, frame TEXT, attribute TEXT,
                     monster_type TEXT, level INTEGER, rank INTEGER, link_rating INTEGER, atk INTEGER, def INTEGER,
@@ -47,7 +47,7 @@ CREATE TABLE card_texts (card TEXT NOT NULL REFERENCES cards(id), language TEXT 
 CREATE TABLE printings (id TEXT PRIMARY KEY, uuid TEXT, oracle_id TEXT,
                         key TEXT NOT NULL, print TEXT NOT NULL, print_key TEXT,
                         card TEXT NOT NULL REFERENCES cards(id), "set" TEXT NOT NULL REFERENCES sets(id),
-                        number TEXT, region TEXT, rarity TEXT NOT NULL, rarity_tier INTEGER, variant TEXT,
+                        market TEXT, number TEXT, region TEXT, rarity TEXT NOT NULL, rarity_tier INTEGER, variant TEXT,
                         language TEXT NOT NULL, edition TEXT NOT NULL, finish TEXT, scan TEXT,
                         tcgplayer_product_id INTEGER, tcgplayer_subtype TEXT, data TEXT NOT NULL);
 CREATE TABLE archetypes (slug TEXT PRIMARY KEY, uuid TEXT, name TEXT NOT NULL, is_archetype INTEGER, source TEXT,
@@ -65,8 +65,11 @@ CREATE TABLE ids (kind TEXT NOT NULL, id TEXT NOT NULL, key TEXT, status TEXT NO
                   PRIMARY KEY (kind, id)) WITHOUT ROWID;
 -- The keys a print or printing id had before its current one (formerKeys, formerIds), to resolve a stored key.
 CREATE TABLE former_keys (kind TEXT NOT NULL, key TEXT NOT NULL, id TEXT NOT NULL);
+CREATE INDEX sets_market ON sets(market);
 CREATE INDEX printings_card ON printings(card);
 CREATE INDEX printings_set ON printings("set");
+CREATE INDEX printings_market ON printings(market);
+CREATE INDEX printings_language ON printings(language);
 CREATE INDEX printings_print ON printings(print);
 CREATE INDEX printings_number ON printings(number);
 CREATE INDEX printings_tcgplayer ON printings(tcgplayer_product_id);
@@ -86,17 +89,18 @@ def _json(value) -> str:
 # {table: [(column, the record's field)]}: the columns filled from a record's fields of the same meaning, in the
 # table's column order. `data` holds every other field of the record.
 COLUMNS: dict[str, list[tuple[str, str]]] = {
-    "sets": [("id", "id"), ("uuid", "uuid"), ("code", "code"), ("name", "name"), ("type", "type"), ("series", "series"),
-             ("parent", "parent"), ("era", "era")],
+    "sets": [("id", "id"), ("uuid", "uuid"), ("code", "code"), ("name", "name"), ("market", "market"),
+             ("type", "type"), ("series", "series"), ("parent", "parent"), ("counterpart", "counterpart"),
+             ("era", "era")],
     "cards": [("id", "id"), ("uuid", "uuid"), ("oracle_id", "oracleId"),
               ("passcode", "passcode"), ("name", "name"), ("kind", "kind"), ("frame", "frame"),
               ("attribute", "attribute"), ("monster_type", "monsterType"), ("level", "level"), ("rank", "rank"),
               ("link_rating", "linkRating"), ("atk", "atk"), ("def", "def")],
     "printings": [("id", "id"), ("uuid", "uuid"), ("oracle_id", "oracleId"),
                   ("key", "key"), ("print", "print"), ("print_key", "printKey"), ("card", "card"),
-                  ("set", "set"), ("number", "number"), ("region", "region"), ("rarity", "rarity"),
-                  ("rarity_tier", "rarityTier"), ("variant", "variant"), ("language", "language"),
-                  ("edition", "edition"), ("finish", "finish"), ("scan", "scan")],
+                  ("set", "set"), ("market", "market"), ("number", "number"), ("region", "region"),
+                  ("rarity", "rarity"), ("rarity_tier", "rarityTier"), ("variant", "variant"),
+                  ("language", "language"), ("edition", "edition"), ("finish", "finish"), ("scan", "scan")],
     "archetypes": [("slug", "slug"), ("uuid", "uuid"), ("name", "name"), ("is_archetype", "isArchetype"),
                    ("source", "source")],
     "products": [("id", "id"), ("uuid", "uuid"), ("set", "set"), ("category", "category"), ("name", "name"),

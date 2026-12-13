@@ -35,7 +35,7 @@ RECORD_FILES = {"AllSets": "sets", "AllCards": "cards", "AllPrintings": "printin
 SHARED_FILE_DEFS = {"AllSets": "setsFile", "AllCards": "cardsFile", "AllPrintings": "printingsFile",
                     "AllProducts": "productsFile"}
 UUID = {"$ref": "dataset_release.schema.json#/$defs/uuid"}
-EDITION = {"enum": ["first", "unlimited", "limited"]}
+EDITION = {"enum": list(ygjson.EDITIONS)}
 # Schema errors listed per file. A field gone wrong on every printing would otherwise list 300,000 lines.
 MAX_ERRORS = 20
 
@@ -71,23 +71,26 @@ def _printing(card_id: dict, print_def: dict) -> dict:
     p = print_def["properties"]
     tcgplayer = copy.deepcopy(p["tcgplayer"])
     del tcgplayer["properties"]["editionProducts"]  # flatten drops it: tcgplayerPrice names the edition's product
-    language = {"enum": ["en", *ygjson.LANGUAGES]}
+    language = {"enum": list(ygjson.ALL_LANGUAGES)}
     languages = "|".join(language["enum"])
+    editions = "|".join(ygjson.EDITIONS)
     record = {
         "type": "object",
-        "required": ["id", "key", "print", "printKey", "card", "set", "rarity", "language", "edition", "finish",
-                     "identifiers"],
+        "required": ["id", "key", "print", "printKey", "card", "set", "market", "rarity", "language", "edition",
+                     "finish", "identifiers"],
         "properties": {
             "id": {"type": "string",
                    "pattern": f"^[0-9a-f]{{8}}-[0-9a-f]{{4}}-[0-9a-f]{{4}}-[0-9a-f]{{4}}-[0-9a-f]{{12}}:({languages}):"
-                              "(first|unlimited|limited)$",
+                              f"({editions})$",
                    "description": "<print uuid>:<language>:<edition>, the printing's key."},
             "key": {"type": "string", "minLength": 1,
                     "description": "The readable id it had before 0.3.0: <print key>:<language>:<edition>."},
             "print": {**UUID, "description": "The print's UUID."},
             "printKey": {**p["id"], "description": "The print's readable id."},
             "card": card_id,
-            "set": p["set"], "number": p["number"], "region": p["region"], "variant": p["variant"],
+            "set": p["set"],
+            "market": {"enum": ["tcg", "ocg"], "description": "Whether the printing belongs to a TCG or OCG set."},
+            "number": p["number"], "region": p["region"], "variant": p["variant"],
             "source": p["source"], "rarity": p["rarity"],
             "rarityTier": {"type": "integer", "description": "The rarity's rank, when it has one."},
             "language": language, "edition": EDITION,

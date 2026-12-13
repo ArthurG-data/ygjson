@@ -175,7 +175,7 @@ def match_groups(groups: list[dict], sets: list[dict], mapping: dict) -> dict:
     name, the set of that name, and the sets with the group's code, in that order (the Importer keeps the one that
     holds most of the group's numbers)."""
     ordered = sorted(groups, key=lambda g: g["groupId"])
-    ours = sorted((s for s in sets if s["source"] != SOURCE), key=lambda s: s["id"])
+    ours = sorted((s for s in sets if s["source"] != SOURCE and not ygjson.is_ocg_set(s)), key=lambda s: s["id"])
     matches: dict[int, tuple[str, str]] = {}
     claimed: set[str] = set()
     names = {s["name"] for s in ours}
@@ -256,7 +256,7 @@ def mint_reprint_set(group: dict, parent: dict, taken: set[str], old: dict | Non
     release: dict = {"language": "en", "name": name}
     if group.get("publishedOn"):
         release["releaseDate"] = group["publishedOn"][:10]
-    s = {"id": set_id, "code": parent["code"], "name": name, "type": parent["type"],
+    s = {"id": set_id, "code": parent["code"], "name": name, "market": "tcg", "type": parent["type"],
          "editions": list(parent["editions"]), "parent": parent["id"], "source": SOURCE,
          "tcgplayerGroupIds": [group["groupId"]], "releases": [release]}
     if era := era_of(release.get("releaseDate"), eras) or parent.get("era"):
@@ -283,7 +283,7 @@ def _ledger_id(name: str, base: str, taken: set[str], held: Mapping[str, str], r
 class Catalog:
     """The cards in memory, indexed by (set, number) and by number, over the prints that have a number."""
 
-    def __init__(self, files: dict[str, dict]):
+    def __init__(self, files: dict[str, dict], exclude_sets: Container[str] = frozenset()):
         self.files = files
         self.by_set_number: dict[tuple[str | None, str | None], list[tuple[dict, dict]]] = collections.defaultdict(list)
         self.by_number: dict[str, set[str]] = collections.defaultdict(set)
@@ -296,9 +296,9 @@ class Catalog:
                 self.cards[card["id"]] = card
                 self.by_name[normalise(card["name"].removesuffix(_SKILL_CARD))].append(card)
                 for p in card["prints"]:
-                    # TCGplayer sells English singles: a print with no English printing is out of its reach, so a run
-                    # that meets one (--from import_tcgcsv) ties every product as a whole run does.
-                    if ygjson.has_english(p):
+                    # TCGplayer sells English TCG singles: OCG prints and non-English-only prints are out of reach, so
+                    # a run that meets them (--from import_tcgcsv) ties every product as a whole run does.
+                    if p["set"] not in exclude_sets and ygjson.has_english(p):
                         self.add(card, p)
         for body in files.values():
             for card in body["cards"]:
@@ -463,8 +463,10 @@ class Importer:
                  reserved: Container[str] = frozenset(), product_mapping: Mapping[str, dict] = {},
                  set_overrides: Mapping[str, dict] = {}):
         self.sets = {s["id"]: s for s in sets}
+        self.ocg_sets = {s["id"] for s in sets if ygjson.is_ocg_set(s)}
         for s in self.sets.values():
-            s.setdefault("editions", [])  # no source stated any: merge_editions settles them
+            if not ygjson.is_ocg_set(s):
+                s.setdefault("editions", [])  # no source stated any: merge_editions settles them
         # set id -> the editions a hand decision gives it (mappings/set_overrides.json, see decisions.py)
         self.set_overrides = {sid: list(e["editions"]) for sid, e in set_overrides.items() if "editions" in e}
         self.held = held  # the set ledger's {name: slug}: a minted set takes the slug held for its name
@@ -478,7 +480,7 @@ class Importer:
             for row in rows:
                 if row["subTypeName"] in SUBTYPES:
                     self.subtypes[row["productId"]].add(SUBTYPES[row["subTypeName"]])
-        self.catalog = Catalog(files)
+        self.catalog = Catalog(files, exclude_sets=self.ocg_sets)
         self.stats = collections.Counter[str]()
         self.group_rules = collections.Counter[str]()
         self.unmatched: list[dict] = []
@@ -506,6 +508,8 @@ class Importer:
         for body in files.values():
             for card in body["cards"]:
                 for p in card["prints"]:
+                    if p["set"] in self.ocg_sets:
+                        continue
                     if "editionProducts" in p.get("tcgplayer", {}):
                         self.earlier_edition_products[p["id"]] = p["tcgplayer"]["editionProducts"]
                     self._forget_products(p)
@@ -762,9 +766,11 @@ class Importer:
         dropped = 0
         for body in self.catalog.files.values():
             for card in body["cards"]:
-                known = {(p["set"], p.get("number")) for p in card["prints"] if p["rarity"] != rarities.UNKNOWN}
+                known = {(p["set"], p.get("number")) for p in card["prints"]
+                         if p["set"] not in self.ocg_sets and p["rarity"] != rarities.UNKNOWN}
                 gone = {p["id"] for p in card["prints"]
-                        if p["rarity"] == rarities.UNKNOWN and not _product_ids(p) and ygjson.has_english(p)
+                        if p["set"] not in self.ocg_sets and p["rarity"] == rarities.UNKNOWN
+                        and not _product_ids(p) and ygjson.has_english(p)
                         and p["set"] not in undecided and p.get("number") and (p["set"], p["number"]) in known}
                 for pid in gone:
                     del self.catalog.by_id[pid]
@@ -821,13 +827,15 @@ class Importer:
             old = {"id": _ledger_id(group["name"], ygjson.slugify(group["name"]), set(self.sets), self.held,
                                     self.reserved),
                    "code": _code(group.get("abbreviation") or "") or (prod.number or "").split("-")[0],
-                   "name": group["name"], "type": kind, "editions": self._group_editions(gid, kind),
+                   "name": group["name"], "market": "tcg", "type": kind, "editions": self._group_editions(gid, kind),
                    "source": SOURCE, "tcgplayerGroupIds": [gid], "releases": [release]}
             era = era_of(released, self.eras)
             if era:
                 old["era"] = era
             self.sets[old["id"]] = old
             self.group_rules[MINTED] += 1
+        else:
+            old.setdefault("market", "tcg")
         self.set_of_group[gid] = old["id"]
         return old["id"]
 
@@ -984,11 +992,12 @@ class Importer:
         for body in self.catalog.files.values():
             for card in body["cards"]:
                 for p in card["prints"]:
-                    by_set[p["set"]].append(p)
+                    if p["set"] not in self.ocg_sets:
+                        by_set[p["set"]].append(p)
         changed = 0
         for set_id, s in sorted(self.sets.items()):
-            if "parent" in s and s["source"] == SOURCE:
-                continue  # a reprint set: set below, or left as it was while its group is undecided
+            if ygjson.is_ocg_set(s) or ("parent" in s and s["source"] == SOURCE):
+                continue  # an OCG set, or a reprint set set below / left as it was while its group is undecided
             seen = set().union(*(self.subtypes.get(i, set()) for i in self.landed_in.get(set_id, ())))
             merged = (self.set_overrides.get(set_id)
                       or _edition_list(set(s["editions"]) | seen | self._kept_editions(by_set.get(set_id, [])))
@@ -1044,6 +1053,8 @@ class Importer:
         and every one is decided. A set decision settles its set, so it has none."""
         out = []
         for set_id, s in sorted(self.sets.items()):
+            if ygjson.is_ocg_set(s):
+                continue
             product_ids = self.landed_in.get(set_id, set())
             seen = set().union(*(self.subtypes.get(i, set()) for i in product_ids))
             if not seen or set_id in self.set_overrides or any(
@@ -1132,7 +1143,7 @@ def run(groups, products, prices, sets, files, mapping, eras=None, held: Mapping
         code = _code(g["abbreviation"] or "")
         group_review.append({"groupId": g["groupId"], "name": g["name"], "abbreviation": g["abbreviation"],
                              "candidates": sorted(s["id"] for s in imp.sets.values()
-                                                  if code and s["code"].upper() == code)})
+                                                  if not ygjson.is_ocg_set(s) and code and s["code"].upper() == code)})
     aliases = [{"groupId": gid, "name": imp.groups[gid]["name"], "setsHit": dict(sorted(hits.items()))}
                for gid, hits in sorted(imp.aliases.items())]
     review = {"groups": group_review, "unmatched": sorted(imp.unmatched, key=lambda r: r["productId"]),

@@ -66,21 +66,22 @@ def cdb_spell_trap_property(card_type: int) -> str:
 def match_en_packs(
     sets: list[dict], packs: Sequence[konami_db.PackEntry]
 ) -> tuple[dict[str, tuple[konami_db.PackEntry, str]], list[konami_db.PackEntry]]:
-    """Match sets against Konami `en` packs: first by existing konamiDatabaseIds, then exact folded name, then
+    """Match TCG sets against Konami `en` packs: first by existing konamiDatabaseIds, then exact folded name, then
     unique normalised name. Returns ({set id: (PackEntry, rule)}, unclaimed PackEntry list)."""
+    tcg_sets = [s for s in sets if not ygjson.is_ocg_set(s)]
     by_pid = {p.pid: p for p in packs}
     found: dict[str, tuple[konami_db.PackEntry, str]] = {}
     claimed: set[int] = set()
 
     # 1. Existing konamiDatabaseIds that point to a single EN pack.
-    for s in sorted(sets, key=lambda s: s["id"]):
+    for s in sorted(tcg_sets, key=lambda s: s["id"]):
         pids = [pid for pid in (s.get("identifiers") or {}).get("konamiDatabaseIds", []) if pid in by_pid]
         if len(pids) == 1 and pids[0] not in claimed:
             found[s["id"]] = (by_pid[pids[0]], "pid")
             claimed.add(pids[0])
 
     # 2. Exact folded name, unique on both sides.
-    free_sets = [s for s in sorted(sets, key=lambda s: s["id"]) if s["id"] not in found]
+    free_sets = [s for s in sorted(tcg_sets, key=lambda s: s["id"]) if s["id"] not in found]
     free_packs = [p for p in packs if p.pid not in claimed]
     pack_folded: dict[str, list[konami_db.PackEntry]] = collections.defaultdict(list)
     for p in free_packs:
@@ -94,7 +95,7 @@ def match_en_packs(
             claimed.add(cands[0].pid)
 
     # 3. Normalised name, unique on both sides.
-    free_sets = [s for s in sorted(sets, key=lambda s: s["id"]) if s["id"] not in found]
+    free_sets = [s for s in sorted(tcg_sets, key=lambda s: s["id"]) if s["id"] not in found]
     free_packs = [p for p in packs if p.pid not in claimed]
     pack_norm: dict[str, list[konami_db.PackEntry]] = collections.defaultdict(list)
     for p in free_packs:
@@ -195,7 +196,7 @@ def enrich_cards(
     backfill_ids: bool = True,
 ) -> dict[str, int]:
     """Enrich `cards` in place with official Konami names/text, missing monsterType, and missing tcgDate/ocgDate."""
-    set_dates = {s["id"]: s["releases"][0].get("releaseDate") for s in sets}
+    set_dates = {s["id"]: s["releases"][0].get("releaseDate") for s in sets if not ygjson.is_ocg_set(s)}
     loaded_non_en = [loc for loc in NON_EN_LOCALES if loc in by_locale]
     loaded_langs = {konami_db.LOCALE_TO_LANG[loc] for loc in loaded_non_en}
     en_rows = by_locale.get("en") or {}

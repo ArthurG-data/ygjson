@@ -104,18 +104,24 @@ def reconcile_prints(entries: dict[str, dict], current: list[PrintFacts], card_s
 
 
 def printings_of(sets: list[dict], files: dict[str, dict]) -> list[tuple[str, str, str]]:
-    """(print key, language, edition) of every printing `ygjson.flatten` emits, sorted: each print in English, unless
-    it has none (ygjson.has_english), and in each of its `languages`. The key stays the print's whatever the
-    language's number."""
-    editions = {s["id"]: s["editions"] for s in sets}
+    """(print key, language, edition) of every printing `ygjson.flatten` emits, sorted: for TCG sets, each print in
+    English unless it has none (ygjson.has_english), and in each of its `languages`; for OCG sets, each print in its
+    set's primary language (`releases[0].language`). The key stays the print's whatever the language's number."""
+    by_set = {s["id"]: s for s in sets}
     out = []
     for body in files.values():
         for card in body.get("cards", []):
             for p in card.get("prints", []):
+                s = by_set[p["set"]]
+                editions = s["editions"]
+                if ygjson.is_ocg_set(s):
+                    lang = ygjson.primary_language(s)
+                    out += [(p["id"], lang, edition) for edition in ygjson.print_editions(p, editions)]
+                    continue
                 if ygjson.has_english(p):
-                    out += [(p["id"], "en", edition) for edition in ygjson.print_editions(p, editions[p["set"]])]
+                    out += [(p["id"], "en", edition) for edition in ygjson.print_editions(p, editions)]
                 out += [(p["id"], lang, edition) for lang, entry in p.get("languages", {}).items()
-                        for edition in ygjson.language_editions(entry, editions[p["set"]])]
+                        for edition in ygjson.language_editions(entry, editions)]
     return sorted(out)
 
 
@@ -210,14 +216,22 @@ def reconcile_cards(entries: dict[str, dict], cards: list[dict]) -> tuple[dict[s
 def set_identity(s: dict) -> set[str]:
     """The ids a set carries that survive a rename: its YGOJSON id, Yugipedia page id, Konami database ids and
     TCGplayer group ids. A group is on one set only (validate.py refuses one on two), so a set import_tcgcsv minted
-    for a group and a later set holding that group are the same set."""
+    for a group and a later set holding that group are the same set. OCG sets prefix their ids with their OCG region
+    (from the trailing "(OCG-XX)" tag or primary language) so a shared Yugipedia page never merges sets across markets
+    or regional editions (including OCG-JP vs OCG-JA)."""
     ident = s.get("identifiers") or {}
-    found = {f"konami:{i}" for i in ident.get("konamiDatabaseIds", [])}
-    found |= {f"tcgplayer:{g}" for g in s.get("tcgplayerGroupIds", [])}
+    if ygjson.is_ocg_set(s):
+        name = s.get("name", "")
+        tag = name.rsplit("(OCG-", 1)[1].rstrip(")") if "(OCG-" in name else ""
+        prefix = f"ocg-{tag.lower()}:" if tag else f"{ygjson.primary_language(s)}:"
+    else:
+        prefix = ""
+    found = {f"{prefix}konami:{i}" for i in ident.get("konamiDatabaseIds", [])}
+    found |= {f"{prefix}tcgplayer:{g}" for g in s.get("tcgplayerGroupIds", [])}
     if "ygojsonId" in ident:
-        found.add(f"ygojson:{ident['ygojsonId']}")
+        found.add(f"{prefix}ygojson:{ident['ygojsonId']}")
     if "yugipediaId" in ident:
-        found.add(f"yugipedia:{ident['yugipediaId']}")
+        found.add(f"{prefix}yugipedia:{ident['yugipediaId']}")
     return found
 
 

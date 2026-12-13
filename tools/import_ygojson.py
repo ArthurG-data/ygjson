@@ -40,7 +40,7 @@ import argparse
 import collections
 import json
 import re
-from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
+from collections.abc import Callable, Container, Iterable, Iterator, Mapping, Sequence
 from pathlib import Path
 from typing import NamedTuple
 
@@ -611,7 +611,8 @@ def refusal(held: Mapping[tuple[str, str], set[str]], card: str, set_id: str, nu
 
 def match_languages(found: Mapping[str, tuple[dict, str]], placed: Mapping[str, list[dict]],
                     card_found: Mapping[str, dict], cards: list[dict],
-                    no_english: Sequence[dict] = ()) -> tuple[dict[str, dict], list[dict], list[dict]]:
+                    no_english: Sequence[dict] = (),
+                    exclude_sets: Container[str] = frozenset()) -> tuple[dict[str, dict], list[dict], list[dict]]:
     """({print id: {language: entry}}, new prints, review rows) for the printings each matched set (`found`) lists in
     its fr, de, it, sp (es) and pt locales. `placed` is place_english's, `no_english` the YGOJSON sets no_english_sets
     gives.
@@ -635,7 +636,8 @@ def match_languages(found: Mapping[str, tuple[dict, str]], placed: Mapping[str, 
         promo's, not a second print in the Double Pack promos); new prints are settled in set id order, the first
         keeping the number."""
     card_of = {g["id"]: cid for cid, g in card_found.items()}
-    kept = [(c["id"], p) for c in cards for p in c["prints"] if p.get("source") != SOURCE]  # an earlier run's go
+    kept = [(c["id"], p) for c in cards for p in c["prints"]
+            if p.get("source") != SOURCE and p["set"] not in exclude_sets]  # an earlier run's go
     taken = {p["id"] for _, p in kept}
     held = held_numbers(kept)  # the prints' own numbers only: an earlier run's entries are no claim on this one's
     entries: dict[str, dict] = collections.defaultdict(dict)

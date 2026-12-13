@@ -100,9 +100,11 @@ def matched(sets: list[dict], cards: list[dict],
 def run(sets: list[dict], cards: list[dict], ygo_sets: list[dict]) -> tuple[dict[str, dict], list[dict], list[dict]]:
     """Give `cards` their languages from YGOJSON, in place: (language entries, new prints, review rows), as
     import_ygojson.match_languages gives them."""
+    ocg_sets = {s["id"] for s in sets if ygjson.is_ocg_set(s)}
     found, card_found = matched(sets, cards, ygo_sets)
     placed = imp.place_english(found, card_found, cards)
-    entries, new, rows = imp.match_languages(found, placed, card_found, cards, imp.no_english_sets(ygo_sets))
+    entries, new, rows = imp.match_languages(found, placed, card_found, cards, imp.no_english_sets(ygo_sets),
+                                             exclude_sets=ocg_sets)
     imp.apply_languages(cards, entries, new)
     return entries, new, rows
 
@@ -214,9 +216,10 @@ def listed_languages(g: dict | None) -> set[str]:
 
 
 def set_pages(sets: list[dict], cache: Path = yugipedia.DEFAULT_CACHE) -> dict[str, dict]:
-    """{set id: its Yugipedia page} for the sets with identifiers.yugipediaId whose page exists, which import_yugipedia
-    cached."""
-    ids = {s["id"]: s["identifiers"]["yugipediaId"] for s in sets if "yugipediaId" in (s.get("identifiers") or {})}
+    """{set id: its Yugipedia page} for the TCG sets with identifiers.yugipediaId whose page exists, which
+    import_yugipedia cached."""
+    ids = {s["id"]: s["identifiers"]["yugipediaId"] for s in sets
+           if not ygjson.is_ocg_set(s) and "yugipediaId" in (s.get("identifiers") or {})}
     pages = yugipedia.pages_by_id(ids.values(), cache)
     return {sid: page for sid, pid in ids.items() if (page := pages[pid])}
 
@@ -339,9 +342,12 @@ def yugipedia_languages(sets: list[dict], cards: list[dict], ygo_sets: list[dict
       - an entry on a print with no English printing is refused by those numbers, by every entry on an English print
         (YGOJSON's, and this step's from every list, which are settled first, so they win whatever the sets' order),
         and by such entries this step wrote before it, in (set, language) order."""
+    ocg_sets = {s["id"] for s in sets if ygjson.is_ocg_set(s)}
     for c in cards:
-        c["prints"] = [p for p in c["prints"] if p.get("source") != YUGIPEDIA]
+        c["prints"] = [p for p in c["prints"] if p["set"] in ocg_sets or p.get("source") != YUGIPEDIA]
         for p in c["prints"]:
+            if p["set"] in ocg_sets:
+                continue
             kept = {lang: e for lang, e in (p.get("languages") or {}).items() if e["source"] != YUGIPEDIA}
             if kept:
                 p["languages"] = kept
@@ -351,8 +357,9 @@ def yugipedia_languages(sets: list[dict], cards: list[dict], ygo_sets: list[dict
     in_set: dict[str, list[dict]] = collections.defaultdict(list)
     for c in cards:
         for p in c["prints"]:
-            in_set[p["set"]].append(p)
-    ours = [(c["id"], p) for c in cards for p in c["prints"]]
+            if p["set"] not in ocg_sets:
+                in_set[p["set"]].append(p)
+    ours = [(c["id"], p) for c in cards for p in c["prints"] if p["set"] not in ocg_sets]
     english = {p["id"] for _, p in ours if ygjson.has_english(p)}
     held = imp.held_numbers(ours, languages=lambda p: not ygjson.has_english(p))
     claimed = imp.held_numbers(ours, languages=lambda p: True)

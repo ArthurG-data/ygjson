@@ -177,15 +177,16 @@ def test_konami_snapshot_counts_only_stage_pages_and_reports_konami_db_dir(tmp_p
         '<input type="hidden" class="link_value" value="/yugiohdb/card_search.action?ope=2&cid=4041"></html>',
     )
     write(kdb / "card_ja_4041.html", "<html></html>")
-    # Stray/non-stage files must be ignored so probes never break validate.py.
     write(kdb / "packs_ja.html", "<html></html>")
+    # Stray/non-stage files must be ignored so probes never break validate.py.
+    write(kdb / "packs_de.html", "<html></html>")
     write(kdb / "pack_ja_1101000.html", "<html></html>")
     write(kdb / "fl_en.html", "<html></html>")
     write(kdb / "search_en_p001.html", "<html></html>")
 
     snap = sources.konami(kdb)
     assert snap is not None
-    assert snap["pages"] == 3
+    assert snap["pages"] == 4
     assert snap["locales"] == ["en", "ja"]
     assert snap["cards"] == {"en": 2}
 

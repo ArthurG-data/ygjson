@@ -69,6 +69,48 @@ ALIASES: dict[str, str] = {
     # makes the product a version beside the plain one (import_tcgcsv._SPELLED_OUT), as 2026's "(Emblazoned)" does.
     "Emblazoned Ultra Rare": "ultra_rare",
     "Emblazoned Secret Rare": "secret_rare",
+    # OCG canonical rarities.
+    "Holographic Rare": "holographic_rare",
+    "Holographic Parallel Rare": "holographic_parallel_rare",
+    "20th Secret Rare": "20th_secret_rare",
+    "Extra Secret Parallel Rare": "extra_secret_parallel",
+    "Rare Parallel Rare": "rare_parallel_rare",
+    "Kaiba Corporation Common": "kc_common",
+    "Kaiba Corporation Rare": "kc_rare",
+    "Kaiba Corporation Ultra Rare": "kc_ultra",
+    # OCG official name for Short Print and Yugipedia {{Set list}} abbreviations.
+    "Normal Rare": "short_print",
+    "C": "common",
+    "R": "rare",
+    "SR": "super_rare",
+    "UR": "ultra_rare",
+    "ScR": "secret_rare",
+    "UtR": "ultimate_rare",
+    "QCScR": "qc_secret_rare",
+    "NPR": "normal_parallel_rare",
+    "PScR": "prismatic_secret",
+    "NR": "short_print",
+    "EScR": "extra_secret_rare",
+    "HGR": "holographic_rare",
+    "HgR": "holographic_rare",
+    "20ScR": "20th_secret_rare",
+    "UPR": "ultra_parallel_rare",
+    "ScPR": "secret_parallel_rare",
+    "SPR": "super_parallel_rare",
+    "RPR": "rare_parallel_rare",
+    "DNPR": "dt_normal_parallel",
+    "DRPR": "dt_rare_parallel",
+    "DNRPR": "dt_rare_parallel",
+    "DSPR": "dt_super_parallel",
+    "DUPR": "dt_ultra_parallel",
+    "DScPR": "dt_secret_parallel",
+    "PGR": "premium_gold_rare",
+    "GUR": "gold_rare",
+    "MR": "millennium_rare",
+    "10000ScR": "10000_secret_rare",
+    "KCC": "kc_common",
+    "KCR": "kc_rare",
+    "KCUR": "kc_ultra",
 }
 
 # YGOJSON's rarity names, in its sets' contents. A colour suffix ("rare-blue") marks a version, which is not here.
@@ -127,11 +169,12 @@ _FOLDED = {raw.casefold(): code for raw, code in ALIASES.items()}
 _NONFOIL = {"common", "short_print", "super_short_print", "rare"}
 _TIERS = {
     1: ("common", "short_print", "super_short_print"),
-    2: ("rare", "normal_parallel_rare", "dt_normal_parallel", "dt_rare_parallel"),
+    2: ("rare", "rare_parallel_rare", "normal_parallel_rare", "dt_normal_parallel", "dt_rare_parallel",
+        "kc_common", "kc_rare"),
     3: ("super_rare", "super_parallel_rare", "dt_super_parallel"),
     4: ("ultra_rare", "ultimate_rare", "ultra_parallel_rare", "dt_ultra_parallel", "gold_rare", "premium_gold_rare",
         "platinum_rare", "starfoil_rare", "mosaic_rare", "shatterfoil_rare", "millennium_rare", "millennium_super",
-        "millennium_ultra"),
+        "millennium_ultra", "kc_ultra"),
 }
 _TIER_OF = {code: tier for tier, codes in _TIERS.items() for code in codes}
 

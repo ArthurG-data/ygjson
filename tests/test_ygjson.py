@@ -13,7 +13,7 @@ SET = "legend-of-blue-eyes-white-dragon"
 PRINT_A = f"{SET}:46986414:LOB-EN005:ultra_rare"
 PRINT_B = f"{SET}:46986414:LOB-EN005:common"
 
-SETS = [{"id": SET, "code": "LOB", "name": "Legend of Blue Eyes White Dragon", "type": "booster",
+SETS = [{"id": SET, "code": "LOB", "name": "Legend of Blue Eyes White Dragon", "market": "tcg", "type": "booster",
          "era": "dm", "editions": ["first", "unlimited"], "tcgplayerGroupIds": [1],
          "source": "ygoprodeck",
          "releases": [{"language": "en", "name": "Legend of Blue Eyes White Dragon", "releaseDate": "2002-03-08"}]}]
@@ -191,6 +191,13 @@ def test_set_era_must_exist_and_a_group_belongs_to_one_set():
     assert any("TCGplayer group 1 is on" in e for e in errors(sets=SETS + [twin]))
 
 
+def test_counterpart_must_cross_markets_and_standard_edition_is_ocg_only():
+    other_tcg = {**copy.deepcopy(SETS[0]), "id": "other-tcg", "tcgplayerGroupIds": [2], "counterpart": SET}
+    assert any("same-market counterpart" in e for e in errors(sets=SETS + [other_tcg]))
+    bad_tcg = edit(sets=lambda s: s[0].update(editions=["first", "standard"]))
+    assert any("cannot use OCG edition 'standard'" in e for e in errors(**bad_tcg))
+
+
 def test_eras_must_not_overlap():
     eras = copy.deepcopy(ERAS)
     eras[0]["to"] = "2005-06-01"
@@ -274,7 +281,7 @@ def test_flatten_makes_a_printing_per_print_and_edition():
     assert sorted(out["printings"]) == sorted([
         f"{PRINT_A}:en:first", f"{PRINT_A}:en:unlimited", f"{PRINT_B}:en:unlimited"])  # B overrides the set's editions
     first = out["printings"][f"{PRINT_A}:en:first"]
-    assert first == {"id": f"{PRINT_A}:en:first", "print": PRINT_A, "card": "46986414", "set": SET,
+    assert first == {"id": f"{PRINT_A}:en:first", "print": PRINT_A, "card": "46986414", "set": SET, "market": "tcg",
                      "number": "LOB-EN005", "region": "EN", "rarity": "ultra_rare", "rarityTier": 4, "language": "en",
                      "edition": "first", "finish": "foil", "identifiers": {"tcgplayerProductIds": [10]},
                      "tcgplayerPrice": {"productId": 10, "subTypeName": "1st Edition"}}
@@ -356,7 +363,8 @@ def test_flatten_gives_a_french_printing_no_tcgplayer_data_and_its_own_number():
     assert sorted(printings) == sorted([f"{PRINT_A}:en:first", f"{PRINT_A}:en:unlimited", f"{PRINT_A}:fr:unlimited",
                                         f"{PRINT_B}:en:unlimited"])
     assert printings[f"{PRINT_A}:fr:unlimited"] == {
-        "id": f"{PRINT_A}:fr:unlimited", "print": PRINT_A, "card": "46986414", "set": SET, "number": "LOB-FR005",
+        "id": f"{PRINT_A}:fr:unlimited", "print": PRINT_A, "card": "46986414", "set": SET, "market": "tcg",
+        "number": "LOB-FR005",
         "region": "FR", "rarity": "ultra_rare", "rarityTier": 4, "language": "fr", "edition": "unlimited",
         "finish": "foil", "identifiers": {}, "scan": "https://ms.yugipedia.com/fr.png"}
     english = printings[f"{PRINT_A}:en:unlimited"]

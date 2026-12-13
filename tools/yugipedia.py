@@ -47,7 +47,7 @@ LEGACY_REDIRECTS = {
 }
 
 
-def _check(data: Any, headers: Mapping[str, str]) -> None:
+def _check(data: Any, headers: Mapping[str, str], key: str = "pages") -> None:
     """Ask again on maxlag; refuse any other API error, or a reply without its query."""
     error = data.get("error") if isinstance(data, dict) else None
     if error:
@@ -55,8 +55,8 @@ def _check(data: Any, headers: Mapping[str, str]) -> None:
         if code == "maxlag":
             raise fetch.Retry(f"maxlag: {info}", fetch.retry_after(headers.get("Retry-After")) or float(MAXLAG_S))
         raise fetch.Refuse(f"MediaWiki error {code}: {info}")
-    if not isinstance(data, dict) or "pages" not in data.get("query", {}):
-        raise fetch.Refuse("the reply holds no query.pages")
+    if not isinstance(data, dict) or key not in data.get("query", {}):
+        raise fetch.Refuse(f"the reply holds no query.{key}")
 
 
 def _query(params: dict[str, str]) -> dict:
@@ -65,6 +65,14 @@ def _query(params: dict[str, str]) -> dict:
             "formatversion": "2", "redirects": "1", "maxlag": str(MAXLAG_S)}
     url = API + "?" + urllib.parse.urlencode({**base, **params})
     return fetch.get_json(url, delay=FETCH_DELAY_S, check=_check)[1]
+
+
+def _allpages_query(params: dict[str, str]) -> dict:
+    """One list=allpages API request, at least FETCH_DELAY_S after the previous one."""
+    base = {"action": "query", "list": "allpages", "aplimit": "500", "apfilterredir": "nonredirects",
+            "format": "json", "formatversion": "2", "maxlag": str(MAXLAG_S)}
+    url = API + "?" + urllib.parse.urlencode({**base, **params})
+    return fetch.get_json(url, delay=FETCH_DELAY_S, check=lambda d, h: _check(d, h, "allpages"))[1]
 
 
 def _cached(path: Path) -> bool:
@@ -116,7 +124,10 @@ def title_path(title: str, cache: Path) -> Path:
     this title: its page, or its missing marker, carries this exact title, or the one LEGACY_REDIRECTS says this title
     redirects to. Any other such file is left alone, and the title is fetched again."""
     slug = ygjson.slugify(title)
-    path = cache / f"title_{slug}-{hashlib.sha1(title.encode('utf-8')).hexdigest()[:10]}.json"
+    digest = hashlib.sha1(title.encode("utf-8")).hexdigest()[:10]
+    if len(slug) > 105:
+        return cache / f"title_{slug[:105].rstrip('-')}-{digest}.json"
+    path = cache / f"title_{slug}-{digest}.json"
     legacy = cache / f"title_{slug}.json"
     if not path.exists() and legacy.exists():
         cached = (fetch.read_json(legacy) or {}).get("title")
@@ -154,6 +165,27 @@ def pages_by_title(titles: Iterable[str], cache: Path = DEFAULT_CACHE,
             final = moved.get(final, final)  # a normalised title can still be a redirect
             _write(title_path(t, cache), found.get(final) or {"missing": True, "title": t})
     return {t: _read(title_path(t, cache)) for t in asked}
+
+
+def allpages(namespace: int, cache: Path = DEFAULT_CACHE, refresh: bool = False) -> list[str]:
+    """Every non-redirect page title in MediaWiki `namespace`, cached under `allpages_<namespace>.json`."""
+    path = cache / f"allpages_{int(namespace)}.json"
+    if not refresh and isinstance(cached := fetch.read_json(path), dict) and isinstance(cached.get("titles"), list):
+        return cached["titles"]
+    titles: list[str] = []
+    cont: str | None = None
+    while True:
+        params = {"apnamespace": str(int(namespace))}
+        if cont is not None:
+            params["apcontinue"] = cont
+        reply = _allpages_query(params)
+        titles.extend(p["title"] for p in reply["query"]["allpages"] if "title" in p)
+        cont = (reply.get("continue") or {}).get("apcontinue")
+        if cont is None:
+            break
+    titles = list(dict.fromkeys(titles))
+    _write(path, {"namespace": int(namespace), "titles": titles})
+    return titles
 
 
 def wikitext(page: dict) -> str:

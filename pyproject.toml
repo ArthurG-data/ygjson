@@ -33,10 +33,11 @@ select = ["E", "F", "W", "I", "B", "UP"]
 "tests/*" = ["E501"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["babelcdb", "build", "changelog", "coverage_report", "decisions", "fetch", "ids", "import_konami", "import_languages", "import_sealed", "import_tcgcsv",
-                     "import_ygojson", "import_ygoprodeck", "import_yugipedia", "konami_db", "legality", "package", "pipeline", "rarities",
-                     "reconcile", "refresh_summary", "release_schema", "seed_ids", "sources", "stats", "tcgcsv",
-                     "uuids_file", "validate", "ygjson", "ygojson_aggregate", "ygoprodeck", "yugipedia"]
+known-first-party = ["babelcdb", "build", "changelog", "coverage_report", "decisions", "fetch", "ids", "import_konami",
+                     "import_languages", "import_ocg", "import_sealed", "import_tcgcsv", "import_ygojson",
+                     "import_ygoprodeck", "import_yugipedia", "konami_db", "legality", "package", "pipeline",
+                     "rarities", "reconcile", "refresh_summary", "release_schema", "seed_ids", "sources", "stats",
+                     "tcgcsv", "uuids_file", "validate", "ygjson", "ygojson_aggregate", "ygoprodeck", "yugipedia"]
 
 [tool.mypy]
 python_version = "3.11"

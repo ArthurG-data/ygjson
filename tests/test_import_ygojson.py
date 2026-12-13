@@ -6,8 +6,8 @@ import ygjson
 
 
 def our_set(set_id, name, code, **over):
-    s = {"id": set_id, "code": code, "name": name, "type": "booster", "editions": ["unlimited"], "source": "ygoprodeck",
-         "releases": [{"language": "en", "name": name}]}
+    s = {"id": set_id, "code": code, "name": name, "market": "tcg", "type": "booster", "editions": ["unlimited"],
+         "source": "ygoprodeck", "releases": [{"language": "en", "name": name}]}
     s.update(over)
     return s
 

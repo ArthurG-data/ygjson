@@ -9,7 +9,7 @@ _ids = iter(range(100, 10_000))
 
 
 def mkset(set_id, name, kind="booster", groups=(), **over):
-    s = {"id": set_id, "code": set_id[:4].upper(), "name": name, "type": kind, "editions": ["unlimited"],
+    s = {"id": set_id, "code": set_id[:4].upper(), "name": name, "market": "tcg", "type": kind, "editions": ["unlimited"],
          "source": "ygoprodeck", "releases": [{"language": "en", "name": name}], "tcgplayerGroupIds": list(groups)}
     s.update(over)
     return s
