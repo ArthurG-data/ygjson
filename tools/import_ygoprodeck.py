@@ -142,7 +142,7 @@ def build_sets(card_list: list[dict], set_list: list[dict], eras: list[dict], ex
         info = listed.get(raw_name, {})
         name = decoded[raw_name]
         code = info.get("set_code") or prefixes.get(raw_name) or "UNKNOWN"
-        s = {"id": set_id, "code": code, "name": name, "source": SOURCE, "type": set_type(name)}
+        s = {"id": set_id, "code": code, "name": name, "market": "tcg", "source": SOURCE, "type": set_type(name)}
         prev = old.get(set_id, {})
         # What an earlier run or a later tool decided wins over the placeholder type. Editions are not kept: the tools
         # after this one state them on every run (see the module docstring).
@@ -160,7 +160,8 @@ def build_sets(card_list: list[dict], set_list: list[dict], eras: list[dict], ex
         if era:
             s["era"] = era
         out.append(s)
-    out += [s for s in existing if s.get("source") != SOURCE and s["id"] not in ids.values()]
+    out += [{**s, "market": "tcg"} for s in existing
+            if s.get("source") != SOURCE and not ygjson.is_ocg_set(s) and s["id"] not in ids.values()]
     written = {s["id"] for s in out}
     for alias, entry in aliases.items():
         if entry["set"] not in written:
@@ -389,7 +390,8 @@ def main() -> None:
     tcgplayer_sets = {s["id"] for s in sets if s["source"] != SOURCE}
     foreign_slugs = {a["slug"] for a in archetypes["archetypes"] if a.get("source") != SOURCE}
     files, counts = build_cards(card_list, set_ids, archetype_slugs, load_existing_cards(), tcgplayer_sets,
-                                foreign_slugs, {s["id"]: s["editions"] for s in existing_sets if "editions" in s})
+                                foreign_slugs, {s["id"]: s["editions"] for s in existing_sets
+                                                if "editions" in s and not ygjson.is_ocg_set(s)})
 
     ygjson.save_json(ygjson.SETS, sets)
     write_cards(files)

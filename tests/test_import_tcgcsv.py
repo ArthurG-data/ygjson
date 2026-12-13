@@ -12,8 +12,8 @@ ERAS = [{"code": "dm", "name": "Duel Monsters", "mechanic": "Fusion", "from": "2
 
 
 def mkset(set_id, name, code, kind="booster", editions=("unlimited",), source="ygoprodeck", **over):
-    s = {"id": set_id, "code": code, "name": name, "type": kind, "editions": list(editions), "source": source,
-         "releases": [{"language": "en", "name": name}]}
+    s = {"id": set_id, "code": code, "name": name, "market": "tcg", "type": kind, "editions": list(editions),
+         "source": source, "releases": [{"language": "en", "name": name}]}
     s.update(over)
     return s
 
@@ -121,10 +121,11 @@ def test_a_reprint_group_mints_a_set_and_copies_the_prints_its_singles_name():
     products = {1: [], 2: [single(2, "Alpha", "RP01-EN001", "Ultra Rare"), single(2, "Beta", "RP01-EN002", "Rare")]}
     out = go(groups, products, {}, [parent], cards)
     new = out["sets_by_id"]["ret-2020-reprint"]
-    assert new == {"id": "ret-2020-reprint", "code": "RP01", "name": "Retro Pack (2020 Date Reprint)", "type": "booster",
-                   "editions": ["first", "unlimited"], "parent": "ret", "source": "tcgplayer", "era": "dm",
-                   "tcgplayerGroupIds": [2], "releases": [{"language": "en", "name": "Retro Pack (2020 Date Reprint)",
-                                                           "releaseDate": "2024-08-23"}]}
+    assert new == {"id": "ret-2020-reprint", "code": "RP01", "name": "Retro Pack (2020 Date Reprint)", "market": "tcg",
+                   "type": "booster", "editions": ["first", "unlimited"], "parent": "ret", "source": "tcgplayer",
+                   "era": "dm", "tcgplayerGroupIds": [2],
+                   "releases": [{"language": "en", "name": "Retro Pack (2020 Date Reprint)",
+                                 "releaseDate": "2024-08-23"}]}
     alpha = prints_of(out, "100")
     # The common print is not named by a single, so it is not copied; the parent keeps all its prints.
     assert set(alpha) == {"ret:100:RP01-EN001:ultra_rare", "ret:100:RP01-EN001:common",
@@ -233,9 +234,10 @@ def test_an_anniversary_group_with_no_set_of_its_name_mints_a_child_set():
     out = anniversary_world(with_set=False)
     child = out["sets_by_id"]["doc-25th-anniversary-edition"]
     assert child == {"id": "doc-25th-anniversary-edition", "code": "DOC", "name": "Dark of Chaos (25th Anniversary Edition)",
-                     "type": "booster", "editions": ["first", "unlimited"], "parent": "doc", "source": "tcgplayer", "era": "dm",
-                     "tcgplayerGroupIds": [2], "releases": [{"language": "en", "name": "Dark of Chaos (25th Anniversary Edition)",
-                                                             "releaseDate": "2023-04-21"}]}
+                     "market": "tcg", "type": "booster", "editions": ["first", "unlimited"], "parent": "doc",
+                     "source": "tcgplayer", "era": "dm", "tcgplayerGroupIds": [2],
+                     "releases": [{"language": "en", "name": "Dark of Chaos (25th Anniversary Edition)",
+                                   "releaseDate": "2023-04-21"}]}
     assert out["stats"]["groupRules"]["reprint"] == 1 and out["review"]["groupAliases"] == []
 
 

@@ -1,11 +1,12 @@
-"""Run the import pipeline: the eight stages that turn the cached sources into the committed data, in order.
+"""Run the import pipeline: the nine stages that turn the cached sources into the committed data, in order.
 
     uv run python tools/pipeline.py [--from STAGE] [--refresh SOURCE ...] [--offline]
 
 The stages are import_ygoprodeck, import_ygojson, import_yugipedia, import_tcgcsv, import_konami, import_languages,
-import_sealed and ids. import_konami comes after import_tcgcsv so tcgDate backfill sees TCGplayer-minted prints, and
-before import_languages so Yugipedia card fetches skip cards Konami already supplies. Each runs as its own process and
-prints its own summary; the first that fails stops the run with its exit status, and the stages after it do not run.
+import_ocg, import_sealed and ids. import_konami comes after import_tcgcsv so tcgDate backfill sees TCGplayer-minted
+prints, and before import_languages so Yugipedia card fetches skip cards Konami already supplies. import_ocg adds OCG
+sets and printings from Yugipedia and Konami's regional pack lists. Each runs as its own process and prints its own
+summary; the first that fails stops the run with its exit status, and the stages after it do not run.
 When ids exits 3 (a set or archetype was renamed, see ids.py) the stages run once more from the start, as ids asks.
 
 Each importer keeps what the earlier ones wrote and adds its own fields, so a stage is only right on top of the stages
@@ -38,7 +39,7 @@ import sources
 import ygjson
 
 STAGES = ("import_ygoprodeck", "import_ygojson", "import_yugipedia", "import_tcgcsv", "import_konami",
-          "import_languages", "import_sealed", "ids")
+          "import_languages", "import_ocg", "import_sealed", "ids")
 SOURCE_STAGE = {"ygoprodeck": "import_ygoprodeck", "ygojson": "import_ygojson", "yugipedia": "import_yugipedia",
                 "tcgcsv": "import_tcgcsv", "konami": "import_konami", "babelcdb": "import_konami"}
 REFRESH_ARGS = {"ygoprodeck": ["--refresh"], "ygojson": ["--update"], "konami": ["--refresh"],

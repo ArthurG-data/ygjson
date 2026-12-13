@@ -51,12 +51,13 @@ def _load(root: Path) -> dict:
 
 def _totals(d: dict) -> dict[str, int]:
     """The headline counts: what the release paragraph quotes."""
+    by_id = {s["id"]: s for s in d["sets"]}
     editions = {s["id"]: s.get("editions", []) for s in d["sets"]}
     prints = [p for body in d["cards"].values() for c in body["cards"] for p in c["prints"]]
     return {"sets": len(d["sets"]), "cards": sum(len(b["cards"]) for b in d["cards"].values()), "prints": len(prints),
-            # English printings: a print minted for its other languages has none (ygjson.has_english).
+            # English printings: TCG prints that have an English printing (not OCG, not languages-only).
             "printings": sum(len(ygjson.print_editions(p, editions.get(p["set"], []))) for p in prints
-                             if ygjson.has_english(p)),
+                             if not ygjson.is_ocg_set(by_id.get(p["set"], {})) and ygjson.has_english(p)),
             "archetypes": len(d["archetypes"]), "sealed": len(d["sealed"]), "events": len(d["events"]),
             "prints_with_product": sum(1 for p in prints if p.get("identifiers", {}).get("tcgplayerProductIds"))}
 
@@ -68,26 +69,44 @@ def counts(d: dict, reviews: Mapping[str, dict]) -> dict[str, int]:
     cards = [c for body in d["cards"].values() for c in body["cards"]]
     prints = [p for c in cards for p in c["prints"]]
     by_id = {s["id"]: s for s in sets}
+    tcg_sets = [s for s in sets if not ygjson.is_ocg_set(s)]
+    ocg_sets = [s for s in sets if ygjson.is_ocg_set(s)]
+    tcg_prints = [p for p in prints if not ygjson.is_ocg_set(by_id[p["set"]])]
+    ocg_prints = [p for p in prints if ygjson.is_ocg_set(by_id[p["set"]])]
+    out["sets.tcg"] = len(tcg_sets)
+    out["sets.ocg"] = len(ocg_sets)
+    out["prints.tcg"] = len(tcg_prints)
+    out["prints.ocg"] = len(ocg_prints)
+    out["sets.tcg.with_counterpart"] = sum(1 for s in tcg_sets if s.get("counterpart"))
+    out["sets.ocg.with_counterpart"] = sum(1 for s in ocg_sets if s.get("counterpart"))
 
     codes = collections.Counter(s["code"] for s in sets)
     out["prefixes_shared"] = sum(1 for n in codes.values() if n > 1)
     for t, n in collections.Counter(s["type"] for s in sets).items():
         out[f"type.{t}"] = n
+    for e, n in collections.Counter(s.get("era") for s in sets).items():
+        if e:
+            out[f"era.{e}"] = n
+    out["sets_no_era"] = sum(1 for s in sets if not s.get("era"))
     out["sets_with_series"] = sum(1 for s in sets if s.get("series"))
     out["sets_with_parent"] = sum(1 for s in sets if s.get("parent"))
     for t in ("sneak_peek", "special_edition"):
         out[f"type.{t}.with_parent"] = sum(1 for s in sets if s["type"] == t and s.get("parent"))
-    art = [s["releases"][0].get("keyArt", {}).get("url", "") for s in sets if s.get("releases")]
-    out["keyart.ygoprodeck"] = sum(1 for u in art if "ygoprodeck.com" in u)
-    out["keyart.ygojson"] = sum(1 for u in art if u and "ygoprodeck.com" not in u)
+    tcg_art = [s["releases"][0].get("keyArt", {}).get("url", "") for s in tcg_sets if s.get("releases")]
+    out["keyart.ygoprodeck"] = sum(1 for u in tcg_art if "ygoprodeck.com" in u)
+    out["keyart.ygojson"] = sum(1 for u in tcg_art if u and "ygoprodeck.com" not in u)
+    out["keyart.ocg"] = sum(1 for s in ocg_sets if s.get("releases") and s["releases"][0].get("keyArt", {}).get("url"))
 
     def mixes_limited(s: dict) -> bool:
         eds = s.get("editions", [])
         return "limited" in eds and len(eds) > 1
 
-    out["prints_own_editions"] = sum(1 for p in prints if "editions" in p)
-    out["prints_voted_editions"] = sum(1 for p in prints if "editions" in p and mixes_limited(by_id.get(p["set"], {}))
-                                       and not p.get("identifiers", {}).get("tcgplayerProductIds"))
+    out["prints_own_editions"] = sum(1 for p in tcg_prints if "editions" in p)
+    out["prints_voted_editions"] = sum(
+        1 for p in tcg_prints
+        if "editions" in p and mixes_limited(by_id.get(p["set"], {}))
+        and not p.get("identifiers", {}).get("tcgplayerProductIds")
+    )
     out["cards_monster"] = sum(1 for c in cards if c["kind"] == "monster")
     printless = [c for c in cards if not c["prints"]]
     out["cards_no_print"] = len(printless)
@@ -109,16 +128,21 @@ def counts(d: dict, reviews: Mapping[str, dict]) -> dict[str, int]:
         out[f"match.{m}"] = n
     out["prints_several_products"] = sum(1 for p in prints
                                          if len(p.get("identifiers", {}).get("tcgplayerProductIds", [])) > 1)
-    # A print with no English printing can never have a product, so it is not one to bring down.
-    out["prints_no_product"] = sum(1 for p in prints if ygjson.has_english(p)
+    # A TCG print with no English printing, or an OCG print, can never have a TCGplayer product.
+    out["prints_no_product"] = sum(1 for p in tcg_prints if ygjson.has_english(p)
                                    and not p.get("identifiers", {}).get("tcgplayerProductIds"))
-    out["prints_no_english"] = sum(1 for p in prints if not ygjson.has_english(p))
+    out["prints_no_english"] = sum(1 for p in tcg_prints if not ygjson.has_english(p))
     for lang in ygjson.LANGUAGES:
-        entries = [(p, p["languages"][lang]) for p in prints if lang in p.get("languages", {})]
+        entries = [(p, p["languages"][lang]) for p in tcg_prints if lang in p.get("languages", {})]
         out[f"printings.{lang}"] = sum(len(ygjson.language_editions(e, by_id[p["set"]].get("editions", [])))
                                        for p, e in entries)
+    for lang in ygjson.OCG_LANGUAGES:
+        out[f"sets.ocg.{lang}"] = sum(1 for s in ocg_sets if ygjson.primary_language(s) == lang)
+        out[f"printings.{lang}"] = sum(len(ygjson.print_editions(p, by_id[p["set"]].get("editions", [])))
+                                       for p in ocg_prints if ygjson.primary_language(by_id[p["set"]]) == lang)
+    out["printings.ocg"] = sum(out[f"printings.{lang}"] for lang in ygjson.OCG_LANGUAGES)
     for src in sorted(ygjson.NO_ENGLISH):
-        out[f"languages.{src}"] = sum(1 for p in prints for e in p.get("languages", {}).values()
+        out[f"languages.{src}"] = sum(1 for p in tcg_prints for e in p.get("languages", {}).values()
                                       if e["source"] == src)
     out["prints_with_scan"] = sum(1 for p in prints if p.get("scans"))
     out["printings_with_scan"] = sum(len(p.get("scans", {}).keys() & set(ygjson.print_editions(

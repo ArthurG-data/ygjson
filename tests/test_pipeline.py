@@ -51,18 +51,30 @@ def test_the_whole_pipeline_turns_the_snapshot_into_valid_data(repo):
     assert done.returncode == 0, done.stdout + done.stderr
     assert stages_run(done.stdout) == list(pipeline.STAGES)
 
-    (lob,) = [s for s in read(repo, "sets/sets.json") if s["id"] == "legend-of-blue-eyes-white-dragon"]
+    sets = {s["id"]: s for s in read(repo, "sets/sets.json")}
+    lob = sets["legend-of-blue-eyes-white-dragon"]
     assert lob["identifiers"]["yugipediaId"] == 2484  # YGOJSON gave the page, Yugipedia the infobox
-    assert lob["type"] == "booster"
+    assert lob["type"] == "booster" and lob["market"] == "tcg"
     assert lob["tcgplayerGroupIds"] == [330]
+    lob_jp = sets["legend-of-blue-eyes-white-dragon-jp"]
+    assert lob_jp["market"] == "ocg" and lob_jp["releases"][0]["language"] == "ja"
+    assert lob_jp["releases"][0]["releaseDate"] == "2000-05-18"
+    assert lob_jp["identifiers"]["konamiDatabaseIds"] == [3302000]
+    lob_ae = sets["legend-of-blue-eyes-white-dragon-ae"]
+    assert lob_ae["market"] == "ocg" and lob_ae["releases"][0]["language"] == "en-AE"
+    assert lob_ae["counterpart"] == "legend-of-blue-eyes-white-dragon"
     cards = {c["name"]: c for body in (repo / "data" / "cards").glob("*.json") for c in json.loads(body.read_text())["cards"]}
     assert set(cards) == {"Blue-Eyes White Dragon", "Dark Magician", "Exodia the Forbidden One"}
     assert "ygojsonId" in cards["Blue-Eyes White Dragon"]["identifiers"]  # YGOJSON matched the card by password
     assert any(p.get("identifiers", {}).get("tcgplayerProductIds") for p in cards["Dark Magician"]["prints"])
     assert any("fr" in p.get("languages", {}) for c in cards.values() for p in c["prints"])  # import_languages
+    assert any(p["set"] == "legend-of-blue-eyes-white-dragon-jp" for p in cards["Dark Magician"]["prints"])
     assert {"ygojson", "yugipedia"} <= set(read(repo, "review/languages.json"))
+    assert "unmatchedCards" in read(repo, "review/ocg.json")
     assert list((repo / "data" / "sealed").glob("*.json"))
     assert read(repo, "ids/prints.json")["prints"]
+    assert read(repo, "ids/printings/ja.json")["printings"]
+    assert read(repo, "ids/printings/en-AE.json")["printings"]
 
     manifest = read(repo, "sources.json")
     assert set(manifest) == {"ygoprodeck", "ygojson", "tcgcsv", "yugipedia", "konami", "babelcdb"}
@@ -75,8 +87,10 @@ def test_a_second_run_changes_nothing_and_from_runs_only_the_later_stages(repo):
     before = pipeline.outputs_hash(repo)
     again = run(repo, "--offline", "--from", "import_tcgcsv")
     assert again.returncode == 0, again.stdout + again.stderr
-    assert stages_run(again.stdout) == ["import_tcgcsv", "import_konami", "import_languages", "import_sealed", "ids"]
-    assert pipeline.outputs_hash(repo) == before  # the languages land as in the whole run
+    assert stages_run(again.stdout) == [
+        "import_tcgcsv", "import_konami", "import_languages", "import_ocg", "import_sealed", "ids",
+    ]
+    assert pipeline.outputs_hash(repo) == before  # the languages and OCG prints land as in the whole run
     assert run(repo, "--offline").returncode == 0
     assert pipeline.outputs_hash(repo) == before
 
@@ -87,7 +101,10 @@ def test_a_failing_stage_stops_the_run(repo):
     assert done.returncode == 1
     assert stages_run(done.stdout) == ["import_ygoprodeck", "import_ygojson", "import_yugipedia", "import_tcgcsv"]
     assert "not downloaded, YGJSON_OFFLINE is set" in done.stderr
-    assert "stopped: import_tcgcsv failed; not run: import_konami, import_languages, import_sealed, ids" in done.stdout
+    assert (
+        "stopped: import_tcgcsv failed; not run: import_konami, import_languages, import_ocg, import_sealed, ids"
+        in done.stdout
+    )
     assert not (repo / "ids").exists()
     refused = run(repo, "--offline", "--from", "import_sealed")
     assert refused.returncode == 1
@@ -137,8 +154,10 @@ def stages(monkeypatch):
 def test_a_rename_runs_the_stages_once_more(stages):
     stages.status = {"ids": [pipeline.RENAMED]}
     assert pipeline.run("import_tcgcsv", ["tcgcsv"], offline=True) == 0
-    assert [s for s, _ in stages.ran] == ["import_tcgcsv", "import_konami", "import_languages", "import_sealed", "ids",
-                                          *pipeline.STAGES]
+    assert [s for s, _ in stages.ran] == [
+        "import_tcgcsv", "import_konami", "import_languages", "import_ocg", "import_sealed", "ids",
+        *pipeline.STAGES,
+    ]
     assert stages.ran[0] == ("import_tcgcsv", ["--refresh"])
     assert all(args == [] for _, args in stages.ran[1:])  # the refresh is not repeated
 
@@ -154,7 +173,7 @@ def test_refresh_passes_each_source_s_flag_to_its_stage(stages):
     assert dict(stages.ran) == {"import_ygoprodeck": ["--refresh"], "import_ygojson": ["--update"],
                                 "import_yugipedia": [], "import_tcgcsv": [],
                                 "import_konami": ["--refresh", "--update-babelcdb"],
-                                "import_languages": [], "import_sealed": [], "ids": []}
+                                "import_languages": [], "import_ocg": [], "import_sealed": [], "ids": []}
 
 
 MANIFEST = {"ygoprodeck": {"databaseVersion": "1"}}

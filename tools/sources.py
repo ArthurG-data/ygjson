@@ -32,7 +32,7 @@ IMPORTER = {"ygoprodeck": "import_ygoprodeck.py", "ygojson": "import_ygojson.py"
 CACHE_DIR = {"konami": "konami_db"}
 
 _KONAMI_PAGE_RE = re.compile(
-    rf"^(?:packs_en|search_({'|'.join(konami_db.LOCALES)})_rp{konami_db.SEARCH_RP}_p\d+|card_ja_\d+)\.html$"
+    rf"^(?:packs_(?:en|ja|ko|ae|cn)|search_({'|'.join(konami_db.LOCALES)})_rp{konami_db.SEARCH_RP}_p\d+|card_ja_\d+)\.html$"
 )
 _KONAMI_SEARCH_RE = re.compile(rf"^search_({'|'.join(konami_db.LOCALES)})_rp{konami_db.SEARCH_RP}_p\d+\.html$")
 _KONAMI_CID_RE = re.compile(rb'class="link_value"\s+value="[^"]*cid=(\d+)')
@@ -52,7 +52,7 @@ def tcgcsv(groups: list[dict]) -> dict:
 
 def yugipedia(cache: Path) -> dict | None:
     """The pages in a Yugipedia cache directory and the UTC day the newest was written, or None when it holds none."""
-    times = [p.stat().st_mtime for p in cache.glob("*.json") if p.name.startswith(("page_", "title_"))]
+    times = [p.stat().st_mtime for p in cache.glob("*.json") if p.name.startswith(("page_", "title_", "allpages_"))]
     if not times:
         return None
     newest = datetime.datetime.fromtimestamp(max(times), datetime.UTC).date().isoformat()

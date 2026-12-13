@@ -181,7 +181,7 @@ def find_parents(sets: list[dict], raw_boxes: dict[str, dict[str, str]]) -> tupl
     Evidence is code, name or other_sets, joined with + when several name the same booster. raw_boxes is
     {set id: infobox_raw} for the sets that have a page."""
     # A reprint set (minted from a booster, so it has a parent and the booster's code and type) is not a parent itself.
-    boosters = [s for s in sets if s["type"] == "booster" and "parent" not in s]
+    boosters = [s for s in sets if not ygjson.is_ocg_set(s) and s["type"] == "booster" and "parent" not in s]
     by_name = collections.defaultdict(list)
     for b in boosters:
         by_name[fold_name(b["name"])].append(b)
@@ -195,7 +195,7 @@ def find_parents(sets: list[dict], raw_boxes: dict[str, dict[str, str]]) -> tupl
                            | {fold_name(i) for i in yugipedia.clean(raw).split(";")})
     found, ambiguous = {}, {}
     for s in sorted(sets, key=lambda s: s["id"]):
-        if "parent" in s or not _child_eligible(s):
+        if ygjson.is_ocg_set(s) or "parent" in s or not _child_eligible(s):
             continue
         evidence = collections.defaultdict(set)
         for b in boosters:
@@ -232,6 +232,8 @@ def inherit_eras(sets: list[dict]) -> int:
     while changed:
         changed = False
         for s in sets:
+            if ygjson.is_ocg_set(s):
+                continue
             parent = by_id.get(s.get("parent"))
             if "era" not in s and parent and "era" in parent:
                 s["era"] = parent["era"]
