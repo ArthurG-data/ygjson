@@ -16,7 +16,7 @@ unless the stage before it was the last to complete, or a later one, and the fil
 checkout, or a tool run by hand, changes them: then run the whole pipeline), and unless every earlier stage's source
 cache holds the snapshot sources.json says the data came from (an earlier stage would write something else).
 
---refresh SOURCE downloads a source again before its stage runs: ygoprodeck, tcgcsv and konami (their --refresh),
+--refresh SOURCE downloads a source again before its stage runs: ygoprodeck, tcgcsv, konami and ocg (their --refresh),
 ygojson (the branch's current commit, import_ygojson's --update) and babelcdb (master HEAD, import_konami's
 --update-babelcdb). Its stage must be one the run includes. --offline lets no stage download anything (YGJSON_OFFLINE,
 see fetch.py): a stage whose cache is incomplete fails instead.
@@ -41,9 +41,10 @@ import ygjson
 STAGES = ("import_ygoprodeck", "import_ygojson", "import_yugipedia", "import_tcgcsv", "import_konami",
           "import_languages", "import_ocg", "import_sealed", "ids")
 SOURCE_STAGE = {"ygoprodeck": "import_ygoprodeck", "ygojson": "import_ygojson", "yugipedia": "import_yugipedia",
-                "tcgcsv": "import_tcgcsv", "konami": "import_konami", "babelcdb": "import_konami"}
+                "tcgcsv": "import_tcgcsv", "konami": "import_konami", "babelcdb": "import_konami",
+                "ocg": "import_ocg"}
 REFRESH_ARGS = {"ygoprodeck": ["--refresh"], "ygojson": ["--update"], "konami": ["--refresh"],
-                "babelcdb": ["--update-babelcdb"], "tcgcsv": ["--refresh"]}
+                "babelcdb": ["--update-babelcdb"], "tcgcsv": ["--refresh"], "ocg": ["--refresh"]}
 RENAMED = 3  # ids.py's exit status after a rename
 TOOLS = Path(__file__).resolve().parent
 STATE = ygjson.ROOT / ".cache" / "pipeline.json"

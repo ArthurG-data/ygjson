@@ -233,6 +233,7 @@ def _check_sets(sets: list[dict], eras: list[dict]) -> list[str]:
     era_codes = {e["code"] for e in eras}
     parent_of = {s["id"]: s.get("parent") for s in sets}
     era_of_set = {s["id"]: s.get("era") for s in sets}
+    market_of = {s["id"]: s.get("market") for s in sets}
     group_owner: dict[int, str] = {}
     for s in sets:
         if "parent" in s and s["parent"] not in set_ids:
@@ -242,6 +243,9 @@ def _check_sets(sets: list[dict], eras: list[dict]) -> list[str]:
                 errors.append(f"sets.json: set {s['id']} has counterpart {s['counterpart']}, which is not a set")
             elif s["counterpart"] == s["id"]:
                 errors.append(f"sets.json: set {s['id']} cannot be its own counterpart")
+            elif market_of.get(s["counterpart"]) == s.get("market"):
+                errors.append(f"sets.json: set {s['id']} ({s.get('market')}) has same-market counterpart "
+                              f"{s['counterpart']}")
         seen, cur = {s["id"]}, s.get("parent")
         while cur:
             if cur in seen:
@@ -260,8 +264,13 @@ def _check_sets(sets: list[dict], eras: list[dict]) -> list[str]:
         if is_ocg_set(s):
             if s["releases"][0]["language"] not in OCG_LANGUAGES:
                 errors.append(f"sets.json: OCG set {s['id']} must list an OCG language first")
-        elif s["releases"][0]["language"] != "en":
-            errors.append(f"sets.json: set {s['id']} must list its English release first")
+            if s.get("editions") != ["standard"]:
+                errors.append(f"sets.json: OCG set {s['id']} must use editions ['standard']")
+        else:
+            if s["releases"][0]["language"] != "en":
+                errors.append(f"sets.json: set {s['id']} must list its English release first")
+            if "standard" in s.get("editions", ()):
+                errors.append(f"sets.json: TCG set {s['id']} cannot use OCG edition 'standard'")
         errors += [f"sets.json: set {s['id']} has two {lang} releases" for lang, n in sorted(langs.items()) if n > 1]
         errors += spacing_errors(f"sets.json: set {s['id']}", s["name"])
         for gid in s.get("tcgplayerGroupIds", []):

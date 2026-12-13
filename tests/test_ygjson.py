@@ -191,6 +191,13 @@ def test_set_era_must_exist_and_a_group_belongs_to_one_set():
     assert any("TCGplayer group 1 is on" in e for e in errors(sets=SETS + [twin]))
 
 
+def test_counterpart_must_cross_markets_and_standard_edition_is_ocg_only():
+    other_tcg = {**copy.deepcopy(SETS[0]), "id": "other-tcg", "tcgplayerGroupIds": [2], "counterpart": SET}
+    assert any("same-market counterpart" in e for e in errors(sets=SETS + [other_tcg]))
+    bad_tcg = edit(sets=lambda s: s[0].update(editions=["first", "standard"]))
+    assert any("cannot use OCG edition 'standard'" in e for e in errors(**bad_tcg))
+
+
 def test_eras_must_not_overlap():
     eras = copy.deepcopy(ERAS)
     eras[0]["to"] = "2005-06-01"

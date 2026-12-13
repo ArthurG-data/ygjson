@@ -151,13 +151,36 @@ def test_build_ocg_prints_promotes_description_variant_on_duplicate_keys():
     assert unmatched == [("Unknown Monster", "QCCU-JP099")]
     dm_prints = {p["id"]: p for p in by_card["46986414"]}
     assert set(dm_prints) == {
-        "qccu-jp:46986414:QCCU-JP001:qc_secret_rare:1st-artwork",
-        "qccu-jp:46986414:QCCU-JP001:qc_secret_rare:2nd-artwork",
+        "qccu-jp:46986414:QCCU-JP001:qc_secret_rare:1st-art",
+        "qccu-jp:46986414:QCCU-JP001:qc_secret_rare:2nd-art",
         "qccu-jp:46986414:QCCU-JP002:secret_rare:red",
     }
     assert dm_prints["qccu-jp:46986414:QCCU-JP002:secret_rare:red"]["variant"] == "red"
     assert dm_prints["qccu-jp:46986414:QCCU-JP002:secret_rare:red"]["region"] == "JP"
     assert by_card["73915052"][0]["rarity"] == "short_print"
+
+
+@pytest.mark.parametrize("raw, expected", [
+    ("Weekly Shōnen Jump 2001, Issue 36–37", "weekly-shonen-jump-2001-issue-36-37"),
+    ("Saikyō Jump March 2015", "saikyo-jump-march-2015"),
+    ("Jump Ryū Vol.08", "jump-ryu-vol-08"),
+    ("Evil★Twin Duel Set", "evil-twin-duel-set"),
+])
+def test_ocg_slugify_transliterates_diacritics_preserving_symbols(raw, expected):
+    assert imp._ocg_slugify(raw) == expected
+
+
+@pytest.mark.parametrize("raw, expected", [
+    ("alternate artwork", "alternate-art"),
+    ("alternate art", "alternate-art"),
+    ("new artwork", "new-art"),
+    ("2nd artwork", "2nd-art"),
+    ("manga-style color version", "manga-color"),
+    ("manga-style monochrome version", "manga-monochrome"),
+    ("extended art", "extended-art"),
+])
+def test_normalize_variant_aligns_with_tcg_vocabulary(raw, expected):
+    assert imp.normalize_variant(raw) == expected
 
 
 # --- Konami pack matching & end-to-end build ----------------------------------------------------------------------
@@ -186,6 +209,118 @@ def test_match_konami_packs_prefers_pid_then_exact_name_and_date():
     matched = imp.match_konami_packs(cands, imp.REGIONS["OCG-JP"], packs)
     assert matched["phantom-nightmare-jp"].pid == 2000001
     assert matched["vol-1-jp"].pid == 2000002
+
+
+def test_match_konami_packs_resolves_contested_pids_and_rejects_stale_dates():
+    packs = [
+        _pack(1010001387000, "인피니트 포비든", "2024-07-24"),
+        _pack(73315002, "스트럭처 덱 － 리볼버 －", "2019-06-19"),
+        _pack(7141401000, "토너먼트 팩 Vol.1", "2004-08-04"),
+    ]
+    cands = [
+        # Alphabetically earlier bonus pack must NOT beat main set on shared pid.
+        ("infinite-forbidden-1-bonus-pack-kr", "Infinite Forbidden +1 Bonus Pack", {
+            "ko_database_id": "1010001387000", "ko_name": "인피니트 포비든 스페셜 팩", "kr_release_date": "July 24, 2024",
+        }),
+        ("the-infinite-forbidden-kr", "The Infinite Forbidden", {
+            "ko_database_id": "1010001387000", "ko_name": "인피니트 포비든", "kr_release_date": "July 24, 2024",
+        }),
+        # Contested pid where Revolver's name matches while Lord of Magician's does not.
+        ("structure-deck-r-lord-of-magician-kr", "Structure Deck R: Lord of Magician", {
+            "ko_database_id": "73315002", "ko_name": "STRUCTURE DECK R － 로드 오브 매지션 －", "kr_release_date": "June 18, 2019",
+        }),
+        ("structure-deck-revolver-kr", "Structure Deck: Revolver", {
+            "ko_database_id": "73315002", "ko_name": "STRUCTURE DECK － 리볼버", "kr_release_date": "October 11, 2019",
+        }),
+        # Uncontested pid whose Konami pack date is > 400 days off must be rejected.
+        ("tournament-pack-2008-vol-1-kr", "Tournament Pack 2008 Vol.1", {
+            "ko_database_id": "7141401000", "ko_name": "토너먼트 팩 2008 Vol.1", "kr_release_date": "March 15, 2008",
+        }),
+    ]
+    matched = imp.match_konami_packs(cands, imp.REGIONS["OCG-KR"], packs)
+    assert matched["the-infinite-forbidden-kr"].pid == 1010001387000
+    assert "infinite-forbidden-1-bonus-pack-kr" not in matched
+    assert matched["structure-deck-revolver-kr"].pid == 73315002
+    assert "structure-deck-r-lord-of-magician-kr" not in matched
+    assert "tournament-pack-2008-vol-1-kr" not in matched
+
+
+def test_build_skips_series_aggregate_pages_but_keeps_undated_unique_sets():
+    cards = [_card("46986414", "Dark Magician"), _card("89631139", "Blue-Eyes White Dragon")]
+    list_pages = {
+        "Set Card Lists:V Jump August 2024 promotional card (OCG-JP)": _wiki(
+            1, "Set Card Lists:V Jump August 2024 promotional card (OCG-JP)",
+            "{{Set list|VJMP-JP255; Dark Magician; Ultra Rare}}",
+        ),
+        # Undated series-aggregate WITH infobox whose cards are already covered by individual sets -> skipped.
+        "Set Card Lists:V Jump promotional cards (OCG-JP)": _wiki(
+            2, "Set Card Lists:V Jump promotional cards (OCG-JP)",
+            "{{Set list|VJMP-JP255; Dark Magician; Ultra Rare}}",
+        ),
+        # Base page with NO infobox -> skipped.
+        "Set Card Lists:V Jump Edition (series) (OCG-JP)": _wiki(
+            3, "Set Card Lists:V Jump Edition (series) (OCG-JP)",
+            "{{Set list|VE01-JP001; Blue-Eyes White Dragon; Ultra Rare}}",
+        ),
+        # Undated real set WITH infobox and unique cards -> kept.
+        "Set Card Lists:Half-Deck: DARK (OCG-TC)": _wiki(
+            4, "Set Card Lists:Half-Deck: DARK (OCG-TC)",
+            "{{Set list|HD13-TC001; Blue-Eyes White Dragon; Common}}",
+        ),
+    }
+    base_pages = {
+        "V Jump August 2024 promotional card": _wiki(
+            10, "V Jump August 2024 promotional card",
+            "{{Infobox set|type=[[Magazine promotional card]]|jp_release_date=June 21, 2024}}",
+        ),
+        "V Jump promotional cards": _wiki(
+            11, "V Jump promotional cards",
+            "{{Infobox set|type=[[Magazine promotional card]]}}",
+        ),
+        "V Jump Edition (series)": _wiki(12, "V Jump Edition (series)", "Just prose, no infobox."),
+        "Half-Deck: DARK": _wiki(13, "Half-Deck: DARK", "{{Infobox set|type=[[Starter Deck]]}}"),
+    }
+    sets, _, run_stats = imp.build([], cards, list_pages, base_pages, {}, ERAS, MAPPING)
+    assert {s["id"] for s in sets} == {"v-jump-august-2024-promotional-card-jp", "half-deck-dark-tc"}
+    assert run_stats["seriesSkipped"] == 2
+
+
+def test_select_refresh_targets_reads_cache_independently_of_sets_json(tmp_path):
+    import datetime
+
+    import yugipedia
+
+    cache = tmp_path / "yugipedia"
+    cache.mkdir()
+    pages = {
+        "Set Card Lists:Old Booster (OCG-JP)": _wiki(1, "Set Card Lists:Old Booster (OCG-JP)", "{{Set page header}}"),
+        "Old Booster": _wiki(2, "Old Booster", "{{Infobox set|jp_release_date=January 1, 2005}}"),
+        "Set Card Lists:Recent Booster (OCG-JP)": _wiki(
+            3, "Set Card Lists:Recent Booster (OCG-JP)", "{{Set page header|set=Recent Booster (set)}}",
+        ),
+        "Recent Booster (set)": _wiki(4, "Recent Booster (set)", "{{Infobox set|jp_release_date=November 1, 2026}}"),
+        "Set Card Lists:Upcoming Booster (OCG-JP)": _wiki(
+            5, "Set Card Lists:Upcoming Booster (OCG-JP)", "{{Set page header}}",
+        ),
+        "Upcoming Booster": _wiki(6, "Upcoming Booster", "{{Infobox set|type=[[Core Booster]]}}"),
+    }
+    for title, page in pages.items():
+        yugipedia._write(yugipedia.title_path(title, cache), page)
+
+    titles = [t for t in pages if t.startswith("Set Card Lists:")]
+    r_lists, r_bases = imp.select_refresh_targets(titles, cache, datetime.date(2026, 12, 13))
+    assert r_lists == {
+        "Set Card Lists:Recent Booster (OCG-JP)",
+        "Set Card Lists:Upcoming Booster (OCG-JP)",
+    }
+    assert r_bases == {"Recent Booster (set)", "Upcoming Booster"}
+
+
+def test_check_ocg_count_guard():
+    assert imp.check_ocg_count(0, 0, 2400) is not None
+    assert imp.check_ocg_count(2500, 1000, 2400) is not None
+    assert imp.check_ocg_count(2500, 2350, 2400) is None
+    assert imp.check_ocg_count(2, 2, 0) is None
 
 
 def test_build_end_to_end_validates_is_idempotent_and_integrates_with_ids_package_and_stats(tmp_path):

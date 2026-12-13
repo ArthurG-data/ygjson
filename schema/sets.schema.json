@@ -17,7 +17,7 @@
                "description": "The set's product line. The importers guess it from the name; import_yugipedia and import_ocg refine it from the Yugipedia infobox."},
       "series": {"type": "string", "minLength": 1, "description": "Yugipedia's series for the set (Core Booster, Mega-Pack...)."},
       "parent": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "The set this one hangs off: a sneak peek, special edition or promo names the booster it reprints, a date-reprint group the set it reprints."},
-      "counterpart": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "The TCG set id this OCG set corresponds to when both share a 1:1 release."},
+      "counterpart": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "The opposite-market set id this set corresponds to when both share a 1:1 release (OCG sets link to their TCG set; TCG sets link to their primary Japanese OCG set)."},
       "era": {"type": "string", "pattern": "^[a-z0-9_]+$", "description": "The code of the era (sets/eras.json) whose window holds the release date; a child set without a date takes its parent's."},
       "editions": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["first", "unlimited", "limited", "standard"]},
                    "description": "The editions the set was printed in. A print overrides it with its own editions. OCG sets use standard."},

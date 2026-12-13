@@ -26,6 +26,8 @@ import collections
 import datetime
 import os
 import re
+import sys
+import unicodedata
 from collections.abc import Container, Iterable, Mapping, Sequence
 from dataclasses import dataclass
 
@@ -44,8 +46,9 @@ import yugipedia
 REVIEW = ygjson.ROOT / "review" / "ocg.json"
 SOURCE = "yugipedia"
 SET_LIST_NAMESPACE = 3006
-RECENT_DAYS = 90
 MIN_RELEASE_DATE = "1999-01-01"
+MAX_PACK_DATE_DELTA_DAYS = 400
+MIN_RETENTION_RATIO = 0.90
 
 
 @dataclass(frozen=True)
@@ -83,6 +86,25 @@ _DESC_RE = re.compile(r"description::\(([^)]+)\)", re.IGNORECASE)
 _BIDI_RE = re.compile(r"[\u200b-\u200f\u202a-\u202e\ufeff]")
 _VALID_NUMBER_RE = re.compile(r"^[A-Za-z0-9-]+$")
 _VALID_CODE_RE = re.compile(r"^[A-Za-z0-9]+$")
+_ARTWORK_SUFFIX_RE = re.compile(r"-artwork$")
+
+# Region suffixes that represent genuine regional set prefixes (excludes promo/sub-pack suffixes like G4-B or EXPP-SE).
+_PREFIX_REGIONS: frozenset[str] = frozenset({"JP", "JA", "KR", "AE", "SC", "TC", "EN", "CN", "TW", "J", "K", "C"})
+
+# Normalise Yugipedia `description::(...)` variant slugs onto ygjson's TCG variant vocabulary.
+_VARIANT_ALIASES: dict[str, str] = {
+    "manga-style-color-version": "manga-color",
+    "manga-style-monochrome-version": "manga-monochrome",
+}
+
+# Generic words ignored when scoring token overlap between Yugipedia infobox names and Konami pack names.
+_PACK_STOPWORDS: frozenset[str] = frozenset({
+    "structure", "deck", "starter", "booster", "pack", "box", "special", "limited", "edition", "bonus",
+    "promotional", "card", "cards", "vol", "set", "the", "of",
+    "스트럭처", "스타터", "부스터", "덱", "팩", "스페셜", "박스", "프로모션", "카드",
+    "ストラクチャーデッキ", "スターターデッキ", "ブースターパック", "パック", "プロモーションカード",
+})
+_BONUS_PACK_RE = re.compile(r"\+1 bonus pack|power-up pack|special pack|promotional card|bonus pack", re.IGNORECASE)
 
 # OCG Special Colour Versions map onto (canonical rarity, colour variant) rather than new rarity codes.
 SPECIAL_COLOUR_RARITIES: dict[str, tuple[str, str]] = {
@@ -247,11 +269,30 @@ def _code_and_prefix_from_numbers(numbers: Iterable[str]) -> tuple[str | None, s
         head = n.split("-", 1)[0]
         if head and _VALID_CODE_RE.match(head):
             codes[head] += 1
-            if reg := ygjson.region_of(n):
+            if (reg := ygjson.region_of(n)) and reg in _PREFIX_REGIONS:
                 prefixes[f"{head}-{reg}"] += 1
     code = min(codes, key=lambda k: (-codes[k], k)) if codes else None
     prefix = min(prefixes, key=lambda k: (-prefixes[k], k)) if prefixes else None
     return code, prefix
+
+
+def _ocg_slugify(text: str) -> str:
+    """Slugify an OCG set title, transliterating diacritics (`Shōnen` -> `shonen`, `Ryū` -> `ryu`).
+
+    Strips only Unicode combining marks (category `Mn`) after NFKD decomposition so punctuation/symbols like
+    `★` or `–` still separate tokens with hyphens just as in `ygjson.slugify`.
+    """
+    stripped = "".join(ch for ch in unicodedata.normalize("NFKD", text) if unicodedata.category(ch) != "Mn")
+    return ygjson.slugify(stripped)
+
+
+def normalize_variant(desc: str) -> str:
+    """Normalise a Yugipedia `description::(...)` tag onto ygjson's TCG variant vocabulary."""
+    slug = ygjson.slugify(desc)
+    if not slug:
+        return ""
+    slug = _ARTWORK_SUFFIX_RE.sub("-art", slug)
+    return _VARIANT_ALIASES.get(slug, slug)
 
 
 def _free_slug(base: str, taken: set[str], reserved: Container[str]) -> str:
@@ -264,11 +305,47 @@ def _free_slug(base: str, taken: set[str], reserved: Container[str]) -> str:
 
 def _assign_slug(set_name: str, base_title: str, suffix: str, taken: set[str],
                  held: Mapping[str, str], reserved: Container[str]) -> str:
-    """Ledger-stable OCG set slug: reuse held slug for `set_name`, else `<slugify(base_title)>-<suffix>`."""
+    """Ledger-stable OCG set slug: reuse held slug for `set_name`, else `<_ocg_slugify(base_title)>-<suffix>`."""
     if (existing := held.get(set_name)) is not None and existing not in taken:
         return existing
-    stem = ygjson.slugify(base_title) or "ocg"
+    stem = _ocg_slugify(base_title) or "ocg"
     return _free_slug(f"{stem}-{suffix}", taken, reserved)
+
+
+def _pack_date_delta(d1: str | None, d2: str | None) -> int | None:
+    if not d1 or not d2:
+        return None
+    try:
+        return abs((datetime.date.fromisoformat(d1) - datetime.date.fromisoformat(d2)).days)
+    except ValueError:
+        return None
+
+
+def _pack_date_ok(ib_date: str | None, pk_date: str | None) -> bool:
+    delta = _pack_date_delta(ib_date, pk_date)
+    return delta is None or delta <= MAX_PACK_DATE_DELTA_DAYS
+
+
+def _content_tokens(text: str) -> set[str]:
+    return {tok for tok in ygjson.normalise(text).split() if len(tok) >= 2 and tok not in _PACK_STOPWORDS}
+
+
+def _candidate_pack_rank(sid: str, base: str, ib: Mapping[str, str], spec: RegionSpec,
+                         pack: konami_db.PackEntry) -> tuple[int, int, int, int, int, str]:
+    """Lower tuple wins when multiple sets claim the same Konami pack pid."""
+    ib_name = _infobox_local_name(ib, spec.name_keys) or ""
+    exact = 0
+    if ib_name:
+        if ygjson.fold_name(ib_name) == ygjson.fold_name(pack.name):
+            exact = 2
+        elif ygjson.normalise(ib_name) == ygjson.normalise(pack.name):
+            exact = 1
+    overlap = len(_content_tokens(ib_name) & _content_tokens(pack.name)) if ib_name else 0
+    ib_date = _infobox_date(ib, spec.date_keys, allow_plain=(spec.tag == "OCG-JP"))
+    delta = _pack_date_delta(ib_date, pack.release_date)
+    date_penalty = delta if delta is not None else 9999
+    bonus_penalty = 1 if _BONUS_PACK_RE.search(base) else 0
+    return (-exact, -overlap, date_penalty, bonus_penalty, len(base), sid)
 
 
 def match_konami_packs(
@@ -278,40 +355,73 @@ def match_konami_packs(
 ) -> dict[str, konami_db.PackEntry]:
     """Match OCG sets in one region against Konami's regional pack list.
 
-    `candidates` is `[(set_id, base_title, infobox), ...]` sorted by `set_id`.
+    `candidates` is `[(set_id, base_title, infobox), ...]` (sorted by `set_id` internally).
     Rules (in order):
-      1. `*_database_id` from the infobox pointing to a single unclaimed pack in `packs`.
+      1. `*_database_id` from the infobox pointing to a pack in `packs` whose release date agrees with the
+         infobox date (within `MAX_PACK_DATE_DELTA_DAYS`). When multiple sets cite the same pid (e.g. a core
+         booster and its `+1 Bonus Pack`), the best name/date match wins and the others fall through.
       2. Exact folded localized name (`<lang>_name`, else `base_title`), unique on both sides.
       3. Normalised localized name, unique on both sides.
     """
     if not packs:
         return {}
+    ordered = sorted(candidates, key=lambda c: c[0])
     by_pid = {p.pid: p for p in packs}
     found: dict[str, konami_db.PackEntry] = {}
     claimed: set[int] = set()
 
-    # 1. Explicit database_id match.
-    for sid, _, ib in candidates:
-        pids = [pid for pid in _infobox_db_ids(ib, spec.dbid_keys) if pid in by_pid and pid not in claimed]
-        if len(pids) == 1:
-            found[sid] = by_pid[pids[0]]
-            claimed.add(pids[0])
+    # 1. Explicit database_id match with date plausibility and contention scoring.
+    pid_claimants: dict[int, list[tuple[str, str, Mapping[str, str]]]] = collections.defaultdict(list)
+    for sid, base, ib in ordered:
+        ib_date = _infobox_date(ib, spec.date_keys, allow_plain=(spec.tag == "OCG-JP"))
+        valid_pids = [
+            pid for pid in _infobox_db_ids(ib, spec.dbid_keys)
+            if pid in by_pid and _pack_date_ok(ib_date, by_pid[pid].release_date)
+        ]
+        for pid in valid_pids:
+            pid_claimants[pid].append((sid, base, ib))
+
+    # Resolve uncontested pids first (for candidates citing a single valid pid), then contested pids by best match.
+    for sid, _, ib in ordered:
+        ib_date = _infobox_date(ib, spec.date_keys, allow_plain=(spec.tag == "OCG-JP"))
+        valid_pids = [
+            pid for pid in _infobox_db_ids(ib, spec.dbid_keys)
+            if pid in by_pid and pid not in claimed and _pack_date_ok(ib_date, by_pid[pid].release_date)
+        ]
+        if len(valid_pids) == 1 and len(pid_claimants[valid_pids[0]]) == 1:
+            found[sid] = by_pid[valid_pids[0]]
+            claimed.add(valid_pids[0])
+
+    for pid in sorted(pid_claimants):
+        if pid in claimed:
+            continue
+        elig = [(sid, base, ib) for sid, base, ib in pid_claimants[pid] if sid not in found]
+        if not elig:
+            continue
+        pack = by_pid[pid]
+        winner_sid = min(elig, key=lambda c: _candidate_pack_rank(c[0], c[1], c[2], spec, pack))[0]
+        found[winner_sid] = pack
+        claimed.add(pid)
 
     # 2 & 3. Exact folded / normalised localized name match.
     for key_fn in (ygjson.fold_name, ygjson.normalise):
-        free_sets = [(sid, _infobox_local_name(ib, spec.name_keys) or base)
-                     for sid, base, ib in candidates if sid not in found]
+        free_sets = [(sid, _infobox_local_name(ib, spec.name_keys) or base, ib)
+                     for sid, base, ib in ordered if sid not in found]
         free_packs = [p for p in packs if p.pid not in claimed]
         pack_by_key: dict[str, list[konami_db.PackEntry]] = collections.defaultdict(list)
         for p in free_packs:
             if k := key_fn(p.name):
                 pack_by_key[k].append(p)
-        set_counts = collections.Counter(key_fn(name) for _, name in free_sets if key_fn(name))
-        for sid, name in free_sets:
+        set_counts = collections.Counter(key_fn(name) for _, name, _ in free_sets if key_fn(name))
+        for sid, name, ib in free_sets:
             k = key_fn(name)
             if not k or set_counts[k] != 1:
                 continue
-            cands = [p for p in pack_by_key.get(k, []) if p.pid not in claimed]
+            ib_date = _infobox_date(ib, spec.date_keys, allow_plain=(spec.tag == "OCG-JP"))
+            cands = [
+                p for p in pack_by_key.get(k, [])
+                if p.pid not in claimed and _pack_date_ok(ib_date, p.release_date)
+            ]
             if len(cands) == 1:
                 found[sid] = cands[0]
                 claimed.add(cands[0].pid)
@@ -346,9 +456,9 @@ def build_ocg_prints(
       - `[{"set", "card", "number", "rarity"}]` for rows whose rarity mapped to `unknown`.
 
     When two rows in the same set collide on `(card_id, number, rarity, colour_variant)`, any row carrying
-    `// description::(...)` gets a variant slug derived from its description (combined with colour if both exist)
-    so alternate/extended artworks stay distinct prints. Exact duplicate rows with no distinguishing description
-    (e.g., two copies of a card in an unnumbered Starter Box) are deduplicated.
+    `// description::(...)` gets a normalised variant slug derived from its description (combined with colour if
+    both exist) so alternate/extended artworks stay distinct prints. Exact duplicate rows with no distinguishing
+    description (e.g., two copies of a card in an unnumbered Starter Box) are deduplicated.
     """
     expanded: list[tuple[str, str | None, str, str, str | None, str | None]] = []
     unmatched: list[tuple[str, str | None]] = []
@@ -373,7 +483,7 @@ def build_ocg_prints(
     for cid, number, rarity, raw_r, colour, desc in expanded:
         variant = colour
         if base_counts[(cid, number, rarity, colour)] > 1 and desc:
-            desc_slug = ygjson.slugify(desc)
+            desc_slug = normalize_variant(desc)
             if desc_slug:
                 variant = f"{colour}-{desc_slug}" if colour else desc_slug
         pid = ygjson.print_id(set_id, cid, number, rarity, variant)
@@ -429,7 +539,7 @@ def build(
     tcg_by_id = {s["id"]: s for s in tcg_sets}
 
     taken = {s["id"] for s in tcg_sets}
-    # First pass: parse every non-Rush-Duel OCG list, build prints, assign slugs, and collect per-region candidates.
+    # First pass: parse every non-Rush-Duel OCG list with a set infobox, build prints, assign slugs, and stage.
     staged: list[dict] = []
     by_region_candidates: dict[str, list[tuple[str, str, dict[str, str]]]] = collections.defaultdict(list)
     unmapped_types: list[dict] = []
@@ -438,6 +548,8 @@ def build(
     unmatched_cards: dict[str, set[str]] = collections.defaultdict(set)
     unmatched_row_counts: collections.Counter[str] = collections.Counter()
     rush_skipped = 0
+    empty_lists_skipped = 0
+    series_skipped = 0
 
     for title in sorted(list_pages):
         parsed = parse_ocg_title(title)
@@ -455,20 +567,24 @@ def build(
         if is_rush_duel_set(base_title, ib):
             rush_skipped += 1
             continue
+        if not ib:
+            # Base page has no {{Infobox set}}: series/index aggregation page (e.g. V Jump Edition (series)).
+            series_skipped += 1
+            continue
         rows = parse_ocg_set_list(list_wikitext)
         if not rows:
-            rush_skipped += 1
+            empty_lists_skipped += 1
             continue
 
         set_name = f"{ygjson.clean_name(base_title)} ({region_tag})"
         set_id = _assign_slug(set_name, base_title, spec.slug, taken, held, reserved)
         prints_by_card, unmatched, unk_r = build_ocg_prints(set_id, rows, names_index, card_kinds)
-        for cname, _ in unmatched:
-            unmatched_cards[cname].add(set_id)
-            unmatched_row_counts[cname] += 1
-        unknown_rarities.extend(unk_r)
 
         if not prints_by_card:
+            for cname, _ in unmatched:
+                unmatched_cards[cname].add(set_id)
+                unmatched_row_counts[cname] += 1
+            unknown_rarities.extend(unk_r)
             empty_sets.append({"title": title, "region": region_tag, "rows": len(rows)})
             continue
 
@@ -482,6 +598,8 @@ def build(
             "base_page": base_page,
             "ib": ib,
             "prints_by_card": prints_by_card,
+            "unmatched": unmatched,
+            "unknown_rarities": unk_r,
         })
         by_region_candidates[region_tag].append((set_id, base_title, ib))
 
@@ -492,6 +610,50 @@ def build(
         if spec.konami_locale and spec.konami_locale in konami_packs:
             matched_konami.update(match_konami_packs(cands, spec, konami_packs[spec.konami_locale]))
 
+    # Pass 2.5: drop undated series-aggregate pages whose numbered prints are already covered by individual sets
+    # (e.g. "V Jump promotional cards", "Weekly Shōnen Jump promotional cards").
+    print_owners: dict[tuple[str, str, str], set[str]] = collections.defaultdict(set)
+    for item in staged:
+        lang = item["spec"].language
+        sid = item["id"]
+        for cid, ps in item["prints_by_card"].items():
+            for p in ps:
+                if num := p.get("number"):
+                    print_owners[(lang, cid, num)].add(sid)
+
+    kept_staged: list[dict] = []
+    for item in staged:
+        sid = item["id"]
+        spec = item["spec"]
+        pack = matched_konami.get(sid)
+        rd = (
+            (pack.release_date if pack and pack.release_date and pack.release_date >= MIN_RELEASE_DATE else None)
+            or _infobox_date(item["ib"], spec.date_keys, allow_plain=(spec.tag == "OCG-JP"))
+        )
+        if rd is None:
+            numbered = [(cid, p["number"]) for cid, ps in item["prints_by_card"].items() for p in ps if p.get("number")]
+            if numbered:
+                covered = sum(1 for cid, num in numbered if len(print_owners[(spec.language, cid, num)] - {sid}) > 0)
+                if covered / len(numbered) >= 0.8:
+                    series_skipped += 1
+                    matched_konami.pop(sid, None)
+                    continue
+        item["release_date"] = rd
+        kept_staged.append(item)
+
+    # Track Konami pid ownership and infobox contention per locale so bogus/contested pids are not duplicated.
+    packs_by_loc_pid = {loc: {p.pid: p for p in ps} for loc, ps in konami_packs.items()}
+    pid_owner_by_loc: dict[tuple[str, int], str] = {}
+    ib_pid_count_by_loc: collections.Counter[tuple[str, int]] = collections.Counter()
+    for item in kept_staged:
+        loc = item["spec"].konami_locale
+        if not loc:
+            continue
+        if (pk := matched_konami.get(item["id"])) is not None:
+            pid_owner_by_loc[(loc, pk.pid)] = item["id"]
+        for pid in _infobox_db_ids(item["ib"], [k for k in item["spec"].dbid_keys if k != "database_id"]):
+            ib_pid_count_by_loc[(loc, pid)] += 1
+
     # Third pass: assemble final OCG set records, attach prints to cards, link counterparts, and backfill ocgDate.
     ocg_sets: list[dict] = []
     ocg_set_dates: dict[str, str] = {}
@@ -499,13 +661,18 @@ def build(
     counterparts_linked = 0
     konami_matched_count = 0
 
-    for item in staged:
+    for item in kept_staged:
         set_id = item["id"]
         spec = item["spec"]
         base_title = item["base_title"]
         base_page = item["base_page"]
         ib = item["ib"]
         prints_by_card = item["prints_by_card"]
+        for cname, _ in item["unmatched"]:
+            unmatched_cards[cname].add(set_id)
+            unmatched_row_counts[cname] += 1
+        unknown_rarities.extend(item["unknown_rarities"])
+
         pack = matched_konami.get(set_id)
         if pack is not None:
             konami_matched_count += 1
@@ -531,10 +698,7 @@ def build(
             or _infobox_local_name(ib, spec.name_keys)
             or ygjson.clean_name(base_title)
         )
-        release_date = (
-            (pack.release_date if pack and pack.release_date and pack.release_date >= MIN_RELEASE_DATE else None)
-            or _infobox_date(ib, spec.date_keys, allow_plain=(spec.tag == "OCG-JP"))
-        )
+        release_date = item["release_date"]
 
         release: dict = {"language": spec.language, "name": local_name}
         if release_date:
@@ -563,9 +727,21 @@ def build(
         ident: dict = {}
         if base_page and "pageid" in base_page:
             ident["yugipediaId"] = base_page["pageid"]
-        db_ids = set(_infobox_db_ids(ib, [k for k in spec.dbid_keys if k != "database_id"]))
+        db_ids: set[int] = set()
         if pack is not None:
             db_ids.add(pack.pid)
+        if spec.konami_locale:
+            ib_date = _infobox_date(ib, spec.date_keys, allow_plain=(spec.tag == "OCG-JP"))
+            loc_packs = packs_by_loc_pid.get(spec.konami_locale, {})
+            for pid in _infobox_db_ids(ib, [k for k in spec.dbid_keys if k != "database_id"]):
+                owner = pid_owner_by_loc.get((spec.konami_locale, pid))
+                if owner is not None and owner != set_id:
+                    continue
+                if owner is None and ib_pid_count_by_loc[(spec.konami_locale, pid)] > 1:
+                    continue
+                if pid in loc_packs and not _pack_date_ok(ib_date, loc_packs[pid].release_date):
+                    continue
+                db_ids.add(pid)
         if db_ids:
             ident["konamiDatabaseIds"] = sorted(db_ids)
         if ident:
@@ -606,6 +782,8 @@ def build(
         "ocgSets": len(ocg_sets),
         "ocgPrints": prints_added,
         "rushSkipped": rush_skipped,
+        "emptyListsSkipped": empty_lists_skipped,
+        "seriesSkipped": series_skipped,
         "konamiMatched": konami_matched_count,
         "counterparts": counterparts_linked,
         "ocgDatesAdded": ocg_dates_added,
@@ -613,28 +791,102 @@ def build(
     return sorted([*tcg_sets, *ocg_sets], key=lambda s: s["id"]), review, stats
 
 
+def _ledger_ocg_info(ledger: Mapping[str, Mapping[str, dict]]) -> tuple[int, dict[str, str]]:
+    """Return `(live_ocg_set_count, {set_name: releaseDate})` from `ids/sets.json`."""
+    count = 0
+    dates: dict[str, str] = {}
+    for entry in ledger.get("sets", {}).values():
+        if entry.get("status") != "live":
+            continue
+        if not any(str(ident).startswith("ocg-") for ident in entry.get("identity", ())):
+            continue
+        count += 1
+        if rd := entry.get("releaseDate"):
+            for name in entry.get("names", ()):
+                dates[name] = rd
+    return count, dates
+
+
+def select_refresh_targets(
+    ocg_titles: Sequence[str],
+    cache: yugipedia.Path,
+    today: datetime.date,
+    ledger_dates: Mapping[str, str] = {},
+) -> tuple[set[str], set[str]]:
+    """Choose cached OCG list titles and base set pages to re-fetch on an online run.
+
+    Reads only existing files in `cache` (no network calls) and does not depend on `sets/sets.json`, which
+    `import_ygoprodeck` strips of OCG sets at stage 1. Any cached non-Rush set with an infobox whose regional
+    release date is missing (upcoming/undated) or within `import_languages.RECENT_DAYS` of `today` refreshes
+    both its list page and its base set page.
+    """
+    refresh_lists: set[str] = set()
+    refresh_bases: set[str] = set()
+    for title in ocg_titles:
+        parsed = parse_ocg_title(title)
+        if parsed is None:
+            continue
+        base_title, region_tag = parsed
+        list_page = yugipedia._read(yugipedia.title_path(title, cache))
+        if list_page is None:
+            continue
+        try:
+            target = set_page_target(yugipedia.wikitext(list_page), base_title)
+        except (KeyError, IndexError, TypeError):
+            continue
+        base_page = yugipedia._read(yugipedia.title_path(target, cache))
+        if base_page is None:
+            continue
+        try:
+            ib = yugipedia.infobox(yugipedia.wikitext(base_page)) or {}
+        except (KeyError, IndexError, TypeError):
+            continue
+        if not ib or is_rush_duel_set(base_title, ib):
+            continue
+        spec = REGIONS[region_tag]
+        set_name = f"{ygjson.clean_name(base_title)} ({region_tag})"
+        date = _infobox_date(ib, spec.date_keys, allow_plain=(region_tag == "OCG-JP")) or ledger_dates.get(set_name)
+        if date is None or import_languages.recent_date(date, today):
+            refresh_lists.add(title)
+            refresh_bases.add(target)
+    return refresh_lists, refresh_bases
+
+
+def check_ocg_count(ocg_titles_count: int, ocg_sets_count: int, prev_ocg_sets: int) -> str | None:
+    """Refuse to overwrite committed data if OCG discovery returned empty or shrank unexpectedly."""
+    if ocg_titles_count == 0:
+        return "Yugipedia namespace 3006 returned 0 OCG Set Card List titles; refusing to wipe OCG data"
+    if prev_ocg_sets > 100 and ocg_sets_count < int(prev_ocg_sets * MIN_RETENTION_RATIO):
+        return (
+            f"OCG sets shrank from {prev_ocg_sets:,} to {ocg_sets_count:,} "
+            f"(< {int(MIN_RETENTION_RATIO * 100)}% of previous count); refusing to write (pass --force to override)"
+        )
+    return None
+
+
 def main(argv: Sequence[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--refresh", action="store_true",
-                    help="re-fetch OCG Konami pack lists and Yugipedia namespace 3006 index")
+                    help="re-fetch OCG Konami pack lists, Yugipedia ns 3006 index, and recent/upcoming OCG pages")
+    ap.add_argument("--force", action="store_true",
+                    help="write even if the OCG set count shrank below the safety threshold")
     args = ap.parse_args(argv)
     offline = bool(os.environ.get(fetch.OFFLINE))
     refresh = args.refresh and not offline
 
+    ledger = ids.load_ledger()
+    prev_ocg_sets, ledger_dates = _ledger_ocg_info(ledger)
+
     all_titles = yugipedia.allpages(SET_LIST_NAMESPACE, yugipedia.DEFAULT_CACHE, refresh=refresh)
     ocg_titles = sorted(t for t in all_titles if parse_ocg_title(t) is not None)
 
-    # Refresh recent OCG lists on online runs (same policy as import_languages).
     today = datetime.datetime.now(datetime.UTC).date()
-    existing_sets = ygjson.load_sets()
-    recent_bases: set[str] = set()
-    if not offline:
-        for s in existing_sets:
-            if ygjson.is_ocg_set(s) and import_languages.recent_date(s["releases"][0].get("releaseDate"), today):
-                recent_bases.add(s["name"].rsplit(" (OCG-", 1)[0])
-    refresh_lists = set() if offline else {
-        t for t in ocg_titles if (parsed := parse_ocg_title(t)) is not None and parsed[0] in recent_bases
-    }
+    refresh_lists: set[str]
+    refresh_bases: set[str]
+    if offline:
+        refresh_lists, refresh_bases = set(), set()
+    else:
+        refresh_lists, refresh_bases = select_refresh_targets(ocg_titles, yugipedia.DEFAULT_CACHE, today, ledger_dates)
 
     list_pages = yugipedia.pages_by_title(ocg_titles, yugipedia.DEFAULT_CACHE, refresh=refresh_lists)
     base_titles = sorted({
@@ -642,7 +894,7 @@ def main(argv: Sequence[str] | None = None) -> None:
         for t in ocg_titles
         if (parsed := parse_ocg_title(t)) is not None and (page := list_pages.get(t)) is not None
     })
-    base_pages = yugipedia.pages_by_title(base_titles, yugipedia.DEFAULT_CACHE)
+    base_pages = yugipedia.pages_by_title(base_titles, yugipedia.DEFAULT_CACHE, refresh=refresh_bases)
     missing_fallbacks = sorted({
         parsed[0]
         for t in ocg_titles
@@ -658,11 +910,11 @@ def main(argv: Sequence[str] | None = None) -> None:
         for loc in KONAMI_OCG_LOCALES
     }
 
+    existing_sets = ygjson.load_sets()
     eras = ygjson.load_eras()
     files = ygjson.load_cards()
     cards = [c for body in files.values() for c in body["cards"]]
     type_mapping = import_yugipedia.load_mapping()
-    ledger = ids.load_ledger()
 
     sets, review, stats = build(
         existing_sets,
@@ -675,6 +927,10 @@ def main(argv: Sequence[str] | None = None) -> None:
         ids.held_names(ledger, "sets"),
         ids.reserved(ledger, "sets"),
     )
+
+    if not args.force and (err := check_ocg_count(len(ocg_titles), stats["ocgSets"], prev_ocg_sets)):
+        print(f"error: {err}", file=sys.stderr)
+        raise SystemExit(1)
 
     ygjson.save_json(ygjson.SETS, sets)
     for bucket, body in files.items():
@@ -691,7 +947,8 @@ def main(argv: Sequence[str] | None = None) -> None:
         f"OCG: {stats['ocgSets']:,} sets ({', '.join(f'{lang} {by_lang[lang]}' for lang in ygjson.OCG_LANGUAGES)}), "
         f"{stats['ocgPrints']:,} prints, {stats['konamiMatched']:,} matched to Konami packs, "
         f"{stats['counterparts']:,} TCG counterparts linked, +{stats['ocgDatesAdded']:,} ocgDates, "
-        f"{stats['rushSkipped']:,} Rush Duel/empty lists skipped"
+        f"{stats['rushSkipped']:,} Rush Duel / {stats['seriesSkipped']:,} series / "
+        f"{stats['emptyListsSkipped']:,} empty lists skipped"
     )
     print(
         f"review: {len(review['unmappedType'])} unmapped types, {len(review['unknownRarity'])} unknown rarities, "
