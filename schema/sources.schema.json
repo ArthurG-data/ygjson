@@ -58,6 +58,15 @@
         "cards": {"type": "integer", "minimum": 0},
         "skills": {"type": "integer", "minimum": 0}
       }
+    },
+    "cardmarket": {
+      "type": "object", "additionalProperties": false, "required": ["createdAt", "singles", "nonsingles"],
+      "description": "Cardmarket's public Yu-Gi-Oh! (idGame=3) S3 product catalogs read by import_cardmarket.",
+      "properties": {
+        "createdAt": {"type": "string", "format": "date"},
+        "singles": {"type": "integer", "minimum": 0},
+        "nonsingles": {"type": "integer", "minimum": 0}
+      }
     }
   }
 }

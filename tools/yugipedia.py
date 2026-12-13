@@ -188,6 +188,160 @@ def allpages(namespace: int, cache: Path = DEFAULT_CACHE, refresh: bool = False)
     return titles
 
 
+def _images_query(params: dict[str, str]) -> dict:
+    """One prop=images API request, at least FETCH_DELAY_S after the previous one."""
+    base = {"action": "query", "prop": "images", "imlimit": "500", "format": "json",
+            "formatversion": "2", "redirects": "1", "maxlag": str(MAXLAG_S)}
+    url = API + "?" + urllib.parse.urlencode({**base, **params})
+    return fetch.get_json(url, delay=FETCH_DELAY_S, check=_check)[1]
+
+
+def _check_optional_pages(data: Any, headers: Mapping[str, str]) -> None:
+    """Like _check, but allows a valid empty generator reply (`batchcomplete` with no `query`)."""
+    error = data.get("error") if isinstance(data, dict) else None
+    if error:
+        code, info = error.get("code"), error.get("info")
+        if code == "maxlag":
+            raise fetch.Retry(f"maxlag: {info}", fetch.retry_after(headers.get("Retry-After")) or float(MAXLAG_S))
+        raise fetch.Refuse(f"MediaWiki error {code}: {info}")
+    if not isinstance(data, dict) or ("query" not in data and not data.get("batchcomplete")):
+        raise fetch.Refuse("the reply holds neither query nor batchcomplete")
+
+
+GALLERY_VERIFY_VERSION = 2
+
+
+def _existing_images_query(params: dict[str, str]) -> dict:
+    """One generator=images&prop=imageinfo API request to distinguish uploaded files from redlinks/stubs."""
+    base = {"action": "query", "generator": "images", "gimlimit": "500", "prop": "imageinfo", "iiprop": "",
+            "format": "json", "formatversion": "2", "redirects": "1", "maxlag": str(MAXLAG_S)}
+    url = API + "?" + urllib.parse.urlencode({**base, **params})
+    return fetch.get_json(url, delay=FETCH_DELAY_S, check=_check_optional_pages)[1]
+
+
+def _existing_gallery_files(chunk: list[str]) -> set[str]:
+    """Return the set of locally uploaded, non-redirect filenames (without `File:` prefix) across `chunk`."""
+    if not chunk:
+        return set()
+    existing: set[str] = set()
+    cont: str | None = None
+    while True:
+        params = {"titles": "|".join(chunk)}
+        if cont is not None:
+            params["gimcontinue"] = cont
+        reply = _existing_images_query(params)
+        for p in (reply.get("query") or {}).get("pages") or []:
+            if p.get("missing") or p.get("redirect"):
+                continue
+            if p.get("imagerepository") != "local" or not p.get("imageinfo"):
+                continue
+            fname = p.get("title", "")
+            if fname:
+                existing.add(re.sub(r"^(?:file|image):", "", fname, flags=re.IGNORECASE))
+        cont = (reply.get("continue") or {}).get("gimcontinue")
+        if cont is None:
+            break
+    return existing
+
+
+def gallery_path(title: str, cache: Path) -> Path:
+    """The cache file for a page's MediaWiki image list: `gallery_<slug>-<sha1[:10]>.json`."""
+    slug = ygjson.slugify(title)
+    digest = hashlib.sha1(title.encode("utf-8")).hexdigest()[:10]
+    if len(slug) > 105:
+        slug = slug[:105].rstrip("-")
+    return cache / f"gallery_{slug}-{digest}.json"
+
+
+def _gallery_cached(path: Path) -> bool:
+    doc = fetch.read_json(path)
+    if not isinstance(doc, dict):
+        return False
+    if doc.get("missing"):
+        return True
+    return isinstance(doc.get("images"), list) and doc.get("verified") == GALLERY_VERIFY_VERSION
+
+
+def _read_gallery(path: Path) -> list[str] | None:
+    doc = fetch.read_json(path)
+    if not isinstance(doc, dict) or doc.get("missing"):
+        return None
+    imgs = doc.get("images")
+    return imgs if isinstance(imgs, list) else None
+
+
+def gallery_images(titles: Iterable[str], cache: Path = DEFAULT_CACHE,
+                   refresh: Container[str] = ()) -> dict[str, list[str] | None]:
+    """{title: list of uploaded filenames (without `File:` prefix) or None when missing}, fetched via prop=images
+    and verified against generator=images&prop=imageinfo (excluding redlinks and file description stubs without an
+    uploaded binary) in batches of BATCH titles, cached under `gallery_*.json`."""
+    asked = list(dict.fromkeys(titles))
+    todo = [t for t in asked if t in refresh or not _gallery_cached(gallery_path(t, cache))]
+    for start in range(0, len(todo), BATCH):
+        chunk = todo[start:start + BATCH]
+        # Reuse unverified cached image lists when not refreshing, so only existence verification is queried.
+        unfetched: list[str] = []
+        cached_raw: dict[str, tuple[str, list[str]]] = {}
+        for t in chunk:
+            doc = fetch.read_json(gallery_path(t, cache)) if t not in refresh else None
+            if isinstance(doc, dict) and not doc.get("missing") and isinstance(doc.get("images"), list):
+                cached_raw[t] = (str(doc.get("title") or t), doc["images"])
+            else:
+                unfetched.append(t)
+
+        moved: dict[str, str] = {}
+        present: dict[str, list[str]] = {}
+        if unfetched:
+            cont: str | None = None
+            while True:
+                params = {"titles": "|".join(unfetched)}
+                if cont is not None:
+                    params["imcontinue"] = cont
+                reply = _images_query(params)
+                query = reply["query"]
+                for key in ("normalized", "redirects"):
+                    for m in query.get(key) or []:
+                        moved[m["from"]] = m["to"]
+                for p in query["pages"]:
+                    if p.get("missing") or "pageid" not in p:
+                        continue
+                    bucket = present.setdefault(p["title"], [])
+                    for im in p.get("images") or []:
+                        fname = im.get("title", "")
+                        if fname:
+                            bucket.append(re.sub(r"^(?:file|image):", "", fname, flags=re.IGNORECASE))
+                cont = (reply.get("continue") or {}).get("imcontinue")
+                if cont is None:
+                    break
+
+        to_verify = [t for t in chunk if t not in cached_raw or cached_raw[t][1]]
+        existing = _existing_gallery_files(to_verify)
+        for t in chunk:
+            if t in cached_raw:
+                final, raw_imgs = cached_raw[t]
+                verified = sorted({f for f in raw_imgs if f in existing}) if raw_imgs else []
+                _write(gallery_path(t, cache),
+                       {"title": final, "images": verified, "verified": GALLERY_VERIFY_VERSION})
+                continue
+            final = moved.get(t, t)
+            final = moved.get(final, final)
+            if final in present:
+                verified = sorted({f for f in present[final] if f in existing})
+                _write(gallery_path(t, cache),
+                       {"title": final, "images": verified, "verified": GALLERY_VERIFY_VERSION})
+            else:
+                _write(gallery_path(t, cache), {"missing": True, "title": t})
+    return {t: _read_gallery(gallery_path(t, cache)) for t in asked}
+
+
+def img_url(name: str) -> str:
+    """Direct Yugipedia CDN URL (`https://img.yugipedia.com/<h0>/<h01>/<rawurlencode(name)>`) matching MediaWiki's
+    LocalRepo hash path for `name` (a `File:`/`Image:` prefix is stripped and spaces become underscores)."""
+    clean_name = re.sub(r"^(?:file|image):", "", name.strip(), flags=re.IGNORECASE).replace(" ", "_")
+    digest = hashlib.md5(clean_name.encode("utf-8")).hexdigest()
+    return f"https://img.yugipedia.com/{digest[0]}/{digest[:2]}/{urllib.parse.quote(clean_name, safe='-._~')}"
+
+
 def wikitext(page: dict) -> str:
     return page["revisions"][0]["slots"]["main"]["content"]
 

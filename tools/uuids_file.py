@@ -36,11 +36,11 @@ import release_schema
 import ygjson
 
 UUIDS_VERSION = 1
-KINDS = ("printings", "oracles", "sets", "products", "cards", "prints", "archetypes")
-OWN_KINDS = ("cards", "prints", "archetypes")
+KINDS = ("printings", "oracles", "sets", "products", "cards", "prints", "archetypes", "illustrations")
+OWN_KINDS = ("cards", "prints", "archetypes", "illustrations")
 # {kind: its ledger kind}
 LEDGER_KINDS = {"printings": "printings", "oracles": "oracles", "sets": "sets", "products": "sealed",
-                "cards": "cards", "prints": "prints", "archetypes": "archetypes"}
+                "cards": "cards", "prints": "prints", "archetypes": "archetypes", "illustrations": "illustrations"}
 # {kind: its key in ygjson.flatten}, for the kinds whose records a release file holds
 RECORDS = {"printings": "printings", "sets": "sets", "products": "products", "cards": "cards",
            "archetypes": "archetypes"}
@@ -51,13 +51,13 @@ def _uuids(kind: str, entries: dict[str, dict]) -> dict[str, str]:
     """{ledger id: UUID} for a kind's ledger entries."""
     if kind == "printings":
         return {i: ygjson.printing_uuid(i) for i in entries}
-    if kind in ("prints", "oracles"):
+    if kind in ("prints", "oracles", "illustrations"):
         return {i: i for i in entries}
     return {i: e["uuid"] for i, e in entries.items()}
 
 
 def _id(kind: str, ledger_id: str, entry: dict) -> str:
-    if kind == "prints":
+    if kind in ("prints", "illustrations"):
         return entry["key"]
     if kind == "oracles":
         return entry["cards"][0]
@@ -136,6 +136,15 @@ def live(flat: dict[str, dict]) -> dict[str, dict[str, dict]]:
     out["prints"] = {u: {} for c in flat["cards"].values() for u in c["prints"]}
     out["prints"].update({r["print"]: {"id": r["printKey"]} for r in flat["printings"].values()})
     out["oracles"] = {r["oracleId"]: {} for key in ("cards", "printings") for r in flat[key].values()}
+    illustrations: dict[str, dict] = {}
+    for cid, c in flat["cards"].items():
+        for img in c.get("images", []):
+            if (u := img.get("illustrationId")):
+                illustrations[u] = {"id": ygjson.illustration_key(cid, img["id"])}
+    for r in flat["printings"].values():
+        if (u := r.get("illustrationId")) and u not in illustrations:
+            illustrations[u] = {}
+    out["illustrations"] = illustrations
     return out
 
 

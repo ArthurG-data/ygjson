@@ -35,7 +35,7 @@ SHOWN = 25  # entries per list in CHANGES.md; Changes.json has them all
 
 def _name(kind: str, entry: Mapping) -> str | None:
     """The readable name of a ledger entry, the one a rename changes; None for a kind without one."""
-    if kind in ("prints", "printings"):
+    if kind in ("prints", "printings", "illustrations"):
         return entry.get("key")
     if kind == "cards":
         return entry.get("name")

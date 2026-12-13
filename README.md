@@ -3,13 +3,16 @@
 An open dataset of Yu-Gi-Oh! TCG and OCG sets, cards, printings, archetypes, sealed products and Forbidden & Limited
 history, covering TCG printings in English, French, German, Italian, Spanish and Portuguese, and OCG printings in
 Japanese, Korean, Asian-English, Simplified Chinese and Traditional Chinese. Every English TCG print carries the
-TCGplayer product ids that sell it. YGOPRODeck leads the TCG data: it decides which TCG sets, cards and prints exist and
+TCGplayer product ids that sell it, and uniquely matched cards, prints and sealed products carry Cardmarket metacard
+and product ids. YGOPRODeck leads the TCG data: it decides which TCG sets, cards and prints exist and
 gives their facts. YGOJSON adds editions, database ids, card names in other languages, TCG printings in five more
-languages and archetype names. Konami's Official Card Database supplies official non-English card names, card text and
-set ids. Yugipedia's set card lists add the TCG printings YGOJSON lacks for newer sets and all OCG sets and printings,
+languages and archetype names. Konami's Official Card Database supplies official non-English card names, card text,
+set ids and language-independent artwork illustration ids. Yugipedia's set card lists add the TCG printings YGOJSON
+lacks for newer sets and all OCG sets and printings, its `Set Card Galleries:` backfill missing TCG and OCG scans,
 its card pages add the card text and names Konami and YGOJSON lack, and its set infoboxes give each set its type,
 series, parent and Konami database ids. TCGCSV, a mirror of TCGplayer's catalogue, gives the product ids, the editions
-each product is priced in, and the sealed products. Nothing is matched by name order, and a product that no rule can
+each product is priced in, and the sealed products; Cardmarket's public Yu-Gi-Oh! catalogue adds Cardmarket metacard
+and product ids. Nothing is matched by name order, and a product or artwork that no rule can
 settle goes to a review file instead of into a guess.
 
 Release <!--n:release.version-->0.5.0<!--/n--> holds <!--n:release.sets-->1,066<!--/n--> sets, <!--n:release.cards-->14,708<!--/n--> cards, <!--n:release.prints-->48,752<!--/n--> prints, <!--n:release.printings-->62,857<!--/n--> English printings,
@@ -53,12 +56,12 @@ In `AllSets.json`, `AllCards.json`, `AllPrintings.json` and `AllProducts.json`, 
 | File | Keyed by | Holds |
 |---|---|---|
 | `AllSets.json` | set id (`legend-of-blue-eyes-white-dragon`, `phantom-nightmare-jp`) | `uuid`, `market` (`tcg` or `ocg`), optional `counterpart` (TCG↔OCG link), name, code, type, series, parent, era, editions, TCGplayer group ids, identifiers, and its releases (English + fr/de/it/es/pt for TCG sets, or the set's primary OCG language `ja`/`ko`/`en-AE`/`zh-CN`/`zh-TW`) with their dates and key art |
-| `AllCards.json` | card id (`89631139`) | the card's `uuid` and `oracleId`, the facts every print of the card shares, playability flags (`isTournamentLegal`, `isMatchWinner`, `isPhysical`, `games`), evaluated `legalities` across all seven formats as of `meta.date`, its name and its text in each language, and the permanent ids of its prints |
-| `AllPrintings.json` | printing id, `<print uuid>:<language>:<edition>` (`7fb2b3b7-22d1-5e78-8f11-31cfa734fbe9:en:first`) | its `market` (`tcg` or `ocg`), `language` (`en`, `fr`, `de`, `it`, `es`, `pt`, `ja`, `ko`, `en-AE`, `zh-CN` or `zh-TW`), its readable `key`, `print` (the print's UUID), `printKey`, set, number, region, rarity and its tier, edition (`first`, `unlimited`, `limited`, or `standard` for OCG), finish, TCGplayer product ids, `tcgplayerPrice`: the product and price subtype of its edition, and `scan`: Yugipedia's picture of it. Non-English TCG printings and OCG printings carry no TCGplayer product (see [Languages](#languages) and [OCG sets](#sets)) |
+| `AllCards.json` | card id (`89631139`) | the card's `uuid` and `oracleId`, the facts every print of the card shares, `images[]` (each carrying its deterministic `illustrationId` UUID), `identifiers` (including `cardmarketMetacardId`), playability flags (`isTournamentLegal`, `isMatchWinner`, `isPhysical`, `games`), evaluated `legalities` across all seven formats as of `meta.date`, its name and its text in each language, and the permanent ids of its prints |
+| `AllPrintings.json` | printing id, `<print uuid>:<language>:<edition>` (`7fb2b3b7-22d1-5e78-8f11-31cfa734fbe9:en:first`) | its `market` (`tcg` or `ocg`), `language` (`en`, `fr`, `de`, `it`, `es`, `pt`, `ja`, `ko`, `en-AE`, `zh-CN` or `zh-TW`), its readable `key`, `print` (the print's UUID), `printKey`, set, number, region, rarity and its tier, edition (`first`, `unlimited`, `limited`, or `standard` for OCG), finish, `illustrationId` / `artworkId` / `konamiIllustrationId`, TCGplayer and Cardmarket product ids, `tcgplayerPrice`: the product and price subtype of its edition, and `scan`: Yugipedia's picture of it. Non-English TCG printings and OCG printings carry no TCGplayer product (see [Languages](#languages) and [OCG sets](#sets)) |
 | `AllArchetypes.json` | archetype slug (`blue-eyes`) | name, names by language, whether Konami calls it an archetype, and the ids of its member cards |
-| `AllProducts.json` | sealed product id (`legend-of-blue-eyes-white-dragon-booster-box`) | category, set, TCGplayer product id, release date, contents and the sources that state them |
-| `Ids.json` | kind (`prints`, `printings`, `cards`, `sets`, `archetypes`, `sealed`, `oracles`), then permanent id | the id ledger: each id's readable `key`, its `formerKeys` or `formerIds`, `successors` and `status` (see [Ids](#ids)) |
-| `Uuids.json` | kind (`printings`, `oracles`, `sets`, `products`, `cards`, `prints`, `archetypes`), then UUID | every UUID ygjson has published, in the shape the four datasets share: its record's `id`, a printing's `oracleId`, and a retired UUID's `successors` (see [Uuids.json](#uuidsjson)) |
+| `AllProducts.json` | sealed product id (`legend-of-blue-eyes-white-dragon-booster-box`) | category, set, TCGplayer and Cardmarket product ids, release date, contents and the sources that state them |
+| `Ids.json` | kind (`prints`, `printings`, `cards`, `sets`, `archetypes`, `sealed`, `oracles`, `illustrations`), then permanent id | the id ledger: each id's readable `key`, its `formerKeys` or `formerIds`, `successors` and `status` (see [Ids](#ids)) |
+| `Uuids.json` | kind (`printings`, `oracles`, `sets`, `products`, `cards`, `prints`, `archetypes`, `illustrations`), then UUID | every UUID ygjson has published, in the shape the four datasets share: its record's `id`, a printing's `oracleId`, and a retired UUID's `successors` (see [Uuids.json](#uuidsjson)) |
 | `Legality.json` | `formats`, `events` | the seven formats (with their card-pool rules) and every change of a card's status in them |
 | `Changes.json` | kind, then `added`, `retired`, `renamed` | the ids added since `meta.since` (the previous release), the ids retired with the live ids they lead to, and the ids whose readable name changed, `from` and `to`. The release notes open with the same counts. `since` is `null` in the first release to publish the ledger, where every id is added |
 
@@ -71,7 +74,8 @@ Beside them the release attaches:
   queries filter on are columns (`sets` has `market`, `counterpart`, `type`, `era`, `release_date`; `cards` has
   `is_tournament_legal`, `is_match_winner`, `is_physical`; `card_legalities` holds `(card, format, status)` indexed by
   `(format, status)`; `printings` has `card`, `set`, `market`, `language`, `number`, `rarity`, `edition`,
-  `tcgplayer_product_id`, `tcgplayer_subtype` and so on), and `data` holds the record's other fields as JSON.
+  `illustration_id`, `artwork_id`, `scan`, `tcgplayer_product_id`, `tcgplayer_subtype`, `cardmarket_product_id` and so
+  on; `products` has `cardmarket_product_id`), and `data` holds the record's other fields as JSON.
   `tools/package.py` lists them all.
 - `AllSets.schema.json`, `AllCards.schema.json`, `AllPrintings.schema.json` and `AllProducts.schema.json`, the JSON
   Schema (draft 2020-12) each of the four record files was checked against before the release was written. Each
@@ -115,7 +119,9 @@ UNION SELECT id FROM former_keys WHERE kind = 'prints' AND key = :key;
   card's (`Synch Realm` is `Synchronized Realm`), so its print is minted.
   `ygoprodeck_set_aliases.json` names a YGOPRODeck set that is another set under a second name: the alias is not
   written and its prints go to the owner (`WCS 2025 Limited Pack` is `Limited Pack World Championship 2025`). Each
-  entry cites its evidence. `ids.json` holds the hand decisions on the id ledger (see [Ids](#ids)). `ignore.json`
+  entry cites its evidence. `cardmarket_expansions.json` holds curated Cardmarket `idExpansion` overrides (and
+  optional `artworks.json` holds curated `ciid` / per-print artwork overrides). `ids.json` holds the hand decisions on
+  the id ledger (see [Ids](#ids)). `ignore.json`
   and `print_overrides.json` hold the review items accepted as they are and the print facts set by hand (see
   [Hand decisions](#hand-decisions)).
 - `review/` lists what the tools could not decide, file by file (see [Review files](#review-files)).
@@ -176,6 +182,10 @@ and `Ids.json` ships it.
   the file is built), so a reader holding either finds the other.
 - `oracleId` (on a card and on each of its printings) groups a card and its reprints. Today one oracle holds one card.
   `Ids.json`'s `oracles` lists each oracle and its cards.
+- `illustrationId` (on each `card.images[]` entry in `AllCards.json` and on resolved printings in `AllPrintings.json`)
+  is a deterministic UUID5 grouping printings that share the same artwork, backed by `ids/illustrations.json` (keyed by
+  `<card>:<artworkId>` when linked to a YGOPRODeck image or `<card>:konami:<ciid>` when known only by Konami's
+  illustration id).
 - `meta.idsVersion` is the version of this layout. It is `2`.
 
 #### Uuids.json
@@ -193,11 +203,13 @@ pkmjson publish too, so one reader handles all four. `Ids.json` stays as it is b
           "cards": {"<uuid>": {"id": "89631139"}},
           "prints": {"<uuid>": {"id": "legend-of-blue-eyes-white-dragon:89631139:LOB-001:ultra_rare",
                                 "aliases": ["..."]}},
-          "archetypes": {"<uuid>": {"id": "blue-eyes"}}}}
+          "archetypes": {"<uuid>": {"id": "blue-eyes"}},
+          "illustrations": {"<uuid>": {"id": "89631139:89631139"}}}}
 ```
 
-- The contract's kinds are `printings`, `oracles`, `sets` and `products` (the ledger's `sealed`). `cards`, `prints` and
-  `archetypes` are ygjson's own; a reader that does not know a kind ignores it. No UUID is in two kinds.
+- The contract's kinds are `printings`, `oracles`, `sets` and `products` (the ledger's `sealed`). `cards`, `prints`,
+  `archetypes` and `illustrations` are ygjson's own; a reader that does not know a kind ignores it. No UUID is in two
+  kinds.
 - A live entry's `id` is the record's key: a printing's in `AllPrintings.json`, a set's, card's or product's in its
   file, an archetype's slug. A print's is its readable key, the `printKey` of its printings. An oracle has no record
   of its own, so its `id` is its first card, the card its UUID was minted from, which never changes; today every
@@ -387,8 +399,12 @@ A card has an `id`, an optional `passcode`, a `name` that equals `names.en`, and
 - `text`: the card's effect text by language (see Card text below).
 - `archetypes`: archetype slugs.
 - `tcgDate` and `ocgDate`: the card's first release in each (YGOPRODeck, backfilled from dated TCG prints, Konami's Card Database and OCG sets).
-- `images`: links to YGOPRODeck's full image, small image and cropped art, one entry per artwork.
-- `identifiers`: `ygoprodeckId`, and `konamiId` (<!--n:cards_konami-->14,523<!--/n--> cards), `ygojsonId` (<!--n:cards_ygojson-->13,991<!--/n-->) and `yugipediaIds` where known.
+- `images`: links to YGOPRODeck's full image, small image and cropped art, one entry per artwork, plus
+  `konamiIllustrationId` when linked to Konami's Card Database (`AllCards.json` adds each entry's deterministic
+  `illustrationId` UUID).
+- `identifiers`: `ygoprodeckId`, and `konamiId` (<!--n:cards_konami-->14,523<!--/n--> cards), `ygojsonId`
+  (<!--n:cards_ygojson-->13,991<!--/n-->), `cardmarketMetacardId` (<!--n:cards_cardmarket-->14,432<!--/n-->) and
+  `yugipediaIds` where known.
 - `prints`: every print of the card.
 
 <!--n:cards_no_print-->87<!--/n--> cards have no print. YGOPRODeck lists every card, but a print needs a set that lists it:
@@ -398,19 +414,38 @@ name them, and gain prints once a set lists them. YGOPRODeck's placeholder for u
 (`???`, `149694341`) is not a card and is left out.
 
 A print has `id`, `set`, `number` (`LOB-001`), `region`, `rarity`, `editions` where they differ from the set's,
-`identifiers.tcgplayerProductIds` and `tcgplayer`. `region` is the region/language letters between the set prefix and
+optional `artworkId` / `konamiIllustrationId`, `identifiers.tcgplayerProductIds`, `identifiers.cardmarketProductId`
+and `tcgplayer`. `region` is the region/language letters between the set prefix and
 the digits of the number: `LOB-EN001` has `EN`, `LOB-001` and `IOC-SE1` have none (`SE` marks a Special Edition slot;
 `EXPP-SEKR1` has `KR`), `LAVD-ENS05` has `EN` because the letter after the region is a slot, and `TDIL-ENSE3` has `EN`
 because `SE` marks a special edition. The commonest regions are `EN` (<!--n:region.EN-->45,569<!--/n--> prints), `JP` (<!--n:region.JP-->38,045<!--/n-->), `KR` (<!--n:region.KR-->34,756<!--/n-->), `SC` (<!--n:region.SC-->15,760<!--/n-->), `AE` (<!--n:region.AE-->10,905<!--/n-->), `TC` (<!--n:region.TC-->1,052<!--/n-->), `E` (<!--n:region.E-->732<!--/n-->) and `PT` (<!--n:region.PT-->229<!--/n-->).
 
+**Artwork identity.** `import_artworks.py` resolves which artwork each print depicts (`<!--n:prints_with_artwork-->151,738<!--/n-->`
+prints). Single-art cards carry their sole `card.images[0].id` as `artworkId` on every print. Multi-art candidates
+(cards with multiple `images`, BabelCDB alternate-art passcodes, or art-related print variants) are matched against
+Konami's Official Card Database (`card_en_<cid>.html` and `card_ja_<cid>.html`), whose `pack_iid_<N>` illustration
+id (`konamiIllustrationId`) is language-independent across TCG and OCG. Prints with an unresolved or ambiguous
+multi-art match go to `review/artworks.json` rather than into a guess. At build time, `AllPrintings.json` emits each
+resolved artwork's deterministic `illustrationId` UUID (tracked in `ids/illustrations.json`), matching the
+corresponding `card.images[].illustrationId` in `AllCards.json`.
+
 **Scans.** A print's `scans` links Yugipedia's picture of that print in each edition (`{"first": ..., "unlimited":
-...}`), so it shows which of the card's artworks the print carries; a printing has the one of its edition as `scan`.
-They come from YGOJSON, which lists each printing of a set's English locales with its scan: a printing is the locale's
-prefix and its suffix (`LOB-EN` + `005`) for one card (a locale with no prefix gives the suffix as the whole number), and lands on the YGOPRODeck print of that set, card and number at
-its rarity, or on the only print of that number when YGOJSON has only one printing of it. <!--n:prints_with_scan-->38,445<!--/n--> prints have
-scans, and <!--n:printings_with_scan-->49,836<!--/n--> printings a `scan`. A print `import_tcgcsv` mints (a version, or a number YGOPRODeck lacks)
-has none, since it is made afresh on each run; nor does a printing of another region (`AGOV-AE001`). A printing that
-lands on no single print goes to `review/ygojson.json` `scansUnplaced`.
+...}` for TCG, `{"standard": ...}` for OCG), and a non-English language entry carries its own `scans`; a printing has
+the one of its language and edition as `scan`. `import_ygojson.py` attaches YGOJSON's English and non-English scans,
+and `import_scans.py` backfills missing scans after minting: first from cached YGOJSON `cardImages` for
+TCGplayer-minted prints and colour variants, then from Yugipedia's `Set Card Galleries:` (namespace `3024`),
+verifying that each referenced `File:` is uploaded (never emitting redlinks) and matching filenames uniquely by card
+name, set, region and rarity. Today <!--n:prints_with_scan-->98,895<!--/n--> prints have scans, with
+<!--n:printings_with_scan-->110,798<!--/n--> primary (English TCG and OCG) printings and
+<!--n:printings_with_scan.non_en-->60,396<!--/n--> non-English TCG printings carrying a `scan`.
+
+**Cardmarket.** `import_cardmarket.py` reads Cardmarket's public Yu-Gi-Oh! (`idGame=3`) S3 catalogues
+(`products_singles_3.json` and `products_nonsingles_3.json`) and attaches strictly 1:1 `cardmarketMetacardId` on cards
+(<!--n:cards_cardmarket-->14,432<!--/n--> cards) and `cardmarketProductId` on prints (<!--n:prints_cardmarket-->49,750<!--/n-->
+prints) and sealed products (<!--n:sealed.cardmarket-->327<!--/n--> products). Expansions are matched market-aware
+(skipping legacy European split-code sets and guarding TCG vs OCG overlap), with curated overrides in
+`mappings/cardmarket_expansions.json`. Multi-rarity / multi-print collisions inside an expansion and metacard
+collisions are never guessed and go to `review/cardmarket.json`.
 
 **Rarity.** A print's `rarity` is a code from `tools/rarities.py`, which maps YGOPRODeck's, TCGplayer's and Yugipedia's
 free text onto <!--n:rarity_codes-->49<!--/n--> codes (`common`, `rare`, `super_rare`, `ultra_rare`, `secret_rare`, `qc_secret_rare`, `starlight_rare`,
@@ -685,6 +720,8 @@ difference and exits 1 if there is any. A difference means a ban list changed si
 | `review/sealed.json` | sealed products in a group with no set (`noSet`), products with category `other`, and YGOJSON products no TCGplayer product matched (`ygojsonUnmatched`) |
 | `review/languages.json` | the printings in other languages no rule could place: `ygojson` (YGOJSON's) and `yugipedia` (Yugipedia's set card lists), each row with a `reason` (`card-unmatched`, `no-print`, `ambiguous`, `rarity-unknown`, `number-taken`, `no-english-locale`) |
 | `review/ocg.json` | OCG set infobox types missing from `mappings/set_types.json` (`unmappedType`), unknown OCG rarities (`unknownRarity`), non-Rush-Duel OCG lists with zero matched cards (`emptySets`), and unmatched card names on OCG lists (`unmatchedCards`) |
+| `review/artworks.json` | multi-art prints that could not be matched uniquely to a Konami illustration id (`unresolved`: `no-konami-match` or `ambiguous-konami-ciids`) |
+| `review/cardmarket.json` | unmatched Cardmarket expansions (`expansionsUnmatched`), multi-metacard collisions (`metacardCollisions`), and the count of multi-print expansion collisions skipped (`printsMultiCollision`) |
 | `review/ids.json` | retired prints and cards whose successors lead to no live id or to several, and the sets and archetypes the last run renamed, for a person to settle in `mappings/ids.json` |
 
 ### Hand decisions
@@ -716,7 +753,7 @@ product is unaccounted for.
 
 ```sh
 uv sync --group dev
-uv run python tools/pipeline.py [--from STAGE] [--refresh SOURCE] [--offline]   # the nine import stages, in order
+uv run python tools/pipeline.py [--from STAGE] [--refresh SOURCE] [--offline]   # the twelve import stages, in order
 uv run python tools/coverage_report.py [--strict] # where every TCGplayer product went
 uv run python tools/legality.py            # ban list events
 uv run python tools/validate.py [--online]
@@ -736,16 +773,20 @@ uv run python tools/package.py             # dist/*.json.gz, ygjson.sqlite.gz, S
 | `import_konami` | official Konami Card DB names and card text in eight non-English languages (`de`, `fr`, `it`, `es`, `pt`, `ja`, `ko`, `zh-CN`), missing `konamiId` / `konamiDatabaseIds`, missing Spell/Trap `monsterType` (via Konami DB or BabelCDB), and missing `tcgDate` / `ocgDate` |
 | `import_languages` | the prints in French, German, Italian, Spanish and Portuguese, from YGOJSON, and from Yugipedia's set card lists where YGOJSON lists none; then the card text and names Konami and YGOJSON lack, from the cards' Yugipedia pages |
 | `import_ocg` | OCG sets (`market: "ocg"`, `ja`/`ko`/`en-AE`/`zh-CN`/`zh-TW`) and prints from Yugipedia's set card lists and Konami's OCG pack lists, TCG↔OCG `counterpart` links, and missing `ocgDate` |
+| `import_artworks` | per-print `artworkId` and Konami `konamiIllustrationId` (single-art fallback + Konami Card DB detail pages for multi-art candidates) |
+| `import_scans` | post-mint YGOJSON scan backfill (TCGplayer-minted prints & colour variants) and verified Yugipedia `Set Card Galleries:` scans across TCG EN, TCG non-EN and OCG |
 | `import_sealed` | sealed products |
-| `ids` | the id ledger (on a rename it exits 3, and the pipeline runs the stages once more) |
+| `import_cardmarket` | 1:1 Cardmarket `cardmarketMetacardId` on cards and `cardmarketProductId` on prints and sealed products |
+| `ids` | the id ledger including `illustrations` (on a rename it exits 3, and the pipeline runs the stages once more) |
 
 The order matters: each importer keeps what the earlier ones wrote and adds its own fields, so a rerun in order
 changes nothing unless a source changed, and a stage run on its own, or out of order, can leave the data wrong without
 saying so. The pipeline stops at the first stage that fails. `--from STAGE` starts at a later stage, and is refused
 unless the stage before it completed in the last run, the data is still as that run left it (the pipeline keeps a hash
 in `.cache/pipeline.json`), and every earlier source's cache holds the snapshot `sources.json` names. `--refresh
-ygoprodeck`, `--refresh tcgcsv`, `--refresh ygojson` (the branch's current commit), `--refresh konami` and `--refresh
-babelcdb` (master HEAD) download a source again before its stage; `--offline` downloads nothing, so a stage whose cache
+ygoprodeck`, `--refresh tcgcsv`, `--refresh ygojson` (the branch's current commit), `--refresh konami`, `--refresh
+babelcdb` (master HEAD), `--refresh ocg` and `--refresh cardmarket` download a source again before its stage;
+`--offline` downloads nothing, so a stage whose cache
 is incomplete fails. The importers can still be run
 one by one (`tools/import_*.py`, `tools/ids.py`), in this order. The downloads are cached under `.cache/`, which is never committed. YGOPRODeck
 is fetched on the first run. Yugipedia pages and TCGCSV files are fetched when they are not cached, at one request per
@@ -762,7 +803,8 @@ no products, and while a group the data holds is missing from the listing or has
 group's products, prints and set as they are.
 
 `validate.py` checks every file against its schema, then every id and reference: print ids follow the rule, a print's
-set exists, no parent loops, no TCGplayer product or group sits on two prints or sets, archetype slugs exist, a
+set exists, no parent loops, no TCGplayer product or group sits on two prints or sets, no Cardmarket metacard or
+product sits on two records, every `artworkId` belongs to its card's `images`, archetype slugs exist, a
 legality event names a card and a format that exist, a set's era holds its release date (or is its parent's when it has
 none), an archetype's `name` is its `names.en`, and no name has a leading, trailing or doubled space. The schemas fix
 the values of `tcgplayer.match`, `linkArrows`, the language keys of `names` and the sealed categories, the shape of
@@ -793,15 +835,16 @@ runs `build.py` as well.
 | `ygoprodeck` | `databaseVersion` and `lastUpdate` from `checkDBVer.php` | `import_ygoprodeck.py` |
 | `ygojson` | the `v1/aggregate` `commit` and its `increment` | `import_ygojson.py` |
 | `tcgcsv` | the latest `modifiedOn` among the groups | `import_tcgcsv.py` |
-| `yugipedia` | the `pages` cached and the UTC day the newest was fetched (`fetchedThrough`) | `import_yugipedia.py`, `import_ocg.py`, `legality.py` |
-| `konami` | the `locales`, per-locale `cards` counts, `pages` cached and `fetchedThrough` day | `import_konami.py`, `import_ocg.py` |
+| `yugipedia` | the `pages` cached and the UTC day the newest was fetched (`fetchedThrough`) | `import_yugipedia.py`, `import_ocg.py`, `import_scans.py`, `legality.py` |
+| `konami` | the `locales`, per-locale `cards` counts, `pages` cached and `fetchedThrough` day | `import_konami.py`, `import_ocg.py`, `import_artworks.py` |
 | `babelcdb` | the `master` `commit` and the row counts of `cards.cdb` and `cards-skills.cdb` | `import_konami.py` |
+| `cardmarket` | `createdAt` and the counts of `singles` and `nonsingles` products | `import_cardmarket.py` |
 
 Every release file carries the same object in `meta.sources`. A release's data is the commit it was tagged at, so to
 rebuild one, check out its tag and run `uv run python tools/build.py --version <version>`, then `changelog.py` and
 `package.py`: they read only committed files. To redo the imports themselves, run the pipeline above on that checkout. YGOJSON and BabelCDB come back at their pinned commits:
 `import_ygojson.py` downloads the pinned commit (YGOJSON rewrites the branch on each update, so a commit GitHub has
-since dropped can no longer be fetched) and `import_konami.py` downloads BabelCDB at its pinned commit. YGOPRODeck, TCGCSV, Konami Card DB and Yugipedia serve only today's data, so an exact rerun
+since dropped can no longer be fetched) and `import_konami.py` downloads BabelCDB at its pinned commit. YGOPRODeck, TCGCSV, Konami Card DB, Yugipedia and Cardmarket serve only today's data, so an exact rerun
 needs the `.cache/` the release was imported from; `validate.py` says whether a cache is that one.
 
 ## Development
@@ -823,14 +866,15 @@ comments, `n:<key>` before it and `/n` after it, which do not show once rendered
 when one differs, and `--write` rewrites them. The release paragraph names the version in `pyproject.toml` and the counts
 of its tag, or of the working tree before the tag exists: to release, bump the version, run `stats.py --write`, commit
 and tag. pytest includes `tests/test_pipeline.py`, which runs
-`pipeline.py --offline` end to end on a small snapshot of the six sources (one set and three of its cards, in
+`pipeline.py --offline` end to end on a small snapshot of the seven sources (one set and three of its cards, in
 `tests/fixtures/pipeline`, cut from a full cache by `tests/fixtures/make_pipeline_fixture.py`) and validates the result. The two live checks run weekly and on demand in
 `live-checks.yml`; a failure there means the data needs refreshing and does not block anything. A `v*` tag also checks
 that it matches the version in `pyproject.toml`, builds the release files and attaches them to a GitHub release.
 
-`refresh.yml` runs every Monday, and on demand, and releases the data on its own. It downloads YGOPRODeck, TCGCSV and
-Konami Card DB again and takes YGOJSON's and BabelCDB's current commits (`pipeline.py --refresh ygoprodeck --refresh
-tcgcsv --refresh ygojson --refresh konami --refresh babelcdb --refresh ocg`), updates the ban lists (`legality.py --refresh`), and runs pytest, `validate.py` and the ledger check against `main`.
+`refresh.yml` runs every Monday, and on demand, and releases the data on its own. It downloads YGOPRODeck, TCGCSV,
+Konami Card DB and Cardmarket again and takes YGOJSON's and BabelCDB's current commits (`pipeline.py --refresh
+ygoprodeck --refresh tcgcsv --refresh ygojson --refresh konami --refresh babelcdb --refresh ocg --refresh
+cardmarket`), updates the ban lists (`legality.py --refresh`), and runs pytest, `validate.py` and the ledger check against `main`.
 When they pass and something in `sets/`, `data/`, `ids/` or `legality/` changed, it takes the next version
 (`tools/next_version.py`: the next patch number once the version in `pyproject.toml` is tagged, else that version as
 it is, so a version bumped by hand is released first), sets it with `uv version` and rewrites the README's numbers. It

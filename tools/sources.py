@@ -28,11 +28,12 @@ import ygojson_aggregate
 PATH = ygjson.ROOT / "sources.json"
 CACHE = ygjson.ROOT / ".cache"
 IMPORTER = {"ygoprodeck": "import_ygoprodeck.py", "ygojson": "import_ygojson.py", "tcgcsv": "import_tcgcsv.py",
-            "yugipedia": "import_yugipedia.py", "konami": "import_konami.py", "babelcdb": "import_konami.py"}
+            "yugipedia": "import_yugipedia.py", "konami": "import_konami.py", "babelcdb": "import_konami.py",
+            "cardmarket": "import_cardmarket.py"}
 CACHE_DIR = {"konami": "konami_db"}
 
 _KONAMI_PAGE_RE = re.compile(
-    rf"^(?:packs_(?:en|ja|ko|ae|cn)|search_({'|'.join(konami_db.LOCALES)})_rp{konami_db.SEARCH_RP}_p\d+|card_ja_\d+)\.html$"
+    rf"^(?:packs_(?:en|ja|ko|ae|cn)|search_({'|'.join(konami_db.LOCALES)})_rp{konami_db.SEARCH_RP}_p\d+|card_(?:en|ja)_\d+)\.html$"
 )
 _KONAMI_SEARCH_RE = re.compile(rf"^search_({'|'.join(konami_db.LOCALES)})_rp{konami_db.SEARCH_RP}_p\d+\.html$")
 _KONAMI_CID_RE = re.compile(rb'class="link_value"\s+value="[^"]*cid=(\d+)')
@@ -52,7 +53,8 @@ def tcgcsv(groups: list[dict]) -> dict:
 
 def yugipedia(cache: Path) -> dict | None:
     """The pages in a Yugipedia cache directory and the UTC day the newest was written, or None when it holds none."""
-    times = [p.stat().st_mtime for p in cache.glob("*.json") if p.name.startswith(("page_", "title_", "allpages_"))]
+    times = [p.stat().st_mtime for p in cache.glob("*.json")
+             if p.name.startswith(("page_", "title_", "allpages_", "gallery_"))]
     if not times:
         return None
     newest = datetime.datetime.fromtimestamp(max(times), datetime.UTC).date().isoformat()
@@ -94,6 +96,20 @@ def babelcdb_snapshot(cache: Path) -> dict | None:
     }
 
 
+def cardmarket(cache: Path) -> dict | None:
+    """The createdAt day and row counts of a Cardmarket S3 catalog cache directory, or None when absent."""
+    singles = fetch.read_json(cache / "products_singles_3.json")
+    nonsingles = fetch.read_json(cache / "products_nonsingles_3.json")
+    if not isinstance(singles, dict) or not isinstance(nonsingles, dict):
+        return None
+    s_products = singles.get("products")
+    n_products = nonsingles.get("products")
+    dates = [d for d in (singles.get("createdAt"), nonsingles.get("createdAt")) if isinstance(d, str) and len(d) >= 10]
+    if not isinstance(s_products, list) or not isinstance(n_products, list) or not dates:
+        return None
+    return {"createdAt": max(dates)[:10], "singles": len(s_products), "nonsingles": len(n_products)}
+
+
 def load(path: Path = PATH) -> dict:
     return fetch.read_json(path) or {}
 
@@ -119,6 +135,8 @@ def from_cache(cache: Path = CACHE) -> dict:
         out["konami"] = kdb
     if (cdb := babelcdb_snapshot(cache / "babelcdb")) is not None:
         out["babelcdb"] = cdb
+    if (cm := cardmarket(cache / "cardmarket")) is not None:
+        out["cardmarket"] = cm
     return out
 
 

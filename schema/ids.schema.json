@@ -47,6 +47,12 @@
       "items": {
         "$ref": "#/$defs/oracle"
       }
+    },
+    "illustrations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/illustration"
+      }
     }
   },
   "$defs": {
@@ -384,6 +390,67 @@
         }
       },
       "description": "An oracle: one gameplay card, which a card that succeeds another keeps."
+    },
+    "illustration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "card",
+        "key",
+        "formerKeys",
+        "status",
+        "successors"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "uuid5(YGJSON_NAMESPACE, \"illustration:<birth key>\") when first seen, then kept: never changed."
+        },
+        "card": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The card id this illustration belongs to."
+        },
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Canonical illustration key: <card id>:<artwork id> when linked to a card.images[] entry, else <card id>:konami:<ciid>."
+        },
+        "formerKeys": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Keys this illustration had before, oldest first."
+        },
+        "artworkId": {
+          "type": "integer",
+          "description": "YGOPRODeck image id (card.images[].id) linked to this illustration, when known."
+        },
+        "konamiIllustrationId": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Konami's language-independent illustration id (ciid), when known."
+        },
+        "status": {
+          "enum": [
+            "live",
+            "retired"
+          ]
+        },
+        "successors": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "description": "Illustrations that replace this one."
+        }
+      },
+      "description": "An illustration: one distinct card artwork grouping reprints and languages that share the same art."
     }
   }
 }

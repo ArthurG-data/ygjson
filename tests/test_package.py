@@ -62,6 +62,55 @@ def test_package_writes_uuid_and_oracle_columns(tmp_path):
     assert "uuid" not in db.execute("SELECT data FROM cards").fetchone()[0]
 
 
+def test_package_writes_illustration_scan_and_cardmarket_columns(tmp_path):
+    import copy
+    cards = copy.deepcopy(CARDS)
+    card = cards["046"]["cards"][0]
+    card["identifiers"]["cardmarketMetacardId"] = 777
+    card["images"] = [{
+        "id": 46986414, "card": "https://example.com/46986414.jpg",
+        "small": "https://example.com/46986414_s.jpg", "art": "https://example.com/46986414_c.jpg",
+        "konamiIllustrationId": 1,
+    }]
+    card["prints"][0]["artworkId"] = 46986414
+    card["prints"][0]["konamiIllustrationId"] = 1
+    card["prints"][0]["scans"] = {"first": "https://example.com/lob-en005.png"}
+    card["prints"][0]["identifiers"]["cardmarketProductId"] = 888
+    sealed = copy.deepcopy(SEALED)
+    sealed["legend-of-blue-eyes-white-dragon"]["products"][0]["identifiers"]["cardmarketProductId"] = 999
+
+    ledger = ids.run({k: {} for k in ids.KINDS}, SETS, cards, ARCHETYPES, sealed, ({}, {}), {})[0]
+    flat = ygjson.flatten(SETS, cards, ARCHETYPES, sealed, ledger, legality=LEGALITY, as_of="2026-11-27")
+    meta = {"version": "1.2.3", "date": "2026-11-27"}
+    d = {name: {"meta": meta, "data": body} for name, body in {
+        "AllSets": flat["sets"], "AllCards": flat["cards"], "AllPrintings": flat["printings"],
+        "AllArchetypes": flat["archetypes"], "AllProducts": flat["products"], "Legality": LEGALITY, "Ids": ledger,
+    }.items()}
+
+    import release_schema
+    assert [e for e in release_schema.errors(d) if e.startswith("AllPrintings.json:")] == []
+
+    ill_uuid = flat["cards"]["46986414"]["images"][0]["illustrationId"]
+    first_printing = next(p for p in flat["printings"].values() if p["key"] == f"{PRINT_A}:en:first")
+    assert ill_uuid == first_printing["illustrationId"]
+    assert first_printing["konamiIllustrationId"] == 1
+
+    package.load(d, tmp_path / "x.sqlite")
+    db = sqlite3.connect(tmp_path / "x.sqlite")
+    assert db.execute(
+        "SELECT illustration_id, artwork_id, konami_illustration_id, scan, cardmarket_product_id "
+        "FROM printings WHERE key = ?",
+        (f"{PRINT_A}:en:first",),
+    ).fetchall() == [(ill_uuid, 46986414, 1, "https://example.com/lob-en005.png", 888)]
+    assert db.execute("SELECT cardmarket_product_id FROM products WHERE id = 'lob-booster-pack'").fetchall() == [(999,)]
+    assert db.execute("SELECT kind, key FROM ids WHERE id = ?", (ill_uuid,)).fetchall() == [
+        ("illustrations", "46986414:46986414")
+    ]
+    assert db.execute(
+        "SELECT json_extract(data, '$.identifiers.cardmarketMetacardId') FROM cards WHERE id = '46986414'"
+    ).fetchall() == [(777,)]
+
+
 def test_a_former_key_resolves_to_its_id(tmp_path):
     d = docs()
     entry = next(iter(d["Ids"]["data"]["prints"].values()))

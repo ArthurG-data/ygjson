@@ -34,7 +34,7 @@ import reconcile
 import ygjson
 
 IDS = ygjson.ROOT / "ids"
-KINDS = ("prints", "printings", "cards", "sets", "archetypes", "sealed", "oracles")
+KINDS = ("prints", "printings", "cards", "sets", "archetypes", "sealed", "oracles", "illustrations")
 YGJSON_NAMESPACE = ygjson.YGJSON_NAMESPACE  # defined in ygjson.py, for reconcile.py too; kept here under its name
 _PRINTING_LANGUAGE = re.compile(r"^[A-Za-z]+(?:-[A-Za-z]+)*$")
 
@@ -267,11 +267,14 @@ def run(ledger: dict[str, dict[str, dict]], sets: list[dict], files: dict[str, d
         cleaned_archetype_merges(ledger.get("archetypes", {}), archetypes["archetypes"]), id_field="slug")
     products = [p for body in sealed.values() for p in body.get("products", [])]
     sealed_entries = reconcile.reconcile_sealed(ledger.get("sealed", {}), products)
+    illustration_entries = reconcile.reconcile_illustrations(
+        ledger.get("illustrations", {}), reconcile.current_illustrations(files), card_successor)
     renames = set_renames + archetype_renames
     new = {"prints": print_entries, "printings": printing_entries, "cards": reconcile.stamp_uuids("card", card_entries),
            "sets": reconcile.stamp_uuids("set", set_entries),
            "archetypes": reconcile.stamp_uuids("archetype", archetype_entries),
-           "sealed": reconcile.stamp_uuids("sealed", sealed_entries), "oracles": oracle_entries}
+           "sealed": reconcile.stamp_uuids("sealed", sealed_entries), "oracles": oracle_entries,
+           "illustrations": illustration_entries}
     return new, review_body(new, successors, renames), renames
 
 
@@ -331,16 +334,19 @@ def check(ledger: dict[str, dict[str, dict]], sets: list[dict], files: dict[str,
     errors += _both_ways("archetype", ledger.get("archetypes", {}), {a["slug"] for a in archetypes["archetypes"]})
     errors += _both_ways("sealed product", ledger.get("sealed", {}),
                          {p["id"] for body in sealed.values() for p in body.get("products", [])})
+    illus_keys = {f.key for f in reconcile.current_illustrations(files)}
+    errors += _both_ways("illustration", ledger.get("illustrations", {}), illus_keys, "key")
     errors += _shared_uuids(ledger) + _oracle_errors(ledger.get("cards", {}), ledger.get("oracles", {}))
     return errors + hand_errors(ledger, hand)
 
 
 def _shared_uuids(ledger: Mapping[str, Mapping[str, dict]]) -> list[str]:
-    """UUIDs two records hold: a card's, set's, archetype's or sealed product's `uuid`, a print's or an oracle's id."""
+    """UUIDs two records hold: a card's, set's, archetype's or sealed product's `uuid`, a print's, oracle's or
+    illustration's id."""
     holders: dict[str, list[str]] = defaultdict(list)
     for kind in KINDS:
         for i, e in sorted(ledger.get(kind, {}).items()):
-            if kind in ("prints", "oracles"):
+            if kind in ("prints", "oracles", "illustrations"):
                 holders[i].append(f"{kind} {i}")
             elif "uuid" in e:
                 holders[e["uuid"]].append(f"{kind} {i}")
@@ -371,10 +377,10 @@ def _oracle_errors(cards: Mapping[str, dict], oracles: Mapping[str, dict]) -> li
 
 
 def diff_errors(before: dict[str, dict[str, dict]], after: dict[str, dict[str, dict]]) -> list[str]:
-    """What `after` dropped of `before`: an entry removed, an id, a uuid or a print's birth key changed, a formerKeys,
-    formerIds, names or (an oracle's) cards list that no longer starts with what it held, a print's or printing's key
-    that is neither its new key nor in its new formerKeys/formerIds, or a retired entry whose successors shrank to
-    none."""
+    """What `after` dropped of `before`: an entry removed, an id, a uuid or a print/illustration's birth key changed,
+    a formerKeys, formerIds, names or (an oracle's) cards list that no longer starts with what it held, a print's,
+    printing's or illustration's key that is neither its new key nor in its new formerKeys/formerIds, or a retired
+    entry whose successors shrank to none."""
     errors = []
     for kind in KINDS:
         later = after.get(kind, {})
@@ -391,9 +397,9 @@ def diff_errors(before: dict[str, dict[str, dict]], after: dict[str, dict[str, d
                 held = old.get(field, [])
                 if new.get(field, [])[:len(held)] != held:
                     errors.append(f"{kind} {i}: {field} {held} is not kept at the start of {new.get(field, [])}")
-            if kind == "prints" and _birth(new) != _birth(old):
+            if kind in ("prints", "illustrations") and _birth(new) != _birth(old):
                 errors.append(f"{kind} {i}: born as {_birth(old)!r}, now says {_birth(new)!r}")
-            former = {"prints": "formerKeys", "printings": "formerIds"}.get(kind)
+            former = {"prints": "formerKeys", "printings": "formerIds", "illustrations": "formerKeys"}.get(kind)
             if former and old.get("key") != new.get("key") and old.get("key") not in new.get(former, []):
                 errors.append(f"{kind} {i}: key {old.get('key')!r} is neither its key nor in its {former}")
             if (old.get("status") == new.get("status") == "retired" and old.get("successors")
