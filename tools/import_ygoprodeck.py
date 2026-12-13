@@ -167,7 +167,13 @@ def build_sets(card_list: list[dict], set_list: list[dict], eras: list[dict], ex
     for alias, entry in aliases.items():
         if entry["set"] not in written:
             raise ValueError(f"set alias {alias}: owner {entry['set']} is not a set")
-    return sorted(out, key=lambda s: s["id"]), {raw: aliases.get(sid, {}).get("set", sid) for raw, sid in ids.items()}
+    # An alias with a "language" field is a non-English duplicate set (e.g. Portuguese OTS Tournament Packs): its set
+    # is omitted and its rows are skipped here so import_languages places them under the owner's `languages.<lang>`.
+    return sorted(out, key=lambda s: s["id"]), {
+        raw: aliases[sid]["set"] if sid in aliases else sid
+        for raw, sid in ids.items()
+        if not (sid in aliases and "language" in aliases[sid])
+    }
 
 
 def _present(value) -> bool:
@@ -249,10 +255,12 @@ def build_prints(raw: dict, set_ids: dict[str, str]) -> tuple[list[dict], int, l
     prints: dict[str, dict] = {}
     duplicates, unknown = 0, []
     for row in raw.get("card_sets", []):
+        set_id = set_ids.get(row["set_name"])
+        if set_id is None:
+            continue
         raw_rarity = row.get("set_rarity")
         rarity = rarities.canonical(raw_rarity)
         number = row.get("set_code") if _NUMBER.match(row.get("set_code") or "") else None
-        set_id = set_ids[row["set_name"]]
         pid = ygjson.print_id(set_id, card_id, number, rarity)
         if pid in prints:
             duplicates += 1

@@ -185,15 +185,51 @@ def printing_uuid(printing: str) -> str:
     return str(uuid.uuid5(YGJSON_NAMESPACE, f"printing:{printing}"))
 
 
+# Region letters printed after the hyphen in set numbers, grouped by the language they belong to.
+LANGUAGE_REGIONS: dict[str, frozenset[str]] = {
+    "en": frozenset({"EN", "E", "A", "AU"}),
+    "de": frozenset({"DE", "G"}),
+    "es": frozenset({"SP", "S"}),
+    "fr": frozenset({"FR", "F", "C"}),
+    "it": frozenset({"IT", "I"}),
+    "pt": frozenset({"PT", "P"}),
+    "ja": frozenset({"JP", "JA", "J"}),
+    "ko": frozenset({"KR", "K"}),
+    "en-AE": frozenset({"AE"}),
+    "zh-CN": frozenset({"SC"}),
+    "zh-TW": frozenset({"TC"}),
+}
+REGION_LANGUAGE: dict[str, str] = {region: lang for lang, regions in LANGUAGE_REGIONS.items() for region in regions}
+_TWO_LETTER_REGIONS = frozenset(r for r in REGION_LANGUAGE if len(r) == 2)
+_ONE_LETTER_REGIONS = frozenset(r for r in REGION_LANGUAGE if len(r) == 1)
+# Documented real-world Konami exceptions where a card's printed region letters disagree with its language:
+# - ("power-of-the-duelist", "es", "EN"): Spanish Power of the Duelist prints were physically misprinted with POTD-EN*.
+# - ("yu-gi-oh-world-championship-2015-attendance-cards-ae", "en-AE", "JP"): WCS 2015 Kyoto Asian-English attendance
+#   promos carry 2015-JPP01 / 2015-JPP02 numbers.
+REGION_LANGUAGE_ALLOWLIST: frozenset[tuple[str, str, str]] = frozenset({
+    ("power-of-the-duelist", "es", "EN"),
+    ("yu-gi-oh-world-championship-2015-attendance-cards-ae", "en-AE", "JP"),
+})
+
+
 def region_of(number: str | None) -> str | None:
-    """The region letters of a set number: LOB-EN001 -> EN, LOB-001 -> None. Speed Duel numbers carry a slot letter
-    after the region (LAVD-ENS05), and special editions and promos add two (TDIL-ENSE3, CYHO-ENSP1, RGBT-ENPP5), so a
-    run of three or more letters is the region followed by those letters."""
+    """The region letters of a set number: LOB-EN001 -> EN, LOB-001 -> None, IOC-SE1 -> None, EXPP-SEKR1 -> KR.
+    Speed Duel numbers carry a slot letter after the region (LAVD-ENS05), and special editions and promos add two
+    (TDIL-ENSE3, CYHO-ENSP1, RGBT-ENPP5), so a run of letters starting with a two-letter region code returns that code.
+    A leading 'SE' (Special Edition slot prefix) is stripped when followed by a two-letter region (EXPP-SEKR1 -> KR)
+    and otherwise has no region (IOC-SE1 -> None). Non-region slot letters (such as 'B' on Japanese book promos like
+    G4-B2) return None."""
     m = _REGION.match(number or "")
     if not m:
         return None
     letters = m.group(1)
-    return letters[:2] if len(letters) >= 3 else letters
+    if len(letters) >= 2 and letters[:2] in _TWO_LETTER_REGIONS:
+        return letters[:2]
+    if len(letters) >= 4 and letters.startswith("SE") and letters[2:4] in _TWO_LETTER_REGIONS:
+        return letters[2:4]
+    if len(letters) == 1 and letters in _ONE_LETTER_REGIONS:
+        return letters
+    return None
 
 
 def load_sets(path: Path = SETS) -> list[dict]:
@@ -348,6 +384,15 @@ def _check_sets(sets: list[dict], eras: list[dict]) -> list[str]:
     return errors
 
 
+def _region_language_error(set_id: str, pid: str, lang: str, region: str | None) -> str | None:
+    """Error message when a printing's region letters disagree with its language outside REGION_LANGUAGE_ALLOWLIST."""
+    if region is None:
+        return None
+    if region in LANGUAGE_REGIONS.get(lang, ()) or (set_id, lang, region) in REGION_LANGUAGE_ALLOWLIST:
+        return None
+    return f"print {pid}: region {region!r} disagrees with language {lang!r}"
+
+
 def _check_cards(sets: list[dict], files: dict[str, dict], archetype_slugs: set[str],
                  product_owner: dict[int, str]) -> tuple[list[str], set[str], set[str]]:
     """Returns the errors, the card ids and the print ids."""
@@ -355,6 +400,7 @@ def _check_cards(sets: list[dict], files: dict[str, dict], archetype_slugs: set[
     set_ids = {s["id"] for s in sets}
     set_editions = {s["id"]: s["editions"] for s in sets}
     set_dates = {s["id"]: (s.get("releases") or [{}])[0].get("releaseDate") for s in sets}
+    set_primary_lang = {s["id"]: primary_language(s) for s in sets}
     ocg_sets = {s["id"] for s in sets if is_ocg_set(s)}
     ocg_regions = {"JP", "KR", "AE", "SC", "TC"}
     card_ids: collections.Counter = collections.Counter()
@@ -396,14 +442,26 @@ def _check_cards(sets: list[dict], files: dict[str, dict], archetype_slugs: set[
                     errors.append(f"print {pid}: id must be {expected}")
                 if p["set"] not in set_ids:
                     errors.append(f"print {pid}: set {p['set']} is not in sets.json")
+                expected_region = region_of(p.get("number"))
+                if p.get("region") != expected_region:
+                    errors.append(f"print {pid}: region is {p.get('region')!r}, expected {expected_region!r}")
                 held = p.get("identifiers", {}).get("tcgplayerProductIds", [])
                 if p["set"] in ocg_sets:
                     if p.get("languages"):
                         errors.append(f"print {pid}: OCG print must not carry Western languages")
                     if held or "tcgplayer" in p:
                         errors.append(f"print {pid}: OCG print must not carry TCGplayer data")
-                elif not has_english(p):
-                    errors += _no_english_errors(p, held)
+                    if err := _region_language_error(p["set"], pid, set_primary_lang[p["set"]], p.get("region")):
+                        errors.append(err)
+                else:
+                    if has_english(p):
+                        if err := _region_language_error(p["set"], pid, "en", p.get("region")):
+                            errors.append(err)
+                    else:
+                        errors += _no_english_errors(p, held)
+                    for lang, entry in sorted(p.get("languages", {}).items()):
+                        if err := _region_language_error(p["set"], pid, lang, region_of(entry["number"])):
+                            errors.append(err)
                 for edition, product_id in p.get("tcgplayer", {}).get("editionProducts", {}).items():
                     if product_id not in held or edition not in print_editions(p, set_editions.get(p["set"], [])):
                         errors.append(f"print {pid}: editionProducts names {edition} {product_id}, which is not one "
@@ -648,7 +706,7 @@ def flatten(sets: list[dict], files: dict[str, dict], archetypes: dict,
                     ]
                 else:
                     # (language, edition, the language's entry): English from the print's own fields, the others from
-                    # `languages`, which hold their number, editions and scans and no TCGplayer data.
+                    # `languages`, which hold their number, editions, ygojsonId and scans and no TCGplayer data.
                     each = [("en", edition, None) for edition in print_editions(p, set_editions) if has_english(p)]
                     each += [(lang, edition, entry) for lang, entry in sorted(p.get("languages", {}).items())
                              for edition in language_editions(entry, set_editions)]
@@ -666,8 +724,10 @@ def flatten(sets: list[dict], files: dict[str, dict], archetypes: dict,
                         region = region_of(entry["number"])
                         where = {"number": entry["number"], **({"region": region} if region else {})}
                         sold = {}
-                        identifiers = {k: v for k, v in p.get("identifiers", {}).items()
-                                       if k != "tcgplayerProductIds"}
+                        identifiers = {
+                            **{k: v for k, v in p.get("identifiers", {}).items() if k != "tcgplayerProductIds"},
+                            **({"ygojsonId": entry["ygojsonId"]} if "ygojsonId" in entry else {}),
+                        }
                         scan = entry.get("scans", {}).get(edition)
                     out["printings"][pid] = {
                         "id": pid, **({} if uuids is None else {"key": key}),

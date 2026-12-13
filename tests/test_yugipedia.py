@@ -120,6 +120,27 @@ def test_english_editions_read_only_galleries():
     assert y.english_editions("no gallery here") == []
 
 
+def test_language_editions_reads_non_english_gallery_links_and_ignores_comments():
+    assert y.language_editions(GALLERIES, "fr") == ["first", "unlimited"]
+    assert y.language_editions(GALLERIES, "de") == []
+    assert y.language_editions(GALLERIES, "ja") == []
+    text = (
+        "<gallery>\n"
+        "A.png | German<br />[[Set Card Galleries:X (TCG-DE-UE)|UE]] / [[Set Card Galleries:X (TCG-DE-1E)|1E]]\n"
+        "B.png | Italian<br />[[Set Card Galleries:X (TCG-IT-LE)|LE]]\n"
+        "C.png | Spanish<br />[[Set Card Galleries:X (TCG-SP-1E)|1E]]\n"
+        "D.png | Portuguese<br />[[Set Card Galleries:X (TCG-PT-UE)|UE]]\n"
+        "<!-- E.png | Portuguese<br />[[Set Card Galleries:X (TCG-PT-LE)|LE]] -->\n"
+        "F.png | French<br />[[Set Card Galleries:X (TCG-DE-LE)|LE]]\n"
+        "</gallery>"
+    )
+    assert y.language_editions(text, "de") == ["first", "unlimited"]
+    assert y.language_editions(text, "it") == ["limited"]
+    assert y.language_editions(text, "es") == ["first"]
+    assert y.language_editions(text, "pt") == ["unlimited"]
+    assert y.language_editions("See [[Set Card Galleries:X (TCG-DE-1E)|1E]].", "de") == []
+
+
 def test_page_urls():
     assert y.page_url("Duelist Pack: Yusei 2") == "https://yugipedia.com/wiki/Duelist_Pack:_Yusei_2"
     assert y.page_url("Yu-Gi-Oh! 5D's Volume 1") == "https://yugipedia.com/wiki/Yu-Gi-Oh!_5D%27s_Volume_1"

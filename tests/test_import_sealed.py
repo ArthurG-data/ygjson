@@ -22,7 +22,9 @@ def mkcard(card_id, name, prints, **identifiers):
 
 
 def mkprint(set_id, card_id, number, rarity="rare", variant=None):
-    p = {"id": ygjson.print_id(set_id, card_id, number, rarity, variant), "set": set_id, "number": number, "rarity": rarity}
+    region = ygjson.region_of(number)
+    p = {"id": ygjson.print_id(set_id, card_id, number, rarity, variant), "set": set_id, "number": number,
+         **({"region": region} if region else {}), "rarity": rarity}
     return {**p, "variant": variant, "source": "tcgplayer"} if variant else p
 
 

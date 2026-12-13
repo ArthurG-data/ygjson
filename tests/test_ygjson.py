@@ -120,7 +120,9 @@ def test_dedupe_is_independent_of_input_order():
 @pytest.mark.parametrize("number, region", [("LOB-EN001", "EN"), ("LOB-001", None), ("LAVD-ENS05", "EN"),
                                              ("TKN3-EN005", "EN"),
                                              ("TDIL-ENSE3", "EN"), ("CYHO-ENSP1", "EN"), ("RGBT-ENPP5", "EN"),
-                                             ("SS01-ENAS1", "EN"), ("IOC-SE1", "SE"), ("SDK-E001", "E"), ("RA01-PT012", "PT"),
+                                             ("SS01-ENAS1", "EN"), ("IOC-SE1", None), ("EXPP-SEKR1", "KR"),
+                                             ("G4-B2", None), ("SDK-E001", "E"), ("LOB-A001", "A"),
+                                             ("RA01-PT012", "PT"), ("2017-JPP01", "JP"),
                                              ("", None), (None, None), ("nohyphen", None)])
 def test_region_of(number, region):
     assert ygjson.region_of(number) == region
@@ -385,7 +387,10 @@ def test_flatten_gives_a_french_printing_no_tcgplayer_data_and_its_own_number():
         "id": f"{PRINT_A}:fr:unlimited", "print": PRINT_A, "card": "46986414", "set": SET, "market": "tcg",
         "number": "LOB-FR005",
         "region": "FR", "rarity": "ultra_rare", "rarityTier": 4, "language": "fr", "edition": "unlimited",
-        "finish": "foil", "identifiers": {}, "scan": "https://ms.yugipedia.com/fr.png"}
+        "finish": "foil", "identifiers": {"ygojsonId": "y1"}, "scan": "https://ms.yugipedia.com/fr.png"}
+    no_ygojson = copy.deepcopy(cards)
+    no_ygojson["046"]["cards"][0]["prints"][0]["languages"]["fr"] = {"number": "LOB-FR005", "source": "yugipedia"}
+    assert ygjson.flatten(SETS, no_ygojson, ARCHETYPES)["printings"][f"{PRINT_A}:fr:first"]["identifiers"] == {}
     english = printings[f"{PRINT_A}:en:unlimited"]
     assert english["number"] == "LOB-EN005" and "tcgplayer" in english and "tcgplayerPrice" in english
     ledger = _ledger_for(cards=cards)
@@ -452,7 +457,7 @@ def test_the_number_of_a_print_with_no_english_printing_is_its_own_sources_first
     later = {"pt": {**FRENCH, "number": "LOB-PT005"}, "de": {"number": "LOB-DE005", "source": "yugipedia"}}
     portuguese = _no_english({"id": f"{SET}:46986414:LOB-PT005:common", "number": "LOB-PT005", "region": "PT"}, later)
     assert errors(**edit(cards=portuguese)) == []
-    alone = _no_english(languages={"de": {"number": "LOB-FR005", "source": "yugipedia"}})
+    alone = _no_english(languages={"fr": {"number": "LOB-FR005", "source": "yugipedia"}})
     assert errors(**edit(cards=alone)) == [
         f"print {SET}:46986414:LOB-FR005:common: has no English printing, so it needs a language from ygojson"]
 
@@ -712,3 +717,53 @@ def test_flatten_emits_evaluated_legalities_when_legality_is_passed():
         "tcg": "limited", "ocg": "not_legal", "traditional": "limited",
         "goat": "legal", "edison": "legal", "speed_duel": "not_legal", "master_duel": "not_legal",
     }
+
+
+def test_validate_enforces_region_consistency_and_language_alignment():
+    # Region must match region_of(number)
+    wrong_region = edit(cards=lambda c: _print(c, number="IOC-SE1", region="SE", id=f"{SET}:46986414:IOC-SE1:ultra_rare"))
+    assert any("region is 'SE', expected None" in e for e in errors(**wrong_region))
+
+    # Non-English regions cannot be emitted as English prints
+    for num, reg in (("OP07-PT005", "PT"), ("WJMP-JP018", "JP"), ("TFK-SP001", "SP")):
+        bad = edit(cards=lambda c, num=num, reg=reg: _print(
+            c, number=num, region=reg, id=f"{SET}:46986414:{num}:ultra_rare"))
+        assert any(f"region '{reg}' disagrees with language 'en'" in e for e in errors(**bad))
+
+    # Non-English language entry with mismatched region
+    bad_fr = edit(cards=_french({"number": "LOB-EN005"}))
+    assert any("region 'EN' disagrees with language 'fr'" in e for e in errors(**bad_fr))
+
+    # OCG set region mismatch
+    def add_ocg(s):
+        s.append({"id": "ocg-jp", "code": "OCG", "name": "OCG Set (OCG-JP)", "market": "ocg", "type": "booster",
+                  "editions": ["standard"], "source": "yugipedia",
+                  "releases": [{"language": "ja", "name": "OCG Set"}]})
+
+    def add_ocg_print(c):
+        c["046"]["cards"][0]["prints"].append(
+            {"id": "ocg-jp:46986414:OCG-KR001:rare", "set": "ocg-jp", "number": "OCG-KR001", "region": "KR",
+             "rarity": "rare", "source": "yugipedia"})
+
+    assert any("region 'KR' disagrees with language 'ja'" in e for e in errors(**edit(sets=add_ocg, cards=add_ocg_print)))
+
+    # Documented Konami allowlist exceptions pass
+    potd = {**copy.deepcopy(SETS[0]), "id": "power-of-the-duelist", "code": "POTD", "name": "Power of the Duelist",
+            "tcgplayerGroupIds": []}
+    wcs_ae = {"id": "yu-gi-oh-world-championship-2015-attendance-cards-ae", "code": "2015",
+              "name": "WCS 2015 Attendance Cards (OCG-AE)", "market": "ocg", "type": "promo",
+              "editions": ["standard"], "source": "yugipedia",
+              "releases": [{"language": "en-AE", "name": "WCS 2015"}]}
+    allow_sets = edit(
+        sets=lambda s: s.extend([potd, wcs_ae]),
+        cards=lambda c: c["046"]["cards"][0]["prints"].extend([
+            {"id": "power-of-the-duelist:46986414:POTD-EN001:rare", "set": "power-of-the-duelist",
+             "number": "POTD-EN001", "region": "EN", "rarity": "rare",
+             "languages": {"es": {"number": "POTD-EN001", "source": "ygojson"}}},
+            {"id": "yu-gi-oh-world-championship-2015-attendance-cards-ae:46986414:2015-JPP01:secret_rare",
+             "set": "yu-gi-oh-world-championship-2015-attendance-cards-ae",
+             "number": "2015-JPP01", "region": "JP", "rarity": "secret_rare", "source": "yugipedia"},
+        ]),
+    )
+    assert errors(**allow_sets) == []
+

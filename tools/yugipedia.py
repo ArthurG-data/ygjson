@@ -384,6 +384,41 @@ def english_editions(text: str) -> list[str]:
     return [e for e in ("first", "unlimited", "limited") if e in found]
 
 
+_LANGUAGE_GALLERIES: dict[str, tuple[re.Pattern[str], re.Pattern[str]]] = {
+    lang: (
+        re.compile(rf"(?:{caption})?", re.IGNORECASE),
+        re.compile(rf"\(TCG-{region}-(1E|UE|LE)\)\s*(?:\||\]\])"),
+    )
+    for lang, (region, caption) in {
+        "fr": ("FR", "french"),
+        "de": ("DE", "german"),
+        "it": ("IT", "italian"),
+        "es": ("SP", "spanish"),
+        "pt": ("PT", "portuguese"),
+    }.items()
+}
+
+
+def language_editions(text: str, lang: str) -> list[str]:
+    """The editions a set page's galleries link a card gallery for in `lang` (fr, de, it, es, pt), in edition order
+    (first, unlimited, limited): `French<br />[[Set Card Galleries:X (TCG-FR-1E)|1st Edition]]` -> ["first"]. Empty
+    when `lang` is not a Western TCG language or no gallery line with a matching caption links one."""
+    spec = _LANGUAGE_GALLERIES.get(lang)
+    if spec is None:
+        return []
+    caption_re, gallery_re = spec
+    found = set()
+    for gallery in _GALLERY.findall(_COMMENT.sub("", text)):
+        for line in gallery.splitlines():
+            _, bar, caption = line.partition("|")
+            if not bar:
+                continue
+            region = re.split(r"<br|\[\[", caption, maxsplit=1, flags=re.IGNORECASE)[0].strip()
+            if caption_re.fullmatch(region):
+                found |= {_GALLERY_EDITIONS[code] for code in gallery_re.findall(caption)}
+    return [e for e in ("first", "unlimited", "limited") if e in found]
+
+
 # --- limitation lists ------------------------------------------------------------------------------------------
 
 _OPEN_LIST = re.compile(r"\{\{\s*Limitation list\b", re.IGNORECASE)

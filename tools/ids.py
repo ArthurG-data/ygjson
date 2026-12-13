@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 import sys
 import uuid
@@ -35,6 +36,7 @@ import ygjson
 IDS = ygjson.ROOT / "ids"
 KINDS = ("prints", "printings", "cards", "sets", "archetypes", "sealed", "oracles")
 YGJSON_NAMESPACE = ygjson.YGJSON_NAMESPACE  # defined in ygjson.py, for reconcile.py too; kept here under its name
+_PRINTING_LANGUAGE = re.compile(r"^[A-Za-z]+(?:-[A-Za-z]+)*$")
 
 
 def mint(birth_key: str, taken: Container[str]) -> str:
@@ -47,11 +49,19 @@ def mint(birth_key: str, taken: Container[str]) -> str:
     return new_id
 
 
+def printing_language(printing_id: str) -> str:
+    """Validate and return the language segment of a printing id (`<print id>:<language>:<edition>`)."""
+    parts = printing_id.split(":")
+    if len(parts) != 3 or not parts[0] or not parts[2] or not _PRINTING_LANGUAGE.fullmatch(parts[1]):
+        raise ValueError(f"invalid printing language in {printing_id!r}")
+    return parts[1]
+
+
 def printing_files(entries: Mapping[str, dict]) -> dict[str, list[dict]]:
-    """{language: printings sorted by id}; a printing's language is the second ":" field of its id."""
+    """{language: printings sorted by id}; a printing's language is the validated second ":" field of its id."""
     out: dict[str, list[dict]] = {}
     for i, e in sorted(entries.items()):
-        out.setdefault(i.split(":")[1], []).append(e)
+        out.setdefault(printing_language(i), []).append(e)
     return out
 
 

@@ -157,6 +157,20 @@ def test_a_set_alias_whose_owner_is_missing_fails():
         imp.build_sets([raw_card()], [], ERAS, [], {"x": {"set": "nowhere", "why": "test"}})
 
 
+def test_a_language_set_alias_omits_the_set_and_drops_its_prints():
+    por = "OTS Tournament Pack 7 (POR)"
+    cards = [raw_card(card_sets=[
+        {"set_name": LOB, "set_code": "LOB-EN005", "set_rarity": "Ultra Rare"},
+        {"set_name": por, "set_code": "OP07-PT005", "set_rarity": "Ultra Rare"}])]
+    aliases = {"ots-tournament-pack-7-por": {"set": LOB_ID, "language": "pt", "why": "POR twin"}}
+    sets, ids = imp.build_sets(cards, [{"set_name": por, "set_code": "OP07"}], ERAS, [], aliases)
+    assert [s["id"] for s in sets] == [LOB_ID]
+    assert ids == {LOB: LOB_ID}
+    prints, duplicates, unknown = imp.build_prints(cards[0], ids)
+    assert [p["id"] for p in prints] == [f"{LOB_ID}:46986414:LOB-EN005:ultra_rare"]
+    assert duplicates == 0 and unknown == []
+
+
 def test_rerun_keeps_what_later_tools_added_to_a_set():
     listed = [{"set_name": LOB, "set_code": "LOB", "tcg_date": "2002-03-08"}]
     first, _ = imp.build_sets([raw_card()], listed, ERAS, [])

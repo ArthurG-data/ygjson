@@ -264,6 +264,24 @@ def test_a_set_with_a_yugipedia_printing_gets_a_release_in_that_language():
     assert cards[0]["prints"][1]["languages"] == {"fr": {"number": "BPRO-FR001", "source": "yugipedia"}}
 
 
+def test_unregioned_handles_se_region_and_no_region():
+    assert lang.unregioned("BPRO-FR001") == "BPRO-001"
+    assert lang.unregioned("EXPP-SEKR1") == "EXPP-SE1"
+    assert lang.unregioned("IOC-SE1") == "IOC-SE1"
+    assert lang.unregioned("LOB-001") == "LOB-001"
+
+
+def test_yugipedia_languages_attaches_editions_from_set_page_gallery():
+    sets, cards, ygo_sets = bpro_world()
+    sets[0]["editions"] = ["limited"]  # wrong placeholder edition on the set
+    pages = {BPRO: page("Burst Protocol",
+                        "{{Infobox set\n| en_name = Burst Protocol\n| fr_name = Protocole d'Explosion\n}}\n"
+                        "<gallery>\nBPRO-FR.png | French<br />[[Set Card Galleries:Burst Protocol (TCG-FR-1E)|1st Edition]]\n</gallery>")}
+    lang.yugipedia_languages(sets, cards, ygo_sets, pages, bpro_lists())
+    assert cards[0]["prints"][1]["languages"] == {
+        "fr": {"number": "BPRO-FR001", "editions": ["first"], "source": "yugipedia"}}
+
+
 def test_a_set_whose_page_is_missing_keeps_ygojsons_bare_release():
     sets, cards, ygo_sets = bpro_world()
     lang.yugipedia_languages(sets, cards, ygo_sets, SET_PAGES, bpro_lists())
