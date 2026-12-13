@@ -305,6 +305,7 @@ def test_results_validate_against_the_schemas():
                                date="2002-03-08", image="https://ms.yugipedia.com/a.png", editions=["1st", "limited"],
                                externalIDs={"dbIDs": [1]}))
     card = {**our_card("46986414"), "kind": "monster", "frame": "normal", "hasEffect": False, "isTuner": False,
+            "isTournamentLegal": False, "isMatchWinner": False, "isPhysical": False, "games": [],
             "prints": []}
     imp.apply_card(card, their_card("c", ygoprodeck=46986414, text={"en": {"name": "x"}, "zh-CN": {"name": "黑"}}))
     archetypes = {"archetypes": [arch("hero", "HERO")]}
@@ -691,7 +692,8 @@ def test_languages_validate_against_the_schema():
     found, card_found, cards = lang_world(g, [our_print("LOB-EN001", "ultra_rare")])
     entries, new, _ = imp.match_languages(found, imp.place_english(found, card_found, cards), card_found, cards)
     imp.apply_languages(cards, entries, new)
-    card = {**cards[0], "kind": "monster", "frame": "normal", "hasEffect": False, "isTuner": False}
+    card = {**cards[0], "kind": "monster", "frame": "normal", "hasEffect": False, "isTuner": False,
+            "isTournamentLegal": True, "isMatchWinner": False, "isPhysical": True, "games": ["paper"]}
     eras = [{"code": "dm", "name": "Duel Monsters", "mechanic": "Fusion", "from": "2002-03-08"}]
     sets = [our_set("lob", "Legend of Blue Eyes White Dragon", "LOB", editions=["first"])]
     assert ygjson.validate(sets, eras, {"046": {"cards": [card]}}, {"archetypes": []}) == []

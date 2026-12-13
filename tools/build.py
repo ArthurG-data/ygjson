@@ -59,7 +59,7 @@ def build(version: str, date: str) -> dict[str, dict]:
     errors += sources.problems(manifest, cache=None)
     if errors:
         sys.exit("refusing to build:\n" + "\n".join(errors))
-    flat = ygjson.flatten(sets, files, archetypes, sealed, ledger)
+    flat = ygjson.flatten(sets, files, archetypes, sealed, ledger, legality=legality, as_of=date)
     meta = {"version": version, "date": date, "contractVersion": release_schema.CONTRACT_VERSION,
             "sources": manifest, "idsVersion": IDS_VERSION,
             "reviewCounts": decisions.review_counts(decisions.load_reviews())}

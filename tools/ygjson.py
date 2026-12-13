@@ -39,11 +39,79 @@ LANGUAGES = ("de", "es", "fr", "it", "pt")
 OCG_LANGUAGES = ("ja", "ko", "en-AE", "zh-CN", "zh-TW")
 ALL_LANGUAGES = ("en", *LANGUAGES, *OCG_LANGUAGES)
 EDITIONS = ("first", "unlimited", "limited", "standard")
+# The games a card can belong to, in canonical output order.
+GAMES = ("paper", "master_duel", "duel_links")
+# Physical 1-of-1 gift/trophy cards lacking Konami DB `biko` remarks that are not tournament legal:
+# 68811206 = Tyler the Great Warrior (Make-A-Wish), 20240828 = Decoy (Shohei Ohtani gift card).
+NON_TOURNAMENT_LEGAL_IDS = frozenset({"68811206", "20240828"})
+# Victory Dragon (44910027) is the only tournament-legal Match Winner ever printed.
+TOURNAMENT_LEGAL_MATCH_WINNER_IDS = frozenset({"44910027"})
 # The sources of a TCG print that has no English printing: it was printed only in its `languages`.
 NO_ENGLISH = frozenset({"ygojson", "yugipedia"})
 
 _REGION = re.compile(r"^[^-]+-([A-Z]+)\d")
 _COLOUR_OR_ART_VARIANT = re.compile(r"^(blue|green|purple|red|silver|bronze|[a-g]|version-\d+)$")
+_MATCH_WINNER_RE = re.compile(r"\bwins?\s+the\s+match\b", re.IGNORECASE)
+_ILLEGAL_TEXT_RE = re.compile(
+    r"cannot be used in a duel|cannot be used in official duels|only play this card if you were present at",
+    re.IGNORECASE,
+)
+
+
+def is_match_winner_text(card: Mapping) -> bool:
+    """True when the card's English effect text carries a Match-winning condition."""
+    effect = ((card.get("text") or {}).get("en") or {}).get("effect") or ""
+    return bool(_MATCH_WINNER_RE.search(effect))
+
+
+def has_illegal_text(card: Mapping) -> bool:
+    """True when the card's English effect text states it cannot be played in official Duels."""
+    effect = ((card.get("text") or {}).get("en") or {}).get("effect") or ""
+    return bool(_ILLEGAL_TEXT_RE.search(effect))
+
+
+def sync_playability(
+    card: dict,
+    *,
+    digital_games: Iterable[str] | None = None,
+    cannot_use_in_official_duels: bool = False,
+    keep_illegal: bool = False,
+) -> dict:
+    """Recompute `isPhysical`, `isMatchWinner`, `isTournamentLegal`, and `games` on `card` in place.
+
+    When `digital_games` is None, existing non-paper entries in `card["games"]` (`master_duel`, `duel_links`) are
+    preserved while `"paper"` is synced to `isPhysical`. When `keep_illegal` is True (used by later stages that do not
+    load Konami DB `biko` remarks, such as `import_ocg`), a card that was already physical and marked not tournament
+    legal stays `isTournamentLegal: False`.
+    """
+    was_physical = card.get("isPhysical")
+    was_legal = card.get("isTournamentLegal")
+    is_physical = bool(card.get("prints") or card.get("tcgDate") or card.get("ocgDate"))
+    is_match_winner = is_match_winner_text(card)
+    base_legal = (
+        card.get("kind") in ("monster", "spell", "trap")
+        and is_physical
+        and card.get("id") not in NON_TOURNAMENT_LEGAL_IDS
+        and (not is_match_winner or card.get("id") in TOURNAMENT_LEGAL_MATCH_WINNER_IDS)
+        and not has_illegal_text(card)
+        and not cannot_use_in_official_duels
+    )
+    if keep_illegal and was_physical is True and was_legal is False:
+        is_tournament_legal = False
+    else:
+        is_tournament_legal = base_legal
+
+    if digital_games is None:
+        digital = {g for g in card.get("games", ()) if g != "paper"}
+    else:
+        digital = {g for g in digital_games if g != "paper"}
+    games = [g for g in GAMES if (g == "paper" and is_physical) or g in digital]
+
+    card["isPhysical"] = is_physical
+    card["isMatchWinner"] = is_match_winner
+    card["isTournamentLegal"] = is_tournament_legal
+    card["games"] = games
+    return card
 
 
 @functools.cache
@@ -307,6 +375,17 @@ def _check_cards(sets: list[dict], files: dict[str, dict], archetype_slugs: set[
                 if any(p["set"] not in ocg_sets and p.get("region") not in ocg_regions and set_dates.get(p["set"])
                        for p in card["prints"]):
                     errors.append(f"card {cid}: has a dated TCG print but no tcgDate")
+            expected_physical = bool(card["prints"] or card.get("tcgDate") or card.get("ocgDate"))
+            if card["isPhysical"] != expected_physical:
+                errors.append(f"card {cid}: isPhysical is {card['isPhysical']}, expected {expected_physical}")
+            if ("paper" in card["games"]) != card["isPhysical"]:
+                errors.append(f"card {cid}: games {card['games']} disagrees with isPhysical={card['isPhysical']}")
+            if card["kind"] in ("token", "skill") and card["isTournamentLegal"]:
+                errors.append(f"card {cid}: {card['kind']} cannot be tournament legal")
+            if not card["isPhysical"] and card["isTournamentLegal"]:
+                errors.append(f"card {cid}: non-physical card cannot be tournament legal")
+            if card["isMatchWinner"] and card["isTournamentLegal"] and cid not in TOURNAMENT_LEGAL_MATCH_WINNER_IDS:
+                errors.append(f"card {cid}: match winner cannot be tournament legal")
             for p in card["prints"]:
                 pid = p["id"]
                 if pid in print_ids:
@@ -423,12 +502,31 @@ def validate(sets: list[dict], eras: list[dict], files: dict[str, dict], archety
     card_errors, card_ids, print_ids = _check_cards(sets, files, set(slugs), product_owner)
     errors += card_errors + _check_sealed(sets, sealed, print_ids, product_owner)
     if legality is not None:
-        format_ids = {f["id"] for f in legality["formats"]}
+        set_ids = {s["id"] for s in sets}
+        format_counts = collections.Counter(f["id"] for f in legality["formats"])
+        errors += [f"formats.json: format {fid} is listed {n} times" for fid, n in format_counts.items() if n > 1]
+        format_ids = set(format_counts)
+        derived_formats = {f["id"] for f in legality["formats"] if f.get("derivesFrom") is not None}
+        for fmt in legality["formats"]:
+            base = fmt.get("derivesFrom")
+            if base is not None:
+                if base == fmt["id"]:
+                    errors.append(f"formats.json: format {fmt['id']} cannot derive from itself")
+                elif base not in format_ids:
+                    errors.append(f"formats.json: format {fmt['id']} derivesFrom {base}, which is not in formats.json")
+            for sid in fmt.get("pool", {}).get("excludePrintSets", ()):
+                if sid not in set_ids:
+                    errors.append(f"formats.json: format {fmt['id']} excludePrintSets names unknown set {sid}")
+            for cid in fmt.get("pool", {}).get("excludeCards", ()):
+                if cid not in card_ids:
+                    errors.append(f"formats.json: format {fmt['id']} excludeCards names unknown card {cid}")
         for e in legality["events"]:
             if e["card"] not in card_ids:
                 errors.append(f"legality: event for card {e['card']}, which does not exist")
             if e["format"] not in format_ids:
                 errors.append(f"legality: event for format {e['format']}, which is not in formats.json")
+            elif e["format"] in derived_formats:
+                errors.append(f"legality: event for derived format {e['format']}, which inherits events from its base")
     return errors
 
 
@@ -478,13 +576,17 @@ def price_of(p: dict, edition: str) -> dict | None:
 
 
 def flatten(sets: list[dict], files: dict[str, dict], archetypes: dict,
-            sealed: dict[str, dict] | None = None, ledger: dict[str, dict[str, dict]] | None = None) -> dict[str, dict]:
+            sealed: dict[str, dict] | None = None, ledger: dict[str, dict[str, dict]] | None = None,
+            legality: dict | None = None, as_of: str | None = None) -> dict[str, dict]:
     """The release shape: {"sets": {id: set}, "cards": {id: card with prints as print ids}, "printings": {id: printing},
     "archetypes": {slug: archetype + members}, "products": {id: sealed product}}.
 
     With a ledger, prints and printings carry their permanent ids: a card lists print UUIDs, a printing is keyed
     `<print uuid>:<language>:<edition>` and keeps the readable id as `key` and the print's key as `printKey`, and a
     sealed product's cards point at print UUIDs. Without one the readable ids are used throughout.
+
+    When `legality` ({"formats", "events"}) is supplied, every card also carries an evaluated `legalities` map
+    ({format: status}) computed as of `as_of` (or far-future if omitted).
 
     A printing is a print in one language and edition. For TCG sets, in English (every print but one with no English
     printing, see has_english) it is the print's editions when it has them, else its set's; it carries the print's
@@ -507,6 +609,14 @@ def flatten(sets: list[dict], files: dict[str, dict], archetypes: dict,
             if o["status"] == "live":
                 oracle_of.update({cid: oid for cid in o["cards"]})
 
+    evaluated: dict[str, dict[str, str]] | None = None
+    if legality is not None:
+        import legality as legality_mod
+        all_cards = [card for body in files.values() for card in body["cards"]]
+        evaluated = legality_mod.evaluate_all(
+            all_cards, sets, legality["formats"], legality["events"], as_of or legality_mod.FAR_FUTURE
+        )
+
     def stamped(kind: str, key: str, record: dict) -> dict:
         return {"uuid": ledger[kind][key]["uuid"], **record} if ledger else record
 
@@ -517,8 +627,12 @@ def flatten(sets: list[dict], files: dict[str, dict], archetypes: dict,
     for body in files.values():
         for card in body["cards"]:
             cid = card["id"]
-            out["cards"][cid] = {**stamped("cards", cid, card), **({"oracleId": oracle_of[cid]} if ledger else {}),
-                                 "prints": [p["id"] if uuids is None else uuids[p["id"]] for p in card["prints"]]}
+            out["cards"][cid] = {
+                **stamped("cards", cid, card),
+                **({"oracleId": oracle_of[cid]} if ledger else {}),
+                **({"legalities": evaluated[cid]} if evaluated is not None else {}),
+                "prints": [p["id"] if uuids is None else uuids[p["id"]] for p in card["prints"]],
+            }
             for slug in card.get("archetypes", []):
                 members[slug].append(cid)
             for p in card["prints"]:

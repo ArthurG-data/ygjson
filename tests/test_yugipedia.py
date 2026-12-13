@@ -414,3 +414,86 @@ def test_limitation_lists_accept_a_page_that_names_no_format(wiki, tmp_path):
     pages, _ = wiki
     pages["A"] = list_page(start="October 1, 2026", medium="OCG").replace("| format            = Advanced Format\n", "")
     assert [row["date"] for row in y.limitation_lists("A", "OCG", tmp_path)] == ["2026-10-01"]
+
+
+def test_limitation_list_parses_speed_duel_sections_and_unlimits():
+    sd_page = """{{Limitation list
+| start_date         = July 10, 2026
+| medium             = TCG
+| format             = Speed Duel
+| next               =
+| limited_1          =
+Cocoon of Ultra Evolution (Skill Card)
+| limited_2          =
+Book of Moon
+| limited_3          =
+Vortex Trooper
+| no_longer_on_list  =
+Machine Angel Ritual
+}}"""
+    parsed = y.limitation_list(sd_page)
+    assert parsed == {
+        "date": "2026-07-10",
+        "next": None,
+        "medium": "TCG",
+        "format": "Speed Duel",
+        "statuses": {
+            "Cocoon of Ultra Evolution (Skill Card)": "limited",
+            "Book of Moon": "semi_limited",
+            "Vortex Trooper": "legal",
+            "Machine Angel Ritual": "legal",
+        },
+    }
+
+
+def _md_page(effective_date, cards_lines, following=""):
+    return (
+        f"{{{{Infobox Limited list\n"
+        f"| medium = Yu-Gi-Oh! Master Duel\n"
+        f"| effective_date = {effective_date}\n"
+        f"| next = {following}\n"
+        f"}}}}\n"
+        f"{{{{Master Duel Limitation status list\n"
+        f"| date = {effective_date}\n"
+        f"| cards =\n{cards_lines}\n"
+        f"}}}}"
+    )
+
+
+def test_master_duel_list_parses_all_sections_and_follows_next(wiki, tmp_path):
+    pages, _ = wiki
+    pages["MD1"] = _md_page(
+        "November 6, 2026",
+        "\n".join([
+            "Pot of Greed; Forbidden",
+            "Graceful Charity; Forbidden",
+            "Maxx &quot;C&quot;; Limited",
+            "Ash Blossom &amp; Joyous Spring; Semi-Limited",
+        ]),
+        following="MD2",
+    )
+    pages["MD2"] = _md_page(
+        "December 4, 2026",
+        "\n".join([
+            "Number 40: Gimmick Puppet of Strings; Forbidden; Unlimited // note",
+            "Pot of Greed; Forbidden",
+            "Graceful Charity; Forbidden",
+            'Maxx "C"; Limited',
+            "Ash Blossom & Joyous Spring; Unlimited; Semi-Limited",
+        ]),
+    )
+    got = y.master_duel_lists("MD1", tmp_path)
+    assert [row["date"] for row in got] == ["2026-11-06", "2026-12-04"]
+    assert got[0]["statuses"] == {
+        "Pot of Greed": "banned",
+        "Graceful Charity": "banned",
+        'Maxx "C"': "limited",
+        "Ash Blossom & Joyous Spring": "semi_limited",
+    }
+    assert got[1]["statuses"] == {
+        "Number 40: Gimmick Puppet of Strings": "banned",
+        "Pot of Greed": "banned",
+        "Graceful Charity": "banned",
+        'Maxx "C"': "limited",
+        "Ash Blossom & Joyous Spring": "legal",
+    }

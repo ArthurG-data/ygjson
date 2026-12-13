@@ -53,6 +53,7 @@ _TYPE_RULES: tuple[tuple[str, str], ...] = (
 _TYPE_PATTERNS = tuple((re.compile(p, re.IGNORECASE), t) for p, t in _TYPE_RULES)
 
 _KINDS = {"Spell Card": "spell", "Trap Card": "trap", "Token": "token", "Skill Card": "skill"}
+_DIGITAL_GAMES = {"Master Duel": "master_duel", "Duel Links": "duel_links"}
 _RANK_FRAMES = {"xyz", "xyz_pendulum"}
 # YGOPRODeck's `race` column was VARCHAR(13), truncating 13 Speed Duel Skill character names and leaving one blank.
 _SKILL_CHARACTER_FIXES: dict[str, str] = {
@@ -235,6 +236,8 @@ def card_entry(raw: dict) -> dict:
         images.append(image)
     if images:
         card["images"] = images
+    digital_games = [_DIGITAL_GAMES[f] for f in misc.get("formats") or [] if f in _DIGITAL_GAMES]
+    ygjson.sync_playability(card, digital_games=digital_games)
     return card
 
 
@@ -319,13 +322,15 @@ def build_cards(card_list: list[dict], set_ids: dict[str, str], archetype_slugs:
         card["prints"], dup, unk = build_prints(raw, set_ids)
         duplicates += dup
         unknown.update(unk)
-        files[ygjson.card_bucket(card["id"])].append(merge_card(card, old.get(card["id"]), tcgplayer_sets,
-                                                                foreign_slugs, set_editions))
+        merged = merge_card(card, old.get(card["id"]), tcgplayer_sets, foreign_slugs, set_editions)
+        ygjson.sync_playability(merged)
+        files[ygjson.card_bucket(card["id"])].append(merged)
     # A card YGOPRODeck no longer lists is gone (it was a placeholder id, replaced by a passcode), unless a print
     # of it came from TCGplayer: that print is not ours to drop.
     seen = {c["id"] for cards in files.values() for c in cards}
     for cid, prev in old.items():
         if cid not in seen and any(p.get("source") == "tcgplayer" for p in prev.get("prints", [])):
+            ygjson.sync_playability(prev, keep_illegal=True)
             files[ygjson.card_bucket(cid)].append(prev)
     bodies = {bucket: {"cards": sorted(cards, key=lambda c: int(c["id"]))} for bucket, cards in sorted(files.items())}
     return bodies, {"duplicates": duplicates, "unknown": unknown}

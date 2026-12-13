@@ -1,8 +1,8 @@
 name: live-checks
 
-# Checks that compare the committed data with live sources (TCGplayer/TCGCSV and
-# YGOPRODeck). A failure here means the data needs refreshing; it is a signal,
-# not a gate on pull requests or releases.
+# Checks that compare the committed data with live sources (TCGplayer/TCGCSV,
+# Konami's official F&L lists, and Yugipedia). A failure here means the data
+# needs refreshing; it is a signal, not a gate on pull requests or releases.
 on:
   schedule:
     - cron: "0 6 * * 1"

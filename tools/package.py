@@ -37,6 +37,7 @@ CREATE TABLE sets (id TEXT PRIMARY KEY, uuid TEXT, code TEXT, name TEXT NOT NULL
 CREATE TABLE cards (id TEXT PRIMARY KEY, uuid TEXT, oracle_id TEXT,
                     passcode INTEGER, name TEXT NOT NULL, kind TEXT, frame TEXT, attribute TEXT,
                     monster_type TEXT, level INTEGER, rank INTEGER, link_rating INTEGER, atk INTEGER, def INTEGER,
+                    is_tournament_legal INTEGER, is_match_winner INTEGER, is_physical INTEGER,
                     data TEXT NOT NULL);
 -- An oracle groups a card and its reprints: one row per card it holds.
 CREATE TABLE oracles (id TEXT NOT NULL, card TEXT NOT NULL REFERENCES cards(id), PRIMARY KEY (id, card)) WITHOUT ROWID;
@@ -44,6 +45,8 @@ CREATE TABLE card_names (card TEXT NOT NULL REFERENCES cards(id), language TEXT 
                          PRIMARY KEY (card, language)) WITHOUT ROWID;
 CREATE TABLE card_texts (card TEXT NOT NULL REFERENCES cards(id), language TEXT NOT NULL, effect TEXT,
                          pendulum_effect TEXT, PRIMARY KEY (card, language)) WITHOUT ROWID;
+CREATE TABLE card_legalities (card TEXT NOT NULL REFERENCES cards(id), format TEXT NOT NULL REFERENCES formats(id),
+                              status TEXT NOT NULL, PRIMARY KEY (card, format)) WITHOUT ROWID;
 CREATE TABLE printings (id TEXT PRIMARY KEY, uuid TEXT, oracle_id TEXT,
                         key TEXT NOT NULL, print TEXT NOT NULL, print_key TEXT,
                         card TEXT NOT NULL REFERENCES cards(id), "set" TEXT NOT NULL REFERENCES sets(id),
@@ -74,6 +77,7 @@ CREATE INDEX printings_print ON printings(print);
 CREATE INDEX printings_number ON printings(number);
 CREATE INDEX printings_tcgplayer ON printings(tcgplayer_product_id);
 CREATE INDEX card_names_name ON card_names(name);
+CREATE INDEX card_legalities_format_status ON card_legalities(format, status);
 CREATE INDEX archetype_members_card ON archetype_members(card);
 CREATE INDEX products_set ON products("set");
 CREATE INDEX legality_events_card ON legality_events(card);
@@ -95,7 +99,9 @@ COLUMNS: dict[str, list[tuple[str, str]]] = {
     "cards": [("id", "id"), ("uuid", "uuid"), ("oracle_id", "oracleId"),
               ("passcode", "passcode"), ("name", "name"), ("kind", "kind"), ("frame", "frame"),
               ("attribute", "attribute"), ("monster_type", "monsterType"), ("level", "level"), ("rank", "rank"),
-              ("link_rating", "linkRating"), ("atk", "atk"), ("def", "def")],
+              ("link_rating", "linkRating"), ("atk", "atk"), ("def", "def"),
+              ("is_tournament_legal", "isTournamentLegal"), ("is_match_winner", "isMatchWinner"),
+              ("is_physical", "isPhysical")],
     "printings": [("id", "id"), ("uuid", "uuid"), ("oracle_id", "oracleId"),
                   ("key", "key"), ("print", "print"), ("print_key", "printKey"), ("card", "card"),
                   ("set", "set"), ("market", "market"), ("number", "number"), ("region", "region"),
@@ -134,7 +140,7 @@ def load(docs: dict[str, dict], path: Path) -> None:
         _rows(db, "sets", (_row("sets", s, {"release_date": (s.get("releases") or [{}])[0].get("releaseDate")})
                            for s in docs["AllSets"]["data"].values()))
         cards = docs["AllCards"]["data"].values()
-        _rows(db, "cards", (_row("cards", c, drop=["names", "text"]) for c in cards))
+        _rows(db, "cards", (_row("cards", c, drop=["names", "text", "legalities"]) for c in cards))
         _rows(db, "oracles", sorted({(c["oracleId"], c["id"]) for c in cards if "oracleId" in c}))
         _rows(db, "card_names", ((c["id"], lang, name) for c in cards for lang, name in sorted(c["names"].items())))
         def price(p: dict) -> dict:
@@ -151,6 +157,8 @@ def load(docs: dict[str, dict], path: Path) -> None:
         _rows(db, "products", (_row("products", p) for p in docs["AllProducts"]["data"].values()))
         legality = docs["Legality"]["data"]
         _rows(db, "formats", (_row("formats", f) for f in legality["formats"]))
+        _rows(db, "card_legalities", ((c["id"], fmt, status) for c in cards
+                                      for fmt, status in sorted(c.get("legalities", {}).items())))
         _rows(db, "legality_events", (_row("legality_events", e) for e in legality["events"]))
         ledger = docs["Ids"]["data"]
         _rows(db, "ids", ((kind, i, e.get("key"), e["status"],

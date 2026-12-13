@@ -402,3 +402,50 @@ def test_fetch_all_cards_rejects_truncated_non_final_or_empty_final_pages(tmp_pa
     with pytest.raises(ValueError, match="expected 2 rows, got 1"):
         konami_db.fetch_all_cards("fr", tmp_path, rp=2)
 
+
+def test_parse_search_page_detects_biko_cannot_use_in_official_duels_in_en_and_ja():
+    sample = """<!DOCTYPE html><html><body><div id="card_list">
+    <div class="t_row c_normal">
+      <div class="box_card_name"><span class="card_name">Sanctity of Dragon</span></div>
+      <dd class="box_card_text c_text flex_1">If this card attacks directly, you win the Match.</dd>
+      <dd class="box_card_text c_text flex_1 biko text_linebreak">&lt;hr&gt;*Cannot be used in official Duels.</dd>
+      <input type="hidden" class="link_value" value="/yugiohdb/card_search.action?ope=2&cid=14000">
+    </div>
+    <div class="t_row c_normal">
+      <div class="box_card_name"><span class="card_name">聖なる龍</span></div>
+      <dd class="box_card_text c_text flex_1">マッチに勝利する。</dd>
+      <dd class="box_card_text c_text flex_1 biko text_linebreak">&lt;hr&gt;※公式のデュエルでは使用できません。</dd>
+      <input type="hidden" class="link_value" value="/yugiohdb/card_search.action?ope=2&cid=14001">
+    </div>
+    <div class="t_row c_normal">
+      <div class="box_card_name"><span class="card_name">Victory Dragon</span></div>
+      <dd class="box_card_text c_text flex_1">If this card attacks directly, you win the Match.</dd>
+      <input type="hidden" class="link_value" value="/yugiohdb/card_search.action?ope=2&cid=5860">
+    </div>
+    </div></body></html>"""
+    page = konami_db.parse_search_page(sample)
+    by_cid = {r.cid: r for r in page.cards}
+    assert by_cid[14000].cannot_use_in_official_duels is True
+    assert by_cid[14000].effect == "If this card attacks directly, you win the Match."
+    assert by_cid[14001].cannot_use_in_official_duels is True
+    assert by_cid[5860].cannot_use_in_official_duels is False
+
+
+def test_parse_forbidden_limited_validates_declared_span_mai_counts():
+    valid = """<!DOCTYPE html><html><body>
+    <select id="forbiddenLimitedDate"><option value="2026-10-19" selected>10-19-2026</option></select>
+    <div id="list_forbidden"><span class="mai">2 Card(s)</span>
+      <div class="t_row"><input type="hidden" class="link_value" value="/yugiohdb/card_search.action?ope=2&cid=10354"></div>
+      <div class="t_row"><input type="hidden" class="link_value" value="/yugiohdb/card_search.action?ope=2&cid=4041"></div>
+    </div>
+    <div id="list_limited"><span class="mai">1枚</span>
+      <div class="t_row"><input type="hidden" class="link_value" value="/yugiohdb/card_search.action?ope=2&cid=4861"></div>
+    </div>
+    </body></html>"""
+    fl = konami_db.parse_forbidden_limited(valid, locale="en")
+    assert fl.forbidden == (10354, 4041) and fl.limited == (4861,)
+
+    truncated = valid.replace("2 Card(s)", "5 Card(s)")
+    with pytest.raises(ValueError, match="declared 5 cards, parsed 2"):
+        konami_db.parse_forbidden_limited(truncated, locale="en")
+

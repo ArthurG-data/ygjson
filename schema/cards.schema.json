@@ -12,7 +12,8 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "name", "names", "kind", "frame", "hasEffect", "isTuner", "identifiers", "prints"],
+        "required": ["id", "name", "names", "kind", "frame", "hasEffect", "isTuner", "isTournamentLegal",
+                     "isMatchWinner", "isPhysical", "games", "identifiers", "prints"],
         "properties": {
           "id": {"type": "string", "pattern": "^[0-9]+$", "description": "YGOPRODeck's card id."},
           "passcode": {"type": "integer", "minimum": 0, "description": "The 8-digit number printed on the card. Absent for cards without one: YGOPRODeck's own ids for those are 100,000,000 and up."},
@@ -42,6 +43,11 @@
           "def": {"type": "integer", "minimum": 0, "description": "Absent when the card prints ? and on Link monsters."},
           "hasEffect": {"type": "boolean"},
           "isTuner": {"type": "boolean"},
+          "isTournamentLegal": {"type": "boolean", "description": "Whether the card may be played in official sanctioned TCG/OCG tournaments. False for Tokens, Speed Duel Skills, Konami-marked non-official-duel cards (such as WCS Match Winner prize cards), non-tournament-legal promotional gifts (Get Your Game On!, Tyler the Great Warrior, Decoy), and non-physical digital-only cards."},
+          "isMatchWinner": {"type": "boolean", "description": "Whether the card carries a Match Winner effect ('you win the Match'). Includes both the tournament-banned Victory Dragon and the non-tournament-legal WCS prize cards."},
+          "isPhysical": {"type": "boolean", "description": "Whether the card has a physical paper release (at least one print or a TCG/OCG release date). False for digital-only cards and unprinted Tokens."},
+          "games": {"type": "array", "uniqueItems": true, "items": {"enum": ["paper", "master_duel", "duel_links"]},
+                    "description": "Platforms the card is available on: paper (physical TCG/OCG/Speed Duel), master_duel (Yu-Gi-Oh! Master Duel), duel_links (Yu-Gi-Oh! Duel Links)."},
           "typeline": {"type": "array", "items": {"type": "string", "minLength": 1}, "description": "The type line's tokens in order (Cyberse, Link, Effect)."},
           "archetypes": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"}, "description": "Archetype slugs (data/archetypes.json)."},
           "tcgDate": {"type": "string", "format": "date", "description": "The card's first TCG release (YGOPRODeck, backfilled from its earliest dated TCG print)."},

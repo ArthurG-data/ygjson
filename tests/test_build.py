@@ -5,7 +5,7 @@ import re
 import subprocess
 
 import pytest
-from test_ygjson import ARCHETYPES, CARDS, ERAS, LEGALITY, SEALED, SETS
+from test_ygjson import ALL_FORMATS, ARCHETYPES, CARDS, ERAS, LEGALITY, SEALED, SETS
 
 import build
 import decisions
@@ -14,6 +14,7 @@ import release_schema
 import sources
 import ygjson
 
+FULL_LEGALITY = {"formats": ALL_FORMATS, "events": LEGALITY["events"]}
 REVIEWS = {"tcgplayer-2": {"unmatched": [{"productId": 1}, {"productId": 2}], "groups": [],
                            "ignored": {"unmatched": [{"productId": 3}]}},
            "rarities": {"duplicateRows": 51, "unknown": [{"rarity": "New"}]}}
@@ -29,7 +30,7 @@ def data(monkeypatch):
     monkeypatch.setattr(ygjson, "load_cards", lambda: CARDS)
     monkeypatch.setattr(ygjson, "load_archetypes", lambda: ARCHETYPES)
     monkeypatch.setattr(ygjson, "load_sealed", lambda: SEALED)
-    monkeypatch.setattr(ygjson, "load_legality", lambda: LEGALITY)
+    monkeypatch.setattr(ygjson, "load_legality", lambda: FULL_LEGALITY)
     monkeypatch.setattr(sources, "load", lambda: copy.deepcopy(MANIFEST))
     monkeypatch.setattr(decisions, "load_reviews", lambda: copy.deepcopy(REVIEWS))
     ledger = ids.run({k: {} for k in ids.KINDS}, SETS, CARDS, ARCHETYPES, SEALED, ({}, {}), {})[0]

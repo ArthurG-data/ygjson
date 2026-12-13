@@ -17,7 +17,8 @@ def mkset(set_id, name, kind="booster", groups=(), **over):
 
 def mkcard(card_id, name, prints, **identifiers):
     return {"id": card_id, "name": name, "names": {"en": name}, "kind": "monster", "frame": "normal", "hasEffect": False,
-            "isTuner": False, "identifiers": {"ygoprodeckId": int(card_id), **identifiers}, "prints": prints}
+            "isTuner": False, "isTournamentLegal": True, "isMatchWinner": False, "isPhysical": True, "games": ["paper"],
+            "identifiers": {"ygoprodeckId": int(card_id), **identifiers}, "prints": prints}
 
 
 def mkprint(set_id, card_id, number, rarity="rare", variant=None):

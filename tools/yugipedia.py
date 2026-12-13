@@ -387,29 +387,63 @@ def english_editions(text: str) -> list[str]:
 # --- limitation lists ------------------------------------------------------------------------------------------
 
 _OPEN_LIST = re.compile(r"\{\{\s*Limitation list\b", re.IGNORECASE)
-_LIST_SECTIONS = {"forbidden": "banned", "limited": "limited", "semi_limited": "semi_limited"}
+_OPEN_INFOBOX_LIMITED = re.compile(r"\{\{\s*Infobox Limited list\b", re.IGNORECASE)
+_OPEN_MD_LIST = re.compile(r"\{\{\s*Master Duel Limitation status list\b", re.IGNORECASE)
+_LIST_SECTIONS = {
+    "forbidden": "banned",
+    "limited": "limited",
+    "semi_limited": "semi_limited",
+    "limited_1": "limited",
+    "limited_2": "semi_limited",
+    "limited_3": "legal",
+    "no_longer_on_list": "legal",
+}
+_MD_STATUS = {
+    "forbidden": "banned",
+    "limited": "limited",
+    "semi-limited": "semi_limited",
+    "unlimited": "legal",
+}
 _LIST_FORMAT = "Advanced Format"
+_SPEED_DUEL_FORMAT = "Speed Duel"
+_MD_MEDIUM = "Yu-Gi-Oh! Master Duel"
 MAX_DROPPED_SHARE = 0.25
 
 
-def limitation_list(text: str) -> dict | None:
-    """The page's {{Limitation list}} as {date, next, medium, format, statuses}: `date` is `start_date` in ISO form,
-    `next` the title of the following list or None, `statuses` {card name: banned, limited or semi_limited}. A line's
-    `// note` is dropped.
-
-    None when the page has no such template, when `start_date` is not a full date, or when the forbidden or limited
-    section is empty: a card a list leaves out is legal, so a partial list would move cards that did not change."""
-    body = _template_body(_COMMENT.sub("", text), _OPEN_LIST)
-    if body is None:
-        return None
+def _template_fields(body: str) -> dict[str, str]:
     fields: dict[str, str] = {}
     for field in _split_fields(body):
         key, eq, value = field.partition("=")
         if eq:
             fields[key.strip().lower()] = value.strip()
-    start = clean(fields.get("start_date", ""))
-    date = parse_date(start) if _DATE_FULL.match(start) or _DATE_DMY.match(start) else None
-    if date is None or not fields.get("forbidden") or not fields.get("limited"):
+    return fields
+
+
+def _full_date(raw: str) -> str | None:
+    text = clean(raw)
+    return parse_date(text) if _DATE_FULL.match(text) or _DATE_DMY.match(text) else None
+
+
+def limitation_list(text: str) -> dict | None:
+    """The page's {{Limitation list}} as {date, next, medium, format, statuses}: `date` is `start_date` in ISO form,
+    `next` the title of the following list or None, `statuses` {card name: banned, limited, semi_limited or legal}.
+    Handles both Advanced Format (`forbidden`, `limited`, `semi_limited`) and Speed Duel (`forbidden`, `limited_1`,
+    `limited_2`, `limited_3`, `no_longer_on_list`). A line's `// note` is dropped.
+
+    None when the page has no such template, when `start_date` is not a full date, or when required restriction
+    sections are empty: a card a list leaves out is legal, so a partial list would move cards that did not change."""
+    body = _template_body(_COMMENT.sub("", text), _OPEN_LIST)
+    if body is None:
+        return None
+    fields = _template_fields(body)
+    date = _full_date(fields.get("start_date", ""))
+    fmt = clean(fields.get("format", ""))
+    if date is None:
+        return None
+    if fmt == _SPEED_DUEL_FORMAT:
+        if not fields.get("limited_1") or not fields.get("limited_2"):
+            return None
+    elif not fields.get("forbidden") or not fields.get("limited"):
         return None
     statuses: dict[str, str] = {}
     for section, status in _LIST_SECTIONS.items():
@@ -418,22 +452,30 @@ def limitation_list(text: str) -> dict | None:
             if name:
                 statuses[name] = status
     return {"date": date, "next": clean(fields.get("next", "")) or None, "medium": clean(fields.get("medium", "")),
-            "format": clean(fields.get("format", "")), "statuses": statuses}
+            "format": fmt, "statuses": statuses}
 
 
-def _follows(item: dict, medium: str, previous: dict | None) -> bool:
-    """Whether a page can be the list after `previous`: the same medium, the Advanced Format or none named (OCG pages
-    name none), a later date, and no more than MAX_DROPPED_SHARE of the previous list's cards gone. A list leaves out
-    every legal card, so a page cut short would move the rest to legal."""
-    if item["medium"] != medium or item["format"] not in ("", _LIST_FORMAT):
+def _restricted(statuses: Mapping[str, str]) -> set[str]:
+    return {name for name, status in statuses.items() if status != "legal"}
+
+
+def _follows(item: dict, medium: str, previous: dict | None, format_name: str = _LIST_FORMAT) -> bool:
+    """Whether a page can be the list after `previous`: the same medium, the expected format (or none named for
+    Advanced Format, since OCG pages leave `format` blank), a later date, and no more than MAX_DROPPED_SHARE of the
+    previous list's restricted cards gone. A list leaves out every legal card, so a page cut short would move the rest
+    to legal."""
+    allowed_formats = ("", format_name) if format_name == _LIST_FORMAT else (format_name,)
+    if item["medium"] != medium or item["format"] not in allowed_formats:
         return False
     if previous is None:
         return True
-    dropped = previous["statuses"].keys() - item["statuses"].keys()
-    return item["date"] > previous["date"] and len(dropped) <= len(previous["statuses"]) * MAX_DROPPED_SHARE
+    prev_res = _restricted(previous["statuses"])
+    dropped = prev_res - _restricted(item["statuses"])
+    return item["date"] > previous["date"] and len(dropped) <= len(prev_res) * MAX_DROPPED_SHARE
 
 
-def limitation_lists(first: str, medium: str, cache: Path = DEFAULT_CACHE) -> list[dict]:
+def limitation_lists(first: str, medium: str, cache: Path = DEFAULT_CACHE, *,
+                     format_name: str = _LIST_FORMAT) -> list[dict]:
     """Each `medium` list from the page titled `first` onward, oldest first, following `next`. A page with no `next` is
     asked for again, since it gains one when a new list comes out. The walk ends at a next page that is missing, that
     holds no readable list or that cannot follow the last one (see _follows), so a bad page holds back its list and
@@ -444,7 +486,7 @@ def limitation_lists(first: str, medium: str, cache: Path = DEFAULT_CACHE) -> li
         parsed = _cached_list(title, cache, refresh=False)
         if parsed is None or parsed["next"] is None:
             parsed = _cached_list(title, cache, refresh=True)
-        if parsed is None or not _follows(parsed, medium, lists[-1] if lists else None):
+        if parsed is None or not _follows(parsed, medium, lists[-1] if lists else None, format_name):
             break
         lists.append(parsed)
         title = parsed["next"]
@@ -456,3 +498,56 @@ def limitation_lists(first: str, medium: str, cache: Path = DEFAULT_CACHE) -> li
 def _cached_list(title: str, cache: Path, refresh: bool) -> dict | None:
     page = page_by_title(title, cache, refresh=refresh)
     return limitation_list(wikitext(page)) if page else None
+
+
+def master_duel_list(text: str) -> dict | None:
+    """Parse a Master Duel list page (`{{Infobox Limited list}}` + `{{Master Duel Limitation status list}}`) into
+    {date, next, medium, format, statuses}. None when required metadata or forbidden/limited entries are absent."""
+    cleaned = _COMMENT.sub("", text)
+    ib_body = _template_body(cleaned, _OPEN_INFOBOX_LIMITED)
+    md_body = _template_body(cleaned, _OPEN_MD_LIST)
+    if ib_body is None or md_body is None:
+        return None
+    ib = _template_fields(ib_body)
+    md = _template_fields(md_body)
+    medium = clean(ib.get("medium", ""))
+    date = _full_date(ib.get("effective_date", "")) or _full_date(md.get("date", ""))
+    if medium != _MD_MEDIUM or date is None:
+        return None
+    statuses: dict[str, str] = {}
+    for line in md.get("cards", "").splitlines():
+        head = html.unescape(line.split("//")[0]).strip()
+        parts = [part.strip() for part in head.split(";")]
+        if len(parts) < 2:
+            continue
+        name, raw_status = parts[0], parts[1]
+        status = _MD_STATUS.get(raw_status.lower())
+        if name and status is not None:
+            statuses[name] = status
+    vals = set(statuses.values())
+    if "banned" not in vals or "limited" not in vals:
+        return None
+    return {"date": date, "next": clean(ib.get("next", "")) or None, "medium": medium,
+            "format": "Master Duel", "statuses": statuses}
+
+
+def master_duel_lists(first: str, cache: Path = DEFAULT_CACHE) -> list[dict]:
+    """Every Master Duel list from `first` onward, oldest first, following `next` (refreshing only the last page)."""
+    lists: list[dict] = []
+    title: str | None = first
+    while title:
+        parsed = _cached_md_list(title, cache, refresh=False)
+        if parsed is None or parsed["next"] is None:
+            parsed = _cached_md_list(title, cache, refresh=True)
+        if parsed is None or not _follows(parsed, _MD_MEDIUM, lists[-1] if lists else None, "Master Duel"):
+            break
+        lists.append(parsed)
+        title = parsed["next"]
+    if not lists:
+        raise ValueError(f"{first}: no Master Duel limitation list")
+    return lists
+
+
+def _cached_md_list(title: str, cache: Path, refresh: bool) -> dict | None:
+    page = page_by_title(title, cache, refresh=refresh)
+    return master_duel_list(wikitext(page)) if page else None

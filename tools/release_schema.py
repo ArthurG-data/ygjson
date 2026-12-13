@@ -116,7 +116,17 @@ def schemas() -> dict[str, dict]:
     product = copy.deepcopy(_source("sealed.schema.json")["properties"]["products"]["items"])
     product["properties"]["contents"]["properties"]["cards"]["items"]["properties"]["print"] = {
         **UUID, "description": "The UUID of a print the product holds."}
-    card_record = _record("cardRecord", card, ["uuid", "oracleId"], uuid=UUID, oracleId=UUID,
+    format_ids = _source("formats.schema.json")["properties"]["formats"]["items"]["properties"]["id"]["enum"]
+    eval_status = {"enum": ["legal", "limited", "semi_limited", "banned", "not_legal"]}
+    legalities_prop = {
+        "type": "object",
+        "additionalProperties": False,
+        "required": format_ids,
+        "properties": {fid: eval_status for fid in format_ids},
+        "description": "Evaluated legality status in every format as of meta.date.",
+    }
+    card_record = _record("cardRecord", card, ["uuid", "oracleId", "legalities"], uuid=UUID, oracleId=UUID,
+                          legalities=legalities_prop,
                           prints={"type": "array", "items": UUID, "description": "The card's prints, by UUID."})
     return {
         "AllSets.schema": _file("ygjson AllSets.json", "Every set, keyed by its slug.",

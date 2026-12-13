@@ -270,6 +270,19 @@ def enrich_cards(
                 card["ocgDate"] = min(ja_dates)
                 stats["ocgDatesAdded"] += 1
 
+        # Refresh playability flags with Konami's non-official-duel biko remarks and backfilled dates.
+        has_official_locales = "en" in by_locale or "ja" in by_locale
+        cannot_use = kid is not None and any(
+            row.cannot_use_in_official_duels
+            for loc in ("en", "ja")
+            if (row := (by_locale.get(loc) or {}).get(kid)) is not None
+        )
+        ygjson.sync_playability(
+            card,
+            cannot_use_in_official_duels=cannot_use,
+            keep_illegal=not has_official_locales,
+        )
+
     return stats
 
 

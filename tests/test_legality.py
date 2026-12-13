@@ -36,13 +36,24 @@ def test_statuses_that_are_not_copies_allowed_make_no_event():
     assert [(e["format"], e["status"]) for e in legality.history_events(cards, IDS)] == [("speed_duel", "legal")]
 
 
-def test_lead_status_reads_banlist_info_and_defaults_to_legal():
-    prodeck = [{"id": int(CARD), "banlist_info": {"ban_tcg": "Forbidden", "ban_goat": "Semi-Limited"}},
-               {"id": int(OTHER)}, {"id": 1, "banlist_info": {"ban_tcg": "Limited"}}]
-    lead = legality.lead_status(prodeck, [ygojson_card("uuid-1", speed=("limit1", []), tcg=("limited", []))], IDS, {CARD, OTHER})
-    assert lead == {(CARD, "tcg"): "banned", (CARD, "ocg"): "legal", (CARD, "goat"): "semi_limited",
-                    (OTHER, "tcg"): "legal", (OTHER, "ocg"): "legal", (OTHER, "goat"): "legal",
-                    (CARD, "speed_duel"): "limited"}
+def test_konami_statuses_maps_by_konami_id_and_tracks_missing():
+    import konami_db
+    fl = konami_db.ForbiddenLimited(
+        locale="en", effective_date="2026-10-19", available_dates=("2026-10-19",),
+        forbidden=(4041, 99999), limited=(4007,), semi_limited=(),
+    )
+    statuses, missing = legality.konami_statuses(fl, {4041: CARD, 4007: OTHER})
+    assert statuses == {CARD: "banned", OTHER: "limited"}
+    assert missing == [99999]
+
+
+def test_list_lead_status_defaults_unlisted_to_legal_only_when_complete():
+    assert legality.list_lead_status("tcg", {CARD: "banned"}, {CARD, OTHER}, complete=True) == {
+        (CARD, "tcg"): "banned", (OTHER, "tcg"): "legal"
+    }
+    assert legality.list_lead_status("speed_duel", {CARD: "limited"}, {CARD, OTHER}, complete=False) == {
+        (CARD, "speed_duel"): "limited"
+    }
 
 
 def test_current_status_that_differs_from_the_last_event_gets_an_in_force_by_event():
@@ -50,8 +61,8 @@ def test_current_status_that_differs_from_the_last_event_gets_an_in_force_by_eve
     lead = {(CARD, "tcg"): "semi_limited", (OTHER, "tcg"): "legal", (CARD, "speed_duel"): "limited"}
     events, new = legality.merge([], history, lead, "2026-10-28")
     added = [e for e in events if "inForceBy" in e]
-    assert added == [{"card": CARD, "format": "speed_duel", "status": "limited", "inForceBy": "2026-10-28", "source": "ygojson"},
-                     {"card": CARD, "format": "tcg", "status": "semi_limited", "inForceBy": "2026-10-28", "source": "ygoprodeck"}]
+    assert added == [{"card": CARD, "format": "speed_duel", "status": "limited", "inForceBy": "2026-10-28", "source": "yugipedia"},
+                     {"card": CARD, "format": "tcg", "status": "semi_limited", "inForceBy": "2026-10-28", "source": "konami"}]
     assert (OTHER, "tcg") not in {(e["card"], e["format"]) for e in events}  # legal with no events needs none
 
 
@@ -107,18 +118,18 @@ def test_current_replays_events_up_to_a_date():
 def test_check_reports_each_difference_and_nothing_when_they_agree():
     events = [event(status="banned"), event(status="legal", effective="2012-03-01")]
     lead = {(CARD, "tcg"): "legal", (CARD, "ocg"): "legal", (OTHER, "tcg"): "limited"}
-    assert legality.check(events, lead, "2026-10-28") == [f"card {OTHER} tcg: events say legal, ygoprodeck says limited"]
+    assert legality.check(events, lead, "2026-10-28") == [f"card {OTHER} tcg: events say legal, konami says limited"]
     assert legality.check(events, {(CARD, "tcg"): "banned"}, "2011-01-01") == []
     assert legality.check(events, {(CARD, "speed_duel"): "limited"}, "2026-10-28") == [
-        f"card {CARD} speed_duel: events say legal, ygojson says limited"]
+        f"card {CARD} speed_duel: events say legal, yugipedia says limited"]
 
 
-def run_check(monkeypatch, capsys, events, prodeck):
-    cards = {"046": {"cards": [{"id": CARD, "identifiers": {"ygojsonId": "uuid-1"}}]}}
+def run_check(monkeypatch, capsys, events, konami_lead):
+    cards = {"046": {"cards": [{"id": CARD, "name": "Dark Magician", "identifiers": {"konamiId": 4041}}]}}
     monkeypatch.setattr(legality.ygjson, "load_cards", lambda: cards)
     monkeypatch.setattr(legality.ygjson, "load_legality", lambda: {"formats": [], "events": events})
-    monkeypatch.setattr(legality.ygoprodeck, "cards", lambda refresh=False: prodeck)
-    monkeypatch.setattr(legality, "_load_ygojson", lambda: None)
+    monkeypatch.setattr(legality, "_read_konami_lists", lambda *a, **kw: ([], konami_lead, []))
+    monkeypatch.setattr(legality, "_read_yugipedia_lists", lambda *a, **kw: ([], {}, []))
     monkeypatch.setattr("sys.argv", ["legality.py", "--check", "--as-of", "2026-10-28"])
     with pytest.raises(SystemExit) as e:
         legality.main()
@@ -127,10 +138,10 @@ def run_check(monkeypatch, capsys, events, prodeck):
 
 def test_check_exits_1_on_a_difference_and_0_without(monkeypatch, capsys):
     events = [event(status="banned")]
-    code, out = run_check(monkeypatch, capsys, events, [{"id": int(CARD), "banlist_info": {"ban_tcg": "Forbidden"}}])
-    assert code == 0 and "0 differences" in out and "speed_duel not checked" in out
-    code, out = run_check(monkeypatch, capsys, events, [{"id": int(CARD), "banlist_info": {"ban_tcg": "Limited"}}])
-    assert code == 1 and f"card {CARD} tcg: events say banned, ygoprodeck says limited" in out
+    code, out = run_check(monkeypatch, capsys, events, {(CARD, "tcg"): "banned"})
+    assert code == 0 and "0 differences" in out
+    code, out = run_check(monkeypatch, capsys, events, {(CARD, "tcg"): "limited"})
+    assert code == 1 and f"card {CARD} tcg: events say banned, konami says limited" in out
 
 
 # --- dated lists ------------------------------------------------------------------------------------------------
@@ -233,22 +244,35 @@ def test_a_name_two_cards_share_matches_neither():
     assert statuses == {} and unmatched == ["Same Name"]
 
 
-def test_ygoprodeck_says_nothing_about_a_name_it_gives_no_status_for():
-    # YGOPRODeck has no banlist_info on any name with < >, including cards Konami's list limits.
-    prodeck = [{"id": int(CARD), "name": "Maliss <P> Dormouse"}, {"id": int(OTHER), "name": "Monster Reborn"}]
-    assert legality.lead_status(prodeck, None, {}, {CARD, OTHER}) == {
-        (OTHER, "tcg"): "legal", (OTHER, "ocg"): "legal", (OTHER, "goat"): "legal"}
+def test_read_konami_lists_falls_back_to_in_force_date_when_preannounced(monkeypatch):
+    import konami_db
+    future_en = konami_db.ForbiddenLimited(
+        locale="en", effective_date="2027-01-01", available_dates=("2027-01-01", "2026-10-19"),
+        forbidden=(9999,), limited=(), semi_limited=(),
+    )
+    current_en = konami_db.ForbiddenLimited(
+        locale="en", effective_date="2026-10-19", available_dates=("2027-01-01", "2026-10-19"),
+        forbidden=(4041,), limited=(), semi_limited=(),
+    )
+    current_ja = konami_db.ForbiddenLimited(
+        locale="ja", effective_date="2026-10-01", available_dates=("2026-10-01",),
+        forbidden=(), limited=(4041,), semi_limited=(),
+    )
+    asked = []
 
+    def fake_fetch(loc, *, date=None, refresh=False):
+        asked.append((loc, date))
+        if loc == "en":
+            return current_en if date == "2026-10-19" else future_en
+        return current_ja
 
-def test_an_unknown_banlist_status_is_an_error_not_legal():
-    prodeck = [{"id": int(CARD), "banlist_info": {"ban_tcg": "Unlimited-ish"}}]
-    with pytest.raises(ValueError, match=rf"{CARD}.*tcg.*Unlimited-ish"):
-        legality.lead_status(prodeck, None, {}, {CARD})
-
-
-def test_a_status_on_a_name_with_angle_brackets_still_counts():
-    prodeck = [{"id": int(CARD), "name": "Maliss <P> Dormouse", "banlist_info": {"ban_tcg": "Limited"}}]
-    assert legality.lead_status(prodeck, None, {}, {CARD})[(CARD, "tcg")] == "limited"
+    monkeypatch.setattr(legality.konami_db, "fetch_forbidden_limited", fake_fetch)
+    lists, lead, missing = legality._read_konami_lists({4041: CARD}, {CARD, OTHER}, "2026-12-13", refresh=False)
+    assert asked == [("en", None), ("en", "2026-10-19"), ("ja", None)]
+    assert [entry["date"] for entry in lists] == ["2026-10-19", "2026-10-01"]
+    assert lead[(CARD, "tcg")] == "banned" and lead[(OTHER, "tcg")] == "legal"
+    assert lead[(CARD, "ocg")] == "limited" and lead[(OTHER, "ocg")] == "legal"
+    assert missing == []
 
 
 def test_an_undated_legal_row_goes_when_its_source_no_longer_states_the_card():
@@ -275,3 +299,170 @@ def test_an_undated_restriction_stays_when_its_source_goes_silent():
     row = undated(status="banned")
     events, _ = legality.merge([row], [], {}, "2026-11-07")
     assert events == [row]
+
+
+def test_konami_source_takes_precedence_over_yugipedia_on_same_date():
+    lists = [
+        {"format": "tcg", "date": "2026-10-19", "statuses": {CARD: "banned"}, "complete": True, "source": "yugipedia"},
+        {"format": "tcg", "date": "2026-10-19", "statuses": {CARD: "banned"}, "complete": True, "source": "konami"},
+    ]
+    got = legality.list_events(lists, [], "2026-12-13")
+    assert got == [{"card": CARD, "format": "tcg", "status": "banned", "effective": "2026-10-19", "source": "konami"}]
+
+
+# --- five-state declarative evaluator ---------------------------------------------------------------------------
+
+def _mk_card(cid, *, kind="monster", tl=True, mw=False, phys=True, games=("paper",),
+             tcg_date=None, ocg_date=None, prints=()):
+    c = {"id": cid, "kind": kind, "isTournamentLegal": tl, "isMatchWinner": mw, "isPhysical": phys,
+         "games": list(games), "prints": list(prints)}
+    if tcg_date:
+        c["tcgDate"] = tcg_date
+    if ocg_date:
+        c["ocgDate"] = ocg_date
+    return c
+
+
+def test_evaluate_all_handles_pools_cutoffs_exclusions_traditional_skills_and_digital():
+    sets = [
+        {"id": "lob", "market": "tcg", "type": "booster", "releases": [{"language": "en", "releaseDate": "2002-03-08"}]},
+        {"id": "gbi", "market": "tcg", "type": "promo", "releases": [{"language": "en", "releaseDate": "2003-04-17"}]},
+        {"id": "crv", "market": "tcg", "type": "booster", "releases": [{"language": "en", "releaseDate": "2005-08-17"}]},
+        {"id": "sbcb", "market": "tcg", "type": "speed_duel", "releases": [{"language": "en", "releaseDate": "2020-11-26"}]},
+        {"id": "phni-jp", "market": "ocg", "type": "booster", "releases": [{"language": "ja", "releaseDate": "2023-10-28"}]},
+    ]
+    formats = [
+        {"id": "tcg", "pool": {"market": "tcg", "requireTournamentLegal": True}},
+        {"id": "ocg", "pool": {"market": "ocg", "requireTournamentLegal": True}},
+        {"id": "traditional", "derivesFrom": "tcg", "statusMap": {"banned": "limited"},
+         "pool": {"market": "tcg", "requireTournamentLegal": True}},
+        {"id": "goat", "pool": {"market": "tcg", "releaseCutoff": "2005-08-16", "excludePrintSets": ["gbi"],
+                                "excludeCards": ["9"], "requireTournamentLegal": True}},
+        {"id": "speed_duel", "pool": {"allowKinds": ["monster", "spell", "trap", "skill"],
+                                      "requireTournamentLegal": True, "requireTournamentLegalExceptKinds": ["skill"],
+                                      "setTypes": ["speed_duel"]}},
+        {"id": "master_duel", "pool": {"game": "master_duel", "requireTournamentLegal": True}},
+    ]
+    cards = [
+        # 1: Released in 2002 TCG, banned in TCG, limited in GOAT, printed in Speed Duel, in Master Duel
+        _mk_card("1", tcg_date="2002-03-08", ocg_date="1999-05-01", games=("paper", "master_duel"),
+                 prints=[{"set": "lob"}, {"set": "sbcb"}]),
+        # 2: Only printed in excluded 2003 promo set — tcgDate must NOT bypass excludePrintSets!
+        _mk_card("2", tcg_date="2003-04-17", prints=[{"set": "gbi"}]),
+        # 3: Future-dated TCG preview (> as_of)
+        _mk_card("3", tcg_date="2027-01-28", ocg_date="2026-07-01"),
+        # 4: Non-tournament-legal Match Winner
+        _mk_card("4", tl=False, mw=True, tcg_date="2005-01-01", ocg_date="2005-01-01"),
+        # 5: Speed Duel Skill Card (isTournamentLegal=False, but legal in speed_duel!)
+        _mk_card("5", kind="skill", tl=False, tcg_date="2020-11-26", prints=[{"set": "sbcb"}]),
+        # 6: OCG-only card
+        _mk_card("6", ocg_date="2023-10-28", prints=[{"set": "phni-jp"}]),
+        # 7: Token (never legal anywhere)
+        _mk_card("7", kind="token", tl=False, tcg_date="2002-03-08", prints=[{"set": "lob"}, {"set": "sbcb"}]),
+        # 8: CRV-style sneak peek tcgDate (2005-08-06) before retail release (2005-08-17) -> not_legal in GOAT
+        _mk_card("8", tcg_date="2005-08-06", prints=[{"set": "crv"}]),
+        # 9: Explicitly excluded by pool.excludeCards despite legal-era print
+        _mk_card("9", tcg_date="2002-03-08", prints=[{"set": "lob"}]),
+    ]
+    events = [
+        {"card": "1", "format": "tcg", "status": "banned", "effective": "2005-10-01", "source": "ygojson"},
+        {"card": "1", "format": "goat", "status": "limited", "effective": "2005-04-01", "source": "yugipedia"},
+        {"card": "5", "format": "speed_duel", "status": "limited", "effective": "2026-07-10", "source": "yugipedia"},
+    ]
+    got = legality.evaluate_all(cards, sets, formats, events, as_of="2026-12-13")
+    assert got["1"] == {"tcg": "banned", "ocg": "legal", "traditional": "limited", "goat": "limited",
+                        "speed_duel": "legal", "master_duel": "legal"}
+    assert got["2"] == {"tcg": "legal", "ocg": "not_legal", "traditional": "legal", "goat": "not_legal",
+                        "speed_duel": "not_legal", "master_duel": "not_legal"}
+    assert got["3"]["tcg"] == "not_legal" and got["3"]["traditional"] == "not_legal" and got["3"]["ocg"] == "legal"
+    assert set(got["4"].values()) == {"not_legal"}
+    assert got["5"] == {"tcg": "not_legal", "ocg": "not_legal", "traditional": "not_legal", "goat": "not_legal",
+                        "speed_duel": "limited", "master_duel": "not_legal"}
+    assert got["6"] == {"tcg": "not_legal", "ocg": "legal", "traditional": "not_legal", "goat": "not_legal",
+                        "speed_duel": "not_legal", "master_duel": "not_legal"}
+    assert set(got["7"].values()) == {"not_legal"}
+    assert got["8"]["goat"] == "not_legal" and got["8"]["tcg"] == "legal"
+    assert got["9"]["goat"] == "not_legal" and got["9"]["tcg"] == "legal"
+
+    # Historical as_of respects Speed Duel set releaseDate
+    early = legality.evaluate_all(cards, sets, formats, events, as_of="2019-01-01")
+    assert early["1"]["speed_duel"] == "not_legal" and early["5"]["speed_duel"] == "not_legal"
+
+
+def test_master_duel_check_start_derives_latest_month():
+    assert legality._master_duel_check_start([]) is None
+    assert legality._master_duel_check_start([
+        {"card": "1", "format": "tcg", "status": "banned", "effective": "2027-03-01", "source": "konami"},
+        {"card": "2", "format": "master_duel", "status": "limited", "effective": "2026-12-04", "source": "yugipedia"},
+        {"card": "3", "format": "master_duel", "status": "banned", "effective": "2027-01-09", "source": "yugipedia"},
+    ]) == "January 2027 Lists (Master Duel)"
+
+
+def test_committed_data_iconic_card_legalities_and_invariants():
+    import ygjson
+    sets = ygjson.load_sets()
+    files = ygjson.load_cards()
+    leg = ygjson.load_legality()
+    cards = [c for body in files.values() for c in body["cards"]]
+    by_name = {c["name"]: c for c in cards}
+
+    # Static historical formats must never carry undated inForceBy rows (live formats may briefly hold one if a lead
+    # source updates before Yugipedia publishes the dated list page).
+    assert [e for e in leg["events"] if e["format"] in ("goat", "edison") and "inForceBy" in e] == []
+    ev = legality.evaluate_all(cards, sets, leg["formats"], leg["events"], "2026-12-13")
+
+    # Every currently restricted card in any format must be eligible in that format (never silently masked as not_legal).
+    replay = legality.current(leg["events"], "2026-12-13")
+    for (cid, fmt), status in replay.items():
+        if status != "legal":
+            assert ev[cid][fmt] == status, f"{cid} in {fmt}: replay={status} vs evaluated={ev[cid][fmt]}"
+    # Traditional never evaluates any card as banned
+    assert all(m["traditional"] != "banned" for m in ev.values())
+
+    # Pot of Greed: banned in Edison, limited in GOAT & Traditional (derived from TCG banned)
+    pog = by_name["Pot of Greed"]
+    assert ev[pog["id"]]["goat"] == "limited" and ev[pog["id"]]["edison"] == "banned"
+    assert ev[pog["id"]]["tcg"] == "banned" and ev[pog["id"]]["traditional"] == "limited"
+
+    # GOAT card pool boundaries: Cybernetic Revolution (2005-08-17) and 2005 tins (Exarion Universe) are excluded,
+    # while Embodiment of Apophis (2005-08-06) and DOD legal promos (Mesmeric Control, Widespread Ruin) are legal.
+    assert ev[by_name["Cyber Dragon"]["id"]]["goat"] == "not_legal"
+    assert ev[by_name["Cyber Dragon"]["id"]]["edison"] == "semi_limited"
+    for name in ("Cyber End Dragon", "Exarion Universe"):
+        assert ev[by_name[name]["id"]]["goat"] == "not_legal", name
+        assert ev[by_name[name]["id"]]["edison"] == "legal", name
+    for name in ("Embodiment of Apophis", "Mesmeric Control", "Widespread Ruin"):
+        assert ev[by_name[name]["id"]]["goat"] == "legal", name
+        assert ev[by_name[name]["id"]]["edison"] == "legal", name
+
+    # Egyptian Gods: Obelisk legal in Edison (not GOAT); Ra & Slifer not_legal in both GOAT and Edison
+    assert ev[by_name["Obelisk the Tormentor"]["id"]]["goat"] == "not_legal"
+    assert ev[by_name["Obelisk the Tormentor"]["id"]]["edison"] == "legal"
+    assert ev[by_name["The Winged Dragon of Ra"]["id"]]["goat"] == "not_legal"
+    assert ev[by_name["The Winged Dragon of Ra"]["id"]]["edison"] == "not_legal"
+    assert ev[by_name["Slifer the Sky Dragon"]["id"]]["goat"] == "not_legal"
+    assert ev[by_name["Slifer the Sky Dragon"]["id"]]["edison"] == "not_legal"
+    assert ev[by_name["Doomcaliber Knight"]["id"]]["goat"] == "not_legal"
+    assert ev[by_name["Doomcaliber Knight"]["id"]]["edison"] == "legal"
+
+    # Victory Dragon: only tournament-legal Match Winner
+    vd = by_name["Victory Dragon"]
+    assert vd["isTournamentLegal"] is True and vd["isMatchWinner"] is True
+    assert ev[vd["id"]]["goat"] == "not_legal" and ev[vd["id"]]["edison"] == "banned"
+    # WCS Match Winners: not tournament legal -> not_legal everywhere
+    sd = by_name["Sanctity of Dragon"]
+    assert sd["isTournamentLegal"] is False and sd["isMatchWinner"] is True
+    assert set(ev[sd["id"]].values()) == {"not_legal"}
+    # Illegal promos & 1-of-1 gifts: not_legal everywhere
+    for illegal in ("Get Your Game On!", "Tyler the Great Warrior", "Decoy"):
+        c = by_name[illegal]
+        assert c["isTournamentLegal"] is False and c["isPhysical"] is True
+        assert set(ev[c["id"]].values()) == {"not_legal"}
+    # All tokens are not_legal in every format
+    assert all(set(ev[c["id"]].values()) == {"not_legal"} for c in cards if c["kind"] == "token")
+    # Speed Duel Skill card: non-tournament-legal, never legal outside speed_duel
+    skill = by_name["Cocoon of Ultra Evolution (Skill Card)"]
+    assert skill["kind"] == "skill" and skill["isTournamentLegal"] is False
+    assert {k: v for k, v in ev[skill["id"]].items() if k != "speed_duel"} == {
+        f: "not_legal" for f in ("tcg", "ocg", "traditional", "goat", "edison", "master_duel")
+    }

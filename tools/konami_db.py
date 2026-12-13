@@ -89,6 +89,10 @@ _BR_TAG_RE = re.compile(r"<br\s*/?>", re.IGNORECASE)
 _NAME_ANNOTATION_RE = re.compile(
     r"\s*\((?:Updated from|Geändert von|Actualisé de|Aggiornato da|Actualizado de|Atualizado de)\s*:[^)]*\)\s*$"
 )
+_NON_OFFICIAL_DUEL_RE = re.compile(
+    r"cannot be used in official duels|公式のデュエルでは使用できません",
+    re.IGNORECASE,
+)
 
 
 @dataclass(frozen=True)
@@ -127,6 +131,7 @@ class CardRow:
     pendulum_effect: str | None
     rarity_ids: tuple[int, ...]
     default_iid: int | None
+    cannot_use_in_official_duels: bool = False
 
 
 @dataclass(frozen=True)
@@ -417,6 +422,7 @@ class _SearchPageParser(HTMLParser):
         self._spell_trap_property: str | None = None
         self._effect: str | None = None
         self._pendulum_effect: str | None = None
+        self._cannot_use_in_official_duels = False
         # Active capture target inside the current row: (field_name, end_tag, nesting_depth, buffer)
         self._capture: tuple[str, str, int, list[str]] | None = None
 
@@ -511,8 +517,8 @@ class _SearchPageParser(HTMLParser):
                 self._capture = ("scale", "span", 1, [])
             elif "box_card_pen_effect" in cls:
                 self._capture = ("pendulum_effect", "span", 1, [])
-        elif tag == "dd" and "box_card_text" in cls and "biko" not in cls:
-            self._capture = ("effect", "dd", 1, [])
+        elif tag == "dd" and "box_card_text" in cls:
+            self._capture = ("biko" if "biko" in cls else "effect", "dd", 1, [])
         elif tag == "img":
             self._inspect_img(attrs.get("src") or "")
         elif tag == "input":
@@ -646,6 +652,9 @@ class _SearchPageParser(HTMLParser):
         elif field == "effect":
             text = _clean_text(raw)
             self._effect = text or None
+        elif field == "biko":
+            if _NON_OFFICIAL_DUEL_RE.search(raw):
+                self._cannot_use_in_official_duels = True
 
     def _flush_row(self) -> None:
         if self._cid is None or not self._name:
@@ -671,6 +680,7 @@ class _SearchPageParser(HTMLParser):
             pendulum_effect=self._pendulum_effect,
             rarity_ids=self._rarity_ids,
             default_iid=self._default_iid,
+            cannot_use_in_official_duels=self._cannot_use_in_official_duels,
         ))
 
 
@@ -914,9 +924,11 @@ class _ForbiddenLimitedParser(HTMLParser):
         self.available_dates: list[str] = []
         self.selected_date: str | None = None
         self.sections: dict[str, list[int]] = {"forbidden": [], "limited": [], "semi_limited": []}
+        self.declared_counts: dict[str, int] = {}
         self._in_select = False
         self._section: str | None = None
         self._section_depth = 0
+        self._mai_buf: list[str] | None = None
 
     def handle_starttag(self, tag: str, attrs_list: list[tuple[str, str | None]]) -> None:
         attrs = dict(attrs_list)
@@ -939,27 +951,45 @@ class _ForbiddenLimitedParser(HTMLParser):
 
         if tag == "div":
             self._section_depth += 1
+        elif tag == "span" and "mai" in _classes(attrs) and self._section not in self.declared_counts:
+            self._mai_buf = []
         elif tag == "input" and "link_value" in _classes(attrs):
             if m := _CID_RE.search(attrs.get("value") or ""):
                 cid = int(m.group(1))
                 if cid not in self.sections[self._section]:
                     self.sections[self._section].append(cid)
 
+    def handle_data(self, data: str) -> None:
+        if self._mai_buf is not None:
+            self._mai_buf.append(data)
+
     def handle_endtag(self, tag: str) -> None:
         if self._in_select and tag == "select":
             self._in_select = False
+            return
+        if self._mai_buf is not None and tag == "span":
+            if self._section is not None and (m := _INT_RE.search("".join(self._mai_buf))):
+                self.declared_counts[self._section] = int(m.group(1))
+            self._mai_buf = None
             return
         if self._section is not None and tag == "div":
             self._section_depth -= 1
             if self._section_depth == 0:
                 self._section = None
+                self._mai_buf = None
 
 
 def parse_forbidden_limited(html_text: str, locale: str) -> ForbiddenLimited:
-    """Parse a `forbidden_limited.action` page."""
+    """Parse a `forbidden_limited.action` page, verifying declared section counts when present."""
     parser = _ForbiddenLimitedParser()
     parser.feed(html_text)
     parser.close()
+    for sec, expected in parser.declared_counts.items():
+        actual = len(parser.sections[sec])
+        if actual != expected:
+            raise ValueError(
+                f"konami_db [{locale}] forbidden_limited {sec}: declared {expected} cards, parsed {actual}"
+            )
     effective = parser.selected_date or (parser.available_dates[0] if parser.available_dates else None)
     return ForbiddenLimited(
         locale=locale,
