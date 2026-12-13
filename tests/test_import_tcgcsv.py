@@ -24,9 +24,11 @@ def mkprint(set_id, card_id, number, rarity, **over):
     return p
 
 
-def mkcard(card_id, name, prints):
-    return {"id": card_id, "name": name, "names": {"en": name}, "kind": "monster", "frame": "normal", "hasEffect": False,
-            "isTuner": False, "identifiers": {"ygoprodeckId": int(card_id)}, "prints": prints}
+def mkcard(card_id, name, prints, **over):
+    c = {"id": card_id, "name": name, "names": {"en": name}, "kind": "monster", "frame": "normal", "hasEffect": False,
+         "isTuner": False, "identifiers": {"ygoprodeckId": int(card_id)}, "prints": prints}
+    c.update(over)
+    return c
 
 
 def mkgroup(group_id, name, abbreviation="", published="2002-03-08T00:00:00"):
@@ -1370,8 +1372,9 @@ def full_world():
     sets = [mkset("lob", "Legend of Blue Eyes", "LOB", era="dm"), mkset("tins", "Collectible Tins 2012 Wave 1", "CT09"),
             mkset("ret", "Retro Pack", "RP01", era="dm")]
     cards = [mkcard("100", "Alpha", [mkprint("lob", "100", "LOB-EN001", "unknown", rawRarity="New"),
-                                      mkprint("lob", "100", "LOB-EN002", "rare")]),
-             mkcard("200", "Beta", [mkprint("tins", "200", "CT09-EN001", "rare"), mkprint("ret", "200", "RP01-EN001", "rare")])]
+                                      mkprint("lob", "100", "LOB-EN002", "rare")], tcgDate="2002-03-08"),
+             mkcard("200", "Beta", [mkprint("tins", "200", "CT09-EN001", "rare"), mkprint("ret", "200", "RP01-EN001", "rare")],
+                    tcgDate="2002-03-08")]
     groups = [mkgroup(1, "Legend of Blue Eyes", "LOB"), mkgroup(2, "2012 Collectors Tin"),
               mkgroup(3, "Retro Pack", "RP01"), mkgroup(4, "Retro Pack (2020 Date Reprint)", "RP01")]
     products = {1: [single(1, "Alpha", "LOB-EN001", "Secret Rare", 11), single(1, "Alpha", "LOB-EN002", "Rare", 12)],

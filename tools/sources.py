@@ -15,17 +15,27 @@ and validate.py tells whether a cache is that one.
 from __future__ import annotations
 
 import datetime
+import re
 from collections.abc import Mapping
 from pathlib import Path
 
+import babelcdb
 import fetch
+import konami_db
 import ygjson
 import ygojson_aggregate
 
 PATH = ygjson.ROOT / "sources.json"
 CACHE = ygjson.ROOT / ".cache"
 IMPORTER = {"ygoprodeck": "import_ygoprodeck.py", "ygojson": "import_ygojson.py", "tcgcsv": "import_tcgcsv.py",
-            "yugipedia": "import_yugipedia.py"}
+            "yugipedia": "import_yugipedia.py", "konami": "import_konami.py", "babelcdb": "import_konami.py"}
+CACHE_DIR = {"konami": "konami_db"}
+
+_KONAMI_PAGE_RE = re.compile(
+    rf"^(?:packs_en|search_({'|'.join(konami_db.LOCALES)})_rp{konami_db.SEARCH_RP}_p\d+|card_ja_\d+)\.html$"
+)
+_KONAMI_SEARCH_RE = re.compile(rf"^search_({'|'.join(konami_db.LOCALES)})_rp{konami_db.SEARCH_RP}_p\d+\.html$")
+_KONAMI_CID_RE = re.compile(rb'class="link_value"\s+value="[^"]*cid=(\d+)')
 
 
 def ygoprodeck(dbver: Mapping) -> dict:
@@ -49,6 +59,41 @@ def yugipedia(cache: Path) -> dict | None:
     return {"pages": len(times), "fetchedThrough": newest}
 
 
+def konami(cache: Path) -> dict | None:
+    """The locales, per-locale card counts, and HTML pages read by import_konami in a Konami Card DB cache directory."""
+    if not cache.exists():
+        return None
+    pages = [p for p in cache.glob("*.html") if _KONAMI_PAGE_RE.match(p.name)]
+    if not pages:
+        return None
+    locales = sorted({
+        parts[1]
+        for p in pages
+        if len(parts := p.stem.split("_")) >= 2 and parts[1] in konami_db.LOCALES
+    })
+    cids_by_loc: dict[str, set[bytes]] = {}
+    for p in pages:
+        if m := _KONAMI_SEARCH_RE.match(p.name):
+            cids_by_loc.setdefault(m.group(1), set()).update(_KONAMI_CID_RE.findall(p.read_bytes()))
+    cards = {loc: len(cids) for loc, cids in sorted(cids_by_loc.items())}
+    newest = datetime.datetime.fromtimestamp(max(p.stat().st_mtime for p in pages), datetime.UTC).date().isoformat()
+    return {"locales": locales, "cards": cards, "pages": len(pages), "fetchedThrough": newest}
+
+
+def babelcdb_snapshot(cache: Path) -> dict | None:
+    """The pinned commit and row counts of a BabelCDB cache directory, or None when absent or uncommitted."""
+    cdb_path = cache / "cards.cdb"
+    skills_path = cache / "cards-skills.cdb"
+    commit = babelcdb.cached_commit(cache)
+    if not commit or not cdb_path.exists() or not skills_path.exists():
+        return None
+    return {
+        "commit": commit,
+        "cards": len(babelcdb.read_cdb(cdb_path)),
+        "skills": len(babelcdb.read_cdb(skills_path)),
+    }
+
+
 def load(path: Path = PATH) -> dict:
     return fetch.read_json(path) or {}
 
@@ -70,6 +115,10 @@ def from_cache(cache: Path = CACHE) -> dict:
         out["tcgcsv"] = tcgcsv(groups["results"])
     if (pages := yugipedia(cache / "yugipedia")) is not None:
         out["yugipedia"] = pages
+    if (kdb := konami(cache / "konami_db")) is not None:
+        out["konami"] = kdb
+    if (cdb := babelcdb_snapshot(cache / "babelcdb")) is not None:
+        out["babelcdb"] = cdb
     return out
 
 
@@ -80,7 +129,8 @@ def problems(manifest: dict, cache: Path | None = CACHE) -> list[str]:
     if errors or cache is None:
         return errors
     for name, held in from_cache(cache).items():
-        if held != manifest[name]:
-            errors.append(f"sources.json: {name} is {manifest[name]}, but .cache/{name} holds {held}: "
+        if name not in manifest or held != manifest[name]:
+            cache_dir = CACHE_DIR.get(name, name)
+            errors.append(f"sources.json: {name} is {manifest.get(name)}, but .cache/{cache_dir} holds {held}: "
                           f"rerun {IMPORTER[name]}")
     return errors

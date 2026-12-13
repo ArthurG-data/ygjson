@@ -22,7 +22,7 @@ ERAS = [{"code": "dm", "name": "Duel Monsters", "mechanic": "Fusion", "from": "2
 CARD = {"id": "46986414", "passcode": 46986414, "name": "Dark Magician", "names": {"en": "Dark Magician"},
         "kind": "monster", "frame": "normal", "attribute": "dark", "monsterType": "Spellcaster", "level": 7,
         "atk": 2500, "def": 2100, "hasEffect": False, "isTuner": False, "typeline": ["Spellcaster", "Normal"],
-        "archetypes": ["dark-magician"], "identifiers": {"ygoprodeckId": 46986414},
+        "archetypes": ["dark-magician"], "tcgDate": "2002-03-08", "identifiers": {"ygoprodeckId": 46986414},
         "text": {"en": {"effect": "The ultimate wizard."}},
         "prints": [{"id": PRINT_A, "set": SET, "number": "LOB-EN005", "region": "EN", "rarity": "ultra_rare",
                     "identifiers": {"tcgplayerProductIds": [10]}},

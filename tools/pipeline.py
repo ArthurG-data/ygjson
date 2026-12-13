@@ -1,12 +1,12 @@
-"""Run the import pipeline: the seven stages that turn the cached sources into the committed data, in order.
+"""Run the import pipeline: the eight stages that turn the cached sources into the committed data, in order.
 
     uv run python tools/pipeline.py [--from STAGE] [--refresh SOURCE ...] [--offline]
 
-The stages are import_ygoprodeck, import_ygojson, import_yugipedia, import_tcgcsv, import_languages, import_sealed and
-ids. import_languages comes after import_tcgcsv so that the prints import_tcgcsv mints receive their other languages
-too. Each runs as its own process and prints its own summary; the first that fails stops the run with its exit
-status, and the stages after it do not run. When ids exits 3 (a set or archetype was renamed, see ids.py) the stages
-run once more from the start, as ids asks.
+The stages are import_ygoprodeck, import_ygojson, import_yugipedia, import_tcgcsv, import_konami, import_languages,
+import_sealed and ids. import_konami comes after import_tcgcsv so tcgDate backfill sees TCGplayer-minted prints, and
+before import_languages so Yugipedia card fetches skip cards Konami already supplies. Each runs as its own process and
+prints its own summary; the first that fails stops the run with its exit status, and the stages after it do not run.
+When ids exits 3 (a set or archetype was renamed, see ids.py) the stages run once more from the start, as ids asks.
 
 Each importer keeps what the earlier ones wrote and adds its own fields, so a stage is only right on top of the stages
 before it. After each stage the pipeline notes in .cache/pipeline.json which stage last completed and a hash of the
@@ -15,9 +15,10 @@ unless the stage before it was the last to complete, or a later one, and the fil
 checkout, or a tool run by hand, changes them: then run the whole pipeline), and unless every earlier stage's source
 cache holds the snapshot sources.json says the data came from (an earlier stage would write something else).
 
---refresh SOURCE downloads a source again before its stage runs: ygoprodeck and tcgcsv (their --refresh), ygojson (the
-branch's current commit, import_ygojson's --update). Its stage must be one the run includes. --offline lets no stage
-download anything (YGJSON_OFFLINE, see fetch.py): a stage whose cache is incomplete fails instead.
+--refresh SOURCE downloads a source again before its stage runs: ygoprodeck, tcgcsv and konami (their --refresh),
+ygojson (the branch's current commit, import_ygojson's --update) and babelcdb (master HEAD, import_konami's
+--update-babelcdb). Its stage must be one the run includes. --offline lets no stage download anything (YGJSON_OFFLINE,
+see fetch.py): a stage whose cache is incomplete fails instead.
 """
 from __future__ import annotations
 
@@ -36,11 +37,12 @@ import fetch
 import sources
 import ygjson
 
-STAGES = ("import_ygoprodeck", "import_ygojson", "import_yugipedia", "import_tcgcsv", "import_languages",
-          "import_sealed", "ids")
+STAGES = ("import_ygoprodeck", "import_ygojson", "import_yugipedia", "import_tcgcsv", "import_konami",
+          "import_languages", "import_sealed", "ids")
 SOURCE_STAGE = {"ygoprodeck": "import_ygoprodeck", "ygojson": "import_ygojson", "yugipedia": "import_yugipedia",
-                "tcgcsv": "import_tcgcsv"}
-REFRESH_ARGS = {"ygoprodeck": ["--refresh"], "ygojson": ["--update"], "tcgcsv": ["--refresh"]}
+                "tcgcsv": "import_tcgcsv", "konami": "import_konami", "babelcdb": "import_konami"}
+REFRESH_ARGS = {"ygoprodeck": ["--refresh"], "ygojson": ["--update"], "konami": ["--refresh"],
+                "babelcdb": ["--update-babelcdb"], "tcgcsv": ["--refresh"]}
 RENAMED = 3  # ids.py's exit status after a rename
 TOOLS = Path(__file__).resolve().parent
 STATE = ygjson.ROOT / ".cache" / "pipeline.json"
@@ -89,7 +91,8 @@ def refusals(start: str, refresh: Sequence[str], state: dict, current_hash: str,
     held = sources.from_cache(cache)
     for source, stage in SOURCE_STAGE.items():
         if STAGES.index(stage) < first and source in held and held[source] != manifest.get(source):
-            problems.append(f"--from {start}: .cache/{source} holds {held[source]}, but the data was imported from "
+            cache_dir = sources.CACHE_DIR.get(source, source)
+            problems.append(f"--from {start}: .cache/{cache_dir} holds {held[source]}, but the data was imported from "
                             f"{manifest.get(source)}; run --from {stage}")
     return problems
 
@@ -105,7 +108,9 @@ def run_stage(stage: str, args: Sequence[str], env: dict[str, str]) -> int:
 def run(start: str, refresh: Sequence[str], offline: bool) -> int:
     """Run the stages from `start`; the exit status of the first that fails, else 0."""
     env = {**os.environ, **({fetch.OFFLINE: "1"} if offline else {})}
-    pending = {SOURCE_STAGE[s]: REFRESH_ARGS[s] for s in refresh}
+    pending: dict[str, list[str]] = {}
+    for s in refresh:
+        pending.setdefault(SOURCE_STAGE[s], []).extend(REFRESH_ARGS[s])
     for attempt in (1, 2):
         for stage in STAGES[STAGES.index(start):]:
             status = run_stage(stage, pending.pop(stage, []), env)

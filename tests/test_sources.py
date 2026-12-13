@@ -64,7 +64,7 @@ def test_a_ygojson_cache_not_downloaded_at_a_commit_does_not_match(cache):
     ({}, "'ygoprodeck' is a required property"),
     ({**MANIFEST, "ygojson": {"commit": "latest", "increment": 1559}}, "does not match"),
     ({**MANIFEST, "tcgcsv": {"modifiedOn": "2026-10-27T18:09:35"}}, "is not a 'date'"),
-    ({**MANIFEST, "konami": {}}, "Additional properties"),
+    ({**MANIFEST, "unknown_source": {}}, "Additional properties"),
 ])
 def test_the_manifest_is_checked_against_its_schema_without_the_cache(manifest, error):
     problems = sources.problems(manifest, cache=None)
@@ -166,3 +166,51 @@ def test_with_no_pin_the_importer_asks_for_update(github, tmp_path, monkeypatch)
     with pytest.raises(SystemExit, match="--update"):
         import_ygojson.pinned_cache()
     assert github.asked == []
+
+
+def test_konami_snapshot_counts_only_stage_pages_and_reports_konami_db_dir(tmp_path):
+    kdb = tmp_path / "konami_db"
+    write(kdb / "packs_en.html", "<html></html>")
+    write(
+        kdb / f"search_en_rp{sources.konami_db.SEARCH_RP}_p001.html",
+        '<html><input type="hidden" class="link_value" value="/yugiohdb/card_search.action?ope=2&cid=4007">'
+        '<input type="hidden" class="link_value" value="/yugiohdb/card_search.action?ope=2&cid=4041"></html>',
+    )
+    write(kdb / "card_ja_4041.html", "<html></html>")
+    # Stray/non-stage files must be ignored so probes never break validate.py.
+    write(kdb / "packs_ja.html", "<html></html>")
+    write(kdb / "pack_ja_1101000.html", "<html></html>")
+    write(kdb / "fl_en.html", "<html></html>")
+    write(kdb / "search_en_p001.html", "<html></html>")
+
+    snap = sources.konami(kdb)
+    assert snap is not None
+    assert snap["pages"] == 3
+    assert snap["locales"] == ["en", "ja"]
+    assert snap["cards"] == {"en": 2}
+
+    errs = sources.problems({**MANIFEST, "konami": {**snap, "pages": 99}}, cache=tmp_path)
+    assert len(errs) == 1 and ".cache/konami_db" in errs[0]
+
+
+def test_babelcdb_snapshot_requires_commit_and_counts_rows(tmp_path):
+    import sqlite3
+
+    cdb = tmp_path / "babelcdb"
+    cdb.mkdir()
+    for fname in ("cards.cdb", "cards-skills.cdb"):
+        conn = sqlite3.connect(cdb / fname)
+        conn.execute("CREATE TABLE datas (id INTEGER, ot INTEGER, alias INTEGER, setcode INTEGER, type INTEGER, "
+                     "atk INTEGER, def INTEGER, level INTEGER, race INTEGER, attribute INTEGER, category INTEGER)")
+        conn.execute("CREATE TABLE texts (id INTEGER, name TEXT, desc TEXT)")
+        conn.execute("INSERT INTO datas VALUES (1, 1, 0, 0, 17, 1000, 1000, 4, 1, 1, 0)")
+        conn.execute("INSERT INTO texts VALUES (1, 'Card', 'Desc')")
+        conn.commit()
+        conn.close()
+
+    # Without commit.json, snapshot is None (never emits commit: None).
+    assert sources.babelcdb_snapshot(cdb) is None
+
+    write(cdb / "commit.json", json.dumps({"commit": COMMIT}))
+    assert sources.babelcdb_snapshot(cdb) == {"commit": COMMIT, "cards": 1, "skills": 1}
+

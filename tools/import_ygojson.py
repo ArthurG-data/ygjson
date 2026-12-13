@@ -292,10 +292,16 @@ def apply_card(card: dict, g: dict) -> None:
     db_id = (g.get("externalIDs") or {}).get("dbID")
     if db_id is not None and "konamiId" not in ids:
         ids["konamiId"] = int(db_id)
-    card["names"].update(ygojson_names(g))
-    # YGOJSON's text is rewritten afresh: only what the Yugipedia stage added outlives a run.
-    text = {lang: t for lang, t in (card.get("text") or {}).items() if lang == "en" or t.get("source") == "yugipedia"}
-    text.update(ygojson_text(g))
+    konami_langs = {lang for lang, t in (card.get("text") or {}).items() if t.get("source") == "konami"}
+    for lang, name in ygojson_names(g).items():
+        if lang not in konami_langs:
+            card["names"][lang] = name
+    # YGOJSON's text is rewritten afresh: official Konami text and Yugipedia fallbacks outlive a run.
+    text = {lang: t for lang, t in (card.get("text") or {}).items()
+            if lang == "en" or t.get("source") in ("konami", "yugipedia")}
+    for lang, entry in ygojson_text(g).items():
+        if text.get(lang, {}).get("source") != "konami":
+            text[lang] = entry
     if text:
         card["text"] = text
     else:

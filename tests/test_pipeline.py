@@ -65,7 +65,7 @@ def test_the_whole_pipeline_turns_the_snapshot_into_valid_data(repo):
     assert read(repo, "ids/prints.json")["prints"]
 
     manifest = read(repo, "sources.json")
-    assert set(manifest) == {"ygoprodeck", "ygojson", "tcgcsv", "yugipedia"}
+    assert set(manifest) == {"ygoprodeck", "ygojson", "tcgcsv", "yugipedia", "konami", "babelcdb"}
     checked = run(repo, tool="validate.py")
     assert checked.returncode == 0, checked.stdout + checked.stderr  # sources.json matches the cache too
 
@@ -75,7 +75,7 @@ def test_a_second_run_changes_nothing_and_from_runs_only_the_later_stages(repo):
     before = pipeline.outputs_hash(repo)
     again = run(repo, "--offline", "--from", "import_tcgcsv")
     assert again.returncode == 0, again.stdout + again.stderr
-    assert stages_run(again.stdout) == ["import_tcgcsv", "import_languages", "import_sealed", "ids"]
+    assert stages_run(again.stdout) == ["import_tcgcsv", "import_konami", "import_languages", "import_sealed", "ids"]
     assert pipeline.outputs_hash(repo) == before  # the languages land as in the whole run
     assert run(repo, "--offline").returncode == 0
     assert pipeline.outputs_hash(repo) == before
@@ -87,7 +87,7 @@ def test_a_failing_stage_stops_the_run(repo):
     assert done.returncode == 1
     assert stages_run(done.stdout) == ["import_ygoprodeck", "import_ygojson", "import_yugipedia", "import_tcgcsv"]
     assert "not downloaded, YGJSON_OFFLINE is set" in done.stderr
-    assert "stopped: import_tcgcsv failed; not run: import_languages, import_sealed, ids" in done.stdout
+    assert "stopped: import_tcgcsv failed; not run: import_konami, import_languages, import_sealed, ids" in done.stdout
     assert not (repo / "ids").exists()
     refused = run(repo, "--offline", "--from", "import_sealed")
     assert refused.returncode == 1
@@ -137,7 +137,8 @@ def stages(monkeypatch):
 def test_a_rename_runs_the_stages_once_more(stages):
     stages.status = {"ids": [pipeline.RENAMED]}
     assert pipeline.run("import_tcgcsv", ["tcgcsv"], offline=True) == 0
-    assert [s for s, _ in stages.ran] == ["import_tcgcsv", "import_languages", "import_sealed", "ids", *pipeline.STAGES]
+    assert [s for s, _ in stages.ran] == ["import_tcgcsv", "import_konami", "import_languages", "import_sealed", "ids",
+                                          *pipeline.STAGES]
     assert stages.ran[0] == ("import_tcgcsv", ["--refresh"])
     assert all(args == [] for _, args in stages.ran[1:])  # the refresh is not repeated
 
@@ -149,9 +150,11 @@ def test_a_second_rename_stops_the_run(stages):
 
 
 def test_refresh_passes_each_source_s_flag_to_its_stage(stages):
-    assert pipeline.run("import_ygoprodeck", ["ygojson", "ygoprodeck"], offline=False) == 0
+    assert pipeline.run("import_ygoprodeck", ["ygojson", "ygoprodeck", "konami", "babelcdb"], offline=False) == 0
     assert dict(stages.ran) == {"import_ygoprodeck": ["--refresh"], "import_ygojson": ["--update"],
-                                "import_yugipedia": [], "import_tcgcsv": [], "import_languages": [], "import_sealed": [], "ids": []}
+                                "import_yugipedia": [], "import_tcgcsv": [],
+                                "import_konami": ["--refresh", "--update-babelcdb"],
+                                "import_languages": [], "import_sealed": [], "ids": []}
 
 
 MANIFEST = {"ygoprodeck": {"databaseVersion": "1"}}
@@ -163,9 +166,20 @@ MANIFEST = {"ygoprodeck": {"databaseVersion": "1"}}
     ("import_tcgcsv", [], {}, "no record of an earlier pipeline run"),
     ("import_tcgcsv", [], {"completed": "import_ygojson", "outputs": "h"}, "run --from import_yugipedia"),
     ("import_tcgcsv", [], {"completed": "import_yugipedia", "outputs": "h"}, None),
+    ("import_konami", [], {"completed": "import_tcgcsv", "outputs": "h"}, None),
     ("import_tcgcsv", [], {"completed": "ids", "outputs": "h"}, None),
     ("import_tcgcsv", [], {"completed": "ids", "outputs": "other"}, "the data changed"),
 ])
 def test_refusals(tmp_path, start, refresh, state, problem):
     found = pipeline.refusals(start, refresh, state, "h", MANIFEST, tmp_path)
     assert (found == []) if problem is None else (len(found) == 1 and problem in found[0])
+
+
+def test_refusals_reports_konami_db_cache_dir(tmp_path):
+    kdb = tmp_path / "konami_db"
+    kdb.mkdir()
+    (kdb / "packs_en.html").write_text("<html></html>", encoding="utf-8")
+    manifest = {**MANIFEST, "konami": {"locales": ["en"], "cards": {}, "pages": 99, "fetchedThrough": "2026-01-01"}}
+    found = pipeline.refusals("import_languages", [], {"completed": "import_konami", "outputs": "h"},
+                              "h", manifest, tmp_path)
+    assert len(found) == 1 and ".cache/konami_db holds" in found[0]

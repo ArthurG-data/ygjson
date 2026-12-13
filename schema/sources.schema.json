@@ -35,6 +35,29 @@
         "pages": {"type": "integer", "minimum": 0},
         "fetchedThrough": {"type": "string", "format": "date"}
       }
+    },
+    "konami": {
+      "type": "object", "additionalProperties": false, "required": ["locales", "cards", "pages", "fetchedThrough"],
+      "description": "The Konami Card Database locales, per-locale card counts, and pages cached, and the UTC day the newest of them was fetched.",
+      "properties": {
+        "locales": {"type": "array", "uniqueItems": true, "items": {"enum": ["en", "de", "fr", "it", "es", "pt", "ja", "ko", "ae", "cn"]}},
+        "cards": {
+          "type": "object",
+          "propertyNames": {"enum": ["en", "de", "fr", "it", "es", "pt", "ja", "ko", "ae", "cn"]},
+          "additionalProperties": {"type": "integer", "minimum": 0}
+        },
+        "pages": {"type": "integer", "minimum": 0},
+        "fetchedThrough": {"type": "string", "format": "date"}
+      }
+    },
+    "babelcdb": {
+      "type": "object", "additionalProperties": false, "required": ["commit", "cards", "skills"],
+      "description": "The commit of ProjectIgnis/BabelCDB import_konami read, and the row counts of cards.cdb and cards-skills.cdb.",
+      "properties": {
+        "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "cards": {"type": "integer", "minimum": 0},
+        "skills": {"type": "integer", "minimum": 0}
+      }
     }
   }
 }

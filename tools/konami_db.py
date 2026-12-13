@@ -79,13 +79,16 @@ _RID_RE = re.compile(r"\bt?_?rid_(\d+)\b")
 _PACKC_RE = re.compile(r"\b(packc\d+)\b")
 _CHANGE_PAGE_RE = re.compile(r"ChangePage\((\d+)\)")
 _CHANGE_LANG_RE = re.compile(r"ChangeLanguage\('([a-z]{2})'\)")
-_ATTR_ICON_RE = re.compile(r"attribute_icon_([a-z]+)\.png")
-_EFFECT_ICON_RE = re.compile(r"effect_icon_([a-z]+)\.png")
+_ATTR_ICON_RE = re.compile(r"attribute_icon_([a-z]+)\.(?:png|gif)")
+_EFFECT_ICON_RE = re.compile(r"effect_icon_([a-z]+)\.(?:png|gif)")
 _LINK_ICON_RE = re.compile(r"link([1-9]+)\.png")
 _INT_RE = re.compile(r"(\d+)")
 _DATE_YMD_RE = re.compile(r"\b(\d{4})[/-](\d{1,2})[/-](\d{1,2})\b")
 _DATE_MDY_RE = re.compile(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b")
 _BR_TAG_RE = re.compile(r"<br\s*/?>", re.IGNORECASE)
+_NAME_ANNOTATION_RE = re.compile(
+    r"\s*\((?:Updated from|Geändert von|Actualisé de|Aggiornato da|Actualizado de|Atualizado de)\s*:[^)]*\)\s*$"
+)
 
 
 @dataclass(frozen=True)
@@ -207,6 +210,11 @@ def _clean_text(raw: str) -> str:
 def _clean_inline(raw: str) -> str:
     """Collapse ASCII whitespace inside a single-line label while preserving non-ASCII spaces (U+3000)."""
     return ygjson.clean_name(raw)
+
+
+def strip_name_annotation(name: str) -> str:
+    """Remove Konami's trailing rename note ('(Updated from: ...)', '(Geändert von: ...)', etc.) from a card name."""
+    return _NAME_ANNOTATION_RE.sub("", name)
 
 
 def _classes(attrs: dict[str, str | None]) -> set[str]:
@@ -503,7 +511,7 @@ class _SearchPageParser(HTMLParser):
                 self._capture = ("scale", "span", 1, [])
             elif "box_card_pen_effect" in cls:
                 self._capture = ("pendulum_effect", "span", 1, [])
-        elif tag == "dd" and "box_card_text" in cls:
+        elif tag == "dd" and "box_card_text" in cls and "biko" not in cls:
             self._capture = ("effect", "dd", 1, [])
         elif tag == "img":
             self._inspect_img(attrs.get("src") or "")
@@ -611,7 +619,7 @@ class _SearchPageParser(HTMLParser):
 
     def _finish_capture(self, field: str, raw: str) -> None:
         if field == "name":
-            self._name = _clean_inline(raw) or None
+            self._name = strip_name_annotation(_clean_inline(raw)) or None
         elif field == "ruby":
             self._ruby = _clean_inline(raw) or None
         elif field == "level":
@@ -994,7 +1002,10 @@ def pack_list_url(locale: str) -> str:
     return f"{BASE}/card_list.action?request_locale={loc}"
 
 
-def search_page_url(locale: str, page: int, *, rp: int = 100) -> str:
+SEARCH_RP = 2000
+
+
+def search_page_url(locale: str, page: int, *, rp: int = SEARCH_RP) -> str:
     loc = _validate_locale(locale)
     params = urllib.parse.urlencode({
         "ope": 1,
@@ -1033,19 +1044,30 @@ def fetch_pack_list(locale: str, cache: Path = CACHE, *, refresh: bool = False) 
     return parse_pack_list(raw)
 
 
-def fetch_search_page(locale: str, page: int, cache: Path = CACHE, *, rp: int = 100,
+def fetch_search_page(locale: str, page: int, cache: Path = CACHE, *, rp: int = SEARCH_RP,
                       refresh: bool = False) -> SearchPage:
     loc = _validate_locale(locale)
-    raw = _cached_html(search_page_url(loc, page, rp=rp), cache / f"search_{loc}_p{page:03d}.html", refresh=refresh)
+    raw = _cached_html(search_page_url(loc, page, rp=rp), cache / f"search_{loc}_rp{rp}_p{page:03d}.html",
+                       refresh=refresh)
     return parse_search_page(raw, page=page)
 
 
-def fetch_all_cards(locale: str, cache: Path = CACHE, *, rp: int = 100, refresh: bool = False) -> list[CardRow]:
-    """Fetch every card page for `locale` (100 cards/page) and return all rows deduplicated by `cid`."""
+def fetch_all_cards(locale: str, cache: Path = CACHE, *, rp: int = SEARCH_RP, refresh: bool = False) -> list[CardRow]:
+    """Fetch every card page for `locale` (`rp` cards/page) and return all rows deduplicated by `cid`."""
     first = fetch_search_page(locale, 1, cache, rp=rp, refresh=refresh)
+    if first.total_pages > 1 and len(first.cards) != rp:
+        raise ValueError(
+            f"konami_db [{locale}] page 1/{first.total_pages}: expected {rp} rows, got {len(first.cards)}"
+        )
     seen: dict[int, CardRow] = {row.cid: row for row in first.cards}
     for page in range(2, first.total_pages + 1):
         parsed = fetch_search_page(locale, page, cache, rp=rp, refresh=refresh)
+        if page < first.total_pages and len(parsed.cards) != rp:
+            raise ValueError(
+                f"konami_db [{locale}] page {page}/{first.total_pages}: expected {rp} rows, got {len(parsed.cards)}"
+            )
+        if not parsed.cards:
+            raise ValueError(f"konami_db [{locale}] page {page}/{first.total_pages}: parsed 0 rows")
         for row in parsed.cards:
             seen.setdefault(row.cid, row)
     return list(seen.values())

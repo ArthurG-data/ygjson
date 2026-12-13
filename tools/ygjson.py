@@ -265,6 +265,8 @@ def _check_cards(sets: list[dict], files: dict[str, dict], archetype_slugs: set[
     errors = []
     set_ids = {s["id"] for s in sets}
     set_editions = {s["id"]: s["editions"] for s in sets}
+    set_dates = {s["id"]: (s.get("releases") or [{}])[0].get("releaseDate") for s in sets}
+    ocg_regions = {"JP", "KR", "AE", "SC", "TC"}
     card_ids: collections.Counter = collections.Counter()
     print_ids: dict[str, str] = {}
     for stem, body in files.items():
@@ -279,6 +281,9 @@ def _check_cards(sets: list[dict], files: dict[str, dict], archetype_slugs: set[
                 errors += spacing_errors(f"card {cid} ({lang})", name)
             errors += [f"card {cid}: archetype {a} is not in archetypes.json" for a in card.get("archetypes", [])
                        if a not in archetype_slugs]
+            if card["kind"] in ("monster", "spell", "trap") and not card.get("tcgDate"):
+                if any(p.get("region") not in ocg_regions and set_dates.get(p["set"]) for p in card["prints"]):
+                    errors.append(f"card {cid}: has a dated TCG print but no tcgDate")
             for p in card["prints"]:
                 pid = p["id"]
                 if pid in print_ids:
