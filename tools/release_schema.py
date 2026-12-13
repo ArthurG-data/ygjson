@@ -74,6 +74,12 @@ def _printing(card_id: dict, print_def: dict) -> dict:
     language = {"enum": list(ygjson.ALL_LANGUAGES)}
     languages = "|".join(language["enum"])
     editions = "|".join(ygjson.EDITIONS)
+    identifiers = copy.deepcopy(p["identifiers"])
+    identifiers["properties"]["ygojsonId"] = {
+        "type": "string",
+        "minLength": 1,
+        "description": "YGOJSON's printing id, on printings from YGOJSON.",
+    }
     record = {
         "type": "object",
         "required": ["id", "key", "print", "printKey", "card", "set", "market", "rarity", "language", "edition",
@@ -95,7 +101,7 @@ def _printing(card_id: dict, print_def: dict) -> dict:
             "rarityTier": {"type": "integer", "description": "The rarity's rank, when it has one."},
             "language": language, "edition": EDITION,
             "finish": {"enum": ["foil", "nonfoil", None]},
-            "identifiers": p["identifiers"], "tcgplayer": tcgplayer,
+            "identifiers": identifiers, "tcgplayer": tcgplayer,
             "tcgplayerPrice": {"type": "object", "additionalProperties": False,
                                "required": ["productId", "subTypeName"],
                                "properties": {"productId": {"type": "integer"},

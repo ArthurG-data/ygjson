@@ -488,6 +488,55 @@ def test_an_english_printing_never_takes_a_successor_in_another_language():
     assert got["u1:en:first"]["successors"] == ["u2:en:unlimited"]
 
 
+def test_retired_print_finds_its_successor_by_a_current_prints_language_number():
+    por = "ots-tournament-pack-7-por:46986414:OP07-PT005:super_rare"
+    en = "ots-tournament-pack-7:46986414:OP07-EN005:super_rare"
+    current = reconcile.current_prints({"046": {"cards": [{"id": "46986414", "prints": [
+        {"id": en, "set": "ots-tournament-pack-7", "number": "OP07-EN005", "rarity": "super_rare",
+         "languages": {"pt": {"number": "OP07-PT005", "source": "ygojson"}}}]}]}})
+    got, _ = reconcile.reconcile_prints(ledger(live(por, "id-por"), live(en, "id-en")), current)
+    assert got["id-por"]["status"] == "retired" and got["id-por"]["successors"] == ["id-en"]
+
+
+def test_retired_en_printing_with_non_english_region_redirects_to_reclassified_language():
+    por = "ots-tournament-pack-7-por:46986414:OP07-PT005:super_rare"
+    en = "ots-tournament-pack-7:46986414:OP07-EN005:super_rare"
+    jp = "world-championship-jpp-cards:46986414:2017-JPP01:secret_rare"
+    ocg = "wcs-2017-jp:46986414:2017-JPP01:secret_rare"
+    sp = "tfk:46986414:TFK-SP001:secret_rare"
+    pt_only = "ots-tournament-pack-19:46986414:OP19-PT029:common"
+    pt_en = "ots-tournament-pack-19:46986414:OP19-EN029:common"
+    entries = {
+        "u-por:en:unlimited": pg(f"{por}:en:unlimited", "u-por:en:unlimited"),
+        "u-jp:en:limited": pg(f"{jp}:en:limited", "u-jp:en:limited"),
+        "u-sp:en:unlimited": pg(f"{sp}:en:unlimited", "u-sp:en:unlimited"),
+        "u-pt:en:unlimited": pg(f"{pt_only}:en:unlimited", "u-pt:en:unlimited"),
+    }
+    live_printings = [
+        (en, "en", "unlimited"),
+        (en, "pt", "unlimited"),
+        (ocg, "ja", "standard"),
+        (sp, "es", "unlimited"),
+        (pt_en, "en", "unlimited"),
+    ]
+    print_ids = {en: "u-en", ocg: "u-ocg", sp: "u-sp", pt_en: "u-pt-en"}
+    print_entries = {
+        "u-por": retired(por, "u-por", successors=["u-en"]),
+        "u-en": live(en, "u-en"),
+        "u-jp": retired(jp, "u-jp", successors=["u-ocg"]),
+        "u-ocg": live(ocg, "u-ocg"),
+        "u-sp": live(sp, "u-sp"),
+        "u-pt": retired(pt_only, "u-pt", successors=["u-pt-en"]),
+        "u-pt-en": live(pt_en, "u-pt-en"),
+    }
+    got = reconcile.reconcile_printings(entries, live_printings, print_ids, print_entries)
+    assert got["u-por:en:unlimited"]["successors"] == ["u-en:pt:unlimited"]
+    assert got["u-jp:en:limited"]["successors"] == ["u-ocg:ja:standard"]
+    assert got["u-sp:en:unlimited"]["successors"] == ["u-sp:es:unlimited"]
+    # When the successor lacks the reclassified language (pt), falls back to en
+    assert got["u-pt:en:unlimited"]["successors"] == ["u-pt-en:en:unlimited"]
+
+
 def _set(sid, name, code="AAA", date="2020-01-01", **identifiers):
     return {"id": sid, "name": name, "code": code, "releases": [{"language": "en", "name": name, "releaseDate": date}],
             "identifiers": identifiers}

@@ -19,7 +19,9 @@ def mkset(set_id, name, code, kind="booster", editions=("unlimited",), source="y
 
 
 def mkprint(set_id, card_id, number, rarity, **over):
-    p = {"id": ygjson.print_id(set_id, card_id, number, rarity), "set": set_id, "number": number, "rarity": rarity}
+    region = ygjson.region_of(number)
+    p = {"id": ygjson.print_id(set_id, card_id, number, rarity), "set": set_id, "number": number,
+         **({"region": region} if region else {}), "rarity": rarity}
     p.update(over)
     return p
 
@@ -567,6 +569,24 @@ def test_a_number_no_print_has_mints_a_print_in_the_groups_set():
     assert p["source"] == "tcgplayer" and p["region"] == "EN" and p["number"] == "LOB-EN999"
     assert p["tcgplayer"]["match"] == "minted" and p["identifiers"]["tcgplayerProductIds"] == [7]
     assert out["review"]["unmatched"] == []
+
+
+def test_mint_refuses_non_english_regions_and_non_english_exclusives():
+    w = world([mkprint("lob", "100", "LOB-EN001", "rare")])
+    products = {1: [
+        single(1, "Alpha", "WJMP-JP018", "Ultra Rare", 7),
+        single(1, "Alpha", "TFK-SP001", "Secret Rare", 8),
+        single(1, "Alpha (Japanese Exclusive)", "LOB-099", "Ultra Rare", 9),
+        single(1, "Alpha (Japanese Artwork)", "LOB-EN099", "Ultra Rare", 10),
+    ]}
+    out = go(products=products, **w)
+    assert set(prints_of(out, "100")) == {"lob:100:LOB-EN001:rare", "lob:100:LOB-EN099:ultra_rare"}
+    reasons = {r["productId"]: r["reason"] for r in out["review"]["unmatched"]}
+    assert reasons == {
+        7: "no print has this number, and its region JP is not English",
+        8: "no print has this number, and its region SP is not English",
+        9: "no print has this number, and TCGplayer lists it as a non-English exclusive",
+    }
 
 
 def test_a_group_with_no_set_mints_one_set_and_finds_it_again_on_a_rerun():

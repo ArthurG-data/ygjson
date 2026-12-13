@@ -150,12 +150,17 @@ def unregioned(number: str) -> str:
     if region is None:
         return number
     code, rest = number.split("-", 1)
-    return f"{code}-{rest[len(region):]}"
+    if rest.startswith(region):
+        return f"{code}-{rest[len(region):]}"
+    if rest.startswith(f"SE{region}"):
+        return f"{code}-SE{rest[2 + len(region):]}"
+    return number
 
 
 def place_rows(set_id: str, lang: str, rows: Sequence[tuple[str, str, list[str]]], cards: Mapping[str, list[str]],
                prints: Iterable[dict], held: Mapping[tuple[str, str], set[str]] | None = None,
-               alone: Mapping[tuple[str, str], set[str]] | None = None) -> tuple[dict[str, dict], list[dict]]:
+               alone: Mapping[tuple[str, str], set[str]] | None = None,
+               editions: Sequence[str] | None = None) -> tuple[dict[str, dict], list[dict]]:
     """({print id: language entry}, review rows) for one set card list of the set `set_id` in `lang`. `cards` is
     names_to_cards', `prints` the set's prints and `held` import_ygojson.held_numbers' over all of ours; `alone`, the
     numbers an entry on a print with no English printing is refused by instead (`held` when None).
@@ -163,7 +168,8 @@ def place_rows(set_id: str, lang: str, rows: Sequence[tuple[str, str, list[str]]
     A row's card is the one card its name names, or of several, the one card of them with a print of the set at the
     row's number. Each of its rarities (rarities.canonical) is one printing, which goes on our print of the set with
     that card, that rarity and the same number but for the region (unregioned: BPRO-FR001 on BPRO-EN001),
-    import_ygojson.pick_print choosing among several (LOB-EN001, LOB-E001). The entry is {number, source}; the set's
+    import_ygojson.pick_print choosing among several (LOB-EN001, LOB-E001). The entry is {number, source} plus
+    `editions` when `editions` is given (from the set page's Yugipedia card galleries); otherwise the print's/set's
     editions apply. Our versions of a print (a colour, an art) are passed over: a list names no colour, and gives an
     art version as a row of its own (`// description::(extended art)`), which lands on the plain print when no other
     row of the number gives its rarity, else goes to review as given twice. The rest goes to review, one row per
@@ -202,7 +208,10 @@ def place_rows(set_id: str, lang: str, rows: Sequence[tuple[str, str, list[str]]
                 review.append({"set": set_id, "card": card, "name": name, "language": lang, "number": number,
                                "rarity": raw, "reason": reason})
             elif target is not None:
-                entries[target["id"]] = {"number": number, "source": YUGIPEDIA}
+                entry: dict = {"number": number, "source": YUGIPEDIA}
+                if editions:
+                    entry["editions"] = list(editions)
+                entries[target["id"]] = entry
     return entries, review
 
 
@@ -372,8 +381,10 @@ def yugipedia_languages(sets: list[dict], cards: list[dict], ygo_sets: list[dict
     placed: dict[tuple[str, str], list[str]] = {}
     rows: list[dict] = []
     for (sid, lang), page in sorted(lists.items()):
+        set_page = pages.get(sid)
+        editions = yugipedia.language_editions(yugipedia.wikitext(set_page), lang) if set_page else []
         found, review = ({}, []) if page is None else place_rows(
-            sid, lang, listed[(sid, lang)], names, in_set[sid], held, claimed)
+            sid, lang, listed[(sid, lang)], names, in_set[sid], held, claimed, editions=editions)
         for pid, entry in found.items():
             entries[pid][lang] = entry
             if pid not in english:

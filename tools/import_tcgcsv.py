@@ -114,6 +114,9 @@ _LEAGUE_SUFFIX = re.compile(r" - DL\d+$")
 _SPELLED_OUT = {"EUR": "Emblazoned", "ESR": "Emblazoned", "Emblazoned Ultra Rare": "Emblazoned",
                 "Emblazoned Secret Rare": "Emblazoned"}
 _TOKEN_PREFIX = "Token: "
+_NON_ENGLISH_EXCLUSIVE = re.compile(
+    r"\((?:japanese|korean|chinese|french|german|italian|spanish|portuguese)\s+exclusive\)", re.IGNORECASE
+)
 
 
 def _version_tags(prod: tcgcsv.Product) -> list[str]:
@@ -867,6 +870,11 @@ class Importer:
             return "no print has this number, and its rarity is unknown"
         if prod.number == "N/A":
             return "no print has this number, and TCGplayer's number is N/A"
+        region = ygjson.region_of(prod.number)
+        if region is not None and region not in ygjson.LANGUAGE_REGIONS["en"]:
+            return f"no print has this number, and its region {region} is not English"
+        if _NON_ENGLISH_EXCLUSIVE.search(prod.name):
+            return "no print has this number, and TCGplayer lists it as a non-English exclusive"
         pinned = self.product_mapping.get(str(prod.product_id))
         if pinned is not None:
             card = self.catalog.cards.get(pinned["card"])
@@ -879,7 +887,6 @@ class Importer:
         set_id = self._group_set(prod)
         fields = {"id": ygjson.print_id(set_id, card["id"], prod.number, rarity), "set": set_id, "number": prod.number,
                   "rarity": rarity, "source": SOURCE}
-        region = ygjson.region_of(prod.number)
         if region:
             fields["region"] = region
         before = len(card["prints"])

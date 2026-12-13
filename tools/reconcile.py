@@ -22,22 +22,29 @@ class PrintFacts:
     rarity: str
     variant: str | None
     products: frozenset[int]
+    language_numbers: tuple[str, ...] = ()
 
 
-def parse_key(key: str, products: Iterable[int] = ()) -> PrintFacts:
+def parse_key(key: str, products: Iterable[int] = (), language_numbers: Iterable[str] = ()) -> PrintFacts:
     """Split a readable key (set:card:number:rarity[:variant]) into its parts; the number may be empty."""
     parts = key.split(":", 4)
     if len(parts) < 4:
         raise ValueError(f"not a print key: {key!r}")
     set_id, card, number, rarity = parts[:4]
     variant = parts[4] if len(parts) == 5 else None
-    return PrintFacts(key, set_id, card, number, rarity, variant, frozenset(products))
+    return PrintFacts(key, set_id, card, number, rarity, variant, frozenset(products), tuple(language_numbers))
 
 
 def current_prints(files: dict[str, dict]) -> list[PrintFacts]:
     """The facts of every print in the data/cards bodies, sorted by key."""
-    found = [parse_key(p["id"], (p.get("identifiers") or {}).get("tcgplayerProductIds", []))
-             for body in files.values() for card in body.get("cards", []) for p in card.get("prints", [])]
+    found = [
+        parse_key(
+            p["id"],
+            (p.get("identifiers") or {}).get("tcgplayerProductIds", []),
+            sorted({e["number"] for e in (p.get("languages") or {}).values() if e.get("number")}),
+        )
+        for body in files.values() for card in body.get("cards", []) for p in card.get("prints", [])
+    ]
     return sorted(found, key=lambda f: f.key)
 
 
@@ -125,6 +132,23 @@ def printings_of(sets: list[dict], files: dict[str, dict]) -> list[tuple[str, st
     return sorted(out)
 
 
+def _reclassified_language(key: str, language: str) -> str | None:
+    """When a retired English printing's key carried a non-English region (PT, SP, JP, ...), return the language that
+    region belongs to so `reconcile_printings` can point its successor at the reclassified printing."""
+    if language != "en":
+        return None
+    parts = key.rsplit(":", 2)
+    if len(parts) != 3:
+        return None
+    try:
+        number = parse_key(parts[0]).number
+    except ValueError:
+        return None
+    region = ygjson.region_of(number)
+    target = ygjson.REGION_LANGUAGE.get(region) if region else None
+    return target if target and target != language else None
+
+
 def reconcile_printings(entries: dict[str, dict], printings: list[tuple[str, str, str]], print_ids: Mapping[str, str],
                         print_entries: Mapping[str, dict]) -> dict[str, dict]:
     """Update the printing ledger, keyed by printing id (`<print id>:<language>:<edition>`).
@@ -133,11 +157,14 @@ def reconcile_printings(entries: dict[str, dict], printings: list[tuple[str, str
     `formerIds`. A live entry not in `printings` is retired. Its successors stay in its language, as a reader holding
     a French printing wants a French one: when its print is retired, the same language and edition on each successor
     print if that printing is live, else that print's live printings in the language; when its print is live (the
-    edition, or the language, was dropped), the print's other live printings in the language. None when there are
-    none in the language. An entry already retired and not emitted is left as it is.
-    `entries` is not modified.
+    edition, or the language, was dropped), the print's other live printings in the language. When an `en` printing
+    whose print number carried a non-English region (such as `PT`, `SP`, or `JP`) is retired, the reclassified
+    language is tried first on the successor prints (or the live owner print), falling back to `en`. None when there
+    are none. An entry already retired and not emitted is left as it is. `entries` is not modified.
     """
-    out = {i: {k: list(v) if isinstance(v, list) else v for k, v in e.items()} for i, e in sorted(entries.items())}
+    out: dict[str, dict] = {
+        i: {k: list(v) if isinstance(v, list) else v for k, v in e.items()} for i, e in sorted(entries.items())
+    }
     live_ids: dict[str, str] = {}
     for key, language, edition in printings:
         pid = f"{print_ids[key]}:{language}:{edition}"
@@ -153,6 +180,12 @@ def reconcile_printings(entries: dict[str, dict], printings: list[tuple[str, str
     for pid in live_ids:
         print_id, language, _ = pid.split(":", 2)
         in_language[(print_id, language)].append(pid)
+
+    def targets_for(candidates: Iterable[str], lang: str, ed: str) -> list[str]:
+        tail = f":{lang}:{ed}"
+        return sorted({i for s in candidates for i in
+                       ([s + tail] if s + tail in live_ids else in_language.get((s, lang), []))})
+
     for pid, entry in out.items():
         if pid in live_ids or entry["status"] == "retired":
             continue
@@ -161,13 +194,16 @@ def reconcile_printings(entries: dict[str, dict], printings: list[tuple[str, str
         entry["status"] = "retired"
         if owner is None:
             entry["successors"] = []
-        elif owner["status"] == "retired":
-            # The successor print's printing in the same language and edition, else its live ones in the language.
-            tail = f":{language}:{edition}"
-            entry["successors"] = sorted({i for s in owner["successors"] for i in
-                                          ([s + tail] if s + tail in live_ids else in_language.get((s, language), []))})
-        else:
-            entry["successors"] = sorted(in_language.get((print_id, language), []))
+            continue
+        search_prints = owner["successors"] if owner["status"] == "retired" else [print_id]
+        reclassified = _reclassified_language(entry["key"], language)
+        found = targets_for(search_prints, reclassified, edition) if reclassified is not None else []
+        if not found:
+            if owner["status"] == "retired":
+                found = targets_for(search_prints, language, edition)
+            else:
+                found = sorted(in_language.get((print_id, language), []))
+        entry["successors"] = found
     return dict(sorted(out.items()))
 
 
@@ -474,10 +510,17 @@ def _successor_places(f: PrintFacts) -> tuple[tuple | None, ...]:
 
 
 def _successor_index(current: list[PrintFacts], carried: Mapping[str, str]) -> tuple[dict[tuple, list[str]], ...]:
-    """Ids of the current prints at each place of `_successor_places`, in its order."""
+    """Ids of the current prints at each place of `_successor_places`, in its order. A live print's non-English
+    `languages` numbers are also indexed at places 2 and 3 (`(card, number, rarity, variant)` and `(card, number)`) so
+    a retired print folded into a canonical print's `languages` resolves to it automatically."""
     index: tuple[dict[tuple, list[str]], ...] = tuple(defaultdict(list) for _ in range(5))
     for f in current:
+        cid = carried[f.key]
         for by_place, at in zip(index, _successor_places(f), strict=True):
             if at is not None:
-                by_place[at].append(carried[f.key])
+                by_place[at].append(cid)
+        for num in f.language_numbers:
+            if num and num != f.number:
+                index[2][(f.card, num, f.rarity, f.variant)].append(cid)
+                index[3][(f.card, num)].append(cid)
     return index

@@ -693,3 +693,33 @@ def test_a_printing_in_both_layouts_is_refused(tmp_path):
     (tmp_path / "printings" / "en.json").write_text(json.dumps({"printings": [_printing("u:en:first")]}))
     with pytest.raises(ValueError, match="u:en:first"):
         ids.load_ledger(tmp_path)
+
+
+@pytest.mark.parametrize("pid, expected", [
+    ("u:en:first", "en"),
+    ("u:pt:unlimited", "pt"),
+    ("u:en-AE:standard", "en-AE"),
+    ("u:zh-CN:standard", "zh-CN"),
+])
+def test_printing_language_accepts_bcp47_tags(pid, expected):
+    assert ids.printing_language(pid) == expected
+
+
+@pytest.mark.parametrize("bad", [
+    "u:..:first",
+    "u:../x:first",
+    "u:en/fr:first",
+    "u:en",
+    "u:en:first:extra",
+    ":en:first",
+    "u::first",
+    "u:en:",
+    "u:en2:first",
+    "u:-en:first",
+])
+def test_printing_language_and_printing_files_reject_bad_ids(bad):
+    with pytest.raises(ValueError, match="invalid printing language"):
+        ids.printing_language(bad)
+    with pytest.raises(ValueError, match="invalid printing language"):
+        ids.printing_files({bad: _printing(bad)})
+
