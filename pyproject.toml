@@ -33,8 +33,8 @@ select = ["E", "F", "W", "I", "B", "UP"]
 "tests/*" = ["E501"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["build", "changelog", "coverage_report", "decisions", "fetch", "ids", "import_languages", "import_sealed", "import_tcgcsv",
-                     "import_ygojson", "import_ygoprodeck", "import_yugipedia", "legality", "package", "pipeline", "rarities",
+known-first-party = ["babelcdb", "build", "changelog", "coverage_report", "decisions", "fetch", "ids", "import_languages", "import_sealed", "import_tcgcsv",
+                     "import_ygojson", "import_ygoprodeck", "import_yugipedia", "konami_db", "legality", "package", "pipeline", "rarities",
                      "reconcile", "refresh_summary", "release_schema", "seed_ids", "sources", "stats", "tcgcsv",
                      "uuids_file", "validate", "ygjson", "ygojson_aggregate", "ygoprodeck", "yugipedia"]
 
