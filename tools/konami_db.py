@@ -1055,9 +1055,19 @@ def fetch_search_page(locale: str, page: int, cache: Path = CACHE, *, rp: int = 
 def fetch_all_cards(locale: str, cache: Path = CACHE, *, rp: int = SEARCH_RP, refresh: bool = False) -> list[CardRow]:
     """Fetch every card page for `locale` (`rp` cards/page) and return all rows deduplicated by `cid`."""
     first = fetch_search_page(locale, 1, cache, rp=rp, refresh=refresh)
+    if first.total_pages > 1 and len(first.cards) != rp:
+        raise ValueError(
+            f"konami_db [{locale}] page 1/{first.total_pages}: expected {rp} rows, got {len(first.cards)}"
+        )
     seen: dict[int, CardRow] = {row.cid: row for row in first.cards}
     for page in range(2, first.total_pages + 1):
         parsed = fetch_search_page(locale, page, cache, rp=rp, refresh=refresh)
+        if page < first.total_pages and len(parsed.cards) != rp:
+            raise ValueError(
+                f"konami_db [{locale}] page {page}/{first.total_pages}: expected {rp} rows, got {len(parsed.cards)}"
+            )
+        if not parsed.cards:
+            raise ValueError(f"konami_db [{locale}] page {page}/{first.total_pages}: parsed 0 rows")
         for row in parsed.cards:
             seen.setdefault(row.cid, row)
     return list(seen.values())

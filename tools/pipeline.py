@@ -91,7 +91,8 @@ def refusals(start: str, refresh: Sequence[str], state: dict, current_hash: str,
     held = sources.from_cache(cache)
     for source, stage in SOURCE_STAGE.items():
         if STAGES.index(stage) < first and source in held and held[source] != manifest.get(source):
-            problems.append(f"--from {start}: .cache/{source} holds {held[source]}, but the data was imported from "
+            cache_dir = sources.CACHE_DIR.get(source, source)
+            problems.append(f"--from {start}: .cache/{cache_dir} holds {held[source]}, but the data was imported from "
                             f"{manifest.get(source)}; run --from {stage}")
     return problems
 

@@ -293,7 +293,9 @@ def cards_needing_ocg_date(
 
 
 def check_locale_counts(
-    cards: list[dict], by_locale: Mapping[str, Mapping[int, konami_db.CardRow]]
+    cards: list[dict],
+    by_locale: Mapping[str, Mapping[int, konami_db.CardRow]],
+    previous_counts: Mapping[str, int] = {},
 ) -> list[str]:
     """Refuse empty or severely truncated Konami locale parses before they can wipe existing Konami texts."""
     errors: list[str] = []
@@ -310,11 +312,11 @@ def check_locale_counts(
             errors.append(f"konami_db [{loc}]: parsed 0 cards; refusing to overwrite existing data")
             continue
         lang = konami_db.LOCALE_TO_LANG[loc]
-        prev = existing_by_lang.get(lang, 0)
+        prev = max(existing_by_lang.get(lang, 0), previous_counts.get(loc, 0))
         if prev > 100 and len(rows) < int(prev * 0.75):
             errors.append(
-                f"konami_db [{loc}]: parsed {len(rows):,} cards, less than 75% of existing {prev:,} "
-                f"{lang} Konami texts; refusing to wipe"
+                f"konami_db [{loc}]: parsed {len(rows):,} cards, less than 75% of previous {prev:,} "
+                f"{lang} Konami cards; refusing to wipe"
             )
     return errors
 
@@ -399,7 +401,8 @@ def main(argv: Sequence[str] | None = None) -> None:
     files = ygjson.load_cards()
     cards = [c for body in files.values() for c in body["cards"]]
 
-    if count_errors := check_locale_counts(cards, by_locale):
+    prev_counts = (sources.load().get("konami") or {}).get("cards") or {}
+    if count_errors := check_locale_counts(cards, by_locale, previous_counts=prev_counts):
         sys.exit("\n".join(count_errors))
 
     matched_sets, unclaimed_packs, set_stats = enrich_sets(sets, eras, en_packs)

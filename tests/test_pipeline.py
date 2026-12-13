@@ -173,3 +173,13 @@ MANIFEST = {"ygoprodeck": {"databaseVersion": "1"}}
 def test_refusals(tmp_path, start, refresh, state, problem):
     found = pipeline.refusals(start, refresh, state, "h", MANIFEST, tmp_path)
     assert (found == []) if problem is None else (len(found) == 1 and problem in found[0])
+
+
+def test_refusals_reports_konami_db_cache_dir(tmp_path):
+    kdb = tmp_path / "konami_db"
+    kdb.mkdir()
+    (kdb / "packs_en.html").write_text("<html></html>", encoding="utf-8")
+    manifest = {**MANIFEST, "konami": {"locales": ["en"], "cards": {}, "pages": 99, "fetchedThrough": "2026-01-01"}}
+    found = pipeline.refusals("import_languages", [], {"completed": "import_konami", "outputs": "h"},
+                              "h", manifest, tmp_path)
+    assert len(found) == 1 and ".cache/konami_db holds" in found[0]

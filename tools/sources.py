@@ -34,6 +34,8 @@ CACHE_DIR = {"konami": "konami_db"}
 _KONAMI_PAGE_RE = re.compile(
     rf"^(?:packs_en|search_({'|'.join(konami_db.LOCALES)})_rp{konami_db.SEARCH_RP}_p\d+|card_ja_\d+)\.html$"
 )
+_KONAMI_SEARCH_RE = re.compile(rf"^search_({'|'.join(konami_db.LOCALES)})_rp{konami_db.SEARCH_RP}_p\d+\.html$")
+_KONAMI_CID_RE = re.compile(rb'class="link_value"\s+value="[^"]*cid=(\d+)')
 
 
 def ygoprodeck(dbver: Mapping) -> dict:
@@ -58,7 +60,7 @@ def yugipedia(cache: Path) -> dict | None:
 
 
 def konami(cache: Path) -> dict | None:
-    """The locales and HTML pages read by import_konami in a Konami Card DB cache directory, or None when empty."""
+    """The locales, per-locale card counts, and HTML pages read by import_konami in a Konami Card DB cache directory."""
     if not cache.exists():
         return None
     pages = [p for p in cache.glob("*.html") if _KONAMI_PAGE_RE.match(p.name)]
@@ -69,8 +71,13 @@ def konami(cache: Path) -> dict | None:
         for p in pages
         if len(parts := p.stem.split("_")) >= 2 and parts[1] in konami_db.LOCALES
     })
+    cids_by_loc: dict[str, set[bytes]] = {}
+    for p in pages:
+        if m := _KONAMI_SEARCH_RE.match(p.name):
+            cids_by_loc.setdefault(m.group(1), set()).update(_KONAMI_CID_RE.findall(p.read_bytes()))
+    cards = {loc: len(cids) for loc, cids in sorted(cids_by_loc.items())}
     newest = datetime.datetime.fromtimestamp(max(p.stat().st_mtime for p in pages), datetime.UTC).date().isoformat()
-    return {"locales": locales, "pages": len(pages), "fetchedThrough": newest}
+    return {"locales": locales, "cards": cards, "pages": len(pages), "fetchedThrough": newest}
 
 
 def babelcdb_snapshot(cache: Path) -> dict | None:

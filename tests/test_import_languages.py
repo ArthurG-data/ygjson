@@ -461,7 +461,7 @@ def fr_only():
 
 
 def test_which_cards_are_read_those_with_no_ygojson_card_or_missing_text_in_a_western_language():
-    full = {lang_: {"name": "n", "effect": "t"} for lang_ in ("fr", "de", "it", "es", "pt")}
+    full = {**{lang_: {"name": "n", "effect": "t"} for lang_ in ("fr", "de", "it", "es", "pt")}, "ja": {"name": "j"}}
     ygo = [ygo_card("full", **full), ygo_card("official", **{**full, "de": {"name": "n", "effect": "t", "official": False}}),
            ygo_card("empty", **{**full, "it": {"name": "n", "effect": "  "}}),
            ygo_card("nopt", **{k: v for k, v in full.items() if k != "pt"}),

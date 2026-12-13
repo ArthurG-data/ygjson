@@ -480,9 +480,10 @@ another product already prices.
 
 **Card text.** A card's `text` maps a language to `effect` and, on a Pendulum monster, `pendulumEffect`. The text is
 Konami's, reproduced as Konami published it. English comes from YGOPRODeck (`desc`, or `monster_desc` and `pend_desc`
-on a Pendulum monster). The other languages come from YGOJSON, and from Yugipedia for what YGOJSON lacks (those
-entries carry `"source": "yugipedia"`). A text YGOJSON marks `official: false`, an empty text and Yugipedia's
-`translated_text` are never shipped. `import_ygojson` rewrites a card's non-English text on each run. The database
+on a Pendulum monster). The other eight languages (`de`, `fr`, `it`, `es`, `pt`, `ja`, `ko`, `zh-CN`) come from
+Konami's Official Card Database (`"source": "konami"`), with YGOJSON and Yugipedia (`"source": "yugipedia"`) filling
+what Konami's database lacks. A text YGOJSON marks `official: false`, an empty text and Yugipedia's `translated_text`
+are never shipped. `import_konami` and `import_ygojson` rewrite their non-English texts on each run. The database
 holds it in `card_texts`. ygjson still copies no product description or card art, and its image fields are links. See
 `NOTICE`.
 
@@ -536,10 +537,11 @@ the printing would give one card a second printing id; a printing on an English 
 such printing, as English prints of different sets can share a number, as Dark Crisis and its 25th Anniversary
 Edition do) and, for YGOJSON, `no-english-locale` (the printing's set has no English locale to place it by).
 
-**Card text from Yugipedia.** The names and text in a language YGOJSON lacks come from the card's Yugipedia page. Its text
-entries carry `"source": "yugipedia"` (see Card text), and the names it gave are the ones `names` holds for a language
-YGOJSON gives the card no name in. A card is read only when YGOJSON has no such card or lacks text in `fr`, `de`, `it`,
-`es` or `pt`, and its text is dropped and written again on each run.
+**Card text from Yugipedia.** The names and text both Konami's database and YGOJSON lack come from the card's Yugipedia
+page. Its text entries carry `"source": "yugipedia"` (see Card text), and the names it gave are the ones `names` holds
+for a language neither Konami's database nor YGOJSON gave the card a name in. A card is read only when Konami's
+database and YGOJSON together lack text in `fr`, `de`, `it`, `es` or `pt`, or (for non-skill cards) a Japanese name;
+its Yugipedia text is dropped and written again on each run.
 
 ## Archetypes
 
@@ -602,8 +604,6 @@ An event has `effective`, the date a source states, or `inForceBy`, the date the
   so a card it leaves out is legal, unless a name on that list matches no single card here. Such a list moves only the
   cards it names, and the tool prints the name. The walk stops at a page of another medium or format, at a date that
   does not move forward, or at a page that drops over a quarter of the last list, and the tool prints the last date it read.
-  The tool reads Yugipedia and not Konami's card database, because that database's terms of use forbid automated
-  collection.
 - **Current status.** YGOPRODeck's `banlist_info` leads for `tcg`, `ocg` and `goat`, and a card with no entry for a
   format is legal. YGOPRODeck gives no status to any name with `<` or `>`, including cards Konami's list limits, so its
   silence on such a name says nothing. YGOJSON leads for `speed_duel`. The lead source's current status becomes an event
@@ -636,6 +636,7 @@ today. `speed_duel` needs `.cache/ygojson` and is skipped without it.
 | `review/ygojson.json` | YGOPRODeck sets with no YGOJSON match, YGOJSON English sets no set of ours claimed, sets matched by the weaker rules, cards with no match, skipped series, scans that land on no single print |
 | `review/yugipedia.json` | sets with no page or infobox, infobox types the mapping lacks, pages shared by several sets, ambiguous parents |
 | `review/tcgplayer-2.json` | TCGplayer products no rule could tie to a print (`unmatched`), products that would share a print (`conflicts`), groups with no set (`groups`), groups matched through an alias (`groupAliases`), and set editions none of the set's priced products is priced in (`unpricedEditions`) |
+| `review/konami.json` | sets matched to Konami packs by normalised name (`setsMatchedByFallback`), Konami EN packs no set claimed (`konamiEnPacksUnclaimed`), non-token/non-skill cards missing `konamiId` (`cardsWithoutKonamiId`), and non-token cards missing both `tcgDate` and `ocgDate` (`cardsWithNoDates`) |
 | `review/sealed.json` | sealed products in a group with no set (`noSet`), products with category `other`, and YGOJSON products no TCGplayer product matched (`ygojsonUnmatched`) |
 | `review/languages.json` | the printings in other languages no rule could place: `ygojson` (YGOJSON's) and `yugipedia` (Yugipedia's set card lists), each row with a `reason` (`card-unmatched`, `no-print`, `ambiguous`, `rarity-unknown`, `number-taken`, `no-english-locale`) |
 | `review/ids.json` | retired prints and cards whose successors lead to no live id or to several, and the sets and archetypes the last run renamed, for a person to settle in `mappings/ids.json` |
@@ -669,7 +670,7 @@ product is unaccounted for.
 
 ```sh
 uv sync --group dev
-uv run python tools/pipeline.py [--from STAGE] [--refresh SOURCE] [--offline]   # the seven import stages, in order
+uv run python tools/pipeline.py [--from STAGE] [--refresh SOURCE] [--offline]   # the eight import stages, in order
 uv run python tools/coverage_report.py [--strict] # where every TCGplayer product went
 uv run python tools/legality.py            # ban list events
 uv run python tools/validate.py [--online]
@@ -686,7 +687,8 @@ uv run python tools/package.py             # dist/*.json.gz, ygjson.sqlite.gz, S
 | `import_ygojson` | editions, ids, names and series |
 | `import_yugipedia` | set types, series, parents and database ids, and the editions of a set YGOJSON gives none |
 | `import_tcgcsv` | TCGplayer groups and products, and every set's and print's editions |
-| `import_languages` | the prints in French, German, Italian, Spanish and Portuguese, from YGOJSON, and from Yugipedia's set card lists where YGOJSON lists none; then the card text and names YGOJSON lacks, from the cards' Yugipedia pages |
+| `import_konami` | official Konami Card DB names and card text in eight non-English languages (`de`, `fr`, `it`, `es`, `pt`, `ja`, `ko`, `zh-CN`), missing `konamiId` / `konamiDatabaseIds`, missing Spell/Trap `monsterType` (via Konami DB or BabelCDB), and missing `tcgDate` / `ocgDate` |
+| `import_languages` | the prints in French, German, Italian, Spanish and Portuguese, from YGOJSON, and from Yugipedia's set card lists where YGOJSON lists none; then the card text and names Konami and YGOJSON lack, from the cards' Yugipedia pages |
 | `import_sealed` | sealed products |
 | `ids` | the id ledger (on a rename it exits 3, and the pipeline runs the stages once more) |
 
@@ -695,8 +697,9 @@ changes nothing unless a source changed, and a stage run on its own, or out of o
 saying so. The pipeline stops at the first stage that fails. `--from STAGE` starts at a later stage, and is refused
 unless the stage before it completed in the last run, the data is still as that run left it (the pipeline keeps a hash
 in `.cache/pipeline.json`), and every earlier source's cache holds the snapshot `sources.json` names. `--refresh
-ygoprodeck`, `--refresh tcgcsv` and `--refresh ygojson` (the branch's current commit) download a source again before
-its stage; `--offline` downloads nothing, so a stage whose cache is incomplete fails. The importers can still be run
+ygoprodeck`, `--refresh tcgcsv`, `--refresh ygojson` (the branch's current commit), `--refresh konami` and `--refresh
+babelcdb` (master HEAD) download a source again before its stage; `--offline` downloads nothing, so a stage whose cache
+is incomplete fails. The importers can still be run
 one by one (`tools/import_*.py`, `tools/ids.py`), in this order. The downloads are cached under `.cache/`, which is never committed. YGOPRODeck
 is fetched on the first run. Yugipedia pages and TCGCSV files are fetched when they are not cached, at one request per
 second and one every half second. `import_ygojson.py` downloads YGOJSON's `v1/aggregate` branch at the commit
@@ -744,12 +747,14 @@ runs `build.py` as well.
 | `ygojson` | the `v1/aggregate` `commit` and its `increment` | `import_ygojson.py` |
 | `tcgcsv` | the latest `modifiedOn` among the groups | `import_tcgcsv.py` |
 | `yugipedia` | the `pages` cached and the UTC day the newest was fetched (`fetchedThrough`) | `import_yugipedia.py`, `legality.py` |
+| `konami` | the `locales`, per-locale `cards` counts, `pages` cached and `fetchedThrough` day | `import_konami.py` |
+| `babelcdb` | the `master` `commit` and the row counts of `cards.cdb` and `cards-skills.cdb` | `import_konami.py` |
 
 Every release file carries the same object in `meta.sources`. A release's data is the commit it was tagged at, so to
 rebuild one, check out its tag and run `uv run python tools/build.py --version <version>`, then `changelog.py` and
-`package.py`: they read only committed files. To redo the imports themselves, run the pipeline above on that checkout. YGOJSON comes back exactly:
+`package.py`: they read only committed files. To redo the imports themselves, run the pipeline above on that checkout. YGOJSON and BabelCDB come back at their pinned commits:
 `import_ygojson.py` downloads the pinned commit (YGOJSON rewrites the branch on each update, so a commit GitHub has
-since dropped can no longer be fetched). YGOPRODeck, TCGCSV and Yugipedia serve only today's data, so an exact rerun
+since dropped can no longer be fetched) and `import_konami.py` downloads BabelCDB at its pinned commit. YGOPRODeck, TCGCSV, Konami Card DB and Yugipedia serve only today's data, so an exact rerun
 needs the `.cache/` the release was imported from; `validate.py` says whether a cache is that one.
 
 ## Development
@@ -771,14 +776,14 @@ comments, `n:<key>` before it and `/n` after it, which do not show once rendered
 when one differs, and `--write` rewrites them. The release paragraph names the version in `pyproject.toml` and the counts
 of its tag, or of the working tree before the tag exists: to release, bump the version, run `stats.py --write`, commit
 and tag. pytest includes `tests/test_pipeline.py`, which runs
-`pipeline.py --offline` end to end on a small snapshot of the four sources (one set and three of its cards, in
+`pipeline.py --offline` end to end on a small snapshot of the six sources (one set and three of its cards, in
 `tests/fixtures/pipeline`, cut from a full cache by `tests/fixtures/make_pipeline_fixture.py`) and validates the result. The two live checks run weekly and on demand in
 `live-checks.yml`; a failure there means the data needs refreshing and does not block anything. A `v*` tag also checks
 that it matches the version in `pyproject.toml`, builds the release files and attaches them to a GitHub release.
 
-`refresh.yml` runs every Monday, and on demand, and releases the data on its own. It downloads YGOPRODeck and
-TCGCSV again and takes YGOJSON's current commit (`pipeline.py --refresh ygoprodeck --refresh tcgcsv --refresh
-ygojson`), updates the ban lists (`legality.py`), and runs pytest, `validate.py` and the ledger check against `main`.
+`refresh.yml` runs every Monday, and on demand, and releases the data on its own. It downloads YGOPRODeck, TCGCSV and
+Konami Card DB again and takes YGOJSON's and BabelCDB's current commits (`pipeline.py --refresh ygoprodeck --refresh
+tcgcsv --refresh ygojson --refresh konami --refresh babelcdb`), updates the ban lists (`legality.py`), and runs pytest, `validate.py` and the ledger check against `main`.
 When they pass and something in `sets/`, `data/`, `ids/` or `legality/` changed, it takes the next version
 (`tools/next_version.py`: the next patch number once the version in `pyproject.toml` is tagged, else that version as
 it is, so a version bumped by hand is released first), sets it with `uv version` and rewrites the README's numbers. It

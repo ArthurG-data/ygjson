@@ -424,15 +424,18 @@ def card_names(text: str) -> dict[str, str]:
 
 def cards_to_read(cards: list[dict], ygo_cards: list[dict]) -> list[dict]:
     """The cards whose Yugipedia page is read: those missing text in one of READ_TEXT from both Konami DB and
-    YGOJSON. Measured against Konami's text and YGOJSON's cards, not Yugipedia's own text, so a card filled by
-    Yugipedia on one run is still read on the next."""
+    YGOJSON, or (for non-skill cards) missing a Japanese name from both Konami DB and YGOJSON. Measured against
+    Konami and YGOJSON, not Yugipedia's own fields, so a card filled by Yugipedia on one run is still read on the
+    next."""
     by_id = {g["id"]: g for g in ygo_cards}
     out = []
     for c in cards:
         konami_langs = {lang for lang, t in (c.get("text") or {}).items() if t.get("source") == "konami"}
         g = by_id.get((c.get("identifiers") or {}).get("ygojsonId"))
         ygo_langs = set(imp.ygojson_text(g)) if g is not None else set()
-        if not set(READ_TEXT) <= (konami_langs | ygo_langs):
+        ygo_names = set(imp.ygojson_names(g)) if g is not None else set()
+        has_ja = "ja" in konami_langs or "ja" in ygo_names
+        if not set(READ_TEXT) <= (konami_langs | ygo_langs) or (c.get("kind") != "skill" and not has_ja):
             out.append(c)
     return out
 

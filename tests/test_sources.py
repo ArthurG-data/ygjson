@@ -171,7 +171,11 @@ def test_with_no_pin_the_importer_asks_for_update(github, tmp_path, monkeypatch)
 def test_konami_snapshot_counts_only_stage_pages_and_reports_konami_db_dir(tmp_path):
     kdb = tmp_path / "konami_db"
     write(kdb / "packs_en.html", "<html></html>")
-    write(kdb / f"search_en_rp{sources.konami_db.SEARCH_RP}_p001.html", "<html></html>")
+    write(
+        kdb / f"search_en_rp{sources.konami_db.SEARCH_RP}_p001.html",
+        '<html><input type="hidden" class="link_value" value="/yugiohdb/card_search.action?ope=2&cid=4007">'
+        '<input type="hidden" class="link_value" value="/yugiohdb/card_search.action?ope=2&cid=4041"></html>',
+    )
     write(kdb / "card_ja_4041.html", "<html></html>")
     # Stray/non-stage files must be ignored so probes never break validate.py.
     write(kdb / "packs_ja.html", "<html></html>")
@@ -183,6 +187,7 @@ def test_konami_snapshot_counts_only_stage_pages_and_reports_konami_db_dir(tmp_p
     assert snap is not None
     assert snap["pages"] == 3
     assert snap["locales"] == ["en", "ja"]
+    assert snap["cards"] == {"en": 2}
 
     errs = sources.problems({**MANIFEST, "konami": {**snap, "pages": 99}}, cache=tmp_path)
     assert len(errs) == 1 and ".cache/konami_db" in errs[0]

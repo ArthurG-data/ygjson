@@ -37,10 +37,15 @@
       }
     },
     "konami": {
-      "type": "object", "additionalProperties": false, "required": ["locales", "pages", "fetchedThrough"],
-      "description": "The Konami Card Database locales and pages cached, and the UTC day the newest of them was fetched.",
+      "type": "object", "additionalProperties": false, "required": ["locales", "cards", "pages", "fetchedThrough"],
+      "description": "The Konami Card Database locales, per-locale card counts, and pages cached, and the UTC day the newest of them was fetched.",
       "properties": {
         "locales": {"type": "array", "uniqueItems": true, "items": {"enum": ["en", "de", "fr", "it", "es", "pt", "ja", "ko", "ae", "cn"]}},
+        "cards": {
+          "type": "object",
+          "propertyNames": {"enum": ["en", "de", "fr", "it", "es", "pt", "ja", "ko", "ae", "cn"]},
+          "additionalProperties": {"type": "integer", "minimum": 0}
+        },
         "pages": {"type": "integer", "minimum": 0},
         "fetchedThrough": {"type": "string", "format": "date"}
       }

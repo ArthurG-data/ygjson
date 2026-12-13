@@ -198,6 +198,16 @@ def test_check_locale_counts_refuses_empty_or_severely_truncated_parses():
     assert imp.check_locale_counts(cards, {"de": {}}) != []
     assert imp.check_locale_counts(cards, {"de": {i: _card_row(i, f"C{i}") for i in range(1, 50)}}) != []
 
+    # Full-pipeline scenario: import_ygoprodeck reset card texts to EN only, so cards has 0 Konami texts,
+    # yet previous_counts from sources.json still guards against a severe drop.
+    en_only = [{"id": str(i), "text": {"en": {"effect": "x"}}} for i in range(1, 201)]
+    assert imp.check_locale_counts(
+        en_only, {"de": {i: _card_row(i, f"C{i}") for i in range(1, 50)}}, previous_counts={"de": 200}
+    ) != []
+    assert imp.check_locale_counts(
+        en_only, {"de": {i: _card_row(i, f"C{i}") for i in range(1, 180)}}, previous_counts={"de": 200}
+    ) == []
+
 
 def test_pinned_babelcdb_respects_manifest_override_and_update(tmp_path, monkeypatch):
     downloaded: list[str] = []
@@ -226,7 +236,7 @@ def test_konami_aware_import_ygojson_and_import_languages():
     import import_ygojson
 
     card = {
-        "id": "100", "name": "Alpha",
+        "id": "100", "name": "Alpha", "kind": "monster",
         "names": {"en": "Alpha", "de": "Konami DE", "zh-TW": "Stale Yugipedia TW"},
         "identifiers": {"ygoprodeckId": 100, "ygojsonId": "g-1"},
         "text": {
@@ -243,11 +253,18 @@ def test_konami_aware_import_ygojson_and_import_languages():
     assert card["names"]["ja"] == "YGO JA"
     assert card["text"]["de"] == {"effect": "Konami DE text", "source": "konami"}
 
-    # All 5 Western texts come from Konami -> cards_to_read skips this card.
+    # All 5 Western texts come from Konami and ja comes from YGOJSON -> cards_to_read skips this card.
     assert import_languages.cards_to_read([card], [ygo]) == []
     # Even though it is not in pages, stale Yugipedia-only zh-TW name is cleaned while Konami + YGOJSON stay.
     import_languages.yugipedia_cards([card], [ygo], {})
     assert card["names"]["de"] == "Konami DE"
     assert card["names"]["ja"] == "YGO JA"
     assert "zh-TW" not in card["names"]
+
+    # A non-skill card with all 5 Western texts from Konami but no ja name from Konami or YGOJSON is still read.
+    tcg_first = {**card, "id": "101", "identifiers": {"ygoprodeckId": 101}}
+    assert import_languages.cards_to_read([tcg_first], [ygo]) == [tcg_first]
+    skill_card = {**tcg_first, "id": "102", "kind": "skill"}
+    assert import_languages.cards_to_read([skill_card], [ygo]) == []
+
 
