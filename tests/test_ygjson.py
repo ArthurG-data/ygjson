@@ -650,11 +650,15 @@ def test_sync_playability_handles_match_winners_biko_illegal_ids_and_keep_illega
     ygjson.sync_playability(wcs, keep_illegal=True)
     assert wcs["isTournamentLegal"] is False
 
-    # Victory Dragon: Match Winner without biko remark -> tournament legal
-    vd = {"id": "44910027", "kind": "monster", "tcgDate": "2006-08-01", "prints": [],
+    # Victory Dragon is the only tournament-legal Match Winner; WCS match winners are not tournament legal
+    vd = {"id": "44910027", "kind": "monster", "tcgDate": "2007-01-01", "prints": [],
           "text": {"en": {"effect": "If this card attacks your opponent directly, you win the Match."}}}
     ygjson.sync_playability(vd)
     assert vd["isMatchWinner"] is True and vd["isTournamentLegal"] is True
+    wcs = {"id": "501000002", "kind": "monster", "tcgDate": "2005-08-07", "prints": [],
+           "text": {"en": {"effect": "If this card attacks your opponent directly, you win the Match."}}}
+    ygjson.sync_playability(wcs)
+    assert wcs["isMatchWinner"] is True and wcs["isTournamentLegal"] is False
 
     # Digital-only card becoming physical after OCG import (was_physical=False -> True flips to legal)
     ocg = {"id": "999999", "kind": "monster", "prints": [], "text": {"en": {"effect": "Normal."}}}
@@ -678,13 +682,27 @@ def test_validate_catches_playability_and_format_pool_invariants():
     bad_token = edit(cards=lambda c: c["046"]["cards"][0].update(kind="token", isTournamentLegal=True))
     assert any("token cannot be tournament legal" in e for e in errors(**bad_token))
 
+    bad_mw = edit(cards=lambda c: c["046"]["cards"][0].update(isMatchWinner=True, isTournamentLegal=True))
+    assert any("match winner cannot be tournament legal" in e for e in errors(**bad_mw))
+
     bad_derive = edit(legality=lambda g: g["formats"].append(
         {"id": "traditional", "name": "Traditional", "source": "https://x", "derivesFrom": "ocg",
          "pool": {"market": "tcg"}}))
     assert any("derivesFrom ocg" in e for e in errors(**bad_derive))
 
+    bad_derived_event = edit(legality=lambda g: (
+        g["formats"].append({"id": "traditional", "name": "Traditional", "source": "https://x",
+                             "derivesFrom": "tcg", "pool": {"market": "tcg"}}),
+        g["events"].append({"card": "46986414", "format": "traditional", "status": "limited",
+                            "effective": "2026-01-01", "source": "yugipedia"}),
+    ))
+    assert any("event for derived format traditional" in e for e in errors(**bad_derived_event))
+
     bad_exclude = edit(legality=lambda g: g["formats"][0]["pool"].update(excludePrintSets=["no-such-set"]))
     assert any("excludePrintSets names unknown set no-such-set" in e for e in errors(**bad_exclude))
+
+    bad_exclude_card = edit(legality=lambda g: g["formats"][0]["pool"].update(excludeCards=["99999999"]))
+    assert any("excludeCards names unknown card 99999999" in e for e in errors(**bad_exclude_card))
 
 
 def test_flatten_emits_evaluated_legalities_when_legality_is_passed():

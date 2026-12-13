@@ -76,7 +76,10 @@ STATIC_LISTS: dict[str, str] = {
     "edison": "March 2010 Lists (TCG)",
 }
 MASTER_DUEL_START = "January 2022 Lists (Master Duel)"
-MASTER_DUEL_CHECK_START = "December 2026 Lists (Master Duel)"
+_MONTHS = (
+    "", "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December",
+)
 
 Key = tuple[str, str]  # (card id, format id)
 
@@ -110,34 +113,35 @@ def earliest_release_date(
     market: str,
     exclude_print_sets: frozenset[str] = frozenset(),
 ) -> str | None:
-    """Earliest release date of `card` in `market` (`tcg` or `ocg`), taking the minimum of the card's market date
-    (`tcgDate`/`ocgDate`) and its non-excluded prints' set release dates in that market."""
+    """Earliest release date of `card` in `market` (`tcg` or `ocg`).
+
+    Prefers the minimum `releaseDate` among non-excluded prints in that market so sneak-peek `tcgDate` values (e.g.
+    Cybernetic Revolution's 2005-08-06 sneak peek vs 2005-08-17 retail release) and excluded collector promos cannot
+    override set release dates. Falls back to `tcgDate`/`ocgDate` only when the card has no non-excluded dated prints
+    in that market and is not exclusively printed in `exclude_print_sets`."""
+    if market not in ("tcg", "ocg"):
+        return None
     dates: list[str] = []
-    if market == "tcg":
-        if d := card.get("tcgDate"):
-            dates.append(d)
-        for p in card.get("prints", ()):
-            sid = p["set"]
-            if sid in exclude_print_sets or p.get("region") in OCG_REGIONS:
-                continue
-            s = sets_by_id.get(sid)
-            if s is None or ygjson.is_ocg_set(s):
-                continue
-            if rd := (s.get("releases") or [{}])[0].get("releaseDate"):
-                dates.append(rd)
-    elif market == "ocg":
-        if d := card.get("ocgDate"):
-            dates.append(d)
-        for p in card.get("prints", ()):
-            sid = p["set"]
-            if sid in exclude_print_sets:
-                continue
-            s = sets_by_id.get(sid)
-            if s is None or not ygjson.is_ocg_set(s):
-                continue
-            if rd := (s.get("releases") or [{}])[0].get("releaseDate"):
-                dates.append(rd)
-    return min(dates) if dates else None
+    has_excluded = False
+    has_unexcluded = False
+    for p in card.get("prints", ()):
+        sid = p["set"]
+        if market == "tcg" and p.get("region") in OCG_REGIONS:
+            continue
+        s = sets_by_id.get(sid)
+        if s is None or (market == "tcg") == ygjson.is_ocg_set(s):
+            continue
+        if sid in exclude_print_sets:
+            has_excluded = True
+            continue
+        has_unexcluded = True
+        if rd := (s.get("releases") or [{}])[0].get("releaseDate"):
+            dates.append(rd)
+    if dates:
+        return min(dates)
+    if has_excluded and not has_unexcluded:
+        return None
+    return card.get("tcgDate" if market == "tcg" else "ocgDate")
 
 
 def is_eligible(
@@ -150,6 +154,9 @@ def is_eligible(
 ) -> bool:
     """Whether `card` belongs to `fmt`'s playable card pool as of `as_of` according to `fmt["pool"]`."""
     pool = fmt.get("pool") or {}
+    if card["id"] in (pool.get("excludeCards") or ()):
+        return False
+
     allow_kinds = pool.get("allowKinds") or ("monster", "spell", "trap")
     if card["kind"] not in allow_kinds:
         return False
@@ -161,7 +168,14 @@ def is_eligible(
 
     if set_types := pool.get("setTypes"):
         allowed = set(set_types)
-        if not any((sets_by_id.get(p["set"]) or {}).get("type") in allowed for p in card.get("prints", ())):
+        matching = [
+            s for p in card.get("prints", ())
+            if (s := sets_by_id.get(p["set"])) is not None and s.get("type") in allowed
+        ]
+        if not any(
+            (rd := (s.get("releases") or [{}])[0].get("releaseDate")) is None or rd <= as_of
+            for s in matching
+        ):
             return False
 
     if game := pool.get("game"):
@@ -400,8 +414,23 @@ def _read_konami_lists(
     return lists, lead, missing_notes
 
 
+def _master_duel_check_start(existing: Iterable[dict]) -> str | None:
+    """Recent Master Duel list page title derived from the latest committed master_duel event, so --check stays fast
+    on a cold cache without hardcoding a month."""
+    dates = [event_date(e) for e in existing if e.get("format") == "master_duel"]
+    if not dates:
+        return None
+    latest = datetime.date.fromisoformat(max(dates))
+    return f"{_MONTHS[latest.month]} {latest.year} Lists (Master Duel)"
+
+
 def _read_yugipedia_lists(
-    files: Mapping[str, dict], card_ids: set[str], as_of: str, *, check_only: bool = False
+    files: Mapping[str, dict],
+    card_ids: set[str],
+    as_of: str,
+    *,
+    check_only: bool = False,
+    md_check_start: str | None = None,
 ) -> tuple[list[dict], dict[Key, str], list[str]]:
     """Read Yugipedia list chains and static lists. In `check_only` mode, only fetches live lead lists (speed_duel,
     master_duel from its recent anchor, and static goat/edison) so `--check` stays fast on a cold cache."""
@@ -445,8 +474,14 @@ def _read_yugipedia_lists(
             lead.update(list_lead_status(fmt, last_in_force[0], card_ids, complete=last_in_force[1]))
 
     # Master Duel chain
-    md_start = MASTER_DUEL_CHECK_START if check_only else MASTER_DUEL_START
-    md_read = yugipedia.master_duel_lists(md_start)
+    md_read: list[dict] | None = None
+    if check_only and md_check_start:
+        try:
+            md_read = yugipedia.master_duel_lists(md_check_start)
+        except ValueError:
+            md_read = None
+    if md_read is None:
+        md_read = yugipedia.master_duel_lists(MASTER_DUEL_START)
     print(f"master_duel lists read through {md_read[-1]['date']} ({len(md_read)} lists)")
     md_last: tuple[dict[str, str], bool] | None = None
     for item in md_read:
@@ -488,7 +523,9 @@ def main() -> None:
     k_lists, k_lead, k_missing = _read_konami_lists(
         by_konami_id, card_ids, args.as_of, refresh=args.refresh or args.check
     )
-    y_lists, y_lead, y_missing = _read_yugipedia_lists(files, card_ids, args.as_of, check_only=args.check)
+    y_lists, y_lead, y_missing = _read_yugipedia_lists(
+        files, card_ids, args.as_of, check_only=args.check, md_check_start=_master_duel_check_start(existing)
+    )
     lead = {**y_lead, **k_lead}
     unmatched = sorted([*k_missing, *y_missing])
 
@@ -497,6 +534,8 @@ def main() -> None:
         for p in problems:
             print(p)
         _counts(existing)
+        if unmatched:
+            print(f"{len(unmatched)} list entries match no single card: " + ", ".join(unmatched))
         print(f"{len(problems)} differences from the lead sources on {args.as_of}")
         sys.exit(1 if problems else 0)
 

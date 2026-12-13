@@ -26,6 +26,7 @@ def repo(tmp_path):
     formats = json.loads((tmp_path / "legality" / "formats.json").read_text())
     for fmt in formats["formats"]:
         fmt.get("pool", {}).pop("excludePrintSets", None)
+        fmt.get("pool", {}).pop("excludeCards", None)
     (tmp_path / "legality" / "formats.json").write_text(json.dumps(formats, indent=1) + "\n")
     (tmp_path / "sets").mkdir()
     shutil.copy(ROOT / "sets" / "eras.json", tmp_path / "sets" / "eras.json")

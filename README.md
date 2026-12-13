@@ -617,9 +617,9 @@ TCGplayer's product page and the YGOJSON record.
 
 `legality/formats.json` defines seven formats: `tcg`, `ocg`, `traditional`, `goat`, `edison`, `speed_duel` and
 `master_duel`. Each format carries a declarative `pool` object specifying which cards belong to its playable card pool
-(allowed card `kind`s, `requireTournamentLegal`, release `market` and optional `releaseCutoff`/`excludePrintSets`,
-required `setTypes` for Speed Duel, or digital `game` for Master Duel). `traditional` derives from `tcg` via
-`derivesFrom` and `statusMap: {"banned": "limited"}`.
+(allowed card `kind`s, `requireTournamentLegal`, release `market` and optional `releaseCutoff`/`excludePrintSets`/
+`excludeCards`, required `setTypes` for Speed Duel, or digital `game` for Master Duel). `traditional` derives from `tcg`
+via `derivesFrom` and `statusMap: {"banned": "limited"}`.
 
 `legality/bans.json` holds events, sorted by card id, format and date. An event says a card's status in a format
 changed. Stored event statuses are copies allowed: `banned` 0, `limited` 1, `semi_limited` 2 and `legal` 3. `not_legal`
@@ -649,7 +649,9 @@ An event has `effective`, the date a source states, or `inForceBy`, the date the
   explicit `limited_3` and `no_longer_on_list` entries in Speed Duel). The walk stops at a page of another medium or
   format, at a date that does not move forward, or at a page that drops over a quarter of the last list.
 - **Exact dates replace undated ones.** `tools/legality.py` loads `bans.json` first and never rewrites or removes an
-  event with `effective`. It removes an `inForceBy` event once the dated events give the same status on its date
+  event with `effective`. When a lead source disagrees with the dated events (including a previously restricted card
+  that is now `legal` on a complete lead list), `merge` records an `inForceBy` row until a dated list catches up, then
+  removes the `inForceBy` event once dated events give the same status on its date
   (<!--n:events.in_force_by-->0<!--/n--> undated rows remain). A restriction never goes because a source went silent,
   and an `inForceBy` event the dated events contradict stays visible.
 

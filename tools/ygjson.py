@@ -44,6 +44,8 @@ GAMES = ("paper", "master_duel", "duel_links")
 # Physical 1-of-1 gift/trophy cards lacking Konami DB `biko` remarks that are not tournament legal:
 # 68811206 = Tyler the Great Warrior (Make-A-Wish), 20240828 = Decoy (Shohei Ohtani gift card).
 NON_TOURNAMENT_LEGAL_IDS = frozenset({"68811206", "20240828"})
+# Victory Dragon (44910027) is the only tournament-legal Match Winner ever printed.
+TOURNAMENT_LEGAL_MATCH_WINNER_IDS = frozenset({"44910027"})
 # The sources of a TCG print that has no English printing: it was printed only in its `languages`.
 NO_ENGLISH = frozenset({"ygojson", "yugipedia"})
 
@@ -90,6 +92,7 @@ def sync_playability(
         card.get("kind") in ("monster", "spell", "trap")
         and is_physical
         and card.get("id") not in NON_TOURNAMENT_LEGAL_IDS
+        and (not is_match_winner or card.get("id") in TOURNAMENT_LEGAL_MATCH_WINNER_IDS)
         and not has_illegal_text(card)
         and not cannot_use_in_official_duels
     )
@@ -381,6 +384,8 @@ def _check_cards(sets: list[dict], files: dict[str, dict], archetype_slugs: set[
                 errors.append(f"card {cid}: {card['kind']} cannot be tournament legal")
             if not card["isPhysical"] and card["isTournamentLegal"]:
                 errors.append(f"card {cid}: non-physical card cannot be tournament legal")
+            if card["isMatchWinner"] and card["isTournamentLegal"] and cid not in TOURNAMENT_LEGAL_MATCH_WINNER_IDS:
+                errors.append(f"card {cid}: match winner cannot be tournament legal")
             for p in card["prints"]:
                 pid = p["id"]
                 if pid in print_ids:
@@ -501,6 +506,7 @@ def validate(sets: list[dict], eras: list[dict], files: dict[str, dict], archety
         format_counts = collections.Counter(f["id"] for f in legality["formats"])
         errors += [f"formats.json: format {fid} is listed {n} times" for fid, n in format_counts.items() if n > 1]
         format_ids = set(format_counts)
+        derived_formats = {f["id"] for f in legality["formats"] if f.get("derivesFrom") is not None}
         for fmt in legality["formats"]:
             base = fmt.get("derivesFrom")
             if base is not None:
@@ -511,11 +517,16 @@ def validate(sets: list[dict], eras: list[dict], files: dict[str, dict], archety
             for sid in fmt.get("pool", {}).get("excludePrintSets", ()):
                 if sid not in set_ids:
                     errors.append(f"formats.json: format {fmt['id']} excludePrintSets names unknown set {sid}")
+            for cid in fmt.get("pool", {}).get("excludeCards", ()):
+                if cid not in card_ids:
+                    errors.append(f"formats.json: format {fmt['id']} excludeCards names unknown card {cid}")
         for e in legality["events"]:
             if e["card"] not in card_ids:
                 errors.append(f"legality: event for card {e['card']}, which does not exist")
             if e["format"] not in format_ids:
                 errors.append(f"legality: event for format {e['format']}, which is not in formats.json")
+            elif e["format"] in derived_formats:
+                errors.append(f"legality: event for derived format {e['format']}, which inherits events from its base")
     return errors
 
 

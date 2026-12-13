@@ -35,10 +35,12 @@
    "id": "goat",
    "name": "GOAT Format",
    "pool": {
+    "excludeCards": [
+     "10000010"
+    ],
     "excludePrintSets": [
      "world-championship-series",
      "yu-gi-oh-duel-monsters-international-worldwide-edition",
-     "yu-gi-oh-the-dawn-of-destiny-promotional-cards",
      "yu-gi-oh-the-movie-ani-manga-promo"
     ],
     "market": "tcg",
@@ -51,10 +53,12 @@
    "id": "edison",
    "name": "Edison Format",
    "pool": {
+    "excludeCards": [
+     "10000010"
+    ],
     "excludePrintSets": [
      "world-championship-series",
      "yu-gi-oh-duel-monsters-international-worldwide-edition",
-     "yu-gi-oh-the-dawn-of-destiny-promotional-cards",
      "yu-gi-oh-the-movie-ani-manga-promo"
     ],
     "market": "tcg",

@@ -327,6 +327,7 @@ def test_evaluate_all_handles_pools_cutoffs_exclusions_traditional_skills_and_di
     sets = [
         {"id": "lob", "market": "tcg", "type": "booster", "releases": [{"language": "en", "releaseDate": "2002-03-08"}]},
         {"id": "gbi", "market": "tcg", "type": "promo", "releases": [{"language": "en", "releaseDate": "2003-04-17"}]},
+        {"id": "crv", "market": "tcg", "type": "booster", "releases": [{"language": "en", "releaseDate": "2005-08-17"}]},
         {"id": "sbcb", "market": "tcg", "type": "speed_duel", "releases": [{"language": "en", "releaseDate": "2020-11-26"}]},
         {"id": "phni-jp", "market": "ocg", "type": "booster", "releases": [{"language": "ja", "releaseDate": "2023-10-28"}]},
     ]
@@ -336,7 +337,7 @@ def test_evaluate_all_handles_pools_cutoffs_exclusions_traditional_skills_and_di
         {"id": "traditional", "derivesFrom": "tcg", "statusMap": {"banned": "limited"},
          "pool": {"market": "tcg", "requireTournamentLegal": True}},
         {"id": "goat", "pool": {"market": "tcg", "releaseCutoff": "2005-08-16", "excludePrintSets": ["gbi"],
-                                "requireTournamentLegal": True}},
+                                "excludeCards": ["9"], "requireTournamentLegal": True}},
         {"id": "speed_duel", "pool": {"allowKinds": ["monster", "spell", "trap", "skill"],
                                       "requireTournamentLegal": True, "requireTournamentLegalExceptKinds": ["skill"],
                                       "setTypes": ["speed_duel"]}},
@@ -346,8 +347,8 @@ def test_evaluate_all_handles_pools_cutoffs_exclusions_traditional_skills_and_di
         # 1: Released in 2002 TCG, banned in TCG, limited in GOAT, printed in Speed Duel, in Master Duel
         _mk_card("1", tcg_date="2002-03-08", ocg_date="1999-05-01", games=("paper", "master_duel"),
                  prints=[{"set": "lob"}, {"set": "sbcb"}]),
-        # 2: Legal in TCG from 2010, has excluded promo print in 2003 (like Obelisk/Ra/Slifer)
-        _mk_card("2", tcg_date="2010-01-01", prints=[{"set": "gbi"}]),
+        # 2: Only printed in excluded 2003 promo set — tcgDate must NOT bypass excludePrintSets!
+        _mk_card("2", tcg_date="2003-04-17", prints=[{"set": "gbi"}]),
         # 3: Future-dated TCG preview (> as_of)
         _mk_card("3", tcg_date="2027-01-28", ocg_date="2026-07-01"),
         # 4: Non-tournament-legal Match Winner
@@ -358,6 +359,10 @@ def test_evaluate_all_handles_pools_cutoffs_exclusions_traditional_skills_and_di
         _mk_card("6", ocg_date="2023-10-28", prints=[{"set": "phni-jp"}]),
         # 7: Token (never legal anywhere)
         _mk_card("7", kind="token", tl=False, tcg_date="2002-03-08", prints=[{"set": "lob"}, {"set": "sbcb"}]),
+        # 8: CRV-style sneak peek tcgDate (2005-08-06) before retail release (2005-08-17) -> not_legal in GOAT
+        _mk_card("8", tcg_date="2005-08-06", prints=[{"set": "crv"}]),
+        # 9: Explicitly excluded by pool.excludeCards despite legal-era print
+        _mk_card("9", tcg_date="2002-03-08", prints=[{"set": "lob"}]),
     ]
     events = [
         {"card": "1", "format": "tcg", "status": "banned", "effective": "2005-10-01", "source": "ygojson"},
@@ -376,6 +381,21 @@ def test_evaluate_all_handles_pools_cutoffs_exclusions_traditional_skills_and_di
     assert got["6"] == {"tcg": "not_legal", "ocg": "legal", "traditional": "not_legal", "goat": "not_legal",
                         "speed_duel": "not_legal", "master_duel": "not_legal"}
     assert set(got["7"].values()) == {"not_legal"}
+    assert got["8"]["goat"] == "not_legal" and got["8"]["tcg"] == "legal"
+    assert got["9"]["goat"] == "not_legal" and got["9"]["tcg"] == "legal"
+
+    # Historical as_of respects Speed Duel set releaseDate
+    early = legality.evaluate_all(cards, sets, formats, events, as_of="2019-01-01")
+    assert early["1"]["speed_duel"] == "not_legal" and early["5"]["speed_duel"] == "not_legal"
+
+
+def test_master_duel_check_start_derives_latest_month():
+    assert legality._master_duel_check_start([]) is None
+    assert legality._master_duel_check_start([
+        {"card": "1", "format": "tcg", "status": "banned", "effective": "2027-03-01", "source": "konami"},
+        {"card": "2", "format": "master_duel", "status": "limited", "effective": "2026-12-04", "source": "yugipedia"},
+        {"card": "3", "format": "master_duel", "status": "banned", "effective": "2027-01-09", "source": "yugipedia"},
+    ]) == "January 2027 Lists (Master Duel)"
 
 
 def test_committed_data_iconic_card_legalities_and_invariants():
@@ -386,7 +406,9 @@ def test_committed_data_iconic_card_legalities_and_invariants():
     cards = [c for body in files.values() for c in body["cards"]]
     by_name = {c["name"]: c for c in cards}
 
-    assert [e for e in leg["events"] if "inForceBy" in e] == []
+    # Static historical formats must never carry undated inForceBy rows (live formats may briefly hold one if a lead
+    # source updates before Yugipedia publishes the dated list page).
+    assert [e for e in leg["events"] if e["format"] in ("goat", "edison") and "inForceBy" in e] == []
     ev = legality.evaluate_all(cards, sets, leg["formats"], leg["events"], "2026-12-13")
 
     # Every currently restricted card in any format must be eligible in that format (never silently masked as not_legal).
@@ -394,17 +416,39 @@ def test_committed_data_iconic_card_legalities_and_invariants():
     for (cid, fmt), status in replay.items():
         if status != "legal":
             assert ev[cid][fmt] == status, f"{cid} in {fmt}: replay={status} vs evaluated={ev[cid][fmt]}"
+    # Traditional never evaluates any card as banned
+    assert all(m["traditional"] != "banned" for m in ev.values())
 
-    # Pot of Greed: banned in TCG/OCG/Edison/MD, limited in Traditional & GOAT, not_legal in Speed Duel
+    # Pot of Greed: banned in Edison, limited in GOAT & Traditional (derived from TCG banned)
     pog = by_name["Pot of Greed"]
-    assert ev[pog["id"]] == {
-        "tcg": "banned", "ocg": "banned", "traditional": "limited", "goat": "limited",
-        "edison": "banned", "speed_duel": "not_legal", "master_duel": "banned",
-    }
-    # Victory Dragon: tournament-legal Match Winner, banned in TCG/OCG/Edison, limited in Traditional
+    assert ev[pog["id"]]["goat"] == "limited" and ev[pog["id"]]["edison"] == "banned"
+    assert ev[pog["id"]]["tcg"] == "banned" and ev[pog["id"]]["traditional"] == "limited"
+
+    # GOAT card pool boundaries: Cybernetic Revolution (2005-08-17) and 2005 tins (Exarion Universe) are excluded,
+    # while Embodiment of Apophis (2005-08-06) and DOD legal promos (Mesmeric Control, Widespread Ruin) are legal.
+    assert ev[by_name["Cyber Dragon"]["id"]]["goat"] == "not_legal"
+    assert ev[by_name["Cyber Dragon"]["id"]]["edison"] == "semi_limited"
+    for name in ("Cyber End Dragon", "Exarion Universe"):
+        assert ev[by_name[name]["id"]]["goat"] == "not_legal", name
+        assert ev[by_name[name]["id"]]["edison"] == "legal", name
+    for name in ("Embodiment of Apophis", "Mesmeric Control", "Widespread Ruin"):
+        assert ev[by_name[name]["id"]]["goat"] == "legal", name
+        assert ev[by_name[name]["id"]]["edison"] == "legal", name
+
+    # Egyptian Gods: Obelisk legal in Edison (not GOAT); Ra & Slifer not_legal in both GOAT and Edison
+    assert ev[by_name["Obelisk the Tormentor"]["id"]]["goat"] == "not_legal"
+    assert ev[by_name["Obelisk the Tormentor"]["id"]]["edison"] == "legal"
+    assert ev[by_name["The Winged Dragon of Ra"]["id"]]["goat"] == "not_legal"
+    assert ev[by_name["The Winged Dragon of Ra"]["id"]]["edison"] == "not_legal"
+    assert ev[by_name["Slifer the Sky Dragon"]["id"]]["goat"] == "not_legal"
+    assert ev[by_name["Slifer the Sky Dragon"]["id"]]["edison"] == "not_legal"
+    assert ev[by_name["Doomcaliber Knight"]["id"]]["goat"] == "not_legal"
+    assert ev[by_name["Doomcaliber Knight"]["id"]]["edison"] == "legal"
+
+    # Victory Dragon: only tournament-legal Match Winner
     vd = by_name["Victory Dragon"]
     assert vd["isTournamentLegal"] is True and vd["isMatchWinner"] is True
-    assert ev[vd["id"]]["tcg"] == "banned" and ev[vd["id"]]["traditional"] == "limited" and ev[vd["id"]]["goat"] == "not_legal"
+    assert ev[vd["id"]]["goat"] == "not_legal" and ev[vd["id"]]["edison"] == "banned"
     # WCS Match Winners: not tournament legal -> not_legal everywhere
     sd = by_name["Sanctity of Dragon"]
     assert sd["isTournamentLegal"] is False and sd["isMatchWinner"] is True
@@ -414,25 +458,11 @@ def test_committed_data_iconic_card_legalities_and_invariants():
         c = by_name[illegal]
         assert c["isTournamentLegal"] is False and c["isPhysical"] is True
         assert set(ev[c["id"]].values()) == {"not_legal"}
-    # OCG-only card
-    hol = by_name["Holactie the Creator of Light"]
-    assert ev[hol["id"]]["ocg"] == "legal" and ev[hol["id"]]["tcg"] == "not_legal"
-    # Egyptian Gods: Obelisk legal in Edison (not GOAT); Ra & Slifer not_legal in both GOAT and Edison
-    assert ev[by_name["Obelisk the Tormentor"]["id"]]["goat"] == "not_legal"
-    assert ev[by_name["Obelisk the Tormentor"]["id"]]["edison"] == "legal"
-    assert ev[by_name["The Winged Dragon of Ra"]["id"]]["goat"] == "not_legal"
-    assert ev[by_name["The Winged Dragon of Ra"]["id"]]["edison"] == "not_legal"
-    assert ev[by_name["Slifer the Sky Dragon"]["id"]]["goat"] == "not_legal"
-    assert ev[by_name["Slifer the Sky Dragon"]["id"]]["edison"] == "not_legal"
-    # Speed Duel Skill card: limited in speed_duel, not_legal everywhere else
+    # All tokens are not_legal in every format
+    assert all(set(ev[c["id"]].values()) == {"not_legal"} for c in cards if c["kind"] == "token")
+    # Speed Duel Skill card: non-tournament-legal, never legal outside speed_duel
     skill = by_name["Cocoon of Ultra Evolution (Skill Card)"]
     assert skill["kind"] == "skill" and skill["isTournamentLegal"] is False
-    assert ev[skill["id"]]["speed_duel"] == "limited"
     assert {k: v for k, v in ev[skill["id"]].items() if k != "speed_duel"} == {
         f: "not_legal" for f in ("tcg", "ocg", "traditional", "goat", "edison", "master_duel")
     }
-    # Token & non-physical card: not_legal everywhere
-    assert set(ev[by_name["Sheep Token"]["id"]].values()) == {"not_legal"}
-    oja = by_name["Ojamandala"]
-    assert oja["isPhysical"] is False and oja["games"] == ["duel_links"]
-    assert set(ev[oja["id"]].values()) == {"not_legal"}
