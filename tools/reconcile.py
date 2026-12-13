@@ -404,6 +404,179 @@ def reconcile_oracles(entries: dict[str, dict], card_entries: Mapping[str, dict]
     return dict(sorted(out.items()))
 
 
+@dataclass(frozen=True)
+class IllustrationFacts:
+    key: str
+    card: str
+    artwork_id: int | None = None
+    konami_ciid: int | None = None
+
+
+def current_illustrations(files: dict[str, dict]) -> list[IllustrationFacts]:
+    """Every distinct illustration in data/cards, sorted by canonical key: every card.images[] entry
+    (`<card>:<artworkId>`) plus any print resolved only to a Konami illustration id (`<card>:konami:<ciid>`)."""
+    found: dict[str, IllustrationFacts] = {}
+    for body in files.values():
+        for card in body.get("cards", []):
+            cid = card["id"]
+            for img in card.get("images", []):
+                art_id = img["id"]
+                ciid = img.get("konamiIllustrationId")
+                key = ygjson.illustration_key(cid, art_id)
+                assert key is not None
+                found[key] = IllustrationFacts(key, cid, art_id, ciid)
+            for p in card.get("prints", []):
+                art_id = p.get("artworkId")
+                ciid = p.get("konamiIllustrationId")
+                key = ygjson.illustration_key(cid, art_id, ciid)
+                if key is None:
+                    continue
+                if key not in found:
+                    found[key] = IllustrationFacts(key, cid, art_id, ciid)
+                elif ciid is not None and found[key].konami_ciid is None:
+                    found[key] = IllustrationFacts(key, cid, found[key].artwork_id, ciid)
+    return [found[k] for k in sorted(found)]
+
+
+def reconcile_illustrations(entries: dict[str, dict], current: list[IllustrationFacts],
+                            card_successor: Mapping[str, str] = {}) -> dict[str, dict]:
+    """Update the illustration ledger, keyed by illustration UUID.
+
+    A live illustration stays with its exact key first, then with its card rekeyed through `card_successor`, then
+    with a newcomer on the same (rekeyed) card holding the same artworkId or konamiIllustrationId (so an illustration
+    born as `<card>:konami:<ciid>` keeps its UUID if YGOPRODeck later adds an image for it, moving its old key to
+    `formerKeys`). A newcomer matching a retired entry's key or formerKeys revives it; otherwise a new UUID is minted
+    from `"illustration:<key>"`. Orphans are retired with successors pointing at any live illustration on the same or
+    successor card sharing its artworkId/konamiIllustrationId, or now holding one of its keys. `entries` is not
+    modified.
+    """
+    out: dict[str, dict] = {
+        i: {k: list(v) if isinstance(v, list) else v for k, v in e.items()} for i, e in sorted(entries.items())
+    }
+    facts = {f.key: f for f in current}
+    carried: dict[str, str] = {}
+    live_ids = [i for i, e in sorted(out.items()) if e["status"] == "live"]
+
+    # Pass 1: exact key match on live entries.
+    for i in live_ids:
+        key = out[i]["key"]
+        if key in facts and key not in carried:
+            carried[key] = i
+    claimed = set(carried.values())
+
+    # Pass 2: card successor rekey match on remaining live entries.
+    orphans: list[str] = []
+    for i in live_ids:
+        if i in claimed:
+            continue
+        e = out[i]
+        target_card = card_successor.get(e["card"], e["card"])
+        rekeyed = ygjson.illustration_key(target_card, e.get("artworkId"), e.get("konamiIllustrationId"))
+        if rekeyed and rekeyed in facts and rekeyed not in carried:
+            carried[rekeyed] = i
+            claimed.add(i)
+        else:
+            orphans.append(i)
+
+    newcomers = {k: facts[k] for k in sorted(facts) if k not in carried}
+
+    # Pass 3: match remaining orphans to newcomers by unique (target_card, artworkId) or (target_card, konamiCiid).
+    def _match_orphan_field(field_entry: str, field_fact: str) -> None:
+        nonlocal orphans
+        by_new: dict[tuple[str, int], list[str]] = defaultdict(list)
+        for k, f in newcomers.items():
+            val = getattr(f, field_fact)
+            if val is not None:
+                by_new[(f.card, val)].append(k)
+        by_old: dict[tuple[str, int], list[str]] = defaultdict(list)
+        for i in orphans:
+            val = out[i].get(field_entry)
+            if val is not None:
+                c = card_successor.get(out[i]["card"], out[i]["card"])
+                by_old[(c, val)].append(i)
+        matched_orphans: set[str] = set()
+        for pair, new_keys in sorted(by_new.items()):
+            old_ids = by_old.get(pair, [])
+            if len(new_keys) == 1 and len(old_ids) == 1:
+                k, i = new_keys[0], old_ids[0]
+                carried[k] = i
+                del newcomers[k]
+                matched_orphans.add(i)
+        orphans = [i for i in orphans if i not in matched_orphans]
+
+    _match_orphan_field("artworkId", "artwork_id")
+    _match_orphan_field("konamiIllustrationId", "konami_ciid")
+
+    # Pass 4: revive retired entries that held the newcomer's key.
+    revivable = {i for i, e in out.items() if e["status"] == "retired"}
+    had: dict[str, list[str]] = defaultdict(list)
+    for i in sorted(revivable):
+        for k in dict.fromkeys([out[i]["key"], *out[i]["formerKeys"]]):
+            had[k].append(i)
+    for k in list(newcomers):
+        cands = [i for i in had.get(k, []) if i in revivable]
+        if cands:
+            carried[k] = cands[0]
+            revivable.discard(cands[0])
+            del newcomers[k]
+
+    # Pass 5: mint new UUIDs for remaining newcomers.
+    taken = set(out)
+    for k, f in newcomers.items():
+        iid = ids.mint(f"illustration:{k}", taken)
+        taken.add(iid)
+        carried[k] = iid
+        out[iid] = {"id": iid, "card": f.card, "key": k, "formerKeys": [], "status": "live", "successors": []}
+
+    # Update live entries.
+    for k, i in carried.items():
+        e = out[i]
+        f = facts[k]
+        if e["key"] != k:
+            if e["key"] not in e["formerKeys"]:
+                e["formerKeys"].append(e["key"])
+            e["key"] = k
+        e["card"] = f.card
+        e["status"] = "live"
+        e["successors"] = []
+        if f.artwork_id is not None:
+            e["artworkId"] = f.artwork_id
+        else:
+            e.pop("artworkId", None)
+        if f.konami_ciid is not None:
+            e["konamiIllustrationId"] = f.konami_ciid
+        else:
+            e.pop("konamiIllustrationId", None)
+
+    # Index live illustrations for successor lookup on orphans.
+    live_by_art: dict[tuple[str, int], list[str]] = defaultdict(list)
+    live_by_ciid: dict[tuple[str, int], list[str]] = defaultdict(list)
+    for k, i in carried.items():
+        f = facts[k]
+        if f.artwork_id is not None:
+            live_by_art[(f.card, f.artwork_id)].append(i)
+        if f.konami_ciid is not None:
+            live_by_ciid[(f.card, f.konami_ciid)].append(i)
+
+    for i in sorted(orphans):
+        e = out[i]
+        target_card = card_successor.get(e["card"], e["card"])
+        found: list[str] = []
+        if e.get("artworkId") is not None:
+            found = live_by_art.get((target_card, e["artworkId"]), [])
+        if not found and e.get("konamiIllustrationId") is not None:
+            found = live_by_ciid.get((target_card, e["konamiIllustrationId"]), [])
+        e["status"] = "retired"
+        e["successors"] = sorted(set(found))
+
+    for e in out.values():
+        if e["status"] == "retired":
+            back = {carried[k] for k in [e["key"], *e["formerKeys"]] if k in carried}
+            if not back <= set(e["successors"]):
+                e["successors"] = sorted(set(e["successors"]) | back)
+    return dict(sorted(out.items()))
+
+
 def _carry_live(out: dict[str, dict], facts: Mapping[str, PrintFacts],
                 card_successor: Mapping[str, str]) -> tuple[dict[str, str], dict[str, PrintFacts]]:
     """({current key: id} for live entries still at a current key, {id: facts} of the live entries left: the orphans).

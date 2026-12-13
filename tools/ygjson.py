@@ -185,6 +185,17 @@ def printing_uuid(printing: str) -> str:
     return str(uuid.uuid5(YGJSON_NAMESPACE, f"printing:{printing}"))
 
 
+def illustration_key(card_id: str, artwork_id: int | None = None,
+                     konami_ciid: int | None = None) -> str | None:
+    """Canonical readable key of a card illustration: `<card>:<artworkId>` when linked to a YGOPRODeck image,
+    else `<card>:konami:<ciid>` when known only by Konami's illustration id, else None."""
+    if artwork_id is not None:
+        return f"{card_id}:{artwork_id}"
+    if konami_ciid is not None:
+        return f"{card_id}:konami:{konami_ciid}"
+    return None
+
+
 # Region letters printed after the hyphen in set numbers, grouped by the language they belong to.
 LANGUAGE_REGIONS: dict[str, frozenset[str]] = {
     "en": frozenset({"EN", "E", "A", "AU"}),
@@ -394,7 +405,8 @@ def _region_language_error(set_id: str, pid: str, lang: str, region: str | None)
 
 
 def _check_cards(sets: list[dict], files: dict[str, dict], archetype_slugs: set[str],
-                 product_owner: dict[int, str]) -> tuple[list[str], set[str], set[str]]:
+                 product_owner: dict[int, str],
+                 cm_owner: dict[int, str] | None = None) -> tuple[list[str], set[str], set[str]]:
     """Returns the errors, the card ids and the print ids."""
     errors = []
     set_ids = {s["id"] for s in sets}
@@ -405,6 +417,9 @@ def _check_cards(sets: list[dict], files: dict[str, dict], archetype_slugs: set[
     ocg_regions = {"JP", "KR", "AE", "SC", "TC"}
     card_ids: collections.Counter = collections.Counter()
     print_ids: dict[str, str] = {}
+    metacard_owner: dict[int, str] = {}
+    if cm_owner is None:
+        cm_owner = {}
     for stem, body in files.items():
         for card in body["cards"]:
             cid = card["id"]
@@ -417,6 +432,20 @@ def _check_cards(sets: list[dict], files: dict[str, dict], archetype_slugs: set[
                 errors += spacing_errors(f"card {cid} ({lang})", name)
             errors += [f"card {cid}: archetype {a} is not in archetypes.json" for a in card.get("archetypes", [])
                        if a not in archetype_slugs]
+            if (cm_meta := (card.get("identifiers") or {}).get("cardmarketMetacardId")) is not None:
+                if cm_meta in metacard_owner:
+                    errors.append(f"Cardmarket metacard {cm_meta} is on {metacard_owner[cm_meta]} and {cid}")
+                metacard_owner[cm_meta] = cid
+            image_ids = {img["id"] for img in card.get("images", [])}
+            image_ciids: dict[int, int] = {}
+            ciid_images: dict[int, int] = {}
+            for img in card.get("images", []):
+                if (ciid := img.get("konamiIllustrationId")) is not None:
+                    if ciid in ciid_images:
+                        errors.append(f"card {cid}: konamiIllustrationId {ciid} is on images {ciid_images[ciid]} "
+                                      f"and {img['id']}")
+                    ciid_images[ciid] = img["id"]
+                    image_ciids[img["id"]] = ciid
             if card["kind"] in ("monster", "spell", "trap") and not card.get("tcgDate"):
                 if any(p["set"] not in ocg_sets and p.get("region") not in ocg_regions and set_dates.get(p["set"])
                        for p in card["prints"]):
@@ -445,7 +474,18 @@ def _check_cards(sets: list[dict], files: dict[str, dict], archetype_slugs: set[
                 expected_region = region_of(p.get("number"))
                 if p.get("region") != expected_region:
                     errors.append(f"print {pid}: region is {p.get('region')!r}, expected {expected_region!r}")
+                if (art_id := p.get("artworkId")) is not None:
+                    if art_id not in image_ids:
+                        errors.append(f"print {pid}: artworkId {art_id} is not in card {cid} images")
+                    elif (p_ciid := p.get("konamiIllustrationId")) is not None:
+                        img_ciid = image_ciids.get(art_id)
+                        if img_ciid is not None and img_ciid != p_ciid:
+                            errors.append(f"print {pid}: artworkId {art_id} links to ciid {img_ciid}, not {p_ciid}")
                 held = p.get("identifiers", {}).get("tcgplayerProductIds", [])
+                if (cm_pid := p.get("identifiers", {}).get("cardmarketProductId")) is not None:
+                    if cm_pid in cm_owner:
+                        errors.append(f"Cardmarket product {cm_pid} is on {cm_owner[cm_pid]} and {pid}")
+                    cm_owner[cm_pid] = pid
                 if p["set"] in ocg_sets:
                     if p.get("languages"):
                         errors.append(f"print {pid}: OCG print must not carry Western languages")
@@ -493,9 +533,11 @@ def _no_english_errors(p: dict, held: list[int]) -> list[str]:
 
 
 def _check_sealed(sets: list[dict], sealed: dict[str, dict], print_ids: set[str],
-                  product_owner: dict[int, str]) -> list[str]:
+                  product_owner: dict[int, str], cm_owner: dict[int, str] | None = None) -> list[str]:
     errors = []
     set_ids = {s["id"] for s in sets}
+    if cm_owner is None:
+        cm_owner = {}
     products = collections.Counter(p["id"] for body in sealed.values() for p in body["products"])
     errors += [f"sealed product id {i} is used {n} times" for i, n in products.items() if n > 1]
     for stem, body in sealed.items():
@@ -509,6 +551,10 @@ def _check_sealed(sets: list[dict], sealed: dict[str, dict], print_ids: set[str]
                 if product_id in product_owner:
                     errors.append(f"TCGplayer product {product_id} is on {product_owner[product_id]} and {p['id']}")
                 product_owner[product_id] = p["id"]
+            if (cm_pid := p.get("identifiers", {}).get("cardmarketProductId")) is not None:
+                if cm_pid in cm_owner:
+                    errors.append(f"Cardmarket product {cm_pid} is on {cm_owner[cm_pid]} and {p['id']}")
+                cm_owner[cm_pid] = p["id"]
             errors += spacing_errors(where, p["name"])
             contents = p["contents"]
             for item in contents.get("sealed", []):
@@ -557,8 +603,9 @@ def validate(sets: list[dict], eras: list[dict], files: dict[str, dict], archety
         for name in [a["name"], *a.get("names", {}).values()]:
             errors += spacing_errors(where, name)
     product_owner: dict[int, str] = {}
-    card_errors, card_ids, print_ids = _check_cards(sets, files, set(slugs), product_owner)
-    errors += card_errors + _check_sealed(sets, sealed, print_ids, product_owner)
+    cm_owner: dict[int, str] = {}
+    card_errors, card_ids, print_ids = _check_cards(sets, files, set(slugs), product_owner, cm_owner)
+    errors += card_errors + _check_sealed(sets, sealed, print_ids, product_owner, cm_owner)
     if legality is not None:
         set_ids = {s["id"] for s in sets}
         format_counts = collections.Counter(f["id"] for f in legality["formats"])
@@ -662,10 +709,14 @@ def flatten(sets: list[dict], files: dict[str, dict], archetypes: dict,
                 products[pid] = {**p, "contents": {**p["contents"], "cards": [
                     {**item, "print": uuids[item["print"]]} for item in p["contents"]["cards"]]}}
     oracle_of: dict[str, str] = {}
+    illus_by_key: dict[str, str] = {}
     if ledger:
         for oid, o in ledger.get("oracles", {}).items():
             if o["status"] == "live":
                 oracle_of.update({cid: oid for cid in o["cards"]})
+        for iid, entry in ledger.get("illustrations", {}).items():
+            if entry["status"] == "live":
+                illus_by_key[entry["key"]] = iid
 
     evaluated: dict[str, dict[str, str]] | None = None
     if legality is not None:
@@ -685,8 +736,18 @@ def flatten(sets: list[dict], files: dict[str, dict], archetypes: dict,
     for body in files.values():
         for card in body["cards"]:
             cid = card["id"]
+            stamped_card = stamped("cards", cid, card)
+            if ledger and "images" in stamped_card:
+                stamped_card = {
+                    **stamped_card,
+                    "images": [
+                        {**img, **({"illustrationId": img_iid}
+                                   if (img_iid := illus_by_key.get(illustration_key(cid, img["id"]) or "")) else {})}
+                        for img in stamped_card["images"]
+                    ],
+                }
             out["cards"][cid] = {
-                **stamped("cards", cid, card),
+                **stamped_card,
                 **({"oracleId": oracle_of[cid]} if ledger else {}),
                 **({"legalities": evaluated[cid]} if evaluated is not None else {}),
                 "prints": [p["id"] if uuids is None else uuids[p["id"]] for p in card["prints"]],
@@ -699,6 +760,8 @@ def flatten(sets: list[dict], files: dict[str, dict], archetypes: dict,
                 set_record = by_set[p["set"]]
                 market = set_record.get("market", "tcg")
                 set_editions = set_record["editions"]
+                ikey = illustration_key(cid, p.get("artworkId"), p.get("konamiIllustrationId"))
+                print_illus = illus_by_key.get(ikey) if (ledger and ikey) else None
                 if market == "ocg":
                     lang0 = primary_language(set_record)
                     each: list[tuple[str, str, dict | None]] = [
@@ -708,12 +771,13 @@ def flatten(sets: list[dict], files: dict[str, dict], archetypes: dict,
                     # (language, edition, the language's entry): English from the print's own fields, the others from
                     # `languages`, which hold their number, editions, ygojsonId and scans and no TCGplayer data.
                     each = [("en", edition, None) for edition in print_editions(p, set_editions) if has_english(p)]
-                    each += [(lang, edition, entry) for lang, entry in sorted(p.get("languages", {}).items())
-                             for edition in language_editions(entry, set_editions)]
-                for language, edition, entry in each:
+                    each += [(lang, edition, lang_entry) for lang, lang_entry in sorted(p.get("languages", {}).items())
+                             for edition in language_editions(lang_entry, set_editions)]
+                for language, edition, lang_entry in each:
                     key = printing_id(p["id"], language, edition)
                     pid = key if uuids is None else printing_id(uuids[p["id"]], language, edition)
-                    if entry is None:
+                    sold: dict[str, object]
+                    if lang_entry is None:
                         where = {k: p[k] for k in ("number", "region") if k in p}
                         sold = {**({"tcgplayer": {k: v for k, v in p["tcgplayer"].items() if k != "editionProducts"}}
                                    if "tcgplayer" in p else {}),
@@ -721,14 +785,14 @@ def flatten(sets: list[dict], files: dict[str, dict], archetypes: dict,
                         identifiers = p.get("identifiers", {})
                         scan = p.get("scans", {}).get(edition)
                     else:
-                        region = region_of(entry["number"])
-                        where = {"number": entry["number"], **({"region": region} if region else {})}
+                        region = region_of(lang_entry["number"])
+                        where = {"number": lang_entry["number"], **({"region": region} if region else {})}
                         sold = {}
                         identifiers = {
                             **{k: v for k, v in p.get("identifiers", {}).items() if k != "tcgplayerProductIds"},
-                            **({"ygojsonId": entry["ygojsonId"]} if "ygojsonId" in entry else {}),
+                            **({"ygojsonId": lang_entry["ygojsonId"]} if "ygojsonId" in lang_entry else {}),
                         }
-                        scan = entry.get("scans", {}).get(edition)
+                        scan = lang_entry.get("scans", {}).get(edition)
                     out["printings"][pid] = {
                         "id": pid, **({} if uuids is None else {"key": key}),
                         **({} if uuids is None else {"uuid": printing_uuid(pid),
@@ -741,6 +805,9 @@ def flatten(sets: list[dict], files: dict[str, dict], archetypes: dict,
                         **({"rarityTier": rarity_tier} if rarity_tier is not None else {}),
                         "language": language, "edition": edition,
                         "finish": None if finish is None else "foil" if finish else "nonfoil",
+                        **({"illustrationId": print_illus} if print_illus else {}),
+                        **({"artworkId": p["artworkId"]} if "artworkId" in p else {}),
+                        **({"konamiIllustrationId": p["konamiIllustrationId"]} if "konamiIllustrationId" in p else {}),
                         "identifiers": identifiers, **sold,
                         **({"scan": scan} if scan else {}),
                     }

@@ -101,6 +101,9 @@ def _printing(card_id: dict, print_def: dict) -> dict:
             "rarityTier": {"type": "integer", "description": "The rarity's rank, when it has one."},
             "language": language, "edition": EDITION,
             "finish": {"enum": ["foil", "nonfoil", None]},
+            "illustrationId": {**UUID, "description": "The illustration UUID grouping reprints sharing this artwork."},
+            "artworkId": p["artworkId"],
+            "konamiIllustrationId": p["konamiIllustrationId"],
             "identifiers": identifiers, "tcgplayer": tcgplayer,
             "tcgplayerPrice": {"type": "object", "additionalProperties": False,
                                "required": ["productId", "subTypeName"],
@@ -118,7 +121,13 @@ def schemas() -> dict[str, dict]:
     file's without .json, as build.py names its documents."""
     sets = _source("sets.schema.json")["items"]
     cards = _source("cards.schema.json")
-    card, defs = cards["properties"]["cards"]["items"], cards["$defs"]
+    card, defs = copy.deepcopy(cards["properties"]["cards"]["items"]), cards["$defs"]
+    img_item = card["properties"]["images"]["items"]
+    img_item["properties"]["illustrationId"] = {
+        **UUID,
+        "description": "The deterministic illustration UUID for this artwork.",
+    }
+    img_item["required"] = list(dict.fromkeys([*img_item.get("required", []), "illustrationId"]))
     product = copy.deepcopy(_source("sealed.schema.json")["properties"]["products"]["items"])
     product["properties"]["contents"]["properties"]["cards"]["items"]["properties"]["print"] = {
         **UUID, "description": "The UUID of a print the product holds."}

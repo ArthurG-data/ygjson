@@ -46,7 +46,9 @@ def doc(led=None):
 def test_the_document_has_the_contracts_kinds_and_ygjsons_own():
     found = doc()
     assert found["meta"] == {**META, "uuidsVersion": 1}
-    assert set(found["data"]) == {"printings", "oracles", "sets", "products", "cards", "prints", "archetypes"}
+    assert set(found["data"]) == {
+        "printings", "oracles", "sets", "products", "cards", "prints", "archetypes", "illustrations",
+    }
 
 
 def test_a_live_printing_has_its_key_in_all_printings_and_its_oracle():

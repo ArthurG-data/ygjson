@@ -51,22 +51,24 @@ CREATE TABLE printings (id TEXT PRIMARY KEY, uuid TEXT, oracle_id TEXT,
                         key TEXT NOT NULL, print TEXT NOT NULL, print_key TEXT,
                         card TEXT NOT NULL REFERENCES cards(id), "set" TEXT NOT NULL REFERENCES sets(id),
                         market TEXT, number TEXT, region TEXT, rarity TEXT NOT NULL, rarity_tier INTEGER, variant TEXT,
-                        language TEXT NOT NULL, edition TEXT NOT NULL, finish TEXT, scan TEXT,
-                        tcgplayer_product_id INTEGER, tcgplayer_subtype TEXT, data TEXT NOT NULL);
+                        language TEXT NOT NULL, edition TEXT NOT NULL, finish TEXT,
+                        illustration_id TEXT, artwork_id INTEGER, konami_illustration_id INTEGER, scan TEXT,
+                        tcgplayer_product_id INTEGER, tcgplayer_subtype TEXT,
+                        cardmarket_product_id INTEGER, data TEXT NOT NULL);
 CREATE TABLE archetypes (slug TEXT PRIMARY KEY, uuid TEXT, name TEXT NOT NULL, is_archetype INTEGER, source TEXT,
                          data TEXT NOT NULL);
 CREATE TABLE archetype_members (archetype TEXT NOT NULL REFERENCES archetypes(slug),
                                 card TEXT NOT NULL REFERENCES cards(id), PRIMARY KEY (archetype, card)) WITHOUT ROWID;
 CREATE TABLE products (id TEXT PRIMARY KEY, uuid TEXT, "set" TEXT REFERENCES sets(id), category TEXT,
                        name TEXT NOT NULL,
-                       contents_status TEXT, release_date TEXT, data TEXT NOT NULL);
+                       contents_status TEXT, release_date TEXT, cardmarket_product_id INTEGER, data TEXT NOT NULL);
 CREATE TABLE formats (id TEXT PRIMARY KEY, name TEXT NOT NULL, data TEXT NOT NULL);
 CREATE TABLE legality_events (card TEXT NOT NULL REFERENCES cards(id), format TEXT NOT NULL REFERENCES formats(id),
                               status TEXT NOT NULL, effective TEXT, in_force_by TEXT, source TEXT,
                               data TEXT NOT NULL);
 CREATE TABLE ids (kind TEXT NOT NULL, id TEXT NOT NULL, key TEXT, status TEXT NOT NULL, data TEXT NOT NULL,
                   PRIMARY KEY (kind, id)) WITHOUT ROWID;
--- The keys a print or printing id had before its current one (formerKeys, formerIds), to resolve a stored key.
+-- The keys a print, printing, or illustration id had before its current one (formerKeys, formerIds).
 CREATE TABLE former_keys (kind TEXT NOT NULL, key TEXT NOT NULL, id TEXT NOT NULL);
 CREATE INDEX sets_market ON sets(market);
 CREATE INDEX printings_card ON printings(card);
@@ -75,11 +77,14 @@ CREATE INDEX printings_market ON printings(market);
 CREATE INDEX printings_language ON printings(language);
 CREATE INDEX printings_print ON printings(print);
 CREATE INDEX printings_number ON printings(number);
+CREATE INDEX printings_illustration ON printings(illustration_id);
 CREATE INDEX printings_tcgplayer ON printings(tcgplayer_product_id);
+CREATE INDEX printings_cardmarket ON printings(cardmarket_product_id);
 CREATE INDEX card_names_name ON card_names(name);
 CREATE INDEX card_legalities_format_status ON card_legalities(format, status);
 CREATE INDEX archetype_members_card ON archetype_members(card);
 CREATE INDEX products_set ON products("set");
+CREATE INDEX products_cardmarket ON products(cardmarket_product_id);
 CREATE INDEX legality_events_card ON legality_events(card);
 CREATE INDEX ids_key ON ids(key);
 CREATE INDEX former_keys_key ON former_keys(key);
@@ -106,7 +111,9 @@ COLUMNS: dict[str, list[tuple[str, str]]] = {
                   ("key", "key"), ("print", "print"), ("print_key", "printKey"), ("card", "card"),
                   ("set", "set"), ("market", "market"), ("number", "number"), ("region", "region"),
                   ("rarity", "rarity"), ("rarity_tier", "rarityTier"), ("variant", "variant"),
-                  ("language", "language"), ("edition", "edition"), ("finish", "finish"), ("scan", "scan")],
+                  ("language", "language"), ("edition", "edition"), ("finish", "finish"),
+                  ("illustration_id", "illustrationId"), ("artwork_id", "artworkId"),
+                  ("konami_illustration_id", "konamiIllustrationId"), ("scan", "scan")],
     "archetypes": [("slug", "slug"), ("uuid", "uuid"), ("name", "name"), ("is_archetype", "isArchetype"),
                    ("source", "source")],
     "products": [("id", "id"), ("uuid", "uuid"), ("set", "set"), ("category", "category"), ("name", "name"),
@@ -143,18 +150,24 @@ def load(docs: dict[str, dict], path: Path) -> None:
         _rows(db, "cards", (_row("cards", c, drop=["names", "text", "legalities"]) for c in cards))
         _rows(db, "oracles", sorted({(c["oracleId"], c["id"]) for c in cards if "oracleId" in c}))
         _rows(db, "card_names", ((c["id"], lang, name) for c in cards for lang, name in sorted(c["names"].items())))
-        def price(p: dict) -> dict:
+        def printing_extra(p: dict) -> dict:
             found = p.get("tcgplayerPrice", {})
-            return {"tcgplayer_product_id": found.get("productId"), "tcgplayer_subtype": found.get("subTypeName")}
+            return {
+                "tcgplayer_product_id": found.get("productId"),
+                "tcgplayer_subtype": found.get("subTypeName"),
+                "cardmarket_product_id": (p.get("identifiers") or {}).get("cardmarketProductId"),
+            }
 
         _rows(db, "card_texts", ((c["id"], lang, t.get("effect"), t.get("pendulumEffect")) for c in cards
                                  for lang, t in sorted(c.get("text", {}).items())))
-        _rows(db, "printings", (_row("printings", p, price(p), drop=["tcgplayerPrice"])
+        _rows(db, "printings", (_row("printings", p, printing_extra(p), drop=["tcgplayerPrice"])
                                 for p in docs["AllPrintings"]["data"].values()))
         archetypes = docs["AllArchetypes"]["data"].values()
         _rows(db, "archetypes", (_row("archetypes", a, drop=["members"]) for a in archetypes))
         _rows(db, "archetype_members", ((a["slug"], c) for a in archetypes for c in a.get("members", [])))
-        _rows(db, "products", (_row("products", p) for p in docs["AllProducts"]["data"].values()))
+        _rows(db, "products", (_row("products", p, {
+            "cardmarket_product_id": (p.get("identifiers") or {}).get("cardmarketProductId"),
+        }) for p in docs["AllProducts"]["data"].values()))
         legality = docs["Legality"]["data"]
         _rows(db, "formats", (_row("formats", f) for f in legality["formats"]))
         _rows(db, "card_legalities", ((c["id"], fmt, status) for c in cards
@@ -164,7 +177,7 @@ def load(docs: dict[str, dict], path: Path) -> None:
         _rows(db, "ids", ((kind, i, e.get("key"), e["status"],
                            _json({k: v for k, v in e.items() if k not in ("id", "key", "status")}))
                           for kind, entries in sorted(ledger.items()) for i, e in sorted(entries.items())))
-        former = {"prints": "formerKeys", "printings": "formerIds"}
+        former = {"prints": "formerKeys", "printings": "formerIds", "illustrations": "formerKeys"}
         _rows(db, "former_keys", ((kind, key, i) for kind, field in former.items()
                                   for i, e in sorted(ledger.get(kind, {}).items()) for key in e.get(field, [])))
         db.commit()

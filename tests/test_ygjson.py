@@ -767,3 +767,50 @@ def test_validate_enforces_region_consistency_and_language_alignment():
     )
     assert errors(**allow_sets) == []
 
+
+def test_artwork_and_cardmarket_validation():
+    img = {"id": 46986414, "card": "https://example.com/1.jpg",
+           "small": "https://example.com/1s.jpg", "art": "https://example.com/1c.jpg"}
+
+    # Unknown artworkId fails
+    def bad_art(c):
+        c["046"]["cards"][0]["images"] = [dict(img)]
+        c["046"]["cards"][0]["prints"][0]["artworkId"] = 99999999
+
+    assert any("artworkId 99999999 is not in card 46986414 images" in e for e in errors(**edit(cards=bad_art)))
+
+    # Conflicting konamiIllustrationId between print and image fails
+    def bad_ciid(c):
+        c["046"]["cards"][0]["images"] = [{**img, "konamiIllustrationId": 1}]
+        c["046"]["cards"][0]["prints"][0]["artworkId"] = 46986414
+        c["046"]["cards"][0]["prints"][0]["konamiIllustrationId"] = 2
+
+    assert any("links to ciid 1, not 2" in e for e in errors(**edit(cards=bad_ciid)))
+
+    # Duplicate cardmarketProductId across print and sealed product fails
+    def dup_cm_print(c):
+        c["046"]["cards"][0]["prints"][0]["identifiers"]["cardmarketProductId"] = 555
+
+    def dup_cm_sealed(s):
+        s[SET]["products"][0]["identifiers"]["cardmarketProductId"] = 555
+
+    assert any(
+        "Cardmarket product 555" in e
+        for e in errors(**edit(cards=dup_cm_print, sealed=dup_cm_sealed))
+    )
+
+    # Duplicate cardmarketMetacardId across cards fails
+    def dup_meta(c):
+        c["046"]["cards"][0]["identifiers"]["cardmarketMetacardId"] = 1234
+        second = copy.deepcopy(c["046"]["cards"][0])
+        second["id"] = "46986415"
+        second["passcode"] = 46986415
+        second["prints"] = []
+        second["isPhysical"] = False
+        second["isTournamentLegal"] = False
+        second["games"] = []
+        second.pop("tcgDate", None)
+        c["046"]["cards"].append(second)
+
+    assert any("Cardmarket metacard 1234" in e for e in errors(**edit(cards=dup_meta)))
+

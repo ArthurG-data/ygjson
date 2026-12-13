@@ -278,7 +278,7 @@ def test_run_twice_leaves_the_ledger_byte_identical(tmp_path):
     first, review, renames = _fixture_run()
     assert renames == [] and review == {"prints": [], "cards": [], "renames": []}
     assert {k: len(v) for k, v in first.items()} == {"prints": 2, "printings": 3, "cards": 1, "sets": 1,
-                                                     "archetypes": 1, "sealed": 1, "oracles": 1}
+                                                     "archetypes": 1, "sealed": 1, "oracles": 1, "illustrations": 0}
     ids.save_ledger(first, tmp_path / "a")
     second, _, _ = _fixture_run(ids.load_ledger(tmp_path / "a"))
     ids.save_ledger(second, tmp_path / "b")

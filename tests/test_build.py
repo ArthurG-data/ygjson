@@ -139,7 +139,9 @@ def test_uuids_json_describes_the_records(data):
     kinds = docs["Uuids"]["data"]
     printing = next(iter(docs["AllPrintings"]["data"].values()))
     assert kinds["printings"][printing["uuid"]] == {"id": printing["id"], "oracleId": printing["oracleId"]}
-    assert set(kinds) == {"printings", "oracles", "sets", "products", "cards", "prints", "archetypes"}
+    assert set(kinds) == {
+        "printings", "oracles", "sets", "products", "cards", "prints", "archetypes", "illustrations",
+    }
 
 
 def test_a_record_its_release_schema_refuses_stops_the_build(data, monkeypatch):

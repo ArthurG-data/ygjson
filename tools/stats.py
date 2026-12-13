@@ -147,6 +147,13 @@ def counts(d: dict, reviews: Mapping[str, dict]) -> dict[str, int]:
     out["prints_with_scan"] = sum(1 for p in prints if p.get("scans"))
     out["printings_with_scan"] = sum(len(p.get("scans", {}).keys() & set(ygjson.print_editions(
         p, by_id[p["set"]].get("editions", [])))) for p in prints)
+    out["printings_with_scan.non_en"] = sum(
+        len(e.get("scans", {}).keys() & set(ygjson.language_editions(e, by_id[p["set"]].get("editions", []))))
+        for p in tcg_prints for e in p.get("languages", {}).values()
+    )
+    out["prints_with_artwork"] = sum(1 for p in prints if "artworkId" in p or "konamiIllustrationId" in p)
+    out["cards_cardmarket"] = sum(1 for c in cards if "cardmarketMetacardId" in c.get("identifiers", {}))
+    out["prints_cardmarket"] = sum(1 for p in prints if "cardmarketProductId" in p.get("identifiers", {}))
 
     members = collections.Counter(a for c in cards for a in c.get("archetypes", []))
     out["archetypes.ygoprodeck"] = sum(1 for a in archetypes if a["source"] == "ygoprodeck")
@@ -159,6 +166,7 @@ def counts(d: dict, reviews: Mapping[str, dict]) -> dict[str, int]:
     for s, n in collections.Counter(p["contentsStatus"] for p in sealed).items():
         out[f"sealed.status.{s}"] = n
     out["sealed.ygojson"] = sum(1 for p in sealed if p.get("identifiers", {}).get("ygojsonId"))
+    out["sealed.cardmarket"] = sum(1 for p in sealed if p.get("identifiers", {}).get("cardmarketProductId"))
     out["sealed.no_set"] = len(reviews.get("sealed", {}).get("noSet", []))
     for source in ("ygojson", "yugipedia"):
         rows = reviews.get("languages", {}).get(source, [])
