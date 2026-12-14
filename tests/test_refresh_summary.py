@@ -48,16 +48,16 @@ def test_a_long_ban_list_is_cut_and_counted():
 
 def test_review_counts_and_sources_before_and_after():
     before = snapshot(reviews={"tcgplayer-2": {"unmatched": [1, 2], "groups": [1]}},
-                      sources={"tcgcsv": {"modifiedOn": "2026-11-05"}, "ygojson": {"commit": "a", "increment": 1}})
+                      sources={"tcgcsv": {"modifiedOn": "2026-11-05"}, "babelcdb": {"commit": "a", "cards": 1}})
     after = snapshot(reviews={"tcgplayer-2": {"unmatched": [1], "groups": [1]}, "ids": {"renames": []}},
-                     sources={"tcgcsv": {"modifiedOn": "2026-11-26"}, "ygojson": {"commit": "a", "increment": 1}})
+                     sources={"tcgcsv": {"modifiedOn": "2026-11-26"}, "babelcdb": {"commit": "a", "cards": 1}})
     text = refresh_summary.body(before, after, {}, "2026-11-30")
     assert "| tcgplayer-2 | unmatched | 2 → 1 (-1) |" in text
     assert "| tcgplayer-2 | groups" not in text and "| ids | renames" not in text
     assert "2 other review counts unchanged." in text
     assert "All 0 review counts unchanged." in refresh_summary.body(snapshot(), snapshot(), {}, "2026-11-30")
     assert "| tcgcsv | modifiedOn 2026-11-05 | modifiedOn 2026-11-26 |" in text
-    assert "| ygojson | commit a, increment 1 | unchanged |" in text
+    assert "| babelcdb | cards 1, commit a | unchanged |" in text
     assert "| yugipedia | — | unchanged |" in text
 
 

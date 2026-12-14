@@ -479,9 +479,9 @@ def test_cli_writes_the_ledger_and_the_review(monkeypatch, tmp_path, capsys):
 
 def test_rename_exits_3(monkeypatch, tmp_path, capsys):
     from test_ygjson import SETS
-    sets = [{**SETS[0], "identifiers": {"ygojsonId": "lob-uuid"}}]
+    sets = [{**SETS[0], "identifiers": {"yugipediaId": 2484}}]
     ledger = {k: {} for k in ids.KINDS}
-    ledger["sets"] = {"lob-old": {"id": "lob-old", "names": ["LOB"], "identity": ["ygojson:lob-uuid"],
+    ledger["sets"] = {"lob-old": {"id": "lob-old", "names": ["LOB"], "identity": ["yugipedia:2484"],
                                   "status": "live", "successors": []}}
     _cli(monkeypatch, tmp_path, ledger, sets)
     with pytest.raises(SystemExit) as e:
@@ -518,7 +518,7 @@ def test_a_rename_leaves_the_prints_alone_until_the_rerun(monkeypatch, tmp_path,
     import ygjson
     def named(slug, name):
         return json.loads(json.dumps(
-            [[{**SETS[0], "name": name, "identifiers": {"ygojsonId": "lob-uuid"}}], CARDS, SEALED]).replace(SET, slug))
+            [[{**SETS[0], "name": name, "identifiers": {"yugipediaId": 2484}}], CARDS, SEALED]).replace(SET, slug))
     published = named("lob-old", "LOB")  # the set as published, under its old slug
     renamed = named(SET, "Legend of Blue Eyes White Dragon")  # YGOPRODeck renamed it: the import made a new slug
     mapped = named("lob-old", "Legend of Blue Eyes White Dragon")  # the rerun maps the new name to the old slug

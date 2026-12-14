@@ -102,8 +102,7 @@ def test_enrich_cards_updates_multilingual_text_backfills_dates_and_fixes_spell_
     assert cmc["names"]["ja"] == "カプセル・モンスター・チェス"
 
     # import_languages must preserve Konami names & text when Yugipedia lacks them.
-    ygo_cards = []
-    import_languages.yugipedia_cards(cards, ygo_cards, {"4031928": None})
+    import_languages.yugipedia_cards(cards, {"4031928": None})
     assert coh["names"]["fr"] == "Changement de Cœur"
     assert coh["text"]["fr"] == {"effect": "Ciblez 1 monstre.", "source": "konami"}
 
@@ -173,7 +172,7 @@ def test_english_fallback_in_cjk_hr_remarks_tokens_and_subset_locales():
         {"id": "200", "name": "Alpha", "names": {"en": "Alpha"},
          "kind": "monster", "frame": "effect", "hasEffect": True, "isTuner": False,
          "identifiers": {"ygoprodeckId": 200, "konamiId": 2000},
-         "text": {"es": {"effect": "Real YGOJSON text."}}, "prints": []},
+         "text": {"es": {"effect": "Real Yugipedia text.", "source": "yugipedia"}}, "prints": []},
     ]
     by_locale = {
         "en": {7374: _card_row(7374, "Chimaera, the Master of Beasts", effect="Must be Special Summoned.")},
@@ -189,7 +188,7 @@ def test_english_fallback_in_cjk_hr_remarks_tokens_and_subset_locales():
     # de was not in by_locale, so its Konami text was preserved.
     assert prize["text"]["de"] == {"effect": "Bestehender Text.", "source": "konami"}
     assert "tcgDate" not in token
-    assert alpha["text"]["es"] == {"effect": "Real YGOJSON text."}
+    assert alpha["text"]["es"] == {"effect": "Real Yugipedia text.", "source": "yugipedia"}
 
 
 def test_check_locale_counts_refuses_empty_or_severely_truncated_parses():
@@ -235,40 +234,37 @@ def test_pinned_babelcdb_respects_manifest_override_and_update(tmp_path, monkeyp
     assert downloaded == [sha_manifest, sha_head, sha_override]
 
 
-def test_konami_aware_import_ygojson_and_import_languages():
-    import import_ygojson
-
+def test_konami_aware_import_languages():
     card = {
         "id": "100", "name": "Alpha", "kind": "monster",
-        "names": {"en": "Alpha", "de": "Konami DE", "zh-TW": "Stale Yugipedia TW"},
-        "identifiers": {"ygoprodeckId": 100, "ygojsonId": "g-1"},
+        "names": {"en": "Alpha", "de": "Konami DE", "ja": "コナミJA", "zh-TW": "Stale Yugipedia TW"},
+        "identifiers": {"ygoprodeckId": 100, "konamiId": 4041},
         "text": {
             "de": {"effect": "Konami DE text", "source": "konami"},
             "fr": {"effect": "Konami FR text", "source": "konami"},
             "it": {"effect": "Konami IT text", "source": "konami"},
             "es": {"effect": "Konami ES text", "source": "konami"},
             "pt": {"effect": "Konami PT text", "source": "konami"},
+            "ja": {"effect": "コナミJAテキスト", "source": "konami"},
         },
     }
-    ygo = {"id": "g-1", "text": {"de": {"name": "Old YGOJSON DE", "effect": "Old"}, "ja": {"name": "YGO JA"}}}
-    import_ygojson.apply_card(card, ygo)
+    # All 5 Western texts, ja text, and konamiId come from Konami -> cards_to_read skips this card.
+    assert import_languages.cards_to_read([card]) == []
+    # Even though it is not in pages, stale Yugipedia-only zh-TW name is cleaned while Konami names stay.
+    import_languages.yugipedia_cards([card], {})
     assert card["names"]["de"] == "Konami DE"
-    assert card["names"]["ja"] == "YGO JA"
-    assert card["text"]["de"] == {"effect": "Konami DE text", "source": "konami"}
-
-    # All 5 Western texts come from Konami and ja comes from YGOJSON -> cards_to_read skips this card.
-    assert import_languages.cards_to_read([card], [ygo]) == []
-    # Even though it is not in pages, stale Yugipedia-only zh-TW name is cleaned while Konami + YGOJSON stay.
-    import_languages.yugipedia_cards([card], [ygo], {})
-    assert card["names"]["de"] == "Konami DE"
-    assert card["names"]["ja"] == "YGO JA"
+    assert card["names"]["ja"] == "コナミJA"
     assert "zh-TW" not in card["names"]
 
-    # A non-skill card with all 5 Western texts from Konami but no ja name from Konami or YGOJSON is still read.
-    tcg_first = {**card, "id": "101", "identifiers": {"ygoprodeckId": 101}}
-    assert import_languages.cards_to_read([tcg_first], [ygo]) == [tcg_first]
+    # Missing ja text from Konami -> non-skill card is read, skill card is skipped.
+    no_ja_text = {k: v for k, v in card["text"].items() if k != "ja"}
+    tcg_first = {**card, "id": "101", "text": no_ja_text}
+    assert import_languages.cards_to_read([tcg_first]) == [tcg_first]
     skill_card = {**tcg_first, "id": "102", "kind": "skill"}
-    assert import_languages.cards_to_read([skill_card], [ygo]) == []
+    assert import_languages.cards_to_read([skill_card]) == []
+    # Missing konamiId -> even a skill card with all 5 Western Konami texts is read to backfill database_id.
+    no_kid = {**skill_card, "id": "103", "identifiers": {"ygoprodeckId": 103}}
+    assert import_languages.cards_to_read([no_kid]) == [no_kid]
 
 
 def test_backfill_monster_fields_from_babelcdb_and_konami_normal_flavor_text():

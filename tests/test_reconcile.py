@@ -363,14 +363,14 @@ def test_printings_of_uses_the_edition_rule_and_sorts():
 
 
 
-def test_printings_of_emits_each_language_and_no_english_for_a_ygojson_print():
+def test_printings_of_emits_each_language_and_no_english_for_a_yugipedia_print():
     sets = [{"id": "s", "editions": ["first", "unlimited"]}]
-    fr = {"number": "S-FR001", "editions": ["first"], "source": "ygojson"}
+    fr = {"number": "S-FR001", "editions": ["first"], "source": "yugipedia"}
     files = {"a.json": {"cards": [{"id": "5", "prints": [
         {"id": "s:5:S-EN001:rare", "set": "s", "editions": ["unlimited"],
-         "languages": {"fr": fr, "de": {"number": "S-DE001", "source": "ygojson"}}},
-        {"id": "s:5:S-PT001:rare", "set": "s", "source": "ygojson",
-         "languages": {"pt": {"number": "S-PT001", "editions": ["limited"], "source": "ygojson"}}},
+         "languages": {"fr": fr, "de": {"number": "S-DE001", "source": "yugipedia"}}},
+        {"id": "s:5:S-PT001:rare", "set": "s", "source": "yugipedia",
+         "languages": {"pt": {"number": "S-PT001", "editions": ["limited"], "source": "yugipedia"}}},
         {"id": "s:5:S-SP001:rare", "set": "s", "source": "yugipedia",
          "languages": {"es": {"number": "S-SP001", "source": "yugipedia"}}}]}]}}
     assert reconcile.printings_of(sets, files) == [
@@ -493,7 +493,7 @@ def test_retired_print_finds_its_successor_by_a_current_prints_language_number()
     en = "ots-tournament-pack-7:46986414:OP07-EN005:super_rare"
     current = reconcile.current_prints({"046": {"cards": [{"id": "46986414", "prints": [
         {"id": en, "set": "ots-tournament-pack-7", "number": "OP07-EN005", "rarity": "super_rare",
-         "languages": {"pt": {"number": "OP07-PT005", "source": "ygojson"}}}]}]}})
+         "languages": {"pt": {"number": "OP07-PT005", "source": "yugipedia"}}}]}]}})
     got, _ = reconcile.reconcile_prints(ledger(live(por, "id-por"), live(en, "id-en")), current)
     assert got["id-por"]["status"] == "retired" and got["id-por"]["successors"] == ["id-en"]
 
@@ -552,11 +552,11 @@ def _sets(entries, current, merges=None):
 
 
 def test_set_identity_and_evidence_come_from_identifiers_code_and_first_release():
-    s = _set("x", "X", ygojsonId="u", yugipediaId=5, konamiDatabaseIds=[2, 1])
-    assert reconcile.set_identity(s) == {"ygojson:u", "yugipedia:5", "konami:1", "konami:2"}
+    s = _set("x", "X", yugipediaId=5, konamiDatabaseIds=[2, 1])
+    assert reconcile.set_identity(s) == {"yugipedia:5", "konami:1", "konami:2"}
     assert reconcile.set_evidence(s) == {"code": "AAA", "releaseDate": "2020-01-01"}
     assert reconcile.set_identity({"id": "y"}) == set() and reconcile.set_evidence({"id": "y", "code": "B"}) == {"code": "B"}
-    assert reconcile.archetype_identity({"slug": "a", "identifiers": {"ygojsonId": "v"}}) == {"ygojson:v"}
+    assert reconcile.archetype_identity({"slug": "a", "identifiers": {"yugipediaId": 42}}) == {"yugipedia:42"}
     assert reconcile.archetype_identity({"slug": "a"}) == set()
 
 
@@ -610,9 +610,9 @@ def test_retired_slug_comes_back_live_and_an_unchanged_retired_one_stays():
     assert got["a"]["status"] == "live" and got["a"]["successors"] == [] and got["z"] == entries["z"]
 
 
-def test_archetype_rename_is_found_by_its_ygojson_id_else_retires_with_no_successor():
-    entries = {"roid": _slug("roid", "Roid", identity=["ygojson:r"]), "d-d": _slug("d-d", "D/D")}
-    current = [{"slug": "roids", "name": "Roids", "identifiers": {"ygojsonId": "r"}}, {"slug": "ddd", "name": "DDD"}]
+def test_archetype_rename_is_found_by_its_yugipedia_id_else_retires_with_no_successor():
+    entries = {"roid": _slug("roid", "Roid", identity=["yugipedia:42"]), "d-d": _slug("d-d", "D/D")}
+    current = [{"slug": "roids", "name": "Roids", "identifiers": {"yugipediaId": 42}}, {"slug": "ddd", "name": "DDD"}]
     got, renames = reconcile.reconcile_slugs(entries, current, "name", reconcile.archetype_identity, id_field="slug")
     assert renames == [{"from": "roid", "to": "roids", "name": "Roids"}]
     assert got["roid"]["names"] == ["Roid", "Roids"] and got["d-d"]["status"] == "retired" and got["d-d"]["successors"] == []

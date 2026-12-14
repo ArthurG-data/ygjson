@@ -98,14 +98,14 @@ def test_errors_are_capped_per_file(monkeypatch):
     assert len(out) == 2 and out[-1] == "AllPrintings.json: and 2 more"
 
 
-def test_non_english_printing_with_ygojson_id_passes_release_schema():
+def test_non_english_printing_passes_release_schema():
     cards = copy.deepcopy(CARDS)
     cards["046"]["cards"][0]["prints"][0]["languages"] = {
-        "fr": {"number": "LOB-FR005", "editions": ["unlimited"], "ygojsonId": "ygo-fr-1", "source": "ygojson"},
+        "fr": {"number": "LOB-FR005", "editions": ["unlimited"], "source": "yugipedia"},
     }
     led = ids.run({k: {} for k in ids.KINDS}, SETS, cards, ARCHETYPES, SEALED, ({}, {}), {})[0]
     flat = ygjson.flatten(SETS, cards, ARCHETYPES, SEALED, led, legality=FULL_LEGALITY, as_of=META["date"])
     built = {name: {"meta": META, "data": flat[key]} for name, key in release_schema.RECORD_FILES.items()}
     fr_printings = [r for r in built["AllPrintings"]["data"].values() if r["language"] == "fr"]
-    assert len(fr_printings) == 1 and fr_printings[0]["identifiers"] == {"ygojsonId": "ygo-fr-1"}
+    assert len(fr_printings) == 1 and fr_printings[0]["identifiers"] == {}
     assert release_schema.errors(built) == []

@@ -132,7 +132,7 @@ def test_sets_code_dates_art_and_slug_collisions():
     assert [s["id"] for s in sets] == sorted(by_id) and len(sets) == 5
     lob = by_id[LOB_ID]
     assert (lob["code"], lob["era"], lob["type"], lob["source"]) == ("LOB", "dm", "booster", "ygoprodeck")
-    assert "editions" not in lob  # YGOPRODeck states none: import_ygojson, import_yugipedia and import_tcgcsv do
+    assert "editions" not in lob  # YGOPRODeck states none: import_yugipedia and import_tcgcsv do
     assert lob["releases"] == [{"language": "en", "name": LOB, "releaseDate": "2002-03-08",
                                 "keyArt": {"url": "https://x/LOB.jpg", "source": "https://ygoprodeck.com/sets/LOB"}}]
     assert by_id["unlisted-set"]["code"] == "UNL" and "era" not in by_id["unlisted-set"]
@@ -176,12 +176,13 @@ def test_a_language_set_alias_omits_the_set_and_drops_its_prints():
 def test_rerun_keeps_what_later_tools_added_to_a_set():
     listed = [{"set_name": LOB, "set_code": "LOB", "tcg_date": "2002-03-08"}]
     first, _ = imp.build_sets([raw_card()], listed, ERAS, [])
-    first[0].update({"identifiers": {"ygojsonId": "abc"}, "type": "special_edition", "editions": ["first", "unlimited"],
-                     "parent": "p", "series": "Core Booster", "tcgplayerGroupIds": [7], "code": "STALE"})
+    first[0].update({"identifiers": {"yugipediaId": 99, "ygojsonId": "stale"}, "type": "special_edition",
+                     "editions": ["first", "unlimited"], "parent": "p", "series": "Core Booster",
+                     "tcgplayerGroupIds": [7], "code": "STALE"})
     first[0]["releases"][0]["keyArt"] = {"url": "https://y/a.jpg", "source": "https://y"}
     second, _ = imp.build_sets([raw_card()], listed, ERAS, first)
     s = second[0]
-    assert s["identifiers"] == {"ygojsonId": "abc"} and s["type"] == "special_edition"
+    assert s["identifiers"] == {"yugipediaId": 99} and s["type"] == "special_edition"
     assert s["parent"] == "p" and s["series"] == "Core Booster"
     assert "editions" not in s  # stated afresh on every run, so a guess or a price an earlier run saw cannot stay
     assert s["tcgplayerGroupIds"] == [7] and s["code"] == "LOB"  # code is this tool's
@@ -194,13 +195,13 @@ def test_rerun_keeps_what_later_tools_added_to_a_card_and_its_prints():
     assert list(files) == ["046"] and counts["duplicates"] == 0
     card = files["046"]["cards"][0]
     card["names"]["fr"] = "Magicien Sombre"
-    card["identifiers"].update({"ygojsonId": "u1", "yugipediaIds": [5]})
+    card["identifiers"].update({"ygojsonId": "stale", "yugipediaIds": [5]})
     card["prints"][0].update({"identifiers": {"tcgplayerProductIds": [10]}, "tcgplayer": {"name": "x", "match": "number"},
                               "editions": ["first"]})
     again, _ = imp.build_cards([raw_card()], set_ids, {}, files)
     c = again["046"]["cards"][0]
     assert c["names"] == {"en": "Dark Magician", "fr": "Magicien Sombre"}
-    assert c["identifiers"] == {"ygoprodeckId": 46986414, "konamiId": 4041, "ygojsonId": "u1", "yugipediaIds": [5]}
+    assert c["identifiers"] == {"ygoprodeckId": 46986414, "konamiId": 4041, "yugipediaIds": [5]}
     assert c["prints"][0]["identifiers"] == {"tcgplayerProductIds": [10]}
     assert c["prints"][0]["tcgplayer"] == {"name": "x", "match": "number"} and c["prints"][0]["editions"] == ["first"]
 
@@ -268,9 +269,11 @@ def test_archetype_slugs_collide_deterministically_and_reruns_keep_names():
     assert by_id["46986414"]["archetypes"] == ["d-d-2"] and by_id["2"]["archetypes"] == ["d-d"]
     assert "archetypes" not in by_id["3"]
 
-    arch["archetypes"][0].update({"names": {"fr": "x"}, "isArchetype": False, "identifiers": {"ygojsonId": "s"}})
+    arch["archetypes"][0].update({"names": {"fr": "x"}, "isArchetype": False,
+                                  "identifiers": {"yugipediaId": 77, "ygojsonId": "stale"}})
     again, _ = imp.build_archetypes(cards, ["Foo", "foo"], arch)
     assert again["archetypes"][0]["names"] == {"fr": "x"} and again["archetypes"][0]["isArchetype"] is False
+    assert again["archetypes"][0]["identifiers"] == {"yugipediaId": 77}
 
 
 def test_duplicate_archetype_aliases_merge_into_canonical_name():

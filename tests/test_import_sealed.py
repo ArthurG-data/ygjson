@@ -41,10 +41,10 @@ def card_single(group_id, name):
                           extended={"Number": "X-1", "Rarity": "Rare"})
 
 
-def build(products, sets, cards=(), ygo=()):
+def build(products, sets, cards=()):
     groups = [{"groupId": gid, "name": f"group {gid}"} for gid in products]
     files = {"000": {"cards": list(cards)}}
-    out = imp.build(groups, products, sets, files, list(ygo))
+    out = imp.build(groups, products, sets, files)
     out["by_name"] = {p["name"]: p for body in out["files"].values() for p in body["products"]}
     return out
 
@@ -104,9 +104,16 @@ def test_edition_tag_and_the_name_without_it(name, tag, stripped):
     assert imp.edition_tag(name) == tag and imp.strip_edition(name) == stripped
 
 
-def test_pack_count_comes_from_the_name_else_24():
+def test_pack_count_comes_from_the_name_or_series_else_24():
     assert imp.box_packs("Dark Crisis - Booster Box (36 packs)") == 36
     assert imp.box_packs("Dragons of Legend Booster Box (24 count)") == 24
+    assert imp.box_packs("Star Pack 2013 Booster Box") == 50
+    assert imp.box_packs("Battle Pack: Epic Dawn Booster Box") == 36
+    assert imp.box_packs("Hidden Arsenal 4: Trishula's Triumph Booster Box") == 36
+    assert imp.box_packs("Hidden Arsenal: Chapter 1 Booster Box") == 24
+    assert imp.box_packs("Duelist Pack: Kaiba Booster Box") == 30
+    assert imp.box_packs("Duelist Pack: Yugi Booster Box") == 36
+    assert imp.box_packs("Gold Series 3 Booster Box") == 5
     assert imp.box_packs("Raging Tempest Booster Box") == 24
 
 
@@ -226,23 +233,27 @@ def test_a_deck_lists_a_cards_art_letters_but_not_its_treatments():
     assert out["by_name"]["Some Structure Deck"]["contents"] == {"cards": [{"print": base["id"]}, {"print": art["id"]}]}
 
 
-def test_a_treatment_does_not_make_a_cards_print_in_a_set_ambiguous():
-    base, stamp = mkprint("sd", "100", "SD-EN001"), mkprint("sd", "100", "SD-EN001", variant="judge-stamp")
-    ctx = imp.Context([], [mkset("sd", "Some Structure Deck", "structure_deck")], {"000": {"cards": [mkcard("100", "A", [base, stamp])]}})
-    assert ctx.card_prints[("100", "sd")] == [base["id"]]
-
-
 def test_a_print_with_no_english_printing_is_in_no_english_product():
     base = mkprint("sd", "100", "SD-EN001")
-    portuguese = {**mkprint("sd", "100", "SD-PT001"), "source": "ygojson",
-                  "languages": {"pt": {"number": "SD-PT001", "source": "ygojson"}}}
+    portuguese = {**mkprint("sd", "100", "SD-PT001"), "source": "yugipedia",
+                  "languages": {"pt": {"number": "SD-PT001", "source": "yugipedia"}}}
     products = {1: [prod(1, "Some Structure Deck")]}
     out = build(products, [mkset("sd", "Some Structure Deck", "structure_deck", groups=[1])],
                 [mkcard("100", "A", [base, portuguese])])
     assert out["by_name"]["Some Structure Deck"]["contents"] == {"cards": [{"print": base["id"]}]}
     ctx = imp.Context([], [mkset("sd", "Some Structure Deck", "structure_deck")],
                       {"000": {"cards": [mkcard("100", "A", [base, portuguese])]}})
-    assert ctx.card_prints[("100", "sd")] == [base["id"]]
+    assert ctx.prints["sd"] == [base["id"]]
+
+
+def test_a_special_edition_in_a_booster_set_links_its_booster_pack():
+    products = {1: [prod(1, "Dark Neostorm Booster Pack [1st Edition]", 11),
+                    prod(1, "Dark Neostorm: Special Edition Box [1st Edition]", 12)]}
+    out = build(products, [mkset("dane", "Dark Neostorm", "booster", groups=[1])])
+    se = out["by_name"]["Dark Neostorm: Special Edition Box [1st Edition]"]
+    assert se["contents"] == {"sealed": [{"product": "dark-neostorm-booster-pack"}]}
+    assert se["contentsStatus"] == "partial"
+
 
 def test_a_deck_in_a_booster_set_is_unknown():
     products = {1: [prod(1, "Legend Structure Deck")]}
@@ -255,71 +266,6 @@ def test_the_output_is_valid_data():
     out = build(products, sets, cards)
     errors = ygjson.validate(sets, ERAS, {"000": {"cards": cards}}, {"archetypes": []}, out["files"])
     assert errors == []
-
-
-# --- YGOJSON ----------------------------------------------------------------------------------------------------
-
-def ygo(uuid, name, packs, locales=("en",), **over):
-    g = {"id": uuid, "name": {"en": name}, "locales": {code: {} for code in locales},
-         "contents": [{"locales": list(locales), "packs": packs}]}
-    g.update(over)
-    return g
-
-
-def test_ygojson_adds_its_id_and_a_boxs_packs_with_quantity():
-    products = {1: [prod(1, "Legend Booster Pack", 11), prod(1, "Legend Booster Box", 12)]}
-    sets = [mkset("lob", "Legend", groups=[1], identifiers={"ygojsonId": "set-lob"})]
-    out = build(products, sets, ygo=[ygo("p1", "Legend (Box)", [{"set": "set-lob", "qty": 30}])])
-    box = out["by_name"]["Legend Booster Box"]
-    assert box["identifiers"] == {"tcgplayerProductIds": [12], "ygojsonId": "p1"}
-    assert box["contents"] == {"sealed": [{"product": "legend-booster-pack", "count": 30}]}  # YGOJSON's 30, not the rule's 24
-    assert box["contentsStatus"] == "complete" and box["sources"][-1] == "ygojson:p1"
-    assert "ygojsonId" not in out["by_name"]["Legend Booster Pack"]["identifiers"]
-
-
-def test_ygojson_cards_replace_the_rule_listing_and_a_pack_without_quantity_leaves_it_partial():
-    products = {1: [prod(1, "Legend Booster Pack", 11)], 2: [prod(2, "2020 Tin Special Edition", 21)]}
-    sets = [mkset("lob", "Legend", groups=[1], identifiers={"ygojsonId": "set-lob"}),
-            mkset("se", "2020 Tin Special Edition", kind="special_edition", groups=[2], identifiers={"ygojsonId": "set-se"})]
-    cards = [mkcard("100", "Alpha", [mkprint("se", "100", "SE-EN001"), mkprint("se", "100", "SE-EN002")], ygojsonId="card-a"),
-             mkcard("200", "Beta", [mkprint("se", "200", "SE-EN003")], ygojsonId="card-b")]
-    packs = [{"set": "set-lob", "qty": 3}, {"set": "set-se", "card": "card-b"}]
-    out = build(products, sets, cards, [ygo("p2", "2020 Tin: Special Edition", packs)])
-    se = out["by_name"]["2020 Tin Special Edition"]
-    assert se["contents"] == {"sealed": [{"product": "legend-booster-pack", "count": 3}],
-                              "cards": [{"print": "se:200:SE-EN003:rare", "count": 1}]}
-    assert se["contentsStatus"] == "complete"
-    # Alpha has two prints in the set, so a pack naming it cannot be resolved: partial.
-    out = build(products, sets, cards, [ygo("p2", "2020 Tin: Special Edition", [packs[0], {"set": "set-se", "card": "card-a"}])])
-    assert out["by_name"]["2020 Tin Special Edition"]["contentsStatus"] == "partial"
-    assert out["by_name"]["2020 Tin Special Edition"]["contents"]["sealed"] == [{"product": "legend-booster-pack", "count": 3}]
-    errors = ygjson.validate(sets, ERAS, {"000": {"cards": cards}}, {"archetypes": []}, out["files"])
-    assert errors == []
-
-
-def test_a_pack_missing_a_quantity_or_a_product_keeps_the_product_partial():
-    products = {1: [prod(1, "Legend Booster Pack", 11), prod(1, "Legend Booster Box", 12)]}
-    sets = [mkset("lob", "Legend", groups=[1], identifiers={"ygojsonId": "set-lob"})]
-    out = build(products, sets, ygo=[ygo("p1", "Legend (Box)", [{"set": "set-lob"}])])
-    box = out["by_name"]["Legend Booster Box"]
-    assert box["contents"] == {"sealed": [{"product": "legend-booster-pack", "count": 24}]}  # untouched: nothing resolved
-    unknown_set = build(products, sets, ygo=[ygo("p1", "Legend (Box)", [{"set": "elsewhere", "qty": 3}])])
-    assert unknown_set["by_name"]["Legend Booster Box"]["identifiers"]["ygojsonId"] == "p1"
-
-
-def test_ygojson_products_with_an_english_release_that_match_nothing_are_reviewed():
-    products = {1: [prod(1, "Legend Booster Pack", 11)]}
-    sets = [mkset("lob", "Legend", groups=[1])]
-    ygo_products = [ygo("p9", "Nothing Like It (Box)", []), ygo("p8", "Japan Only", [], locales=("ja",)),
-                    {"id": "p7", "name": {"ja": "x"}}]
-    out = build(products, sets, ygo=ygo_products)
-    assert out["review"]["ygojsonUnmatched"] == [{"id": "p9", "name": "Nothing Like It (Box)"}]
-
-
-def test_both_editions_of_a_box_take_the_one_ygojson_product():
-    products = {1: [prod(1, "Legend Booster Box [1st Edition]", 1), prod(1, "Legend Booster Box [Unlimited Edition]", 2)]}
-    out = build(products, [mkset("lob", "Legend", groups=[1])], ygo=[ygo("p1", "Legend (Box)", [])])
-    assert {p["identifiers"].get("ygojsonId") for p in out["by_name"].values()} == {"p1"}
 
 
 def test_sealed_slug_follows_the_tcgplayer_product_through_a_rename():

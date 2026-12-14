@@ -9,31 +9,13 @@ def event(card=CARD, fmt="tcg", status="limited", **kw):
     return {"card": card, "format": fmt, "status": status, "source": "ygojson", **({"effective": "2005-03-01"} | kw)}
 
 
-def ygojson_card(uuid, **formats):
-    return {"id": uuid, "legality": {f: {"current": cur, "history": [{"legality": s, "date": d} for s, d in hist]}
-                                     for f, (cur, hist) in formats.items()}}
-
-
-IDS = {"uuid-1": CARD, "uuid-2": OTHER}
-
-
-def test_each_dated_history_entry_becomes_an_event():
-    cards = [ygojson_card("uuid-1", tcg=("unlimited", [("forbidden", "2005-03-01"), ("limited", "2010-03-01"),
-                                                       ("unlimited", "2012-03-01")]),
-                          ocg=("semilimited", [("semilimited", "2008-09-01")]),
-                          speed=("limit2", [("limit1", "2020-01-01"), ("limit2", "2021-01-01")])),
-             ygojson_card("uuid-9", tcg=("forbidden", [("forbidden", "2005-03-01")]))]  # not one of ours
-    events = legality.history_events(cards, IDS)
-    assert [(e["format"], e["status"], e["effective"]) for e in sorted(events, key=lambda e: (e["format"], e["effective"]))] == [
-        ("ocg", "semi_limited", "2008-09-01"), ("speed_duel", "limited", "2020-01-01"),
-        ("speed_duel", "semi_limited", "2021-01-01"), ("tcg", "banned", "2005-03-01"), ("tcg", "limited", "2010-03-01"),
-        ("tcg", "legal", "2012-03-01")]
-    assert {e["card"] for e in events} == {CARD} and {e["source"] for e in events} == {"ygojson"}
-
-
-def test_statuses_that_are_not_copies_allowed_make_no_event():
-    cards = [ygojson_card("uuid-1", tcg=("unreleased", [("unreleased", "2005-03-01")]), speed=("limit3", [("limit3", "2020-01-01")]))]
-    assert [(e["format"], e["status"]) for e in legality.history_events(cards, IDS)] == [("speed_duel", "legal")]
+def test_committed_historical_ygojson_events_are_preserved_across_merges():
+    historical = [
+        event(CARD, "tcg", "banned", effective="2005-03-01"),
+        event(CARD, "tcg", "limited", effective="2010-03-01"),
+    ]
+    events, new = legality.merge(historical, [], {(CARD, "tcg"): "limited"}, "2026-10-28")
+    assert events == historical and new == []
 
 
 def test_konami_statuses_maps_by_konami_id_and_tracks_missing():

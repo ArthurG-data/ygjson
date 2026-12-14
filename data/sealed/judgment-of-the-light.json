@@ -37,14 +37,12 @@
    "identifiers": {
     "tcgplayerProductIds": [
      70752
-    ],
-    "ygojsonId": "2aca3784-d82e-40d6-b397-7dc9e7b3d4d4"
+    ]
    },
    "name": "Judgment of the Light - Booster Box [1st Edition]",
    "set": "judgment-of-the-light",
    "sources": [
-    "https://www.tcgplayer.com/product/70752/yugioh-judgment-of-the-light-judgment-of-the-light-booster-box-1st-edition",
-    "ygojson:2aca3784-d82e-40d6-b397-7dc9e7b3d4d4"
+    "https://www.tcgplayer.com/product/70752/yugioh-judgment-of-the-light-judgment-of-the-light-booster-box-1st-edition"
    ]
   },
   {
@@ -99,8 +97,14 @@
   },
   {
    "category": "special_edition",
-   "contents": {},
-   "contentsStatus": "unknown",
+   "contents": {
+    "sealed": [
+     {
+      "product": "judgment-of-the-light-blister-pack"
+     }
+    ]
+   },
+   "contentsStatus": "partial",
    "id": "judgment-of-the-light-deluxe-edition-monster-box",
    "identifiers": {
     "cardmarketProductId": 264000,

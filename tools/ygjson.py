@@ -47,7 +47,7 @@ NON_TOURNAMENT_LEGAL_IDS = frozenset({"68811206", "20240828"})
 # Victory Dragon (44910027) is the only tournament-legal Match Winner ever printed.
 TOURNAMENT_LEGAL_MATCH_WINNER_IDS = frozenset({"44910027"})
 # The sources of a TCG print that has no English printing: it was printed only in its `languages`.
-NO_ENGLISH = frozenset({"ygojson", "yugipedia"})
+NO_ENGLISH = frozenset({"yugipedia"})
 # Monster frames whose main text box holds lore (flavorText) rather than rules/effect text.
 NORMAL_FRAMES = frozenset({"normal", "normal_pendulum"})
 # Official Yu-Gi-Oh! Monster Types, Spell/Trap subtypes, Monster subtypes, and Monster abilities.
@@ -907,8 +907,7 @@ def language_editions(entry: dict, set_editions: list[str]) -> list[str]:
 
 def first_language(p: dict) -> str | None:
     """The first, in LANGUAGES order, of the print's `languages` that its own source gave it: a print with no English
-    printing has that language's number. A language another source adds later (Yugipedia's German beside YGOJSON's
-    Portuguese) never renumbers the print, so its key and printing ids stay."""
+    printing has that language's number."""
     entries = p.get("languages", {})
     return next((lang for lang in LANGUAGES if lang in entries and entries[lang]["source"] == p.get("source")), None)
 
@@ -1013,7 +1012,7 @@ def flatten(sets: list[dict], files: dict[str, dict], archetypes: dict,
                     ]
                 else:
                     # (language, edition, the language's entry): English from the print's own fields, the others from
-                    # `languages`, which hold their number, editions, ygojsonId and scans and no TCGplayer data.
+                    # `languages`, which hold their number, editions, and scans and no TCGplayer data.
                     each = [("en", edition, None) for edition in print_editions(p, set_editions) if has_english(p)]
                     each += [(lang, edition, lang_entry) for lang, lang_entry in sorted(p.get("languages", {}).items())
                              for edition in language_editions(lang_entry, set_editions)]
@@ -1032,10 +1031,7 @@ def flatten(sets: list[dict], files: dict[str, dict], archetypes: dict,
                         region = region_of(lang_entry["number"])
                         where = {"number": lang_entry["number"], **({"region": region} if region else {})}
                         sold = {}
-                        identifiers = {
-                            **{k: v for k, v in p.get("identifiers", {}).items() if k != "tcgplayerProductIds"},
-                            **({"ygojsonId": lang_entry["ygojsonId"]} if "ygojsonId" in lang_entry else {}),
-                        }
+                        identifiers = {k: v for k, v in p.get("identifiers", {}).items() if k != "tcgplayerProductIds"}
                         scan = lang_entry.get("scans", {}).get(edition)
                     out["printings"][pid] = {
                         "id": pid, **({} if uuids is None else {"key": key}),

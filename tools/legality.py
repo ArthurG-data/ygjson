@@ -1,4 +1,4 @@
-"""Write legality/bans.json from official Konami F&L lists, Yugipedia dated lists and YGOJSON history, or check it,
+"""Write legality/bans.json from official Konami F&L lists and Yugipedia dated lists, or check it,
 and evaluate five-state format legality (`legal`, `limited`, `semi_limited`, `banned`, `not_legal`) against
 legality/formats.json card-pool rules.
 
@@ -12,8 +12,8 @@ playability flags) and each card's metadata.
 
 Build (the default) combines:
 
-  history  dated YGOJSON legality history in tcg, ocg and speed (speed_duel) when .cache/ygojson/cards.json exists
-           (source "ygojson"). Existing committed dated events are never rewritten or removed.
+  existing Committed dated events in legality/bans.json (including historical pre-October 2025 events seeded from the
+           retired YGOJSON snapshot with source "ygojson") are never rewritten or removed.
   konami   Konami's official TCG (en) and OCG (ja) Forbidden & Limited pages (db.yugioh-card.com), mapped directly by
            identifiers.konamiId (source "konami"), serving as both dated list and authoritative lead source for tcg
            and ocg.
@@ -26,14 +26,13 @@ once dated events give the same status on its date. Events are sorted by numeric
 
 --check replays committed events to `--as-of` (default today) and compares them with the live lead sources (Konami
 official F&L for tcg/ocg, Yugipedia latest lists for speed_duel/master_duel, and static Yugipedia lists for
-goat/edison): prints each difference and exits 1 if there is any. Needs no .cache/ygojson.
+goat/edison): prints each difference and exits 1 if there is any.
 """
 from __future__ import annotations
 
 import argparse
 import collections
 import datetime
-import json
 import re
 import sys
 import unicodedata
@@ -46,7 +45,6 @@ import sources
 import ygjson
 import yugipedia
 
-YGOJSON_CARDS = ygjson.ROOT / ".cache" / "ygojson" / "cards.json"
 BANS = ygjson.LEGALITY / "bans.json"
 
 EVALUATED_STATUSES: tuple[str, ...] = ("legal", "limited", "semi_limited", "banned", "not_legal")
@@ -54,7 +52,6 @@ OCG_REGIONS: frozenset[str] = frozenset({"JP", "KR", "AE", "SC", "TC"})
 
 STATUS = {"forbidden": "banned", "limited": "limited", "semilimited": "semi_limited", "unlimited": "legal",
           "limit1": "limited", "limit2": "semi_limited", "limit3": "legal"}
-YGOJSON_FORMATS = {"tcg": "tcg", "ocg": "ocg", "speed": "speed_duel"}
 LEAD = {
     "tcg": "konami",
     "ocg": "konami",
@@ -234,33 +231,10 @@ def evaluate_all(
 
 # --- source adapters --------------------------------------------------------------------------------------------
 
-def ygojson_ids(files: Mapping[str, dict]) -> dict[str, str]:
-    """{YGOJSON card uuid: our card id}."""
-    return {c["identifiers"]["ygojsonId"]: c["id"] for body in files.values() for c in body["cards"]
-            if "ygojsonId" in c.get("identifiers", {})}
-
-
 def konami_ids(files: Mapping[str, dict]) -> dict[int, str]:
     """{Konami cid: our card id}."""
     return {c["identifiers"]["konamiId"]: c["id"] for body in files.values() for c in body["cards"]
             if "konamiId" in c.get("identifiers", {})}
-
-
-def history_events(ygojson_cards: list[dict], ids: Mapping[str, str]) -> list[dict]:
-    """One event per dated history entry of every YGOJSON card we have, in tcg, ocg and speed."""
-    out = []
-    for c in ygojson_cards:
-        card = ids.get(c["id"])
-        if card is None:
-            continue
-        for fmt, body in (c.get("legality") or {}).items():
-            if fmt not in YGOJSON_FORMATS:
-                continue
-            for h in body.get("history", []):
-                if h["legality"] in STATUS:
-                    out.append({"card": card, "format": YGOJSON_FORMATS[fmt], "status": STATUS[h["legality"]],
-                                "effective": h["date"], "source": "ygojson"})
-    return out
 
 
 def konami_statuses(
@@ -377,10 +351,6 @@ def check(events: list[dict], lead: Mapping[Key, str], as_of: str) -> list[str]:
 
 
 # --- CLI loaders ------------------------------------------------------------------------------------------------
-
-def _load_ygojson() -> list[dict] | None:
-    return json.loads(YGOJSON_CARDS.read_text(encoding="utf-8")) if YGOJSON_CARDS.exists() else None
-
 
 def _read_konami_lists(
     by_konami_id: Mapping[int, str], card_ids: set[str], as_of: str, *, refresh: bool
@@ -551,9 +521,7 @@ def main() -> None:
         print(f"{len(problems)} differences from the lead sources on {args.as_of}")
         sys.exit(1 if problems else 0)
 
-    ygojson_cards = _load_ygojson()
-    history = history_events(ygojson_cards, ygojson_ids(files)) if ygojson_cards else []
-    events, new = merge(existing, history, lead, args.as_of, [*k_lists, *y_lists])
+    events, new = merge(existing, [], lead, args.as_of, [*k_lists, *y_lists])
     errors = ygjson.validate(ygjson.load_sets(), ygjson.load_eras(), files, ygjson.load_archetypes(),
                              ygjson.load_sealed(), {"formats": ygjson.load_legality()["formats"], "events": events})
     if errors:

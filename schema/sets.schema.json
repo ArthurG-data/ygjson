@@ -37,7 +37,7 @@
             "name": {"type": "string", "minLength": 1},
             "releaseDate": {"type": "string", "format": "date", "description": "Release date for this regional release."},
             "keyArt": {"type": "object", "additionalProperties": false, "required": ["url", "source"],
-                       "description": "The set's art, hotlinked: YGOPRODeck's set_image with the YGOPRODeck set page as source, else YGOJSON's or Yugipedia's pack art with the Yugipedia page as source.",
+                       "description": "The set's art, hotlinked: YGOPRODeck's set_image with the YGOPRODeck set page as source, else Yugipedia's pack art with the Yugipedia page as source.",
                        "properties": {"url": {"type": "string", "format": "uri"}, "source": {"type": "string", "format": "uri"}}}
           }
         }
@@ -47,8 +47,7 @@
         "additionalProperties": false,
         "properties": {
           "yugipediaId": {"type": "integer"},
-          "konamiDatabaseIds": {"type": "array", "uniqueItems": true, "items": {"type": "integer"}, "description": "Set ids on Konami's card database."},
-          "ygojsonId": {"type": "string", "minLength": 1}
+          "konamiDatabaseIds": {"type": "array", "uniqueItems": true, "items": {"type": "integer"}, "description": "Set ids on Konami's card database."}
         }
       }
     }

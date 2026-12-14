@@ -22,7 +22,7 @@ def repo(tmp_path):
     shutil.copy(ROOT / "mappings" / "set_types.json", tmp_path / "mappings" / "set_types.json")
     for name in (
         "tcgplayer_groups.json", "tcgplayer_products.json", "ygoprodeck_set_aliases.json",
-        "cardmarket_expansions.json",
+        "cardmarket_expansions.json", "yugipedia_sets.json",
     ):
         (tmp_path / "mappings" / name).write_text("{}\n")
     (tmp_path / "legality" / "bans.json").write_text('{"events": []}\n')
@@ -34,8 +34,7 @@ def repo(tmp_path):
     (tmp_path / "sets").mkdir()
     shutil.copy(ROOT / "sets" / "eras.json", tmp_path / "sets" / "eras.json")
     shutil.copytree(FIXTURE, tmp_path / ".cache")
-    commit = json.loads((FIXTURE / "ygojson" / "commit.json").read_text())["commit"]
-    (tmp_path / "sources.json").write_text(json.dumps({"ygojson": {"commit": commit, "increment": 0}}))
+    (tmp_path / "sources.json").write_text("{}\n")
     return tmp_path
 
 
@@ -61,7 +60,7 @@ def test_the_whole_pipeline_turns_the_snapshot_into_valid_data(repo):
 
     sets = {s["id"]: s for s in read(repo, "sets/sets.json")}
     lob = sets["legend-of-blue-eyes-white-dragon"]
-    assert lob["identifiers"]["yugipediaId"] == 2484  # YGOJSON gave the page, Yugipedia the infobox
+    assert lob["identifiers"]["yugipediaId"] == 2484  # Yugipedia resolved LOB by title and gave the infobox
     assert lob["type"] == "booster" and lob["market"] == "tcg"
     assert lob["tcgplayerGroupIds"] == [330]
     lob_jp = sets["legend-of-blue-eyes-white-dragon-jp"]
@@ -73,13 +72,13 @@ def test_the_whole_pipeline_turns_the_snapshot_into_valid_data(repo):
     assert lob_ae["counterpart"] == "legend-of-blue-eyes-white-dragon"
     cards = {c["name"]: c for body in (repo / "data" / "cards").glob("*.json") for c in json.loads(body.read_text())["cards"]}
     assert set(cards) == {"Blue-Eyes White Dragon", "Dark Magician", "Exodia the Forbidden One"}
-    assert "ygojsonId" in cards["Blue-Eyes White Dragon"]["identifiers"]  # YGOJSON matched the card by password
+    assert "konamiId" in cards["Blue-Eyes White Dragon"]["identifiers"]
     assert "cardmarketMetacardId" in cards["Blue-Eyes White Dragon"]["identifiers"]
     assert any(p.get("artworkId") for p in cards["Blue-Eyes White Dragon"]["prints"])
     assert any(p.get("identifiers", {}).get("tcgplayerProductIds") for p in cards["Dark Magician"]["prints"])
     assert any("fr" in p.get("languages", {}) for c in cards.values() for p in c["prints"])  # import_languages
     assert any(p["set"] == "legend-of-blue-eyes-white-dragon-jp" for p in cards["Dark Magician"]["prints"])
-    assert {"ygojson", "yugipedia"} <= set(read(repo, "review/languages.json"))
+    assert set(read(repo, "review/languages.json")) == {"yugipedia"}
     assert "unmatchedCards" in read(repo, "review/ocg.json")
     assert list((repo / "data" / "sealed").glob("*.json"))
     assert read(repo, "ids/prints.json")["prints"]
@@ -88,7 +87,7 @@ def test_the_whole_pipeline_turns_the_snapshot_into_valid_data(repo):
     assert read(repo, "ids/printings/en-AE.json")["printings"]
 
     manifest = read(repo, "sources.json")
-    assert set(manifest) == {"ygoprodeck", "ygojson", "tcgcsv", "yugipedia", "konami", "babelcdb", "cardmarket"}
+    assert set(manifest) == {"ygoprodeck", "tcgcsv", "yugipedia", "konami", "babelcdb", "cardmarket"}
     checked = run(repo, tool="validate.py")
     assert checked.returncode == 0, checked.stdout + checked.stderr  # sources.json matches the cache too
 
@@ -111,7 +110,7 @@ def test_a_failing_stage_stops_the_run(repo):
     (repo / ".cache" / "tcgcsv" / "2_330_prices.json").unlink()  # offline, it cannot be fetched
     done = run(repo, "--offline")
     assert done.returncode == 1
-    assert stages_run(done.stdout) == ["import_ygoprodeck", "import_ygojson", "import_yugipedia", "import_tcgcsv"]
+    assert stages_run(done.stdout) == ["import_ygoprodeck", "import_yugipedia", "import_tcgcsv"]
     assert "not downloaded, YGJSON_OFFLINE is set" in done.stderr
     assert (
         "stopped: import_tcgcsv failed; not run: import_konami, import_languages, import_ocg, "
@@ -140,7 +139,7 @@ def test_from_is_refused_when_an_earlier_source_s_cache_moved_on(repo):
     assert run(repo, "--offline").returncode == 0
     dbver = repo / ".cache" / "ygoprodeck" / "dbver.json"
     dbver.write_text(json.dumps([{**json.loads(dbver.read_text())[0], "database_version": "999.1"}]))
-    refused = run(repo, "--offline", "--from", "import_ygojson")
+    refused = run(repo, "--offline", "--from", "import_yugipedia")
     assert refused.returncode == 1
     assert ".cache/ygoprodeck holds" in refused.stderr and "run --from import_ygoprodeck" in refused.stderr
 
@@ -183,9 +182,9 @@ def test_a_second_rename_stops_the_run(stages):
 
 
 def test_refresh_passes_each_source_s_flag_to_its_stage(stages):
-    assert pipeline.run("import_ygoprodeck", ["ygojson", "ygoprodeck", "konami", "babelcdb", "cardmarket"], offline=False) == 0
+    assert pipeline.run("import_ygoprodeck", ["ygoprodeck", "konami", "babelcdb", "cardmarket"], offline=False) == 0
     assert dict(stages.ran) == {
-        "import_ygoprodeck": ["--refresh"], "import_ygojson": ["--update"],
+        "import_ygoprodeck": ["--refresh"],
         "import_yugipedia": [], "import_tcgcsv": [],
         "import_konami": ["--refresh", "--update-babelcdb"],
         "import_languages": [], "import_ocg": [],
@@ -201,7 +200,7 @@ MANIFEST = {"ygoprodeck": {"databaseVersion": "1"}}
     ("import_ygoprodeck", ["tcgcsv"], {}, None),
     ("import_sealed", ["tcgcsv"], {"completed": "ids", "outputs": "h"}, "--refresh tcgcsv: its stage import_tcgcsv"),
     ("import_tcgcsv", [], {}, "no record of an earlier pipeline run"),
-    ("import_tcgcsv", [], {"completed": "import_ygojson", "outputs": "h"}, "run --from import_yugipedia"),
+    ("import_tcgcsv", [], {"completed": "import_ygoprodeck", "outputs": "h"}, "run --from import_yugipedia"),
     ("import_tcgcsv", [], {"completed": "import_yugipedia", "outputs": "h"}, None),
     ("import_konami", [], {"completed": "import_tcgcsv", "outputs": "h"}, None),
     ("import_tcgcsv", [], {"completed": "ids", "outputs": "h"}, None),
@@ -223,15 +222,8 @@ def test_refusals_reports_konami_db_cache_dir(tmp_path):
 
 
 def test_yugipedia_card_text_step_runs_end_to_end_and_legality_source_keeps_from_valid(repo):
-    # Remove FR from Konami DB cache and YGOJSON card cache for Blue-Eyes White Dragon (89631139) so
-    # import_languages reads its cached Yugipedia card page end-to-end and populates flavorText + zh-TW name.
-    ygo_path = repo / ".cache" / "ygojson" / "cards.json"
-    ygo_cards = json.loads(ygo_path.read_text(encoding="utf-8"))
-    for g in ygo_cards:
-        if (g.get("text") or {}).get("en", {}).get("name") == "Blue-Eyes White Dragon":
-            g["text"].pop("fr", None)
-            g["text"].pop("zh-TW", None)
-    ygo_path.write_text(json.dumps(ygo_cards), encoding="utf-8")
+    # Remove FR from Konami DB cache for Blue-Eyes White Dragon (89631139) so import_languages reads its cached
+    # Yugipedia card page end-to-end and populates flavorText + zh-TW name.
     for fr_konami in (repo / ".cache" / "konami_db").glob("search_fr_*.html"):
         fr_konami.write_text(fr_konami.read_text(encoding="utf-8").replace("4007", "999999"), encoding="utf-8")
 

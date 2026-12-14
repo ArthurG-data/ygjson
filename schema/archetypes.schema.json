@@ -17,13 +17,13 @@
           "slug": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "The slug of the name, deduplicated with -2, -3 when two names slug alike (D.D. and D/D)."},
           "name": {"type": "string", "minLength": 1},
           "names": {"type": "object", "minProperties": 1, "propertyNames": {"enum": ["en", "ja", "fr", "de", "es", "it", "ko", "pt", "zh-CN", "zh-TW"]},
-                    "additionalProperties": {"type": "string", "minLength": 1}, "description": "The name in each language YGOJSON has one for."},
-          "isArchetype": {"type": "boolean", "description": "False for a series Konami does not call an archetype. Set by import_ygojson."},
-          "source": {"enum": ["ygoprodeck", "ygojson"], "description": "Where the archetype was first seen."},
+                    "additionalProperties": {"type": "string", "minLength": 1}, "description": "The name in each language Yugipedia has one for."},
+          "isArchetype": {"type": "boolean", "description": "False for a series Konami does not call an archetype. Set by import_yugipedia."},
+          "source": {"enum": ["ygoprodeck", "yugipedia"], "description": "Where the archetype was first seen."},
           "identifiers": {
             "type": "object",
             "additionalProperties": false,
-            "properties": {"ygojsonId": {"type": "string", "minLength": 1}, "yugipediaId": {"type": "integer"}}
+            "properties": {"yugipediaId": {"type": "integer"}}
           }
         }
       }

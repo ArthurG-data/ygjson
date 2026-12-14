@@ -37,10 +37,25 @@ def test_tcgplayer_only_spellings_map_to_their_code(raw, code):
     assert rarities.canonical(raw) == code
 
 
-def test_ygojson_kc_codes_map_to_canonical_kc_rarities():
-    assert rarities.YGOJSON["kccommon"] == "kc_common"
-    assert rarities.YGOJSON["kcrare"] == "kc_rare"
-    assert rarities.YGOJSON["kcultra"] == "kc_ultra"
+@pytest.mark.parametrize("raw, code", [
+    ("SP", "short_print"),
+    ("SSP", "super_short_print"),
+    ("SFR", "starfoil_rare"),
+    ("MSR", "mosaic_rare"),
+    ("SHR", "shatterfoil_rare"),
+    ("GScR", "gold_secret_rare"),
+    ("GR", "ghost_rare"),
+    ("GGR", "ghost_gold_rare"),
+    ("PlR", "platinum_rare"),
+    ("StR", "starlight_rare"),
+    ("AltR", "starlight_rare"),
+    ("Alternate Rare", "starlight_rare"),
+    ("Kaiba Corporation Common", "kc_common"),
+    ("Kaiba Corporation Rare", "kc_rare"),
+    ("Kaiba Corporation Ultra Rare", "kc_ultra"),
+])
+def test_yugipedia_set_list_abbreviations_map_to_canonical_rarities(raw, code):
+    assert rarities.canonical(raw) == code
 
 
 @pytest.mark.parametrize("raw", ["Promo"])
