@@ -15,8 +15,8 @@ TCGCSV, a mirror of TCGplayer's catalogue, gives the product ids, the editions e
 sealed products; Cardmarket's public Yu-Gi-Oh! catalogue adds Cardmarket metacard and product ids. Nothing is matched
 by name order, and a product or artwork that no rule can settle goes to a review file instead of into a guess.
 
-Release <!--n:release.version-->0.5.0<!--/n--> holds <!--n:release.sets-->1,066<!--/n--> sets, <!--n:release.cards-->14,708<!--/n--> cards, <!--n:release.prints-->48,752<!--/n--> prints, <!--n:release.printings-->63,018<!--/n--> English printings,
-<!--n:release.archetypes-->913<!--/n--> archetypes, <!--n:release.sealed-->1,160<!--/n--> sealed products and <!--n:release.events-->3,105<!--/n--> legality events. <!--n:release.prints_with_product-->46,499<!--/n--> prints have a TCGplayer
+Release <!--n:release.version-->0.6.0<!--/n--> holds <!--n:release.sets-->3,521<!--/n--> sets, <!--n:release.cards-->14,708<!--/n--> cards, <!--n:release.prints-->155,125<!--/n--> prints, <!--n:release.printings-->62,385<!--/n--> English printings,
+<!--n:release.archetypes-->817<!--/n--> archetypes, <!--n:release.sealed-->1,161<!--/n--> sealed products and <!--n:release.events-->3,897<!--/n--> legality events. <!--n:release.prints_with_product-->46,581<!--/n--> prints have a TCGplayer
 product. On `main`, the dataset holds <!--n:sets-->3,521<!--/n--> sets (<!--n:sets.tcg-->1,047<!--/n--> TCG and <!--n:sets.ocg-->2,474<!--/n--> OCG) and <!--n:prints-->155,125<!--/n--> prints (<!--n:prints.tcg-->48,473<!--/n--> TCG and <!--n:prints.ocg-->106,652<!--/n--> OCG). Beside the <!--n:printings-->62,385<!--/n--> English TCG printings come <!--n:printings.fr-->51,194<!--/n--> in French, <!--n:printings.de-->52,444<!--/n--> in German, <!--n:printings.it-->51,304<!--/n--> in Italian, <!--n:printings.es-->48,609<!--/n--> in Spanish and <!--n:printings.pt-->36,680<!--/n--> in Portuguese, plus <!--n:printings.ocg-->106,652<!--/n--> OCG printings (<!--n:printings.ja-->42,440<!--/n--> Japanese, <!--n:printings.ko-->35,374<!--/n--> Korean, <!--n:printings.zh-CN-->15,761<!--/n--> Simplified Chinese, <!--n:printings.en-AE-->12,025<!--/n--> Asian-English and <!--n:printings.zh-TW-->1,052<!--/n--> Traditional Chinese). The numbers below
 describe the data on `main`.
 
@@ -67,8 +67,8 @@ In `AllSets.json`, `AllCards.json`, `AllPrintings.json` and `AllProducts.json`, 
 
 Beside them the release attaches:
 
-- `<file>.json.gz` for each JSON file, gzipped: `AllPrintings.json` is about 270 MB and `AllPrintings.json.gz` about 36 MB.
-- `ygjson.sqlite.gz`, the same data as one SQLite database (about 135 MB, 579 MB unpacked). Each table is a kind of
+- `<file>.json.gz` for each JSON file, gzipped: `AllPrintings.json` is about 326 MB and `AllPrintings.json.gz` about 45 MB.
+- `ygjson.sqlite.gz`, the same data as one SQLite database (about 151 MB, 657 MB unpacked). Each table is a kind of
   record: `sets`, `cards`, `card_names`, `card_texts`, `card_legalities`, `printings`, `archetypes`, `archetype_members`,
   `products`, `formats`, `legality_events`, `ids` and `former_keys`, and `meta` holds the build's `meta`. The fields most
   queries filter on are columns (`sets` has `market`, `counterpart`, `type`, `era`, `release_date`; `cards` has
@@ -171,7 +171,8 @@ and `Ids.json` ships it.
   `formerKeys` lists the keys it had before, and a printing's `formerIds` the readable ids it had.
 - `status` is `live` for an id the data still has, and `retired` for one it no longer has. A retired id is never
   reused or removed. Its `successors` lists the ids that replaced it, and is empty when nothing did. A retired
-  printing's successors are printings in its own language: a French printing never leads to an English one.
+  printing's successors stay in its own language except when a misfiled printing is reclassified to its true language
+  (such as the Portuguese `(POR)` OTS packs and Japanese/Spanish promos reclassified from `en` in 0.6.0).
 - To resolve a stored id or key, in `data.prints` (or `data.printings`):
   1. take the entry whose `id` is it, else the entry whose `key` is it, else the entries whose `formerKeys`
      (`formerIds` for a printing) hold it;
@@ -198,7 +199,7 @@ and `Ids.json` ships it.
 pkmjson publish too, so one reader handles all four. `Ids.json` stays as it is beside it.
 
 ```json
-{"meta": {"version": "0.5.0", "date": "2026-11-28", "uuidsVersion": 1},
+{"meta": {"version": "0.6.0", "date": "2026-12-14", "uuidsVersion": 1},
  "data": {"printings": {"<uuid>": {"id": "<print uuid>:en:first", "oracleId": "<uuid>"},
                         "<uuid>": {"status": "retired", "successors": ["<uuid>"], "id": "<print uuid>:en:unlimited"}},
           "oracles": {"<uuid>": {"id": "89631139"}},
@@ -228,6 +229,37 @@ pkmjson publish too, so one reader handles all four. `Ids.json` stays as it is b
 - Every UUID is the ledger's: a set's, card's, archetype's or product's `uuid`, a print's or oracle's id, and a
   printing's UUID derived from its id, as `AllPrintings.json` has it. `build.py` checks that every record's UUID is
   in the file once, live, under its kind and with its key as `id`, and that every successor is a UUID of its kind.
+
+#### Migrating from 0.5.0
+
+See [`docs/handoff/2026-12-14-automana-v0.6.0-cutover.md`](docs/handoff/2026-12-14-automana-v0.6.0-cutover.md) for the
+full cutover guide, exact `MAX_REMOVED` counts, and SQLite column additions. Summary of changes:
+
+- **OCG sets & printings.** `AllSets.json` and `AllPrintings.json` carry a required `market` (`"tcg"` or `"ocg"`),
+  OCG sets (`ja`, `ko`, `en-AE`, `zh-CN`, `zh-TW`), `"standard"` as an edition, and optional `counterpart` links
+  between TCG and OCG sets. Consumers that only want TCG sets should filter `AllSets.json` on `market == "tcg"`.
+- **Reclassified & deduplicated printings.** 532 English printings from `0.5.0` are retired, all with 1:1 live
+  successors: 456 from the 13 Portuguese `(POR)` OTS sets, 10 Japanese promos, 2 Spanish promos, 59 duplicate
+  `the-lost-art-promotion-series` prints, and 5 duplicate-set/edition fixes. 12 TCGplayer product ids on the
+  reclassified Japanese/Spanish prints are dropped.
+- **New rarities.** 9 rarity codes are added: `secret_pharaohs_rare` (21 English prints, including the 18
+  `magnificent-mavens` prints) and 8 OCG codes (`20th_secret_rare`, `extra_secret_parallel`,
+  `holographic_parallel_rare`, `holographic_rare`, `kc_common`, `kc_rare`, `kc_ultra`, `rare_parallel_rare`).
+- **Card schema splits.** `monsterType` now holds official Monster Types only; Spell/Trap subtypes move to
+  `spellTrapSubtype` and Speed Duel characters to `skillCharacter`. Normal and Normal Pendulum monster lore moves from
+  `text.<lang>.effect` to `text.<lang>.flavorText`. `?` ATK/DEF omit `atk`/`def` and set `atkUnknown`/`defUnknown`.
+  New optional fields: `subtypes`, `abilities`, `treatedAsName`, `treatedAsArchetypes`, `rulings`,
+  `identifiers.cardmarketMetacardId`. Retired `identifiers.ygojsonId` is removed everywhere.
+- **Scryfall-grade legality.** `Legality.json` grows to 7 formats (`tcg`, `ocg`, `traditional`, `goat`, `edison`,
+  `speed_duel`, `master_duel`) with card-pool rules; `AllCards.json` carries required precomputed `legalities` (5-state:
+  `legal`, `limited`, `semi_limited`, `banned`, `not_legal`), `isTournamentLegal`, `isMatchWinner`, `isPhysical`, and
+  `games`.
+- **Artwork identity, scans & Cardmarket.** Every `card.images[]` entry and resolved printing carries a deterministic
+  `illustrationId` UUID5 (backed by the new `illustrations` kind in `Ids.json` and `Uuids.json`), alongside optional
+  `artworkId`, `konamiIllustrationId`, verified Yugipedia `scans`, and `identifiers.cardmarketProductId` on prints and
+  sealed products.
+- `meta.contractVersion` stays `2`, `meta.idsVersion` stays `2`, and `meta.uuidsVersion` stays `1`. `meta.sources`
+  drops `ygojson` and adds `konami`, `babelcdb`, and `cardmarket`.
 
 #### Migrating from 0.4.0
 

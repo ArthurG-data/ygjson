@@ -1,7 +1,7 @@
 [project]
 name = "ygjson"
-version = "0.5.0"
-description = "An open dataset of Yu-Gi-Oh! TCG sets, cards, printings, archetypes and sealed products"
+version = "0.6.0"
+description = "An open dataset of Yu-Gi-Oh! TCG and OCG sets, cards, printings, archetypes and sealed products"
 requires-python = ">=3.11"
 dependencies = ["jsonschema[format]>=4.21"]
 
@@ -35,10 +35,10 @@ select = ["E", "F", "W", "I", "B", "UP"]
 [tool.ruff.lint.isort]
 known-first-party = ["babelcdb", "build", "cardmarket", "changelog", "coverage_report", "decisions", "fetch", "ids",
                      "import_artworks", "import_cardmarket", "import_konami", "import_languages", "import_ocg",
-                     "import_scans", "import_sealed", "import_tcgcsv", "import_ygojson", "import_ygoprodeck",
-                     "import_yugipedia", "konami_db", "legality", "package", "pipeline", "rarities", "reconcile",
+                     "import_scans", "import_sealed", "import_tcgcsv", "import_ygoprodeck", "import_yugipedia",
+                     "konami_db", "legality", "next_version", "package", "pipeline", "rarities", "reconcile",
                      "refresh_summary", "release_schema", "seed_ids", "sources", "stats", "tcgcsv", "uuids_file",
-                     "validate", "ygjson", "ygojson_aggregate", "ygoprodeck", "yugipedia"]
+                     "validate", "ygjson", "ygoprodeck", "yugipedia"]
 
 [tool.mypy]
 python_version = "3.11"

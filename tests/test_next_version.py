@@ -1,7 +1,8 @@
 import subprocess
 
-import next_version
 import pytest
+
+import next_version
 
 
 def test_a_tagged_version_gets_the_next_patch():
