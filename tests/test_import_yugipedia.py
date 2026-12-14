@@ -108,12 +108,12 @@ def apply(s, infobox, by_title=False, title="Page Title", pageid=9):
 
 
 def test_apply_infobox_fills_what_is_missing_and_keeps_what_exists():
-    s = our_set("a", "Dark Crisis", "DCR", identifiers={"konamiDatabaseIds": [7], "ygojsonId": "u"})
+    s = our_set("a", "Dark Crisis", "DCR", identifiers={"konamiDatabaseIds": [7]})
     s["releases"][0]["releaseDate"] = "2010-01-01"
     stats, unmapped = apply(s, ib(type="Booster pack", series="Core Booster", image="DCR-Booster EN.png", en_database_id="8",
                                   na_release_date="March 8, 2002"), by_title=True, title="Dark Crisis")
     assert s["series"] == "Core Booster"
-    assert s["identifiers"] == {"konamiDatabaseIds": [7, 8], "ygojsonId": "u", "yugipediaId": 9}
+    assert s["identifiers"] == {"konamiDatabaseIds": [7, 8], "yugipediaId": 9}
     assert s["releases"][0]["releaseDate"] == "2010-01-01"  # YGOPRODeck's date stands
     assert s["releases"][0]["keyArt"] == {"url": "https://yugipedia.com/wiki/Special:FilePath/DCR-Booster_EN.png",
                                           "source": "https://yugipedia.com/wiki/Dark_Crisis"}
@@ -280,11 +280,11 @@ def gallery_page(pageid, title, gallery, infobox="| type = [[Booster pack]]"):
 FIRST_ONLY = "M.png | English<br />[[Set Card Galleries:M (TCG-EN-1E)|1st Edition]]"
 
 
-def test_a_set_ygojson_gave_no_editions_takes_the_english_editions_its_page_links():
+def test_a_set_with_no_editions_takes_the_english_editions_its_page_links():
     sets = [our_set("mamo", "Magnificent Monsters", "MAMO"), our_set("nobox", "No Box", "NBX"),
             our_set("dt03", "Duel Terminal 3", "DT03"), our_set("lob", "Legend of Blue Eyes", "LOB", editions=["first"])]
     for s in sets[:3]:
-        del s["editions"]  # import_ygoprodeck writes none, and YGOJSON stated none
+        del s["editions"]  # import_ygoprodeck writes none
     pages = {"mamo": (gallery_page(1, "Magnificent Monsters", FIRST_ONLY), False),
              "nobox": (gallery_page(2, "No Box", FIRST_ONLY, infobox=None), False),
              "dt03": (gallery_page(3, "Duel Terminal 3", "DT.png | [[Set Card Galleries:DT3 (TCG-EN-DT)|English]]"), False),
@@ -295,8 +295,66 @@ def test_a_set_ygojson_gave_no_editions_takes_the_english_editions_its_page_link
     assert by_id["mamo"]["editions"] == ["first"]
     assert by_id["nobox"]["editions"] == ["first"]  # a page with no infobox still states its editions
     assert "editions" not in by_id["dt03"]  # its page links no edition: import_tcgcsv decides
-    assert by_id["lob"]["editions"] == ["first"]  # YGOJSON's stand
+    assert by_id["lob"]["editions"] == ["first"]  # pre-existing editions stand
     assert stats["editions"] == 2
+
+
+def test_sync_archetypes_enriches_ygoprodeck_and_adds_yugipedia_memberships():
+    archetypes = [
+        {"slug": "dark-magician", "name": "Dark Magician", "source": "ygoprodeck"},
+        {"slug": "stale-wiki", "name": "Stale Wiki", "source": "yugipedia"},
+    ]
+    cards = [
+        {"id": "46986414", "name": "Dark Magician", "identifiers": {"konamiId": 4041},
+         "archetypes": ["dark-magician", "stale-wiki"]},
+        {"id": "100", "name": "Celtic Guardian", "identifiers": {"konamiId": 4007}},
+    ]
+    wiki_series = [
+        {"title": "Dark Magician", "pageid": 10, "isArchetype": True, "names": {"ja": "ブラック・マジシャン"}},
+        {"title": "Celtic Guard", "pageid": 20, "isArchetype": True, "names": {"ja": "エルフの剣士"}},
+        {"title": "Empty Arch", "pageid": 30, "isArchetype": True, "names": {}},
+        {"title": "Some Series", "pageid": 40, "isArchetype": False, "names": {}},
+    ]
+    memberships = [
+        {"title": "Celtic Guardian", "konamiId": 4007, "archseries": ["Celtic Guard", "Some Series"]},
+    ]
+    stats = imp.sync_archetypes(archetypes, cards, wiki_series, memberships, held={"Celtic Guard": "celtic-guard"})
+    assert stats == {"matched": 1, "added": 1, "memberships": 1}
+    assert [a["slug"] for a in archetypes] == ["celtic-guard", "dark-magician"]
+    dm = next(a for a in archetypes if a["slug"] == "dark-magician")
+    assert dm["names"] == {"en": "Dark Magician", "ja": "ブラック・マジシャン"}
+    assert dm["identifiers"] == {"yugipediaId": 10} and dm["isArchetype"] is True
+    assert cards[0]["archetypes"] == ["dark-magician"]
+    assert cards[1]["archetypes"] == ["celtic-guard"]
+    # Rerunning with the same inputs is idempotent.
+    before = copy.deepcopy((archetypes, cards))
+    imp.sync_archetypes(archetypes, cards, wiki_series, memberships, held={"Celtic Guard": "celtic-guard"})
+    assert (archetypes, cards) == before
+
+
+def test_yugipedia_ask_all_keyset_pagination_bypasses_offset_cap(monkeypatch, tmp_path):
+    import yugipedia
+
+    calls: list[str] = []
+
+    def fake_ask(query):
+        calls.append(query)
+        if "[[Database ID::>0]]" in query:
+            return {"query": {"results": {
+                "Card A": {"printouts": {"Database ID": [10]}},
+                "Card B": {"printouts": {"Database ID": [20]}},
+            }}, "query-continue-offset": 2}
+        if "[[Database ID::>20]]" in query:
+            return {"query": {"results": {
+                "Card C": {"printouts": {"Database ID": [30]}},
+            }}}
+        return {"query": {"results": {}}}
+
+    monkeypatch.setattr(yugipedia, "_ask_query", fake_ask)
+    got = yugipedia.ask_all("[[Archseries::+]]|?Database ID", "test_cards", cache=tmp_path,
+                            limit=2, keyset_prop="Database ID")
+    assert sorted(got) == ["Card A", "Card B", "Card C"]
+    assert len(calls) == 2 and "[[Database ID::>20]]" in calls[1]
 
 
 def test_built_sets_validate():

@@ -394,9 +394,9 @@ def test_flatten_archetype_members_and_products():
 
 
 
-FRENCH = {"number": "LOB-FR005", "editions": ["unlimited"], "ygojsonId": "y1",
+FRENCH = {"number": "LOB-FR005", "editions": ["unlimited"],
           "scans": {"unlimited": "https://ms.yugipedia.com/fr.png"},
-          "source": "ygojson"}
+          "source": "yugipedia"}
 
 
 def test_validate_refuses_out_of_edition_and_gif_scans():
@@ -432,10 +432,7 @@ def test_flatten_gives_a_french_printing_no_tcgplayer_data_and_its_own_number():
         "id": f"{PRINT_A}:fr:unlimited", "print": PRINT_A, "card": "46986414", "set": SET, "market": "tcg",
         "number": "LOB-FR005",
         "region": "FR", "rarity": "ultra_rare", "rarityTier": 4, "language": "fr", "edition": "unlimited",
-        "finish": "foil", "identifiers": {"ygojsonId": "y1"}, "scan": "https://ms.yugipedia.com/fr.png"}
-    no_ygojson = copy.deepcopy(cards)
-    no_ygojson["046"]["cards"][0]["prints"][0]["languages"]["fr"] = {"number": "LOB-FR005", "source": "yugipedia"}
-    assert ygjson.flatten(SETS, no_ygojson, ARCHETYPES)["printings"][f"{PRINT_A}:fr:first"]["identifiers"] == {}
+        "finish": "foil", "identifiers": {}, "scan": "https://ms.yugipedia.com/fr.png"}
     english = printings[f"{PRINT_A}:en:unlimited"]
     assert english["number"] == "LOB-EN005" and "tcgplayer" in english and "tcgplayerPrice" in english
     ledger = _ledger_for(cards=cards)
@@ -449,12 +446,12 @@ def test_flatten_gives_a_french_printing_no_tcgplayer_data_and_its_own_number():
 
 def test_flatten_gives_a_print_with_no_english_printing_its_languages_only():
     cards = _with_french({"id": f"{SET}:46986414:LOB-FR005:ultra_rare", "number": "LOB-FR005", "region": "FR",
-                          "source": "ygojson", "identifiers": {}})
+                          "source": "yugipedia", "identifiers": {}})
     del cards["046"]["cards"][0]["prints"][0]["tcgplayer"], cards["046"]["cards"][0]["prints"][0]["identifiers"]
     assert errors(cards=cards) == []
     printings = ygjson.flatten(SETS, cards, ARCHETYPES)["printings"]
     assert sorted(printings) == sorted([f"{SET}:46986414:LOB-FR005:ultra_rare:fr:unlimited", f"{PRINT_B}:en:unlimited"])
-    assert printings[f"{SET}:46986414:LOB-FR005:ultra_rare:fr:unlimited"]["source"] == "ygojson"
+    assert printings[f"{SET}:46986414:LOB-FR005:ultra_rare:fr:unlimited"]["source"] == "yugipedia"
 
 
 def _french(entry_fields=None, languages=None):
@@ -480,7 +477,7 @@ def _no_english(print_fields=None, languages=None):
     def change(c):
         p = c["046"]["cards"][0]["prints"][1]
         number = "LOB-FR005"
-        p.update(id=f"{SET}:46986414:{number}:common", number=number, region="FR", source="ygojson",
+        p.update(id=f"{SET}:46986414:{number}:common", number=number, region="FR", source="yugipedia",
                  languages=languages if languages is not None else {"fr": {**FRENCH, "number": number}})
         p.update(print_fields or {})
     return change
@@ -493,18 +490,6 @@ def test_a_print_with_no_english_printing_needs_a_language_and_its_first_languag
     two = {"fr": {**FRENCH, "number": "LOB-FR005"}, "de": {**FRENCH, "number": "LOB-DE005"}}
     assert errors(**edit(cards=_no_english(languages=two))) == [
         f"print {SET}:46986414:LOB-FR005:common: its number must be LOB-DE005, the number of its first language"]
-    yugipedia = _no_english({"source": "yugipedia"}, {"fr": {"number": "LOB-FR005", "source": "yugipedia"}})
-    assert errors(**edit(cards=yugipedia)) == []
-
-
-def test_the_number_of_a_print_with_no_english_printing_is_its_own_sources_first_language():
-    # A Portuguese print from YGOJSON keeps its number when Yugipedia's German set list adds a German printing.
-    later = {"pt": {**FRENCH, "number": "LOB-PT005"}, "de": {"number": "LOB-DE005", "source": "yugipedia"}}
-    portuguese = _no_english({"id": f"{SET}:46986414:LOB-PT005:common", "number": "LOB-PT005", "region": "PT"}, later)
-    assert errors(**edit(cards=portuguese)) == []
-    alone = _no_english(languages={"fr": {"number": "LOB-FR005", "source": "yugipedia"}})
-    assert errors(**edit(cards=alone)) == [
-        f"print {SET}:46986414:LOB-FR005:common: has no English printing, so it needs a language from ygojson"]
 
 
 def test_a_print_with_no_english_printing_holds_no_tcgplayer_product():
@@ -805,7 +790,7 @@ def test_validate_enforces_region_consistency_and_language_alignment():
         cards=lambda c: c["046"]["cards"][0]["prints"].extend([
             {"id": "power-of-the-duelist:46986414:POTD-EN001:rare", "set": "power-of-the-duelist",
              "number": "POTD-EN001", "region": "EN", "rarity": "rare",
-             "languages": {"es": {"number": "POTD-EN001", "source": "ygojson"}}},
+             "languages": {"es": {"number": "POTD-EN001", "source": "yugipedia"}}},
             {"id": "yu-gi-oh-world-championship-2015-attendance-cards-ae:46986414:2015-JPP01:secret_rare",
              "set": "yu-gi-oh-world-championship-2015-attendance-cards-ae",
              "number": "2015-JPP01", "region": "JP", "rarity": "secret_rare", "source": "yugipedia"},

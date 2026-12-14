@@ -250,7 +250,7 @@ def reconcile_cards(entries: dict[str, dict], cards: list[dict]) -> tuple[dict[s
 
 
 def set_identity(s: dict) -> set[str]:
-    """The ids a set carries that survive a rename: its YGOJSON id, Yugipedia page id, Konami database ids and
+    """The ids a set carries that survive a rename: its Yugipedia page id, Konami database ids and
     TCGplayer group ids. A group is on one set only (validate.py refuses one on two), so a set import_tcgcsv minted
     for a group and a later set holding that group are the same set. OCG sets prefix their ids with their OCG region
     (from the trailing "(OCG-XX)" tag or primary language) so a shared Yugipedia page never merges sets across markets
@@ -264,8 +264,6 @@ def set_identity(s: dict) -> set[str]:
         prefix = ""
     found = {f"{prefix}konami:{i}" for i in ident.get("konamiDatabaseIds", [])}
     found |= {f"{prefix}tcgplayer:{g}" for g in s.get("tcgplayerGroupIds", [])}
-    if "ygojsonId" in ident:
-        found.add(f"{prefix}ygojson:{ident['ygojsonId']}")
     if "yugipediaId" in ident:
         found.add(f"{prefix}yugipedia:{ident['yugipediaId']}")
     return found
@@ -281,9 +279,9 @@ def set_evidence(s: dict) -> dict:
 
 
 def archetype_identity(a: dict) -> set[str]:
-    """The id an archetype carries that survives a rename: its YGOJSON id."""
+    """The id an archetype carries that survives a rename: its Yugipedia page id."""
     ident = a.get("identifiers") or {}
-    return {f"ygojson:{ident['ygojsonId']}"} if "ygojsonId" in ident else set()
+    return {f"yugipedia:{ident['yugipediaId']}"} if "yugipediaId" in ident else set()
 
 
 def reconcile_slugs(entries: dict[str, dict], current: list[dict], name_field: str,

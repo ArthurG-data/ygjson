@@ -94,7 +94,7 @@ def counts(d: dict, reviews: Mapping[str, dict]) -> dict[str, int]:
         out[f"type.{t}.with_parent"] = sum(1 for s in sets if s["type"] == t and s.get("parent"))
     tcg_art = [s["releases"][0].get("keyArt", {}).get("url", "") for s in tcg_sets if s.get("releases")]
     out["keyart.ygoprodeck"] = sum(1 for u in tcg_art if "ygoprodeck.com" in u)
-    out["keyart.ygojson"] = sum(1 for u in tcg_art if u and "ygoprodeck.com" not in u)
+    out["keyart.yugipedia"] = sum(1 for u in tcg_art if u and "ygoprodeck.com" not in u)
     out["keyart.ocg"] = sum(1 for s in ocg_sets if s.get("releases") and s["releases"][0].get("keyArt", {}).get("url"))
 
     def mixes_limited(s: dict) -> bool:
@@ -115,7 +115,6 @@ def counts(d: dict, reviews: Mapping[str, dict]) -> dict[str, int]:
                                     and not c.get("tcgDate"))
     out["cards_no_print.other"] = out["cards_no_print"] - out["cards_no_print.token"] - out["cards_no_print.ocg"]
     out["cards_konami"] = sum(1 for c in cards if "konamiId" in c["identifiers"])
-    out["cards_ygojson"] = sum(1 for c in cards if "ygojsonId" in c["identifiers"])
     for r, n in collections.Counter(p.get("region") for p in prints).items():
         if r:
             out[f"region.{r}"] = n
@@ -157,7 +156,7 @@ def counts(d: dict, reviews: Mapping[str, dict]) -> dict[str, int]:
 
     members = collections.Counter(a for c in cards for a in c.get("archetypes", []))
     out["archetypes.ygoprodeck"] = sum(1 for a in archetypes if a["source"] == "ygoprodeck")
-    out["archetypes.ygojson"] = sum(1 for a in archetypes if a["source"] == "ygojson")
+    out["archetypes.yugipedia"] = sum(1 for a in archetypes if a["source"] == "yugipedia")
     out["archetypes.not_archetype"] = sum(1 for a in archetypes if a.get("isArchetype") is False)
     out["archetypes.no_member"] = sum(1 for a in archetypes if not members[a["slug"]])
 
@@ -165,14 +164,12 @@ def counts(d: dict, reviews: Mapping[str, dict]) -> dict[str, int]:
         out[f"sealed.{c}"] = n
     for s, n in collections.Counter(p["contentsStatus"] for p in sealed).items():
         out[f"sealed.status.{s}"] = n
-    out["sealed.ygojson"] = sum(1 for p in sealed if p.get("identifiers", {}).get("ygojsonId"))
     out["sealed.cardmarket"] = sum(1 for p in sealed if p.get("identifiers", {}).get("cardmarketProductId"))
     out["sealed.no_set"] = len(reviews.get("sealed", {}).get("noSet", []))
-    for source in ("ygojson", "yugipedia"):
-        rows = reviews.get("languages", {}).get(source, [])
-        out[f"review.languages.{source}"] = len(rows)
-        for reason, n in collections.Counter(r["reason"] for r in rows).items():
-            out[f"review.languages.{source}.{reason}"] = n
+    rows = reviews.get("languages", {}).get("yugipedia", [])
+    out["review.languages.yugipedia"] = len(rows)
+    for reason, n in collections.Counter(r["reason"] for r in rows).items():
+        out[f"review.languages.yugipedia.{reason}"] = n
 
     out["events.ygojson"] = sum(1 for e in events if e["source"] == "ygojson" and "effective" in e)
     out["events.yugipedia"] = sum(1 for e in events if e["source"] == "yugipedia")

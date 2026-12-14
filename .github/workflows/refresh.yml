@@ -58,7 +58,7 @@ jobs:
 
       - name: Refresh the sources and run the pipeline
         id: pipeline
-        run: uv run python tools/pipeline.py --refresh ygoprodeck --refresh tcgcsv --refresh ygojson --refresh konami --refresh babelcdb --refresh ocg --refresh cardmarket
+        run: uv run python tools/pipeline.py --refresh ygoprodeck --refresh tcgcsv --refresh konami --refresh babelcdb --refresh ocg --refresh cardmarket
       - name: Update the ban lists
         run: uv run python tools/legality.py --refresh
 

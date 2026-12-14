@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import contextlib
 import email.utils
+import hashlib
 import http.client
 import json
 import os
@@ -158,6 +159,11 @@ def write_atomic(path: Path, content: str | bytes) -> None:
     except BaseException:
         tmp.unlink(missing_ok=True)
         raise
+
+
+def blob_sha(body: bytes) -> str:
+    """Git's blob hash of `body`: sha1("blob <size>\\0" + body)."""
+    return hashlib.sha1(f"blob {len(body)}\0".encode("ascii") + body).hexdigest()
 
 
 @contextlib.contextmanager

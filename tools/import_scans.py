@@ -1,16 +1,14 @@
-"""Backfill per-print card scans from cached YGOJSON (post-mint) and Yugipedia `Set Card Galleries:`.
+"""Backfill per-print card scans from Yugipedia `Set Card Galleries:` (namespace 3024).
 
     uv run python tools/import_scans.py [--offline] [--refresh]
 
 Runs after `import_tcgcsv`, `import_languages`, and `import_ocg`:
-  1. Post-mint YGOJSON pass (offline): matches cached `.cache/ygojson/sets.json` `cardImages` onto prints that were
-     minted after `import_ygojson` ran (`source == "tcgplayer"` and colour variants like `rare-blue`), plus any
-     remaining English or Western non-English prints missing a scan edition.
-  2. Yugipedia gallery pass: lists `Set Card Galleries:` (namespace 3024) via `yugipedia.allpages`, fetches image
-     lists via batched `yugipedia.gallery_images` ONLY for sets/languages still missing scans, parses the standard
-     `<CardName>-<SET>-<REGION>-<RARITY>[-<ED>][-<TAG>].png` filenames, and attaches deterministic CDN URLs
-     (`yugipedia.img_url`) when a filename maps uniquely to one print. Zero guesses on ambiguous multi-art/variant
-     collisions.
+  - Prunes invalid scans (editions outside settled print/language editions, `.gif` files, or sibling rarity mismatches).
+  - Lists `Set Card Galleries:` (namespace 3024) via `yugipedia.allpages`, fetches verified uploaded image lists via
+    batched `yugipedia.gallery_images` for sets/languages missing scans, parses the standard
+    `<CardName>-<SET>-<REGION>-<RARITY>[-<ED>][-<TAG>].png` filenames, and attaches deterministic CDN URLs
+    (`yugipedia.img_url`) when a filename maps uniquely to one print. Zero guesses on ambiguous multi-art/variant
+    collisions.
 """
 from __future__ import annotations
 
@@ -24,8 +22,7 @@ from collections.abc import Mapping
 from pathlib import Path
 
 import fetch
-import import_ygojson
-import rarities
+import import_yugipedia
 import sources
 import ygjson
 import yugipedia
@@ -56,6 +53,7 @@ _GALLERY_RARITIES: dict[str, str] = {
     "pcr": "collectors_rare",
     "pur": "ultimate_rare",
     "str": "starlight_rare",
+    "altr": "starlight_rare",
     "qcscr": "qc_secret_rare",
     "pscr": "prismatic_secret",
     "plscr": "platinum_secret_rare",
@@ -186,96 +184,6 @@ def prune_invalid_scans(sets: list[dict], cards: list[dict]) -> int:
     return removed
 
 
-def backfill_from_ygojson(sets: list[dict], cards: list[dict], ygojson_cache: Path = import_ygojson.CACHE) -> int:
-    """Fill missing scans on TCG prints (including TCGplayer-minted and colour-variant prints) from cached YGOJSON."""
-    sets_path = ygojson_cache / "sets.json"
-    if not sets_path.exists():
-        return 0
-    ygo_sets = {g["id"]: g for g in json.loads(sets_path.read_text(encoding="utf-8"))}
-
-    card_of: dict[str, str] = {}
-    for c in cards:
-        yid = (c.get("identifiers") or {}).get("ygojsonId")
-        if yid:
-            card_of[yid] = c["id"]
-
-    ours: dict[tuple[str, str, str], list[dict]] = collections.defaultdict(list)
-    versions: dict[tuple[str, str, str], list[dict]] = collections.defaultdict(list)
-    for c in cards:
-        for p in c.get("prints", []):
-            num = p.get("number")
-            if not num:
-                continue
-            key = (p["set"], c["id"], num)
-            if p.get("variant"):
-                versions[key].append(p)
-            elif ygjson.has_english(p):
-                ours[key].append(p)
-
-    added = 0
-    for s in sorted(sets, key=lambda x: x["id"]):
-        yid = (s.get("identifiers") or {}).get("ygojsonId")
-        g = ygo_sets.get(yid) if yid else None
-        if g is None:
-            continue
-        sid = s["id"]
-        set_eds = s.get("editions") or []
-        for code, locale in sorted((g.get("locales") or {}).items()):
-            if code not in import_ygojson.ENGLISH_LOCALES:
-                continue
-            images = locale.get("cardImages") or {}
-            if not images:
-                continue
-            printings: dict[tuple[str, str, str], list[dict]] = collections.defaultdict(list)
-            for content in g.get("contents", []):
-                if code not in content.get("locales", []):
-                    continue
-                for e in content.get("cards", []):
-                    if e.get("card") in card_of and e.get("suffix"):
-                        printings[(sid, card_of[e["card"]], import_ygojson.number_of(locale, e))].append(e)
-            for key, entries in sorted(printings.items()):
-                plain_entries = [e for e in entries if not import_ygojson._is_colour(e)]
-                plain_prints = ours.get(key, [])
-                for e in entries:
-                    scanned = {
-                        import_ygojson._EDITIONS[ed]: urls[e["id"]]
-                        for ed, urls in images.items()
-                        if ed in import_ygojson._EDITIONS and e["id"] in urls
-                        and not str(urls[e["id"]]).lower().endswith(".gif")
-                    }
-                    if not scanned:
-                        continue
-                    target: dict | None = None
-                    if import_ygojson._is_colour(e):
-                        base, colour = e["rarity"].split("-", 1)
-                        cands = [p for p in versions.get(key, []) if p.get("variant") == colour]
-                        if len(cands) > 1:
-                            cands = [p for p in cands if p["rarity"] == rarities.YGOJSON.get(base)]
-                        if len(cands) == 1:
-                            target = cands[0]
-                    elif plain_prints:
-                        rarity = rarities.YGOJSON.get(e.get("rarity") or "")
-                        exact = [p for p in plain_prints if p["rarity"] == rarity]
-                        twins = [x for x in plain_entries if rarities.YGOJSON.get(x.get("rarity") or "") == rarity]
-                        if rarity and len(exact) == 1 and len(twins) == 1:
-                            target = exact[0]
-                        elif len(plain_prints) == 1 and len(plain_entries) == 1:
-                            target = plain_prints[0]
-                    if target is None:
-                        continue
-                    allowed = set(ygjson.print_editions(target, set_eds))
-                    cur = target.get("scans") or {}
-                    before = len(cur)
-                    merged = dict(cur)
-                    for ed, url in scanned.items():
-                        if ed in allowed:
-                            merged.setdefault(ed, url)
-                    if len(merged) > before:
-                        target["scans"] = _order_scans(merged)
-                        added += len(merged) - before
-    return added
-
-
 def parse_gallery_title(title: str) -> tuple[str, str, str, str, str] | None:
     """Parse `Set Card Galleries:<Name> (<Market>-<Region>[-<Ed>])` into
     `(set_name, market, region, lang, edition)` or None."""
@@ -378,6 +286,8 @@ def _pick_print_for_file(
     if rarity is None:
         return None
     pool = [p for p in cands if p.get("rarity") == rarity]
+    if not pool and rarity in ("common", "short_print"):
+        pool = [p for p in cands if p.get("rarity") in ("common", "short_print", "super_short_print")]
     if not pool:
         return None
 
@@ -413,6 +323,24 @@ def _pick_print_for_file(
     return None
 
 
+def _filter_en_region(cands: list[dict], f_region: str) -> list[dict]:
+    """Narrow multiple English print candidates (e.g. NA LOB-001, EU LOB-E001, Worldwide LOB-EN001) by the scan
+    filename's region code (`NA`, `EU`, `EN`, `AU`). Returns the narrowed list when non-empty, else `cands`."""
+    if len(cands) <= 1:
+        return cands
+    if f_region == "NA":
+        matched = [p for p in cands if not p.get("region")]
+    elif f_region in ("EU", "E"):
+        matched = [p for p in cands if p.get("region") == "E"]
+    elif f_region == "EN":
+        matched = [p for p in cands if p.get("region") == "EN"]
+    elif f_region == "AU":
+        matched = [p for p in cands if p.get("region") in ("A", "AU")]
+    else:
+        matched = []
+    return matched or cands
+
+
 def backfill_from_galleries(
     sets: list[dict],
     cards: list[dict],
@@ -426,6 +354,7 @@ def backfill_from_galleries(
     tcg_norm: dict[str, list[str]] = collections.defaultdict(list)
     ocg_exact: dict[str, str] = {}
     set_by_id = {s["id"]: s for s in sets}
+    title_overrides = import_yugipedia.load_set_titles()
     for s in sets:
         if s.get("market") == "ocg":
             ocg_exact[s["name"]] = s["id"]
@@ -433,6 +362,14 @@ def backfill_from_galleries(
             names = {s["name"]}
             if yp := _yugipedia_page_of_set(s):
                 names.add(yp)
+            if override := title_overrides.get(s["id"]):
+                names.add(override)
+            if yid := (s.get("identifiers") or {}).get("yugipediaId"):
+                page_path = yugipedia_cache / f"page_{yid}.json"
+                if page_path.exists():
+                    title = json.loads(page_path.read_text(encoding="utf-8")).get("title")
+                    if isinstance(title, str) and title:
+                        names.add(title)
             for n in names:
                 tcg_exact[n].append(s["id"])
                 tcg_norm[ygjson.normalise(n)].append(s["id"])
@@ -516,6 +453,7 @@ def backfill_from_galleries(
                 cands = [p for p in cands if edition in ygjson.print_editions(p, set_eds)]
             elif lang == "en":
                 cands = [p for p in cands if ygjson.has_english(p) and edition in ygjson.print_editions(p, set_eds)]
+                cands = _filter_en_region(cands, f_region)
             else:
                 cands = [
                     p for p in cands
@@ -545,17 +483,15 @@ def backfill_from_galleries(
 
 def run(
     *,
-    ygojson_cache: Path = import_ygojson.CACHE,
     yugipedia_cache: Path = yugipedia.DEFAULT_CACHE,
     refresh: bool = False,
 ) -> dict[str, int]:
-    """Run both scan backfill passes and save updated card files + sources.json."""
+    """Prune invalid scans, backfill missing scans from Yugipedia galleries, and save card files + sources.json."""
     sets = ygjson.load_sets()
     files = ygjson.load_cards()
     cards = [c for body in files.values() for c in body.get("cards", [])]
 
     pruned = prune_invalid_scans(sets, cards)
-    ygo_added = backfill_from_ygojson(sets, cards, ygojson_cache=ygojson_cache)
     galleries, primary_added, non_en_added = backfill_from_galleries(
         sets, cards, yugipedia_cache=yugipedia_cache, refresh=refresh
     )
@@ -570,7 +506,6 @@ def run(
     with_scans = sum(1 for c in cards for p in c.get("prints", []) if p.get("scans"))
     return {
         "pruned": pruned,
-        "ygojsonAdded": ygo_added,
         "galleries": galleries,
         "galleryPrimaryAdded": primary_added,
         "galleryNonEnAdded": non_en_added,
@@ -598,7 +533,7 @@ def main(argv: list[str] | None = None) -> None:
             else:
                 os.environ[fetch.OFFLINE] = prev
     print(
-        f"scans: -{stats['pruned']} pruned, +{stats['ygojsonAdded']} from cached YGOJSON, "
+        f"scans: -{stats['pruned']} pruned, "
         f"+{stats['galleryPrimaryAdded']} primary & +{stats['galleryNonEnAdded']} non-EN from "
         f"{stats['galleries']} Yugipedia galleries "
         f"({stats['printsWithScans']}/{stats['totalPrints']} prints now have scans)"

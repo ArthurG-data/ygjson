@@ -1,17 +1,18 @@
-"""Add Yugipedia's set infobox to sets/sets.json, and write review/yugipedia.json.
+"""Add Yugipedia's set infobox and archetype metadata to sets/sets.json, data/archetypes.json, and data/cards/*.json,
+and write review/yugipedia.json.
 
-    uv run python tools/import_yugipedia.py
+    uv run python tools/import_yugipedia.py [--refresh]
 
-Each set with source ygoprodeck is matched to its Yugipedia page: by identifiers.yugipediaId (written by
-import_ygojson), else by title (the set's name, then the name without a leading "Yu-Gi-Oh! "). The pages come from
-.cache/yugipedia (see yugipedia.py; only a page not yet cached is fetched). The {{Infobox set}} of the page gives:
+Each set with source ygoprodeck is matched to its Yugipedia page: by mappings/yugipedia_sets.json override, else by
+identifiers.yugipediaId, else by title (the set's name, then the name without a leading "Yu-Gi-Oh! "). The pages come
+from .cache/yugipedia (see yugipedia.py; only a page not yet cached is fetched). The {{Infobox set}} of the page gives:
 
   type        mappings/set_types.json from the infobox type, then its series; two name rules on top (a set named
               "...Sneak Peek..." whose infobox type is a participation card is sneak_peek, a set named
               "...: Special Edition" is special_edition). A type the mapping lacks goes to review and leaves the
               set's current type.
   series      the infobox series as written, when it has one.
-  identifiers yugipediaId (only for a set found by title), konamiDatabaseIds united with every *database_id value.
+  identifiers yugipediaId (when found by title/override), konamiDatabaseIds united with every *database_id value.
   code        the prefix before the hyphen of `prefix` / `en_prefix`, only for a set whose code is UNKNOWN.
   releases[0] releaseDate when the set has none: the first date that parses of na_release_date, en_release_date,
               release_date, else the earliest of the other TCG regions' dates, never jp, kr, ae, sc or tc (a month-only
@@ -23,21 +24,29 @@ import_ygojson), else by title (the set's name, then the name without a leading 
               infoboxes' other_sets name (the child's lists the booster in italics or a link, the booster's lists the
               child). Two or more boosters go to review. A parent already on the set is kept.
   era         a set with no era takes the era of its release date, else its parent's.
-  editions    a set with none (YGOJSON stated none) takes the English card galleries the page links, by edition
-              (yugipedia.english_editions); a page with no infobox gives them too. A set no page states any for is
-              left with none, for import_tcgcsv to settle.
+  editions    a set with none takes the English card galleries the page links, by edition (yugipedia.english_editions);
+              a page with no infobox gives them too. A set no page states any for is left with none, for import_tcgcsv
+              to settle.
 
-Everything else on a set stays as it was, so the tool is idempotent and survives a rerun of import_ygoprodeck and
-import_ygojson, which keep type, series, parent and identifiers.
+Archetypes (data/archetypes.json) are enriched from Yugipedia's `Category:TCG and OCG archetypes` (isArchetype: true),
+`Category:TCG and OCG series` (isArchetype: false), and Semantic MediaWiki localized names + `Archseries` card
+memberships: matched YGOPRODeck archetypes gain localized `names`, `isArchetype`, and `identifiers.yugipediaId`, and
+additional TCG/OCG archetypes with at least one card in the catalog are added (`source: "yugipedia"`) with their card
+memberships attached to `card.archetypes`.
 """
 from __future__ import annotations
 
+import argparse
 import collections
 import json
+import os
 import re
+from collections.abc import Container, Mapping
 from pathlib import Path
 
 import decisions
+import fetch
+import ids
 import import_ygoprodeck
 import sources
 import ygjson
@@ -45,8 +54,10 @@ import yugipedia
 from ygjson import fold_name
 
 MAPPING = ygjson.ROOT / "mappings" / "set_types.json"
+SET_TITLES = ygjson.ROOT / "mappings" / "yugipedia_sets.json"
 REVIEW = ygjson.ROOT / "review" / "yugipedia.json"
 SOURCE = "ygoprodeck"
+WIKI_SOURCE = "yugipedia"
 
 _DATABASE_ID = re.compile(r"(?:^|_)database_id$")
 _RELEASE_DATE = re.compile(r"release_date$")
@@ -58,9 +69,29 @@ _SNEAK_PEEK = re.compile(r"sneak peek", re.IGNORECASE)
 _SPECIAL_EDITION = re.compile(r":\s*special edition\s*$", re.IGNORECASE)
 _SPEED_DUEL = re.compile(r"\bspeed duel\b", re.IGNORECASE)
 
+_SMW_NAME_PROPS: dict[str, str] = {
+    "Japanese name": "ja",
+    "French name": "fr",
+    "German name": "de",
+    "Italian name": "it",
+    "Portuguese name": "pt",
+    "Spanish name": "es",
+    "Korean name": "ko",
+    "Simplified Chinese name": "zh-CN",
+    "Traditional Chinese name": "zh-TW",
+}
+
 
 def load_mapping(path: Path = MAPPING) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def load_set_titles(path: Path = SET_TITLES) -> dict[str, str]:
+    """{set id: Yugipedia page title} overrides from mappings/yugipedia_sets.json."""
+    if not path.exists():
+        return {}
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    return {sid: str(entry["title"]) for sid, entry in raw.items() if isinstance(entry, dict) and entry.get("title")}
 
 
 def _titles(set_name: str) -> list[str]:
@@ -243,21 +274,36 @@ def inherit_eras(sets: list[dict]) -> int:
     return count
 
 
-def resolve_pages(sets: list[dict], cache: Path = yugipedia.DEFAULT_CACHE) -> tuple[dict, collections.Counter]:
+def resolve_pages(sets: list[dict], cache: Path = yugipedia.DEFAULT_CACHE,
+                  title_overrides: Mapping[str, str] | None = None) -> tuple[dict, collections.Counter]:
     """{set id: (page, found_by_title)} for the sets whose page exists, and how many were found each way."""
     pages: dict[str, tuple[dict, bool]] = {}
     how = collections.Counter[str]()
+    overrides = title_overrides or {}
     ours = [s for s in sets if s["source"] == SOURCE]
     by_id = yugipedia.pages_by_id([s["identifiers"]["yugipediaId"] for s in ours
-                                   if "yugipediaId" in s.get("identifiers", {})], cache)
+                                   if "yugipediaId" in s.get("identifiers", {}) and s["id"] not in overrides], cache)
+    need_titles: list[tuple[dict, list[str]]] = []
     for s in ours:
+        if s["id"] in overrides:
+            need_titles.append((s, [overrides[s["id"]]]))
+            continue
         page = by_id.get(s.get("identifiers", {}).get("yugipediaId"))
         if page:
             pages[s["id"]] = (page, False)
             how["id"] += 1
-            continue
-        for title in _titles(s["name"]):
-            if page := yugipedia.page_by_title(title, cache):
+        else:
+            need_titles.append((s, _titles(s["name"])))
+
+    # Fetch first candidate titles in batch, then fallback titles only for sets whose first candidate missed.
+    first_titles = [cands[0] for _, cands in need_titles]
+    fetched = yugipedia.pages_by_title(first_titles, cache) if first_titles else {}
+    second_titles = [cands[1] for _, cands in need_titles if not fetched.get(cands[0]) and len(cands) > 1]
+    if second_titles:
+        fetched.update(yugipedia.pages_by_title(second_titles, cache))
+    for s, cands in need_titles:
+        for title in cands:
+            if page := fetched.get(title):
                 pages[s["id"]] = (page, True)
                 how["title"] += 1
                 break
@@ -294,7 +340,7 @@ def build(sets: list[dict], pages: dict, eras: list[dict], mapping: dict) -> tup
             shared.append({"id": s["id"], "name": s["name"], "page": page["title"], "pageid": page["pageid"],
                            "ownedBy": owner[page["pageid"]]})
         if "editions" not in s and (editions := yugipedia.english_editions(yugipedia.wikitext(page))):
-            s["editions"] = editions  # YGOJSON stated none
+            s["editions"] = editions
             stats["editions"] += 1
         raw = yugipedia.infobox_raw(yugipedia.wikitext(page))
         if raw is None:
@@ -322,13 +368,196 @@ def build(sets: list[dict], pages: dict, eras: list[dict], mapping: dict) -> tup
     return review, stats, evidence
 
 
-def main() -> None:
+# --- archetypes & series (Yugipedia categories + Semantic MediaWiki) --------------------------------------------
+
+def _smw_names(printouts: Mapping) -> dict[str, str]:
+    """Extract cleaned localized names from an SMW result's printouts."""
+    out: dict[str, str] = {}
+    for prop, lang in _SMW_NAME_PROPS.items():
+        vals = printouts.get(prop) or []
+        for raw in vals:
+            if isinstance(raw, str) and (cleaned := ygjson.clean_name(yugipedia.clean_html(raw))):
+                out[lang] = cleaned
+                break
+    return out
+
+
+def fetch_archseries(cache: Path = yugipedia.DEFAULT_CACHE,
+                     refresh: bool = False) -> tuple[list[dict], list[dict]]:
+    """Fetch TCG/OCG archetypes, TCG/OCG series (with localized names), and card->archseries memberships from
+    Yugipedia, cached under `.cache/yugipedia/`."""
+    props = "".join(f"|?{p}" for p in _SMW_NAME_PROPS)
+    arch_members = yugipedia.category_members("TCG and OCG archetypes", cache, refresh)
+    series_members = yugipedia.category_members("TCG and OCG series", cache, refresh)
+    arch_smw = yugipedia.ask_all(f"[[Category:TCG and OCG archetypes]]{props}", "tcg_ocg_archetypes", cache, refresh)
+    series_smw = yugipedia.ask_all(f"[[Category:TCG and OCG series]]{props}", "tcg_ocg_series", cache, refresh)
+    card_smw = yugipedia.ask_all("[[Archseries::+]]|?Database ID|?Archseries",
+                                 "archseries_cards", cache, refresh, keyset_prop="Database ID")
+
+    by_title: dict[str, dict] = {}
+    for is_arch, members, smw in ((False, series_members, series_smw), (True, arch_members, arch_smw)):
+        for m in members:
+            title = m["title"]
+            entry = smw.get(title) or {}
+            by_title[title] = {
+                "title": title,
+                "pageid": m["pageid"],
+                "isArchetype": is_arch,
+                "names": _smw_names(entry.get("printouts") or {}),
+            }
+
+    memberships: list[dict] = []
+    for title, entry in sorted(card_smw.items()):
+        p = entry.get("printouts") or {}
+        db_ids = [int(v) for v in (p.get("Database ID") or []) if isinstance(v, int) or str(v).isdigit()]
+        arch_names = [a["fulltext"] for a in (p.get("Archseries") or [])
+                      if isinstance(a, dict) and isinstance(a.get("fulltext"), str)]
+        if arch_names:
+            memberships.append({"title": title, "konamiId": db_ids[0] if db_ids else None, "archseries": arch_names})
+    return sorted(by_title.values(), key=lambda x: x["title"]), memberships
+
+
+def _match_wiki_series(archetypes: list[dict], wiki_series: list[dict]) -> dict[str, dict]:
+    """{archetype slug: wiki_series entry} by exact name, then unique case-insensitive name (preferring archetypes)."""
+    by_name = {a["name"]: a for a in archetypes}
+    found: dict[str, dict] = {}
+    used: set[int] = set()
+    for w in sorted(wiki_series, key=lambda x: (not x["isArchetype"], x["pageid"])):
+        owner = by_name.get(w["title"])
+        if owner and owner["slug"] not in found and w["pageid"] not in used:
+            found[owner["slug"]] = w
+            used.add(w["pageid"])
+    left_a: dict[str, list[dict]] = collections.defaultdict(list)
+    for a in archetypes:
+        if a["slug"] not in found:
+            left_a[a["name"].casefold()].append(a)
+    left_w: dict[str, list[dict]] = collections.defaultdict(list)
+    for w in wiki_series:
+        if w["pageid"] not in used:
+            left_w[w["title"].casefold()].append(w)
+    for key, group in left_w.items():
+        if len(left_a.get(key, [])) != 1:
+            continue
+        if len(group) > 1:
+            group = [w for w in group if w["isArchetype"]]
+        if len(group) == 1:
+            found[left_a[key][0]["slug"]] = group[0]
+    return found
+
+
+def sync_archetypes(archetypes: list[dict], cards: list[dict], wiki_series: list[dict], memberships: list[dict],
+                    held: Mapping[str, str] = {}, reserved: Container[str] = frozenset()) -> dict[str, int]:
+    """Enrich `archetypes` and `cards` from Yugipedia archetypes/series in place and afresh.
+
+    YGOPRODeck-sourced archetypes keep their memberships and gain localized `names`, `isArchetype`, and
+    `identifiers.yugipediaId`. Previous `yugipedia`/`ygojson` archetypes and memberships are dropped and rebuilt from
+    `wiki_series` (true archetypes only) for every unmatched archetype with at least one card in `cards`."""
+    # Strip previous non-ygoprodeck archetypes and their memberships on cards so every run is idempotent.
+    ygop_slugs = {a["slug"] for a in archetypes if a.get("source") == SOURCE}
+    archetypes[:] = [a for a in archetypes if a.get("source") == SOURCE]
+    for c in cards:
+        if "archetypes" in c:
+            kept = [s for s in c["archetypes"] if s in ygop_slugs]
+            if kept:
+                c["archetypes"] = kept
+            else:
+                c.pop("archetypes", None)
+
+    matched = _match_wiki_series(archetypes, wiki_series)
+    for a in archetypes:
+        if w := matched.get(a["slug"]):
+            a["names"] = {**w["names"], "en": a["name"]}
+            a["isArchetype"] = bool(w["isArchetype"])
+            a.setdefault("identifiers", {})["yugipediaId"] = w["pageid"]
+        else:
+            a.setdefault("isArchetype", True)
+
+    # Index cards by konamiId, with unique normalised English name as fallback.
+    by_konami: dict[int, list[dict]] = collections.defaultdict(list)
+    by_name: dict[str, list[dict]] = collections.defaultdict(list)
+    for c in cards:
+        if (kid := (c.get("identifiers") or {}).get("konamiId")) is not None:
+            by_konami[int(kid)].append(c)
+        by_name[ygjson.normalise(c["name"])].append(c)
+
+    cards_by_arch: dict[str, list[dict]] = collections.defaultdict(list)
+    for row in memberships:
+        cands = by_konami.get(row["konamiId"], []) if row.get("konamiId") is not None else []
+        if len(cands) != 1:
+            by_t = by_name.get(ygjson.normalise(re.sub(r"\s*\(card\)$", "", row["title"], flags=re.IGNORECASE)), [])
+            cands = by_t if len(by_t) == 1 else []
+        if len(cands) == 1:
+            for arch_name in row["archseries"]:
+                cards_by_arch[arch_name].append(cands[0])
+
+    taken = {a["slug"] for a in archetypes}
+    used_pageids = {w["pageid"] for w in matched.values()}
+    added = 0
+    memberships_added = 0
+    for w in sorted(wiki_series, key=lambda x: (x["title"], x["pageid"])):
+        if w["pageid"] in used_pageids or not w["isArchetype"]:
+            continue
+        member_cards = cards_by_arch.get(w["title"])
+        if not member_cards:
+            continue
+        slug = held.get(w["title"])
+        if slug is None:
+            slug = ygjson.slugify(w["title"])
+            if slug in reserved:
+                continue
+        if slug in taken:
+            continue
+        a = {
+            "slug": slug,
+            "name": w["title"],
+            "names": {**w["names"], "en": w["title"]},
+            "isArchetype": True,
+            "source": WIKI_SOURCE,
+            "identifiers": {"yugipediaId": w["pageid"]},
+        }
+        archetypes.append(a)
+        taken.add(slug)
+        added += 1
+        for c in member_cards:
+            cur = c.get("archetypes", [])
+            if slug not in cur:
+                c["archetypes"] = sorted({*cur, slug})
+                memberships_added += 1
+
+    archetypes.sort(key=lambda a: a["slug"])
+    return {"matched": len(matched), "added": added, "memberships": memberships_added}
+
+
+def main(argv: list[str] | None = None) -> None:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--refresh", action="store_true", help="refresh Yugipedia archetype/series lists and memberships")
+    args = ap.parse_args(argv)
+    offline = bool(os.environ.get(fetch.OFFLINE))
+    refresh = args.refresh and not offline
+
     sets = ygjson.load_sets()
     mapping = load_mapping()
-    pages, how = resolve_pages(sets)
+    title_overrides = load_set_titles()
+    pages, how = resolve_pages(sets, title_overrides=title_overrides)
     review, stats, evidence = build(sets, pages, ygjson.load_eras(), mapping)
     ygjson.save_json(ygjson.SETS, sets)
     decisions.save_review(REVIEW, review)
+
+    arch_stats = {"matched": 0, "added": 0, "memberships": 0}
+    if ygjson.ARCHETYPES.exists() and ygjson.CARDS.exists():
+        arch_doc = ygjson.load_archetypes()
+        files = ygjson.load_cards()
+        cards = [c for body in files.values() for c in body["cards"]]
+        ledger = ids.load_ledger()
+        wiki_series, memberships = fetch_archseries(refresh=refresh)
+        arch_stats = sync_archetypes(
+            arch_doc["archetypes"], cards, wiki_series, memberships,
+            ids.held_names(ledger, "archetypes"), ids.reserved(ledger, "archetypes"),
+        )
+        ygjson.save_json(ygjson.ARCHETYPES, arch_doc)
+        for bucket, body in sorted(files.items()):
+            ygjson.save_json(ygjson.CARDS / f"{bucket}.json", body)
+
     if (pages_read := sources.yugipedia(yugipedia.DEFAULT_CACHE)) is not None:
         sources.record("yugipedia", pages_read)
     types = collections.Counter(s["type"] for s in sets)
@@ -337,9 +566,11 @@ def main() -> None:
     print("types: " + ", ".join(f"{k} {v}" for k, v in sorted(types.items(), key=lambda kv: (-kv[1], kv[0]))))
     print(f"parents set: {stats['parents']} (" + ", ".join(f"{k} {v}" for k, v in sorted(evidence.items())) +
           f"), {len(review['parentCandidates'])} ambiguous, {sum('parent' in s for s in sets)} sets have one")
-    print(f"editions stated: {stats['editions']} (sets YGOJSON gave none), dates filled: {stats['dates']}, "
+    print(f"editions stated: {stats['editions']}, dates filled: {stats['dates']}, "
           f"key art filled: {stats['keyArt']}, codes filled: {stats['codes']}, "
           f"eras inherited: {stats['erasInherited']}, unmapped types: {len(review['unmappedType'])}")
+    print(f"archetypes: {arch_stats['matched']} enriched, {arch_stats['added']} added from Yugipedia, "
+          f"{arch_stats['memberships']} card memberships added")
 
 
 if __name__ == "__main__":

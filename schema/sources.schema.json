@@ -5,7 +5,7 @@
   "description": "sources.json: the snapshot of each source the committed data was imported from. Each importer records its own; build.py copies it into every release file's meta.sources.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["ygoprodeck", "ygojson", "tcgcsv", "yugipedia"],
+  "required": ["ygoprodeck", "tcgcsv", "yugipedia"],
   "properties": {
     "ygoprodeck": {
       "type": "object", "additionalProperties": false, "required": ["databaseVersion", "lastUpdate"],
@@ -13,14 +13,6 @@
       "properties": {
         "databaseVersion": {"type": "string", "pattern": "^[0-9]+(\\.[0-9]+)*$"},
         "lastUpdate": {"type": "string", "minLength": 1}
-      }
-    },
-    "ygojson": {
-      "type": "object", "additionalProperties": false, "required": ["commit", "increment"],
-      "description": "The commit of YGOJSON's v1/aggregate branch import_ygojson read, and the increment its meta.json gives. import_ygojson downloads this commit when the cache holds another.",
-      "properties": {
-        "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
-        "increment": {"type": "integer", "minimum": 0}
       }
     },
     "tcgcsv": {

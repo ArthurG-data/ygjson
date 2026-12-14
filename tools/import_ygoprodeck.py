@@ -6,7 +6,7 @@ YGOPRODeck is the lead source: a set is one distinct set name, a card is one YGO
 (set, card, set number, rarity). The files are merged with what is already on disk by id: this tool owns the facts
 YGOPRODeck states, and keeps what the later tools add (identifiers, names in other languages, TCGplayer matches,
 parents, series and refined types), so it can be rerun after any of them. A set's editions are not kept: YGOPRODeck
-states none, and import_ygojson, import_yugipedia and import_tcgcsv state them afresh on every run, so a guess or a
+states none, and import_yugipedia and import_tcgcsv state them afresh on every run, so a guess or a
 price an earlier run saw cannot outlive its source. A print keeps the editions it had, spelt out (see merge_card).
 
 A YGOPRODeck placeholder is not a card: "???" (149694341) stands in for the cards a player left unrevealed in a
@@ -147,9 +147,11 @@ def build_sets(card_list: list[dict], set_list: list[dict], eras: list[dict], ex
         prev = old.get(set_id, {})
         # What an earlier run or a later tool decided wins over the placeholder type. Editions are not kept: the tools
         # after this one state them on every run (see the module docstring).
-        for key in ("type", "series", "parent", "tcgplayerGroupIds", "identifiers"):
+        for key in ("type", "series", "parent", "tcgplayerGroupIds"):
             if key in prev:
                 s[key] = prev[key]
+        if prev_ids := {k: v for k, v in (prev.get("identifiers") or {}).items() if k != "ygojsonId"}:
+            s["identifiers"] = prev_ids
         release = dict(prev["releases"][0]) if prev.get("releases") else {"language": "en"}
         release["name"] = name
         if info.get("tcg_date"):
@@ -298,15 +300,16 @@ def build_prints(raw: dict, set_ids: dict[str, str]) -> tuple[list[dict], int, l
 def merge_card(card: dict, prev: dict | None, tcgplayer_sets: Set[str], foreign_slugs: Set[str] = frozenset(),
                set_editions: Mapping[str, list[str]] = {}) -> dict:
     """Fold what other tools added to the card on disk into the freshly built one. foreign_slugs are the
-    archetypes another tool owns (source ygojson): their memberships on the card are kept, YGOPRODeck's own
+    archetypes another tool owns (source yugipedia): their memberships on the card are kept, YGOPRODeck's own
     archetype is taken fresh. A print an earlier run wrote keeps the editions it had, spelt out: its own, else its
     set's as that run left them (set_editions), because the set's are stated afresh and may change before
     import_tcgcsv, which keeps a print's editions while its products' prices are missing and otherwise settles them."""
     if prev is None:
         return card
     card["names"] = {**{k: v for k, v in prev.get("names", {}).items() if k != "en"}, **card["names"]}
-    # A Konami id YGOPRODeck lacks but YGOJSON gave stays; one YGOPRODeck gives wins.
-    card["identifiers"] = {**{k: v for k, v in prev.get("identifiers", {}).items() if k != "ygoprodeckId"},
+    # A Konami id YGOPRODeck lacks stays; one YGOPRODeck gives wins. Retired ygojsonId is dropped.
+    card["identifiers"] = {**{k: v for k, v in prev.get("identifiers", {}).items()
+                              if k not in ("ygoprodeckId", "ygojsonId")},
                            **card["identifiers"]}
     kept = [a for a in prev.get("archetypes", []) if a in foreign_slugs]
     if kept:
@@ -380,12 +383,16 @@ def build_archetypes(card_list: list[dict], listed: list[str], existing: dict, h
     old = {a["slug"]: a for a in existing.get("archetypes", [])}
     out = []
     for name, slug in slugs.items():
-        a = {"slug": slug, "name": name, "source": SOURCE}
-        for key in ("names", "isArchetype", "identifiers"):
-            if key in old.get(slug, {}):
-                a[key] = old[slug][key]
+        a: dict[str, object] = {"slug": slug, "name": name, "source": SOURCE}
+        prev_a = old.get(slug, {})
+        for key in ("names", "isArchetype"):
+            if key in prev_a:
+                a[key] = prev_a[key]
+        if prev_ids := {k: v for k, v in (prev_a.get("identifiers") or {}).items() if k != "ygojsonId"}:
+            a["identifiers"] = prev_ids
         out.append(a)
-    out += [a for a in existing.get("archetypes", []) if a["slug"] not in slugs.values() and a.get("source") != SOURCE]
+    out += [a for a in existing.get("archetypes", [])
+            if a["slug"] not in slugs.values() and a.get("source") not in (SOURCE, "ygojson")]
     return {"archetypes": sorted(out, key=lambda a: a["slug"])}, slugs
 
 

@@ -117,25 +117,18 @@ ALIASES: dict[str, str] = {
     "KCC": "kc_common",
     "KCR": "kc_rare",
     "KCUR": "kc_ultra",
-}
-
-# YGOJSON's rarity names, in its sets' contents. A colour suffix ("rare-blue") marks a version, which is not here.
-# The Duel Terminal short print dtpsp and the few parallels of extra secret, ghost and rare have no code of ours and
-# are left out too.
-YGOJSON: dict[str, str] = {
-    "common": "common", "rare": "rare", "super": "super_rare", "ultra": "ultra_rare", "secret": "secret_rare",
-    "25thsecret": "qc_secret_rare", "ultimate": "ultimate_rare", "commonparallel": "normal_parallel_rare",
-    "prismaticsecret": "prismatic_secret", "platinumsecret": "platinum_secret_rare", "collectors": "collectors_rare",
-    "shortprint": "short_print", "starfoil": "starfoil_rare", "gold": "gold_rare", "dtpc": "dt_normal_parallel",
-    "shatterfoil": "shatterfoil_rare", "starlight": "starlight_rare", "mosaic": "mosaic_rare",
-    "goldsecret": "gold_secret_rare", "premiumgold": "premium_gold_rare", "ultraparallel": "ultra_parallel_rare",
-    "extrasecret": "extra_secret_rare", "ghost": "ghost_rare", "dtupr": "dt_ultra_parallel",
-    "millenium": "millennium_rare", "superparallel": "super_parallel_rare", "dtspr": "dt_super_parallel",
-    "platinum": "platinum_rare", "secretparallel": "secret_parallel_rare", "pharaohs": "pharaohs_rare",
-    "dtscpr": "dt_secret_parallel", "dtrpr": "dt_rare_parallel", "goldghost": "ghost_gold_rare",
-    "ultrasecret": "ultra_secret_rare", "milleniumultra": "millennium_ultra", "milleniumgold": "millennium_gold_rare",
-    "10000secret": "10000_secret_rare", "milleniumsecret": "millennium_secret",
-    "kccommon": "kc_common", "kcrare": "kc_rare", "kcultra": "kc_ultra",
+    "SP": "short_print",
+    "SSP": "super_short_print",
+    "SFR": "starfoil_rare",
+    "MSR": "mosaic_rare",
+    "SHR": "shatterfoil_rare",
+    "GScR": "gold_secret_rare",
+    "GR": "ghost_rare",
+    "GGR": "ghost_gold_rare",
+    "PlR": "platinum_rare",
+    "StR": "starlight_rare",
+    "AltR": "starlight_rare",
+    "Alternate Rare": "starlight_rare",
 }
 
 # Konami Card Database numeric rarity IDs (`rid_<N>` / `t_rid_<N>`), language-independent across TCG and OCG.

@@ -3,15 +3,14 @@
     uv run python tests/fixtures/make_pipeline_fixture.py [CACHE]
 
 Keeps one set, Legend of Blue Eyes White Dragon, and three of its cards (Blue-Eyes White Dragon, Dark Magician, Exodia
-the Forbidden One), with only their LOB prints: YGOPRODeck's records of them, the YGOJSON sets, cards, series and
-sealed products that name them, TCGplayer group 330 with the products for those cards and its sealed products, and the
-set infobox of each YGOJSON set's Yugipedia page. The cards' own Yugipedia pages are cached as missing, so that the
-card text step runs offline and finds nothing. Writes tests/fixtures/pipeline/cache/<source>/, replacing what was there.
+the Forbidden One), with only their LOB prints: YGOPRODeck's records of them, TCGplayer group 330 with the products for
+those cards and its sealed products, and the set infobox of LOB's Yugipedia page. The cards' own Yugipedia pages are
+cached as missing, so that the card text step runs offline and finds nothing. Writes
+tests/fixtures/pipeline/cache/<source>/, replacing what was there.
 """
 from __future__ import annotations
 
 import json
-import re
 import shutil
 import sys
 from pathlib import Path
@@ -24,7 +23,6 @@ OUT = HERE / "pipeline" / "cache"
 SET_NAME = "Legend of Blue Eyes White Dragon"
 CARDS = {89631139, 46986420, 33396948}  # YGOPRODeck ids
 GROUP = 330
-UUID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
 
 
 def read(path: Path):
@@ -34,16 +32,6 @@ def read(path: Path):
 def write(path: Path, doc) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(doc, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
-
-
-def keep_cards(node, ids: set[str]):
-    """`node` without the entries of other cards: a key that is a card uuid, or a list item naming a card."""
-    if isinstance(node, dict):
-        return {k: keep_cards(v, ids) for k, v in node.items() if not UUID.match(k) or k in ids}
-    if isinstance(node, list):
-        return [keep_cards(v, ids) for v in node
-                if not (isinstance(v, dict) and isinstance(v.get("card"), str) and v["card"] not in ids)]
-    return node
 
 
 def main(cache: Path) -> None:
@@ -58,23 +46,6 @@ def main(cache: Path) -> None:
     names = {c.get("archetype") for c in cards}
     write(OUT / "ygoprodeck" / "archetypes.json", [a for a in read(p / "archetypes.json") if a["archetype_name"] in names])
     shutil.copy(p / "dbver.json", OUT / "ygoprodeck" / "dbver.json")
-
-    j = cache / "ygojson"
-    passwords = {str(i["id"]) for c in cards for i in c["card_images"]}  # Dark Magician's art 46986414 is YGOJSON's
-    theirs = [c for c in read(j / "cards.json") if passwords & set(c.get("passwords", []))]
-    card_ids = {c["id"] for c in theirs}
-    sets = [keep_cards(s, card_ids) for s in read(j / "sets.json") if s.get("name", {}).get("en") == SET_NAME]
-    set_ids = {s["id"] for s in sets}
-    for c in theirs:
-        c["sets"] = [s for s in c.get("sets", []) if s in set_ids]
-    write(OUT / "ygojson" / "cards.json", theirs)
-    write(OUT / "ygojson" / "sets.json", sets)
-    write(OUT / "ygojson" / "series.json", [keep_cards(s, card_ids) for s in read(j / "series.json")
-                                            if card_ids & set(s.get("members", []))])
-    write(OUT / "ygojson" / "sealedProducts.json", [keep_cards(s, card_ids) for s in read(j / "sealedProducts.json")
-                                                    if SET_NAME in json.dumps(s.get("name", {}))])
-    shutil.copy(j / "meta.json", OUT / "ygojson" / "meta.json")
-    shutil.copy(j / "commit.json", OUT / "ygojson" / "commit.json")
 
     t = cache / "tcgcsv"
     groups = read(t / "2_groups.json")
@@ -91,23 +62,18 @@ def main(cache: Path) -> None:
                                                                            if r["productId"] in ids]})
 
     y = cache / "yugipedia"
-    for s in sets:  # only the set infobox, all import_yugipedia reads
-        path = y / f"page_{s.get('externalIDs', {}).get('yugipedia', {}).get('id')}.json"
-        if path.exists():
-            page = read(path)
-            slot = page["revisions"][0]["slots"]["main"]
-            start = yugipedia._OPEN.search(slot["content"])
-            body = yugipedia._template_body(slot["content"])
-            assert start is not None and body is not None, path
-            slot["content"] = slot["content"][start.start():start.end() + len(body) + 2]
-            write(OUT / "yugipedia" / path.name, page)
-    for g in theirs:  # import_languages reads a card's page by its first Yugipedia id, else by its English name
-        ids = [e["id"] for e in (g.get("externalIDs") or {}).get("yugipedia") or [] if e.get("id") is not None]
-        if ids:
-            write(OUT / "yugipedia" / f"page_{ids[0]}.json", {"missing": True, "pageid": ids[0]})
+    lob_path = yugipedia.title_path(SET_NAME, y)
+    if lob_path.exists():
+        page = read(lob_path)
+        slot = page["revisions"][0]["slots"]["main"]
+        start = yugipedia._OPEN.search(slot["content"])
+        body = yugipedia._template_body(slot["content"])
+        assert start is not None and body is not None, lob_path
+        slot["content"] = slot["content"][start.start():start.end() + len(body) + 2]
+        write(yugipedia.title_path(SET_NAME, OUT / "yugipedia"), page)
     for c in cards:
         write(yugipedia.title_path(c["name"], OUT / "yugipedia"), {"missing": True, "title": c["name"]})
-    print(f"{len(cards)} cards, {len(sets)} YGOJSON sets, {len(kept)} TCGplayer products written to {OUT}")
+    print(f"{len(cards)} cards, {len(kept)} TCGplayer products written to {OUT}")
 
 
 if __name__ == "__main__":

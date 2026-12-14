@@ -2,7 +2,7 @@
 
 `download(commit, cache)` fetches the requested `.cdb` files from `ProjectIgnis/BabelCDB` at a full 40-character
 commit SHA, verifying each file's git blob hash against the commit tree before swapping it atomically into
-`.cache/babelcdb` beside `commit.json` (the same mechanism as `ygojson_aggregate.py`).
+`.cache/babelcdb` beside `commit.json`.
 
 `read_cdb(path)` reads `datas` joined with `texts` into typed `CdbCard` rows exposing:
   - `passcode`: 8-digit card passcode (`datas.id`)
@@ -22,7 +22,6 @@ from pathlib import Path
 
 import fetch
 import ygjson
-import ygojson_aggregate
 
 REPO = "ProjectIgnis/BabelCDB"
 BRANCH = "master"
@@ -123,7 +122,7 @@ def download(commit: str, cache: Path = CACHE, files: Sequence[str] = FILES) -> 
             sha = blobs[name]
 
             def same_blob(body: bytes, _headers: Mapping[str, str], sha: str = sha) -> None:
-                got = ygojson_aggregate.blob_sha(body)
+                got = fetch.blob_sha(body)
                 if got != sha:
                     raise fetch.Retry(f"the file's blob hash is {got}, the tree says {sha}")
 

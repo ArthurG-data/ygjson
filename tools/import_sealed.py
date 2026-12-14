@@ -1,4 +1,4 @@
-"""Write data/sealed/<set id>.json and review/sealed.json from TCGplayer's sealed Yu-Gi-Oh! products and YGOJSON.
+"""Write data/sealed/<set id>.json and review/sealed.json from TCGplayer's sealed Yu-Gi-Oh! products.
 
     uv run python tools/import_sealed.py
 
@@ -10,25 +10,22 @@ the slug of the product name without its edition tag ([1st Edition], [Unlimited]
 Edition and Unlimited products of one box share a slug: the first edition keeps it and the rest get -2, -3. A product
 the sealed ledger (ids/sealed.json) already holds keeps its slug, and no other product takes a slug the ledger holds.
 
-Contents are written only where a rule or a source states them:
-- booster_box: 24 of the group's one booster pack with the same edition tag (complete); a mini box or tuck box
-  lists the pack without a count (partial);
+Contents are written only where a rule states them:
+- booster_box: 24 (or the product/series pack count, e.g. Star Pack 50, Battle Pack/Hidden Arsenal 1-7/Millennium Pack
+  36, Duelist Pack GX/Kaiba 30, Duelist Pack 5D's/Yugi/Battle City/Rivals/Dimensional 36, Gold Series 3 5) of the
+  group's one booster pack with the same edition tag (complete); a mini box or tuck box lists the pack without a count
+  (partial);
 - case: 12 of the group's one booster box with the same tag (complete);
 - display: the group's one booster pack, structure deck or starter deck with the same tag, without a count (partial);
 - booster_pack: a `pool` of its set, with the edition from its tag (partial);
 - structure_deck, starter_deck, deck, tin, mega_tin, special_edition: the prints of its set, without counts
-  (partial), only when the set is a kind of set that holds just that product's cards, else unknown;
+  (partial), when the set is a kind of set that holds just that product's cards; for a `special_edition` inside a
+  `booster` set, the set's booster pack without a count (partial); else unknown;
 - anything else: unknown.
-Then every product YGOJSON names the same (normalised English name, "X (Box)" read as "X Booster Box") gains
-identifiers.ygojsonId and the packs YGOJSON lists for it: a pack of one of our sets becomes a `sealed` entry
-for that set's booster pack with YGOJSON's quantity, a pack that names a card becomes a `cards` entry for the
-card's print in that set. When YGOJSON states contents, they replace the rule-written `cards`, and the product is
-`complete` if every pack resolved with a quantity.
 """
 from __future__ import annotations
 
 import collections
-import json
 import re
 from collections.abc import Container, Mapping
 
@@ -36,10 +33,8 @@ import decisions
 import ids
 import tcgcsv
 import ygjson
-from ygjson import normalise
 
 CACHE = ygjson.ROOT / ".cache" / "tcgcsv"
-YGOJSON = ygjson.ROOT / ".cache" / "ygojson" / "sealedProducts.json"
 REVIEW = ygjson.ROOT / "review" / "sealed.json"
 
 # (category, regex on the lower-cased name). First match wins, so containers come before what they contain, and
@@ -76,8 +71,19 @@ CONTENT_SETS = {
     "mega_tin": {"tin", "box_set", "promo"},
     "special_edition": {"special_edition", "box_set"},
 }
-BOX_PACKS = 24  # a booster box holds this many packs unless its name says otherwise: "(36 packs)", "(24 count)"
+BOX_PACKS = 24  # a booster box holds this many packs unless its name or series says otherwise
 CASE_BOXES = 12
+_SERIES_BOX_PACKS: tuple[tuple[re.Pattern[str], int], ...] = (
+    (re.compile(r"^star pack\b", re.IGNORECASE), 50),
+    (re.compile(r"^battle pack\b", re.IGNORECASE), 36),
+    (re.compile(r"^hidden arsenal(?!.*chapter)\b", re.IGNORECASE), 36),
+    (re.compile(r"^millennium pack\b", re.IGNORECASE), 36),
+    (re.compile(r"^duelist pack:?\s*(?:aster phoenix|chazz princeton|jaden yuki|jesse anderson|kaiba|zane truesdale)\b",
+                re.IGNORECASE), 30),
+    (re.compile(r"^duelist pack:?\s*(?:battle city|crow|dimensional guardians|rivals of the pharaoh|yugi|yusei)\b",
+                re.IGNORECASE), 36),
+    (re.compile(r"^gold series 3\b", re.IGNORECASE), 5),
+)
 _EDITION_BRACKET = re.compile(r"\s*\[[^\]]*(?:1st|unlimited|limited edition)[^\]]*\]", re.IGNORECASE)
 _EDITION_DASH = re.compile(r"\s+-\s+(?:1st|unlimited) edition\s*$", re.IGNORECASE)
 _PACK_COUNT = re.compile(r"\((\d+) (?:count|packs?)\)", re.IGNORECASE)
@@ -107,7 +113,12 @@ def strip_edition(name: str) -> str:
 
 def box_packs(name: str) -> int:
     m = _PACK_COUNT.search(name)
-    return int(m.group(1)) if m else BOX_PACKS
+    if m:
+        return int(m.group(1))
+    for rx, count in _SERIES_BOX_PACKS:
+        if rx.search(name):
+            return count
+    return BOX_PACKS
 
 
 def _is_mini(name: str) -> bool:
@@ -150,23 +161,16 @@ class Context:
             self.by_set[r["set"]].append(r)
         self.sets = {s["id"]: s for s in sets}
         self.prints: dict[str, list[str]] = collections.defaultdict(list)
-        self.card_prints: dict[tuple[str, str], list[str]] = collections.defaultdict(list)
-        self.card_of_uuid: dict[str, str] = {}
         for body in files.values():
             for card in body["cards"]:
-                if uuid := card.get("identifiers", {}).get("ygojsonId"):
-                    self.card_of_uuid[uuid] = card["id"]
                 for p in card["prints"]:
                     # A deck holds the plain card, not its stamp or misprint; and TCGplayer's products are English,
                     # so none holds a print with no English printing.
                     if ygjson.is_treatment(p) or not ygjson.has_english(p):
                         continue
                     self.prints[p["set"]].append(p["id"])
-                    self.card_prints[(card["id"], p["set"])].append(p["id"])
         for print_ids in self.prints.values():
             print_ids.sort()
-        self.set_of_uuid = {s["identifiers"]["ygojsonId"]: s["id"] for s in sets
-                            if s.get("identifiers", {}).get("ygojsonId")}
 
     def one(self, rec: dict, wanted: tuple[str, ...]) -> dict | None:
         """The one record of the group, in the first of the wanted categories that has any, with rec's edition tag."""
@@ -199,95 +203,18 @@ def rule_contents(rec: dict, ctx: Context) -> tuple[dict, str]:
         if rec["tag"]:
             pool["editions"] = [rec["tag"]]
         return {"pool": [pool]}, "partial"
+    if cat == "special_edition" and ctx.sets[rec["set"]]["type"] == "booster":
+        packs = [r for r in ctx.by_set[rec["set"]] if r["category"] == "booster_pack" and r is not rec]
+        same = [r for r in packs if r["tag"] == rec["tag"]] or packs
+        if len(same) == 1:
+            return {"sealed": [{"product": same[0]["id"]}]}, "partial"
     if cat in CONTENT_SETS and ctx.sets[rec["set"]]["type"] in CONTENT_SETS[cat] and ctx.prints.get(rec["set"]):
         return {"cards": [{"print": p} for p in ctx.prints[rec["set"]]]}, "partial"
     return {}, "unknown"
 
 
-def _ygojson_keys(name: str) -> set[str]:
-    keys = {normalise(name)}
-    if name.endswith(" (Box)"):
-        keys.add(normalise(name.removesuffix(" (Box)")) + " booster box")
-    return keys
-
-
-def _tcgplayer_key(rec: dict) -> str:
-    return normalise(_PACK_COUNT.sub("", strip_edition(rec["name"])))
-
-
-def _en_contents(product: dict) -> list[dict]:
-    """The packs of the first contents entry that covers English."""
-    for entry in product.get("contents") or []:
-        if "en" in entry.get("locales", ["en"]):
-            return entry.get("packs") or []
-    return []
-
-
-def merge_ygojson(records: list[dict], ygo_products: list[dict], ctx: Context) -> list[dict]:
-    """Add YGOJSON's id and contents to the records it matches by name. Returns the YGOJSON products with an
-    English release that matched none."""
-    by_key: dict[str, list[dict]] = collections.defaultdict(list)
-    for r in records:
-        by_key[_tcgplayer_key(r)].append(r)
-        if r["category"] == "special_edition":  # "X: Special Edition Box" is YGOJSON's "X: Special Edition"
-            by_key[re.sub(r" (individual )?box$", "", _tcgplayer_key(r))].append(r)
-    unmatched = []
-    for g in sorted(ygo_products, key=lambda g: g["id"]):
-        name = (g.get("name") or {}).get("en")
-        if not name:
-            continue
-        hits = [r for key in sorted(_ygojson_keys(name)) for r in by_key.get(key, [])]
-        hits = list({r["productId"]: r for r in hits}.values())
-        if not hits:
-            if "en" in (g.get("locales") or {}):
-                unmatched.append({"id": g["id"], "name": name})
-            continue
-        for r in hits:
-            r["ygojsonId"] = g["id"]
-            _apply_packs(r, _en_contents(g), ctx)
-    return unmatched
-
-
-def _apply_packs(rec: dict, packs: list[dict], ctx: Context) -> None:
-    sealed, cards, resolved_all = [], [], bool(packs)
-    for pack in packs:
-        set_id = ctx.set_of_uuid.get(pack["set"])
-        if "card" in pack:
-            card_id = ctx.card_of_uuid.get(pack["card"])
-            prints = ctx.card_prints.get((card_id, set_id), []) if set_id and card_id else []
-            if len(prints) == 1:
-                cards.append({"print": prints[0], "count": 1})
-            else:
-                resolved_all = False
-            continue
-        packs_of_set = [r for r in ctx.by_set.get(set_id, []) if r["category"] == "booster_pack"] if set_id else []
-        same = [r for r in packs_of_set if r["tag"] == rec["tag"]] or packs_of_set
-        if len(same) == 1:
-            item = {"product": same[0]["id"]}
-            if "qty" in pack:
-                item["count"] = pack["qty"]
-            else:
-                resolved_all = False
-            sealed.append(item)
-        else:
-            resolved_all = False
-    if not (sealed or cards):
-        return
-    contents = rec["contents"]
-    if sealed:
-        kept = {i["product"]: i for i in contents.get("sealed", [])}
-        for item in sealed:  # YGOJSON's quantity wins; a pack it gives no quantity keeps the rule's count
-            kept[item["product"]] = {**kept.get(item["product"], {}), **item}
-        contents["sealed"] = list(kept.values())
-    if cards:
-        contents["cards"] = cards
-    elif resolved_all:
-        contents.pop("cards", None)
-    rec["status"] = "complete" if resolved_all else rec["status"] if rec["status"] != "unknown" else "partial"
-
-
 def build(groups: list[dict], products: dict[int, list[tcgcsv.Product]], sets: list[dict], files: dict[str, dict],
-          ygo_products: list[dict], held: Mapping[int, str] = {}, reserved: Container[str] = frozenset()) -> dict:
+          held: Mapping[int, str] = {}, reserved: Container[str] = frozenset()) -> dict:
     """{"files": {set id: file body}, "review": {...}, "stats": {...}} from in-memory data. ``held`` and ``reserved``
     come from the sealed ledger (see assign_ids)."""
     set_of_group = {gid: s["id"] for s in sets for gid in s.get("tcgplayerGroupIds", [])}
@@ -311,30 +238,24 @@ def build(groups: list[dict], products: dict[int, list[tcgcsv.Product]], sets: l
     ctx = Context(records, sets, files)
     for r in records:
         r["contents"], r["status"] = rule_contents(r, ctx)
-    unmatched = merge_ygojson(records, ygo_products, ctx)
     bodies: dict[str, list[dict]] = collections.defaultdict(list)
     for r in records:
         bodies[r["set"]].append(product_body(r))
     out = {sid: {"products": sorted(ps, key=lambda p: p["id"])} for sid, ps in sorted(bodies.items())}
     review = {"noSet": no_set,
               "other": [{"productId": r["productId"], "name": r["name"], "set": r["set"]} for r in records
-                        if r["category"] == "other"],
-              "ygojsonUnmatched": unmatched}
+                        if r["category"] == "other"]}
     stats = {"products": len(records), "accessories": accessories, "noSet": len(no_set),
              "categories": dict(sorted(collections.Counter(r["category"] for r in records).items())),
-             "status": dict(sorted(collections.Counter(r["status"] for r in records).items())),
-             "ygojson": sum(1 for r in records if r.get("ygojsonId")), "ygojsonUnmatched": len(unmatched)}
+             "status": dict(sorted(collections.Counter(r["status"] for r in records).items()))}
     return {"files": out, "review": review, "stats": stats}
 
 
 def product_body(r: dict) -> dict:
-    ids: dict = {"tcgplayerProductIds": [r["productId"]]}
+    identifiers: dict = {"tcgplayerProductIds": [r["productId"]]}
     sources = [r["url"] or f"https://www.tcgplayer.com/product/{r['productId']}"]
-    if r.get("ygojsonId"):
-        ids["ygojsonId"] = r["ygojsonId"]
-        sources.append(f"ygojson:{r['ygojsonId']}")
     body = {"id": r["id"], "set": r["set"], "category": r["category"], "name": ygjson.clean_name(r["name"]),
-            "identifiers": ids,
+            "identifiers": identifiers,
             "contentsStatus": r["status"], "contents": r["contents"], "sources": sources}
     if r["releasedOn"]:
         body["releaseDate"] = r["releasedOn"]
@@ -344,12 +265,11 @@ def product_body(r: dict) -> dict:
 def main() -> None:
     groups = tcgcsv.groups(CACHE)
     products = {g["groupId"]: tcgcsv.products(g["groupId"], CACHE) for g in groups}
-    ygo = json.loads(YGOJSON.read_text(encoding="utf-8")) if YGOJSON.exists() else []
     ledger = ids.load_ledger()
     held: dict[int, str] = {}
     for slug, entry in sorted(ledger["sealed"].items()):
         held.setdefault(entry["tcgplayerProductId"], slug)
-    out = build(groups, products, ygjson.load_sets(), ygjson.load_cards(), ygo, held, ids.reserved(ledger, "sealed"))
+    out = build(groups, products, ygjson.load_sets(), ygjson.load_cards(), held, ids.reserved(ledger, "sealed"))
     ygjson.SEALED.mkdir(parents=True, exist_ok=True)
     for stale in ygjson.SEALED.glob("*.json"):
         stale.unlink()
@@ -361,8 +281,7 @@ def main() -> None:
           f"{s['noSet']} in groups with no set")
     print("categories: " + ", ".join(f"{n} {c}" for c, n in s["categories"].items()))
     print("contents: " + ", ".join(f"{n} {c}" for c, n in s["status"].items()))
-    print(f"YGOJSON: {s['ygojson']} products matched, {s['ygojsonUnmatched']} English products unmatched; "
-          f"review: {len(out['review']['other'])} other")
+    print(f"review: {len(out['review']['other'])} other")
 
 
 if __name__ == "__main__":

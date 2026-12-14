@@ -42,48 +42,26 @@ def test_parse_scan_filename_variants_and_skip_tokens():
     assert import_scans.parse_scan_filename("DarkMagician-LOB-EN-UR-OP.png") is None
 
 
-def test_backfill_from_ygojson_covers_tcgplayer_minted_and_colour_variants(tmp_path):
-    ygo_sets = [{
-        "id": "ygo-set-1",
-        "locales": {
-            "en": {
-                "prefix": "LDS1-EN",
-                "cardImages": {
-                    "1st": {
-                        "p-plain": "https://img.yugipedia.com/plain.png",
-                        "p-blue": "https://img.yugipedia.com/blue.png",
-                    },
-                },
-            },
-        },
-        "contents": [{
-            "locales": ["en"],
-            "cards": [
-                {"id": "p-plain", "card": "ygo-card-1", "suffix": "001", "rarity": "ultra"},
-                {"id": "p-blue", "card": "ygo-card-1", "suffix": "001", "rarity": "ultra-blue"},
-            ],
-        }],
-    }]
-    (tmp_path / "sets.json").write_text(json.dumps(ygo_sets), encoding="utf-8")
+def test_en_region_disambiguation_and_common_short_print_fallback():
+    na = {"id": "lob:1:LOB-001:common", "rarity": "common"}
+    eu = {"id": "lob:1:LOB-E001:common", "region": "E", "rarity": "common"}
+    en = {"id": "lob:1:LOB-EN001:common", "region": "EN", "rarity": "common"}
+    au = {"id": "lob:1:LOB-A001:common", "region": "A", "rarity": "common"}
+    cands = [na, eu, en, au]
+    assert import_scans._filter_en_region(cands, "NA") == [na]
+    assert import_scans._filter_en_region(cands, "EU") == [eu]
+    assert import_scans._filter_en_region(cands, "EN") == [en]
+    assert import_scans._filter_en_region(cands, "AU") == [au]
+    # Falls back to full candidate list when no print carries the requested region.
+    assert import_scans._filter_en_region([na, eu], "EN") == [na, eu]
 
-    sets = [{"id": "lds1", "name": "Legendary Duelists: Season 1", "editions": ["first"],
-             "identifiers": {"ygojsonId": "ygo-set-1"}}]
-    cards = [{
-        "id": "89631139",
-        "name": "Blue-Eyes White Dragon",
-        "identifiers": {"ygojsonId": "ygo-card-1"},
-        "prints": [
-            {"id": "lds1:89631139:LDS1-EN001:ultra_rare", "set": "lds1", "number": "LDS1-EN001",
-             "rarity": "ultra_rare", "source": "tcgplayer"},
-            {"id": "lds1:89631139:LDS1-EN001:ultra_rare:blue", "set": "lds1", "number": "LDS1-EN001",
-             "rarity": "ultra_rare", "variant": "blue", "source": "tcgplayer"},
-        ],
-    }]
-
-    added = import_scans.backfill_from_ygojson(sets, cards, ygojson_cache=tmp_path)
-    assert added == 2
-    assert cards[0]["prints"][0]["scans"] == {"first": "https://img.yugipedia.com/plain.png"}
-    assert cards[0]["prints"][1]["scans"] == {"first": "https://img.yugipedia.com/blue.png"}
+    # Common scan matches a sole short_print print (and vice versa), and AltR maps to starlight_rare.
+    sp = {"id": "lob:1:LOB-EN002:short_print", "rarity": "short_print"}
+    assert import_scans._pick_print_for_file([sp], "common", ()) is sp
+    assert import_scans._pick_print_for_file([en], "short_print", ()) is en
+    assert import_scans.parse_scan_filename("DarkMagician-BLMR-EN-AltR-1E.png") == (
+        "darkmagician", "BLMR", "EN", "starlight_rare", ("1e",),
+    )
 
 
 def test_backfill_from_galleries_populates_en_non_en_and_ocg_without_overwriting(tmp_path):
@@ -263,11 +241,11 @@ def test_prune_invalid_scans_drops_bad_editions_gifs_and_sibling_rarity_mismatch
                 },
                 "languages": {
                     "fr": {
-                        "number": "GENF-FR039", "editions": ["first"], "source": "ygojson",
+                        "number": "GENF-FR039", "editions": ["first"], "source": "yugipedia",
                         "scans": {"first": "https://ms.yugipedia.com/Number17LeviathanDragon-GENF-FR-GR-1E.png"},
                     },
                     "es": {
-                        "number": "GENF-SP039", "editions": ["first"], "source": "ygojson",
+                        "number": "GENF-SP039", "editions": ["first"], "source": "yugipedia",
                         "scans": {"first": "https://ms.yugipedia.com/Number17LeviathanDragon-GENF-SP-UR-1E.gif"},
                     },
                 },

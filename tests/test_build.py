@@ -19,7 +19,6 @@ REVIEWS = {"tcgplayer-2": {"unmatched": [{"productId": 1}, {"productId": 2}], "g
                            "ignored": {"unmatched": [{"productId": 3}]}},
            "rarities": {"duplicateRows": 51, "unknown": [{"rarity": "New"}]}}
 MANIFEST = {"ygoprodeck": {"databaseVersion": "147.67", "lastUpdate": "2026-11-04 16:00:24"},
-            "ygojson": {"commit": "5d97ede58b68994c3e99a43d419ed5d2c44c7284", "increment": 1559},
             "tcgcsv": {"modifiedOn": "2026-11-05"}, "yugipedia": {"pages": 1216, "fetchedThrough": "2026-11-05"}}
 
 
@@ -53,7 +52,7 @@ def test_meta_sources_is_the_committed_manifest(data):
     assert docs["Uuids"]["meta"] == {"version": "0.0.0-dev", "date": "2026-10-28", "uuidsVersion": 1}
 
 
-@pytest.mark.parametrize("manifest", [{}, {**MANIFEST, "ygojson": {"commit": "main", "increment": 1559}}])
+@pytest.mark.parametrize("manifest", [{}, {**MANIFEST, "tcgcsv": {"modifiedOn": "not-a-date"}}])
 def test_a_missing_or_malformed_manifest_is_refused(data, monkeypatch, manifest):
     monkeypatch.setattr(sources, "load", lambda: manifest)
     with pytest.raises(SystemExit) as e:

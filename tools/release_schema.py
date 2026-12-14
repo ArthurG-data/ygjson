@@ -75,11 +75,6 @@ def _printing(card_id: dict, print_def: dict) -> dict:
     languages = "|".join(language["enum"])
     editions = "|".join(ygjson.EDITIONS)
     identifiers = copy.deepcopy(p["identifiers"])
-    identifiers["properties"]["ygojsonId"] = {
-        "type": "string",
-        "minLength": 1,
-        "description": "YGOJSON's printing id, on printings from YGOJSON.",
-    }
     record = {
         "type": "object",
         "required": ["id", "key", "print", "printKey", "card", "set", "market", "rarity", "language", "edition",

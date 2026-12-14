@@ -3,13 +3,13 @@ review/tcgplayer-2.json.
 
     uv run python tools/import_tcgcsv.py [--refresh]
 
-Reads sets/sets.json and data/cards/*.json (written by import_ygoprodeck and refined by import_ygojson and
-import_yugipedia), .cache/tcgcsv, mappings/tcgplayer_groups.json ({groupId: {"set": id, "why": evidence}}) and
+Reads sets/sets.json and data/cards/*.json (written by import_ygoprodeck and refined by import_yugipedia),
+.cache/tcgcsv, mappings/tcgplayer_groups.json ({groupId: {"set": id, "why": evidence}}) and
 mappings/tcgplayer_products.json (see rule 4 below), and rewrites the first two in place, adding only:
 
   sets    tcgplayerGroupIds (each group on the one set this run matched or minted for it, and taken off any other an
           earlier run gave it, unless the input lacks its products or the listing lacks it), editions (the ones
-          import_ygojson or import_yugipedia stated, united with the price subtypes of the set's singles: 1st Edition
+          import_yugipedia stated, united with the price subtypes of the set's singles: 1st Edition
           is first, Unlimited unlimited, Limited limited; a guess when nothing states any; exactly the ones a set
           decision in mappings/set_overrides.json gives, see Importer.merge_editions), and one
           new set for each "(2020 Date Reprint)" or "(2020 Reprint)" group (id "<parent id>-2020-reprint", source
@@ -1014,8 +1014,8 @@ class Importer:
 
     def merge_editions(self) -> int:
         """Settle every set's editions, then its prints'. Nothing else writes a print's editions, so this is the one
-        owner. A set's editions are the ones a source stated (import_ygojson, else import_yugipedia; none when neither
-        did) united with the subtypes priced on the products that landed in it, and with the editions of its prints
+        owner. A set's editions are the ones import_yugipedia stated (none when it did not)
+        united with the subtypes priced on the products that landed in it, and with the editions of its prints
         kept as they were (below). A set left with none takes the guess of import_ygoprodeck.set_editions, so a guess
         never stands beside an edition a source or a price states. A set decision (mappings/set_overrides.json) gives
         the set its editions outright, and no print of it keeps an edition the decision leaves out. A reprint set's
@@ -1134,7 +1134,7 @@ class Importer:
     def _productless_editions(self, set_editions: list[str], prints: list[dict]) -> None:
         """Give the prints of one set that hold no product priced in an edition (none at all, or ones with no price)
         their editions. A print holding a product that TCGplayer prices in nothing has the editions of the set it has
-        a scan in (YGOJSON's card images, by edition): The Sacred Cards' Graceful Dice has an Unlimited scan only. A
+        a scan in (Yugipedia's card scans, by edition): The Sacred Cards' Graceful Dice has an Unlimited scan only. A
         print with no product is not judged by its scans, because a scan nobody uploaded proves nothing (most European
         prints of the early sets have a 1st Edition scan alone). Otherwise such a print has its set's editions, except
         in a set that mixes Limited with other editions, where Limited is usually a few special prints (the God cards

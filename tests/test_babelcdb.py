@@ -4,7 +4,6 @@ import pytest
 
 import babelcdb
 import fetch
-import ygojson_aggregate
 
 COMMIT = "59c0a67a6b774af3bd43e506d31ab6946c01124e"
 
@@ -69,7 +68,7 @@ def test_download_pins_commit_and_verifies_blob_sha(tmp_path, monkeypatch):
         if url.endswith("/branches/master"):
             return "", {"commit": {"sha": COMMIT}}
         assert url == f"{babelcdb.API}/git/trees/{COMMIT}"
-        tree = [{"path": name, "type": "blob", "sha": ygojson_aggregate.blob_sha(data)} for name, data in files.items()]
+        tree = [{"path": name, "type": "blob", "sha": fetch.blob_sha(data)} for name, data in files.items()]
         return "", {"tree": tree}
 
     def fake_get_bytes(url, check=None, **kw):

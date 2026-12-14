@@ -22,13 +22,13 @@
           "names": {"type": "object", "required": ["en"], "propertyNames": {"enum": ["en", "ja", "fr", "de", "es", "it", "ko", "pt", "zh-CN", "zh-TW"]},
                     "additionalProperties": {"type": "string", "minLength": 1}, "description": "The card's name by language code."},
           "text": {"type": "object", "propertyNames": {"enum": ["en", "ja", "fr", "de", "es", "it", "ko", "pt", "zh-CN", "zh-TW"]},
-                   "description": "The card's text by language, as Konami published it. Official text comes from Konami's Card Database (source konami), with YGOPRODeck, YGOJSON, or Yugipedia filling any gaps.",
+                   "description": "The card's text by language, as Konami published it. Official text comes from Konami's Card Database (source konami), with YGOPRODeck or Yugipedia filling any gaps.",
                    "additionalProperties": {"type": "object", "additionalProperties": false, "minProperties": 1,
                                             "anyOf": [{"required": ["effect"]}, {"required": ["flavorText"]}, {"required": ["pendulumEffect"]}],
                                             "properties": {"effect": {"type": "string", "minLength": 1, "description": "The effect, or for a Pendulum monster its monster effect, or the summoning conditions of a non-Effect Extra Deck or Ritual monster."},
                                                            "flavorText": {"type": "string", "minLength": 1, "description": "The lore of a Normal or Normal Pendulum monster."},
                                                            "pendulumEffect": {"type": "string", "minLength": 1, "description": "A Pendulum monster's Pendulum Effect."},
-                                                           "source": {"enum": ["konami", "yugipedia"], "description": "Present when Konami's Card Database or Yugipedia gave this language; absent when YGOJSON or YGOPRODeck did."}}}},
+                                                           "source": {"enum": ["konami", "yugipedia"], "description": "Present when Konami's Card Database or Yugipedia gave this language; absent when YGOPRODeck did."}}}},
           "kind": {"enum": ["monster", "spell", "trap", "token", "skill"]},
           "frame": {"enum": ["normal", "effect", "ritual", "fusion", "synchro", "xyz", "link", "normal_pendulum", "effect_pendulum",
                              "ritual_pendulum", "fusion_pendulum", "synchro_pendulum", "xyz_pendulum", "spell", "trap", "token", "skill"],
@@ -96,7 +96,6 @@
             "properties": {
               "ygoprodeckId": {"type": "integer"},
               "konamiId": {"type": "integer"},
-              "ygojsonId": {"type": "string", "minLength": 1},
               "yugipediaIds": {"type": "array", "uniqueItems": true, "items": {"type": "integer"}},
               "cardmarketMetacardId": {"type": "integer", "minimum": 1, "description": "Cardmarket's metacard id grouping all prints of this card."}
             }
@@ -120,11 +119,10 @@
         "number": {"type": "string", "minLength": 1, "description": "The set number printed on the card in this language (LOB-FR001, LDD-F001): never derived from the English one."},
         "editions": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["first", "unlimited", "limited"]},
                      "description": "The editions it was printed in, in this language. Absent when the source gives none: the set's editions apply."},
-        "ygojsonId": {"type": "string", "minLength": 1, "description": "YGOJSON's printing id, shared by every language that prints it."},
         "scans": {"type": "object", "minProperties": 1, "propertyNames": {"enum": ["first", "unlimited", "limited"]},
                   "additionalProperties": {"type": "string", "format": "uri"},
-                  "description": "A link to Yugipedia's scan of it in each edition, from YGOJSON or Yugipedia's Set Card Galleries; none is copied."},
-        "source": {"enum": ["ygojson", "yugipedia"], "description": "Where this language came from: YGOJSON, else Yugipedia's set card lists."}
+                  "description": "A link to Yugipedia's scan of it in each edition, from Yugipedia's Set Card Galleries; none is copied."},
+        "source": {"enum": ["yugipedia"], "description": "Where this language came from: Yugipedia's set card lists."}
       }
     },
     "print": {
@@ -138,8 +136,8 @@
                "description": "<set id>:<card id>:<set number or empty>:<rarity code>[:<variant>]. The same card in the same set at a different rarity is another print, and so is a version with its own TCGplayer product."},
         "variant": {"type": "string", "pattern": "^[a-z0-9-]+$",
                     "description": "A version of the print that shares its number and rarity and has its own TCGplayer product: a foil colour (blue), an art letter (b), a numbered art (version-1), or a treatment such as a stamp, art or misprint (judge-stamp, extended-art). The print without one is the unmarked product."},
-        "source": {"enum": ["tcgplayer", "ygojson", "yugipedia", "konami"],
-                   "description": "Present on a print YGOPRODeck does not list: tcgplayer when minted from a TCGplayer product; ygojson when printed only in other languages than English, from YGOJSON; yugipedia or konami for OCG prints. On a TCG print with no English printing, its printings are its languages'."},
+        "source": {"enum": ["tcgplayer", "yugipedia", "konami"],
+                   "description": "Present on a print YGOPRODeck does not list: tcgplayer when minted from a TCGplayer product; yugipedia when printed only in non-English TCG languages or OCG sets; konami for OCG prints. On a TCG print with no English printing, its printings are its languages'."},
         "set": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
         "number": {"type": "string", "minLength": 1, "description": "The set number printed on the card (LOB-EN005, VOL1-JP001). Absent on prints with no set number."},
         "region": {"type": "string", "pattern": "^[A-Z]{1,2}$", "description": "The region or language letters after the hyphen of the number (EN, E, PT, JP, KR, AE, SC, TC); the letters a special edition or promo adds after them (TDIL-ENSE3) are not part of it. Absent when the number has none (LOB-001)."},
@@ -163,7 +161,7 @@
         "konamiIllustrationId": {"type": "integer", "minimum": 1, "description": "Konami's language-independent illustration id (ciid) for this print, when resolved."},
         "scans": {"type": "object", "minProperties": 1, "propertyNames": {"enum": ["first", "unlimited", "limited", "standard"]},
                   "additionalProperties": {"type": "string", "format": "uri"},
-                  "description": "A link to Yugipedia's scan of the print in each edition, from YGOJSON or Yugipedia's Set Card Galleries; none is copied."},
+                  "description": "A link to Yugipedia's scan of the print in each edition, from Yugipedia's Set Card Galleries; none is copied."},
         "identifiers": {
           "type": "object",
           "additionalProperties": false,

@@ -1,8 +1,8 @@
-"""Run the import pipeline: the twelve stages that turn the cached sources into the committed data, in order.
+"""Run the import pipeline: the eleven stages that turn the cached sources into the committed data, in order.
 
     uv run python tools/pipeline.py [--from STAGE] [--refresh SOURCE ...] [--offline]
 
-The stages are import_ygoprodeck, import_ygojson, import_yugipedia, import_tcgcsv, import_konami, import_languages,
+The stages are import_ygoprodeck, import_yugipedia, import_tcgcsv, import_konami, import_languages,
 import_ocg, import_artworks, import_scans, import_sealed, import_cardmarket and ids. import_konami comes after
 import_tcgcsv so tcgDate backfill sees TCGplayer-minted prints, and before import_languages so Yugipedia card fetches
 skip cards Konami already supplies. import_ocg adds OCG sets and printings from Yugipedia and Konami's regional pack
@@ -20,9 +20,9 @@ checkout, or a tool run by hand, changes them: then run the whole pipeline), and
 cache holds the snapshot sources.json says the data came from (an earlier stage would write something else).
 
 --refresh SOURCE downloads a source again before its stage runs: ygoprodeck, tcgcsv, konami, ocg, artworks, scans and
-cardmarket (their --refresh), ygojson (the branch's current commit, import_ygojson's --update) and babelcdb (master
-HEAD, import_konami's --update-babelcdb). Its stage must be one the run includes. --offline lets no stage download
-anything (YGJSON_OFFLINE, see fetch.py): a stage whose cache is incomplete fails instead.
+cardmarket (their --refresh) and babelcdb (master HEAD, import_konami's --update-babelcdb). Its stage must be one the
+run includes. --offline lets no stage download anything (YGJSON_OFFLINE, see fetch.py): a stage whose cache is
+incomplete fails instead.
 """
 from __future__ import annotations
 
@@ -41,14 +41,14 @@ import fetch
 import sources
 import ygjson
 
-STAGES = ("import_ygoprodeck", "import_ygojson", "import_yugipedia", "import_tcgcsv", "import_konami",
+STAGES = ("import_ygoprodeck", "import_yugipedia", "import_tcgcsv", "import_konami",
           "import_languages", "import_ocg", "import_artworks", "import_scans", "import_sealed",
           "import_cardmarket", "ids")
-SOURCE_STAGE = {"ygoprodeck": "import_ygoprodeck", "ygojson": "import_ygojson", "yugipedia": "import_yugipedia",
+SOURCE_STAGE = {"ygoprodeck": "import_ygoprodeck", "yugipedia": "import_yugipedia",
                 "tcgcsv": "import_tcgcsv", "konami": "import_konami", "babelcdb": "import_konami",
                 "ocg": "import_ocg", "artworks": "import_artworks", "scans": "import_scans",
                 "cardmarket": "import_cardmarket"}
-REFRESH_ARGS = {"ygoprodeck": ["--refresh"], "ygojson": ["--update"], "konami": ["--refresh"],
+REFRESH_ARGS = {"ygoprodeck": ["--refresh"], "konami": ["--refresh"],
                 "babelcdb": ["--update-babelcdb"], "tcgcsv": ["--refresh"], "ocg": ["--refresh"],
                 "artworks": ["--refresh"], "scans": ["--refresh"], "cardmarket": ["--refresh"]}
 RENAMED = 3  # ids.py's exit status after a rename

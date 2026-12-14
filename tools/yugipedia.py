@@ -188,6 +188,100 @@ def allpages(namespace: int, cache: Path = DEFAULT_CACHE, refresh: bool = False)
     return titles
 
 
+def _category_query(params: dict[str, str]) -> dict:
+    """One list=categorymembers API request, at least FETCH_DELAY_S after the previous one."""
+    base = {"action": "query", "list": "categorymembers", "cmtype": "page", "cmprop": "ids|title", "cmlimit": "500",
+            "format": "json", "formatversion": "2", "maxlag": str(MAXLAG_S)}
+    url = API + "?" + urllib.parse.urlencode({**base, **params})
+    return fetch.get_json(url, delay=FETCH_DELAY_S, check=lambda d, h: _check(d, h, "categorymembers"))[1]
+
+
+def category_members(category: str, cache: Path = DEFAULT_CACHE, refresh: bool = False) -> list[dict]:
+    """Every main-space page (`{pageid, title}`) in `Category:<category>`, cached under `category_<slug>.json`."""
+    name = category.removeprefix("Category:")
+    path = cache / f"category_{ygjson.slugify(name)}.json"
+    if not refresh and isinstance(cached := fetch.read_json(path), dict) and isinstance(cached.get("members"), list):
+        return cached["members"]
+    members: list[dict] = []
+    seen: set[int] = set()
+    cont: str | None = None
+    while True:
+        params = {"cmtitle": f"Category:{name}"}
+        if cont is not None:
+            params["cmcontinue"] = cont
+        reply = _category_query(params)
+        for m in reply["query"]["categorymembers"]:
+            pid = m.get("pageid")
+            title = m.get("title")
+            if isinstance(pid, int) and isinstance(title, str) and pid not in seen:
+                seen.add(pid)
+                members.append({"pageid": pid, "title": title})
+        cont = (reply.get("continue") or {}).get("cmcontinue")
+        if cont is None:
+            break
+    members.sort(key=lambda m: m["title"])
+    _write(path, {"category": name, "members": members})
+    return members
+
+
+def _ask_query(query: str) -> dict:
+    """One Semantic MediaWiki action=ask request, at least FETCH_DELAY_S after the previous one."""
+    url = API + "?" + urllib.parse.urlencode({"action": "ask", "query": query, "format": "json",
+                                              "maxlag": str(MAXLAG_S)})
+    return fetch.get_json(url, delay=FETCH_DELAY_S, check=lambda d, h: _check(d, h, "results"))[1]
+
+
+def ask_all(query: str, cache_name: str, cache: Path = DEFAULT_CACHE, refresh: bool = False,
+            limit: int = 500, *, keyset_prop: str | None = None) -> dict[str, dict]:
+    """Run a paginated Semantic MediaWiki `action=ask` query, cached under `ask_<cache_name>.json`.
+    Pass `keyset_prop` (an integer SMW property such as `"Database ID"`) for result sets over 5,000 rows so
+    pagination steps by `[[<prop>::><cursor>]]|sort=<prop>|order=asc` and avoids SMW's offset cap."""
+    path = cache / f"ask_{cache_name}.json"
+    if not refresh and isinstance(cached := fetch.read_json(path), dict) and isinstance(cached.get("results"), dict):
+        return cached["results"]
+    results: dict[str, dict] = {}
+    if keyset_prop is not None:
+        base, sep, printouts = query.partition("|")
+        tail = f"|{printouts}" if sep else ""
+        cursor = 0
+        while True:
+            q = f"{base}[[{keyset_prop}::>{cursor}]]{tail}|sort={keyset_prop}|order=asc|limit={limit}"
+            reply = _ask_query(q)
+            page_results = reply["query"]["results"]
+            if not isinstance(page_results, dict) or not page_results:
+                break
+            before = len(results)
+            results.update(page_results)
+            vals = [
+                int(v)
+                for entry in page_results.values()
+                for v in ((entry.get("printouts") or {}).get(keyset_prop) or [])
+                if isinstance(v, int) or (isinstance(v, str) and v.isdigit())
+            ]
+            if len(page_results) < limit or not vals:
+                break
+            max_val = max(vals)
+            if max_val > cursor:
+                cursor = max_val
+            elif len(results) > before:
+                cursor += 1
+            else:
+                break
+    else:
+        offset = 0
+        while True:
+            reply = _ask_query(f"{query}|limit={limit}|offset={offset}")
+            page_results = reply["query"]["results"]
+            if isinstance(page_results, dict):
+                results.update(page_results)
+            next_offset = reply.get("query-continue-offset")
+            if not isinstance(next_offset, int) or next_offset <= offset:
+                break
+            offset = next_offset
+    _write(path, {"query": query, "results": results})
+    return results
+
+
 def _images_query(params: dict[str, str]) -> dict:
     """One prop=images API request, at least FETCH_DELAY_S after the previous one."""
     base = {"action": "query", "prop": "images", "imlimit": "500", "format": "json",
@@ -382,6 +476,15 @@ def clean(value: str) -> str:
         lines = [ln.lstrip("*").strip() for ln in lines]
         return "; ".join(ln for ln in lines if ln)
     return " ".join(lines)
+
+
+_RUBY_ANNO = re.compile(r"<(?:rp|rt)\b[^>]*>.*?</(?:rp|rt)>", re.DOTALL | re.IGNORECASE)
+
+
+def clean_html(value: str) -> str:
+    """Strip HTML ruby annotations (`<rp>`, `<rt>`) and remaining HTML tags from an SMW string, unescaping entities."""
+    stripped = _TAG.sub("", _RUBY_ANNO.sub("", value))
+    return " ".join(html.unescape(stripped).split())
 
 
 def _template_body(text: str, opener: re.Pattern = _OPEN) -> str | None:
