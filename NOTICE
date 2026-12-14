@@ -1,15 +1,19 @@
-ygjson records facts about Yu-Gi-Oh! cards and products: names, passcodes, types, attributes, levels, ATK/DEF,
-rarities, set numbers, which set each print comes from, and which TCGplayer product is which print. It also carries
-card text in English, German, French, Italian, Spanish, Portuguese, Japanese, Korean and Simplified Chinese, and
-printings in English, French, German, Italian, Spanish and Portuguese. Card text is Konami's, reproduced as Konami
-published it, and comes from YGOPRODeck (English), Konami's Official Card Database (the other eight languages), and
-YGOJSON and Yugipedia's card pages where Konami's database lacks an entry. The printings come from YGOPRODeck, TCGCSV,
-YGOJSON and Yugipedia's set card lists. No product descriptions or card art are copied into the data. Images in the
-data are links to YGOPRODeck and Yugipedia, not copies.
+ygjson records facts about Yu-Gi-Oh! TCG and OCG cards and products: names, passcodes, types, attributes, levels,
+ATK/DEF, rarities, set numbers, which set each print comes from, Forbidden & Limited status, artwork illustration ids,
+and which TCGplayer and Cardmarket products correspond to each card, print or sealed product. It carries card names and
+text in English, German, French, Italian, Spanish, Portuguese, Japanese, Korean, Simplified Chinese and Traditional
+Chinese, TCG printings in English, French, German, Italian, Spanish and Portuguese, and OCG printings in Japanese,
+Korean, Asian-English, Simplified Chinese and Traditional Chinese. Card text is Konami's, reproduced as Konami
+published it, and comes from Konami's Official Card Database, YGOPRODeck (English), and Yugipedia's card pages where
+Konami's database lacks an entry. Printings come from YGOPRODeck, TCGCSV, Konami's Official Card Database and
+Yugipedia's set card lists. No product descriptions or card art are copied into the data. Images, scans and ruling URLs
+in the data are links to YGOPRODeck, Yugipedia, Konami and YGOResources, not copies.
 
 The facts come from Konami's Official Card Database (https://www.db.yugioh-card.com/yugiohdb/), ProjectIgnis/BabelCDB
-(https://github.com/ProjectIgnis/BabelCDB), YGOPRODeck (https://ygoprodeck.com/api-guide/), YGOJSON
-(https://github.com/iconmaster5326/YGOJSON, MIT), Yugipedia (https://yugipedia.com, whose text is CC BY-SA 4.0) and
-TCGplayer's catalogue as mirrored by TCGCSV (https://tcgcsv.com).
+(https://github.com/ProjectIgnis/BabelCDB), YGOPRODeck (https://ygoprodeck.com/api-guide/), Yugipedia
+(https://yugipedia.com, whose text is CC BY-SA 4.0), TCGplayer's catalogue as mirrored by TCGCSV (https://tcgcsv.com),
+Cardmarket's public Yu-Gi-Oh! product catalogue (https://www.cardmarket.com), YGOResources ruling links
+(https://db.ygoresources.com), and pre-October 2025 historical banlist events retained from the retired YGOJSON project
+(https://github.com/iconmaster5326/YGOJSON, MIT).
 
 Yu-Gi-Oh! and its marks belong to Kazuki Takahashi/Shueisha and Konami. ygjson is not affiliated with them.
