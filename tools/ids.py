@@ -453,7 +453,7 @@ def main(argv: list[str] | None = None) -> None:
         sys.exit(1 if errors else 0)
 
     aliases = json.loads(SET_ALIASES.read_text(encoding="utf-8")) if SET_ALIASES.exists() else {}
-    merges = {alias: entry["set"] for alias, entry in aliases.items()}
+    merges = {alias: entry["set"] for alias, entry in aliases.items() if "set" in entry}
     before, hand = load_ledger(IDS), load_hand(HAND)
     ledger, review, renames = run(before, ygjson.load_sets(), ygjson.load_cards(), ygjson.load_archetypes(),
                                   ygjson.load_sealed(), hand, merges)

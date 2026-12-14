@@ -240,3 +240,49 @@ def test_pick_print_blc1_cyber_dragon_colour_and_alt_art():
     assert pick("CyberDragon-BLC1-EN-UR-1E-Silver.png", [en021_silver_aa]) is None
     assert pick("CyberDragon-BLC1-EN-UR-1E-Silver-AA.png", [en020_silver]) is None
 
+
+def test_parse_scan_filename_supports_pharaohs_rare_codes():
+    assert import_scans.parse_scan_filename("SlifertheSkyDragon-KICO-EN-URPR-1E.png") == (
+        "slifertheskydragon", "KICO", "EN", "pharaohs_rare", ("1e",))
+    assert import_scans.parse_scan_filename("SlifertheSkyDragon-KICO-EN-ScRPR-1E.png") == (
+        "slifertheskydragon", "KICO", "EN", "secret_pharaohs_rare", ("1e",))
+
+
+def test_prune_invalid_scans_drops_bad_editions_gifs_and_sibling_rarity_mismatches():
+    sets = [{"id": "genf", "editions": ["first", "unlimited"], "market": "tcg"}]
+    cards = [{
+        "id": "1",
+        "name": "Number 17: Leviathan Dragon",
+        "prints": [
+            {
+                "id": "genf:1:GENF-EN039:ultra_rare", "set": "genf", "number": "GENF-EN039",
+                "rarity": "ultra_rare", "editions": ["first"],
+                "scans": {
+                    "first": "https://ms.yugipedia.com/Number17LeviathanDragon-GENF-EN-UR-1E.png",
+                    "unlimited": "https://ms.yugipedia.com/Number17LeviathanDragon-GENF-EN-UR-UE.png",
+                },
+                "languages": {
+                    "fr": {
+                        "number": "GENF-FR039", "editions": ["first"], "source": "ygojson",
+                        "scans": {"first": "https://ms.yugipedia.com/Number17LeviathanDragon-GENF-FR-GR-1E.png"},
+                    },
+                    "es": {
+                        "number": "GENF-SP039", "editions": ["first"], "source": "ygojson",
+                        "scans": {"first": "https://ms.yugipedia.com/Number17LeviathanDragon-GENF-SP-UR-1E.gif"},
+                    },
+                },
+            },
+            {
+                "id": "genf:1:GENF-EN039:ghost_rare", "set": "genf", "number": "GENF-EN039",
+                "rarity": "ghost_rare", "editions": ["first"],
+            },
+        ],
+    }]
+    pruned = import_scans.prune_invalid_scans(sets, cards)
+    assert pruned == 3
+    ur = cards[0]["prints"][0]
+    assert ur["scans"] == {"first": "https://ms.yugipedia.com/Number17LeviathanDragon-GENF-EN-UR-1E.png"}
+    assert "scans" not in ur["languages"]["fr"]
+    assert "scans" not in ur["languages"]["es"]
+
+

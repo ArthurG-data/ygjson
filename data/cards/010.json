@@ -799,6 +799,25 @@
     },
     {
      "artworkId": 10000000,
+     "id": "king-s-court:10000000:KICO-EN064:secret_pharaohs_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       243519
+      ]
+     },
+     "konamiIllustrationId": 1,
+     "number": "KICO-EN064",
+     "rarity": "secret_pharaohs_rare",
+     "region": "EN",
+     "set": "king-s-court",
+     "source": "tcgplayer",
+     "tcgplayer": {
+      "match": "minted",
+      "name": "Obelisk the Tormentor (Secret Pharaoh's Rare)"
+     }
+    },
+    {
+     "artworkId": 10000000,
      "id": "king-s-court:10000000:KICO-EN064:ultra_rare",
      "konamiIllustrationId": 1,
      "number": "KICO-EN064",
@@ -2570,6 +2589,25 @@
      "tcgplayer": {
       "match": "number+rarity",
       "name": "The Winged Dragon of Ra (Ultra Pharaoh's Rare)"
+     }
+    },
+    {
+     "artworkId": 10000010,
+     "id": "king-s-court:10000010:KICO-EN065:secret_pharaohs_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       243520
+      ]
+     },
+     "konamiIllustrationId": 1,
+     "number": "KICO-EN065",
+     "rarity": "secret_pharaohs_rare",
+     "region": "EN",
+     "set": "king-s-court",
+     "source": "tcgplayer",
+     "tcgplayer": {
+      "match": "minted",
+      "name": "The Winged Dragon of Ra (Secret Pharaoh's Rare)"
      }
     },
     {
@@ -4411,6 +4449,25 @@
      "tcgplayer": {
       "match": "number+rarity",
       "name": "Slifer the Sky Dragon (Ultra Pharaoh's Rare)"
+     }
+    },
+    {
+     "artworkId": 10000020,
+     "id": "king-s-court:10000020:KICO-EN063:secret_pharaohs_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       243516
+      ]
+     },
+     "konamiIllustrationId": 1,
+     "number": "KICO-EN063",
+     "rarity": "secret_pharaohs_rare",
+     "region": "EN",
+     "set": "king-s-court",
+     "source": "tcgplayer",
+     "tcgplayer": {
+      "match": "minted",
+      "name": "Slifer the Sky Dragon (Secret Pharaoh's Rare)"
      }
     },
     {
@@ -11637,8 +11694,7 @@
      "rarity": "ultimate_rare",
      "region": "EN",
      "scans": {
-      "first": "https://ms.yugipedia.com//a/ac/DivineDragonExcelion-SOI-EN-UtR-1E.png",
-      "unlimited": "https://ms.yugipedia.com//e/e1/DivineDragonExcelion-SOI-EN-UtR-UE.png"
+      "first": "https://ms.yugipedia.com//a/ac/DivineDragonExcelion-SOI-EN-UtR-1E.png"
      },
      "set": "shadow-of-infinity",
      "tcgplayer": {
@@ -26468,19 +26524,64 @@
    "prints": [
     {
      "artworkId": 10312660,
-     "id": "2020-tin-of-lost-memories-mega-pack:10312660:MP20-EN087:common",
+     "id": "2020-tin-of-lost-memories:10312660:MP20-EN087:common",
      "identifiers": {
       "cardmarketProductId": 489704,
       "tcgplayerProductIds": [
        220804
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE087",
+       "source": "ygojson",
+       "ygojsonId": "e579b2a0-b0fd-4da4-8506-538065c4db94"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP087",
+       "source": "ygojson",
+       "ygojsonId": "e579b2a0-b0fd-4da4-8506-538065c4db94"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR087",
+       "source": "ygojson",
+       "ygojsonId": "e579b2a0-b0fd-4da4-8506-538065c4db94"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT087",
+       "source": "ygojson",
+       "ygojsonId": "e579b2a0-b0fd-4da4-8506-538065c4db94"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT087",
+       "source": "ygojson",
+       "ygojsonId": "e579b2a0-b0fd-4da4-8506-538065c4db94"
+      }
+     },
      "number": "MP20-EN087",
      "rarity": "common",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//7/76/YoureinDanger-MP20-EN-C-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "You're in Danger!"
      }
     },
@@ -29261,6 +29362,11 @@
     {
      "artworkId": 10383554,
      "id": "the-lost-art-promotion-2020-m:10383554:LART-EN025:ultra_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       224109
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -29310,69 +29416,11 @@
      "scans": {
       "limited": "https://img.yugipedia.com/9/96/FrightfurLeo-LART-EN-UR-LE.png"
      },
-     "set": "the-lost-art-promotion-2020-m"
-    },
-    {
-     "artworkId": 10383554,
-     "id": "the-lost-art-promotion-series:10383554:LART-EN025:common",
-     "identifiers": {
-      "cardmarketProductId": 491144
-     },
-     "languages": {
-      "de": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-DE025",
-       "scans": {
-        "limited": "https://ms.yugipedia.com//1/1d/FrightfurLeo-LART-DE-UR-LE.png"
-       },
-       "source": "ygojson",
-       "ygojsonId": "ff37890b-0795-4a9e-a77b-1b92ffbd202f"
-      },
-      "es": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-SP025",
-       "source": "ygojson",
-       "ygojsonId": "ff37890b-0795-4a9e-a77b-1b92ffbd202f"
-      },
-      "fr": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-FR025",
-       "source": "ygojson",
-       "ygojsonId": "ff37890b-0795-4a9e-a77b-1b92ffbd202f"
-      },
-      "it": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-IT025",
-       "source": "ygojson",
-       "ygojsonId": "ff37890b-0795-4a9e-a77b-1b92ffbd202f"
-      },
-      "pt": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-PT025",
-       "scans": {
-        "limited": "https://ms.yugipedia.com//d/d9/FrightfurLeo-LART-PT-UR-LE.png"
-       },
-       "source": "ygojson",
-       "ygojsonId": "ff37890b-0795-4a9e-a77b-1b92ffbd202f"
-      }
-     },
-     "number": "LART-EN025",
-     "rarity": "common",
-     "region": "EN",
-     "scans": {
-      "limited": "https://ms.yugipedia.com//9/96/FrightfurLeo-LART-EN-UR-LE.png"
-     },
-     "set": "the-lost-art-promotion-series"
+     "set": "the-lost-art-promotion-2020-m",
+     "tcgplayer": {
+      "match": "number-other-set",
+      "name": "Frightfur Leo"
+     }
     },
     {
      "artworkId": 10383554,
@@ -31683,8 +31731,7 @@
      "rarity": "ultra_rare",
      "region": "EN",
      "scans": {
-      "first": "https://ms.yugipedia.com//5/57/CyberDragonInfinity-LEDD-EN-UR-1E.png",
-      "unlimited": "https://ms.yugipedia.com//2/28/CyberDragonInfinity-LEDD-EN-UR-UE.png"
+      "first": "https://ms.yugipedia.com//5/57/CyberDragonInfinity-LEDD-EN-UR-1E.png"
      },
      "set": "legendary-dragon-decks",
      "tcgplayer": {
@@ -45571,7 +45618,7 @@
   },
   {
    "archetypes": [
-    "roid-2"
+    "roid"
    ],
    "atk": 1600,
    "attribute": "wind",
@@ -51713,19 +51760,64 @@
    "prints": [
     {
      "artworkId": 10805153,
-     "id": "2020-tin-of-lost-memories-mega-pack:10805153:MP20-EN227:rare",
+     "id": "2020-tin-of-lost-memories:10805153:MP20-EN227:rare",
      "identifiers": {
       "cardmarketProductId": 490404,
       "tcgplayerProductIds": [
        220910
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE227",
+       "source": "ygojson",
+       "ygojsonId": "7d9243dc-5988-403d-aa25-6dfff1f54567"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP227",
+       "source": "ygojson",
+       "ygojsonId": "7d9243dc-5988-403d-aa25-6dfff1f54567"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR227",
+       "source": "ygojson",
+       "ygojsonId": "7d9243dc-5988-403d-aa25-6dfff1f54567"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT227",
+       "source": "ygojson",
+       "ygojsonId": "7d9243dc-5988-403d-aa25-6dfff1f54567"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT227",
+       "source": "ygojson",
+       "ygojsonId": "7d9243dc-5988-403d-aa25-6dfff1f54567"
+      }
+     },
      "number": "MP20-EN227",
      "rarity": "rare",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//c/c8/WitchcrafterCollaboration-MP20-EN-R-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Witchcrafter Collaboration"
      }
     },

@@ -5699,9 +5699,6 @@
      "number": "YDT1-EN002",
      "rarity": "ultra_rare",
      "region": "EN",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//e/e1/ClosedForest-YDT1-EN-UR-UE.png"
-     },
      "set": "yu-gi-oh-5d-s-duel-transer-promotional-cards",
      "tcgplayer": {
       "match": "number-other-set",
@@ -9684,9 +9681,6 @@
      "konamiIllustrationId": 1,
      "number": "DL1-002",
      "rarity": "super_rare",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//0/06/BusterBlader-DL1-NA-SR-UE.png"
-     },
      "set": "duelist-league-series-1-participation-cards",
      "tcgplayer": {
       "match": "number-other-set",
@@ -17907,9 +17901,33 @@
        199858
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "AC19-DE014",
+       "scans": {
+        "first": "https://ms.yugipedia.com//9/92/Kuribohrn-AC19-DE-SR-1E.png"
+       },
+       "source": "ygojson",
+       "ygojsonId": "ac3293ad-80c4-4668-b991-89fb58549f6d"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "AC19-FR014",
+       "source": "ygojson",
+       "ygojsonId": "ac3293ad-80c4-4668-b991-89fb58549f6d"
+      }
+     },
      "number": "AC19-EN014",
      "rarity": "super_rare",
      "region": "EN",
+     "scans": {
+      "first": "https://ms.yugipedia.com//b/be/Kuribohrn-AC19-EN-SR-1E.png"
+     },
      "set": "yu-gi-oh-advent-calendar-2019",
      "tcgplayer": {
       "match": "number+rarity",
@@ -20105,6 +20123,11 @@
     {
      "artworkId": 78387742,
      "id": "the-lost-art-promotion-2022:78387742:LART-EN052:ultra_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       451160
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -20153,63 +20176,11 @@
      "scans": {
       "limited": "https://ms.yugipedia.com//9/9f/FakeHero-LART-EN-UR-LE.png"
      },
-     "set": "the-lost-art-promotion-2022"
-    },
-    {
-     "artworkId": 78387742,
-     "id": "the-lost-art-promotion-series:78387742:LART-EN052:common",
-     "identifiers": {
-      "cardmarketProductId": 670493
-     },
-     "languages": {
-      "de": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-DE052",
-       "source": "ygojson",
-       "ygojsonId": "631a0fb6-0dc5-48a5-a51f-880c8b71798e"
-      },
-      "es": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-SP052",
-       "source": "ygojson",
-       "ygojsonId": "631a0fb6-0dc5-48a5-a51f-880c8b71798e"
-      },
-      "fr": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-FR052",
-       "source": "ygojson",
-       "ygojsonId": "631a0fb6-0dc5-48a5-a51f-880c8b71798e"
-      },
-      "it": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-IT052",
-       "source": "ygojson",
-       "ygojsonId": "631a0fb6-0dc5-48a5-a51f-880c8b71798e"
-      },
-      "pt": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-PT052",
-       "source": "ygojson",
-       "ygojsonId": "631a0fb6-0dc5-48a5-a51f-880c8b71798e"
-      }
-     },
-     "number": "LART-EN052",
-     "rarity": "common",
-     "region": "EN",
-     "scans": {
-      "limited": "https://ms.yugipedia.com//9/9f/FakeHero-LART-EN-UR-LE.png"
-     },
-     "set": "the-lost-art-promotion-series"
+     "set": "the-lost-art-promotion-2022",
+     "tcgplayer": {
+      "match": "number-other-set",
+      "name": "Fake Hero"
+     }
     }
    ],
    "tcgDate": "2006-08-16",
@@ -31854,9 +31825,6 @@
      },
      "number": "WC4-003",
      "rarity": "prismatic_secret",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//7/74/SlateWarrior-WC4-NA-PScR-UE.png"
-     },
      "set": "yu-gi-oh-world-championship-tournament-2004-promotional-cards",
      "tcgplayer": {
       "match": "number",
@@ -35028,7 +34996,7 @@
    "prints": [
     {
      "artworkId": 78661338,
-     "id": "2020-tin-of-lost-memories-mega-pack:78661338:MP20-EN012:super_rare",
+     "id": "2020-tin-of-lost-memories:78661338:MP20-EN012:super_rare",
      "identifiers": {
       "cardmarketProductId": 489329,
       "tcgplayerProductIds": [
@@ -35036,12 +35004,57 @@
       ]
      },
      "konamiIllustrationId": 1,
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE012",
+       "source": "ygojson",
+       "ygojsonId": "4b64cd39-3e6f-4cbb-acc4-83217e54fd5e"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP012",
+       "source": "ygojson",
+       "ygojsonId": "4b64cd39-3e6f-4cbb-acc4-83217e54fd5e"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR012",
+       "source": "ygojson",
+       "ygojsonId": "4b64cd39-3e6f-4cbb-acc4-83217e54fd5e"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT012",
+       "source": "ygojson",
+       "ygojsonId": "4b64cd39-3e6f-4cbb-acc4-83217e54fd5e"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT012",
+       "source": "ygojson",
+       "ygojsonId": "4b64cd39-3e6f-4cbb-acc4-83217e54fd5e"
+      }
+     },
      "number": "MP20-EN012",
      "rarity": "super_rare",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//1/16/FantasticalDragonPhantazmay-MP20-EN-SR-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Fantastical Dragon Phantazmay"
      }
     },
@@ -49336,19 +49349,64 @@
    "prints": [
     {
      "artworkId": 78917791,
-     "id": "2020-tin-of-lost-memories-mega-pack:78917791:MP20-EN122:prismatic_secret",
+     "id": "2020-tin-of-lost-memories:78917791:MP20-EN122:prismatic_secret",
      "identifiers": {
       "cardmarketProductId": 489879,
       "tcgplayerProductIds": [
        220844
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE122",
+       "source": "ygojson",
+       "ygojsonId": "e29ebea8-98ee-4916-8424-7d01469ef87d"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP122",
+       "source": "ygojson",
+       "ygojsonId": "e29ebea8-98ee-4916-8424-7d01469ef87d"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR122",
+       "source": "ygojson",
+       "ygojsonId": "e29ebea8-98ee-4916-8424-7d01469ef87d"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT122",
+       "source": "ygojson",
+       "ygojsonId": "e29ebea8-98ee-4916-8424-7d01469ef87d"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT122",
+       "source": "ygojson",
+       "ygojsonId": "e29ebea8-98ee-4916-8424-7d01469ef87d"
+      }
+     },
      "number": "MP20-EN122",
      "rarity": "prismatic_secret",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//b/ba/ShamanoftheTenyi-MP20-EN-PScR-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Shaman of the Tenyi"
      }
     },

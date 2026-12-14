@@ -1327,7 +1327,7 @@
      },
      "set": "exclusive-pack",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Andro Sphinx"
      }
     },
@@ -6072,9 +6072,6 @@
         "unlimited"
        ],
        "number": "EXVC-DE062",
-       "scans": {
-        "first": "https://ms.yugipedia.com//2/27/SelfMummification-EXVC-DE-C-1E.jpg"
-       },
        "source": "ygojson",
        "ygojsonId": "8c7ee289-ad52-4a3d-8a62-49ccc12c5110"
       },
@@ -6096,9 +6093,6 @@
         "unlimited"
        ],
        "number": "EXVC-FR062",
-       "scans": {
-        "first": "https://ms.yugipedia.com//a/af/SelfMummification-EXVC-FR-C-1E.png"
-       },
        "source": "ygojson",
        "ygojsonId": "8c7ee289-ad52-4a3d-8a62-49ccc12c5110"
       },
@@ -6108,9 +6102,6 @@
         "unlimited"
        ],
        "number": "EXVC-IT062",
-       "scans": {
-        "first": "https://ms.yugipedia.com//a/a8/SelfMummification-EXVC-IT-C-1E.png"
-       },
        "source": "ygojson",
        "ygojsonId": "8c7ee289-ad52-4a3d-8a62-49ccc12c5110"
       }
@@ -14486,9 +14477,6 @@
      "number": "DL7-EN001",
      "rarity": "super_rare",
      "region": "EN",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//d/db/ToonGoblinAttackForce-DL7-EN-SR-UE.png"
-     },
      "set": "duelist-league-series-7-participation-card",
      "tcgplayer": {
       "match": "number-other-set",
@@ -20820,19 +20808,64 @@
    "prints": [
     {
      "artworkId": 15381421,
-     "id": "2020-tin-of-lost-memories-mega-pack:15381421:MP20-EN158:ultra_rare",
+     "id": "2020-tin-of-lost-memories:15381421:MP20-EN158:ultra_rare",
      "identifiers": {
       "cardmarketProductId": 490059,
       "tcgplayerProductIds": [
        220882
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE158",
+       "source": "ygojson",
+       "ygojsonId": "801278bb-28b5-4183-9d31-0333ae264b81"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP158",
+       "source": "ygojson",
+       "ygojsonId": "801278bb-28b5-4183-9d31-0333ae264b81"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR158",
+       "source": "ygojson",
+       "ygojsonId": "801278bb-28b5-4183-9d31-0333ae264b81"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT158",
+       "source": "ygojson",
+       "ygojsonId": "801278bb-28b5-4183-9d31-0333ae264b81"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT158",
+       "source": "ygojson",
+       "ygojsonId": "801278bb-28b5-4183-9d31-0333ae264b81"
+      }
+     },
      "number": "MP20-EN158",
      "rarity": "ultra_rare",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//2/20/StarliegeSeyfert-MP20-EN-UR-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Starliege Seyfert"
      }
     },
@@ -27058,9 +27091,33 @@
        199848
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "AC19-DE007",
+       "scans": {
+        "first": "https://ms.yugipedia.com//d/d7/BerserkerCrush-AC19-DE-SR-1E.png"
+       },
+       "source": "ygojson",
+       "ygojsonId": "4f9b4e8c-5346-4cdd-aade-504aa277dd34"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "AC19-FR007",
+       "source": "ygojson",
+       "ygojsonId": "4f9b4e8c-5346-4cdd-aade-504aa277dd34"
+      }
+     },
      "number": "AC19-EN007",
      "rarity": "super_rare",
      "region": "EN",
+     "scans": {
+      "first": "https://ms.yugipedia.com//5/5d/BerserkerCrush-AC19-EN-SR-1E.png"
+     },
      "set": "yu-gi-oh-advent-calendar-2019",
      "tcgplayer": {
       "match": "number+rarity",
@@ -29231,19 +29288,64 @@
    "prints": [
     {
      "artworkId": 15543940,
-     "id": "2020-tin-of-lost-memories-mega-pack:15543940:MP20-EN074:common",
+     "id": "2020-tin-of-lost-memories:15543940:MP20-EN074:common",
      "identifiers": {
       "cardmarketProductId": 489639,
       "tcgplayerProductIds": [
        220791
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE074",
+       "source": "ygojson",
+       "ygojsonId": "d0fa71cc-2fe5-4f3c-bb30-403b01a9cf6d"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP074",
+       "source": "ygojson",
+       "ygojsonId": "d0fa71cc-2fe5-4f3c-bb30-403b01a9cf6d"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR074",
+       "source": "ygojson",
+       "ygojsonId": "d0fa71cc-2fe5-4f3c-bb30-403b01a9cf6d"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT074",
+       "source": "ygojson",
+       "ygojsonId": "d0fa71cc-2fe5-4f3c-bb30-403b01a9cf6d"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT074",
+       "source": "ygojson",
+       "ygojsonId": "d0fa71cc-2fe5-4f3c-bb30-403b01a9cf6d"
+      }
+     },
      "number": "MP20-EN074",
      "rarity": "common",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//f/f2/TyrantDinoFusion-MP20-EN-C-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Tyrant Dino Fusion"
      }
     },
@@ -33406,19 +33508,64 @@
    "prints": [
     {
      "artworkId": 15627227,
-     "id": "2020-tin-of-lost-memories-mega-pack:15627227:MP20-EN200:super_rare",
+     "id": "2020-tin-of-lost-memories:15627227:MP20-EN200:super_rare",
      "identifiers": {
       "cardmarketProductId": 490269,
       "tcgplayerProductIds": [
        220960
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE200",
+       "source": "ygojson",
+       "ygojsonId": "b0816210-2314-4a64-8923-a076a56af0d9"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP200",
+       "source": "ygojson",
+       "ygojsonId": "b0816210-2314-4a64-8923-a076a56af0d9"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR200",
+       "source": "ygojson",
+       "ygojsonId": "b0816210-2314-4a64-8923-a076a56af0d9"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT200",
+       "source": "ygojson",
+       "ygojsonId": "b0816210-2314-4a64-8923-a076a56af0d9"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT200",
+       "source": "ygojson",
+       "ygojsonId": "b0816210-2314-4a64-8923-a076a56af0d9"
+      }
+     },
      "number": "MP20-EN200",
      "rarity": "super_rare",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//a/ab/OverburstDragon-MP20-EN-SR-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Overburst Dragon"
      }
     },
@@ -42553,9 +42700,6 @@
         "unlimited"
        ],
        "number": "SOD-SP056",
-       "scans": {
-        "first": "https://ms.yugipedia.com//2/2d/MindCrush-SOD-SP-SP-1E.png"
-       },
        "source": "ygojson",
        "ygojsonId": "70b53f92-73d9-4f85-bd24-6e172bb91dcb"
       },

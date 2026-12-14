@@ -3283,6 +3283,25 @@
      }
     },
     {
+     "artworkId": 38033121,
+     "id": "magnificent-mavens:38033121:MAMA-EN107:secret_pharaohs_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       453040
+      ]
+     },
+     "konamiIllustrationId": 1,
+     "number": "MAMA-EN107",
+     "rarity": "secret_pharaohs_rare",
+     "region": "EN",
+     "set": "magnificent-mavens",
+     "source": "tcgplayer",
+     "tcgplayer": {
+      "match": "minted",
+      "name": "Dark Magician Girl (Secret Pharaoh's Rare)"
+     }
+    },
+    {
      "id": "memories-of-the-duel-king-battle-city-arc-jp:38033121:15AY-JPB03:ultra_rare",
      "identifiers": {
       "cardmarketProductId": 696969
@@ -27793,66 +27812,19 @@
     {
      "artworkId": 38430673,
      "id": "the-lost-art-promotion-2023-i:38430673:LART-EN062:ultra_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       517144
+      ]
+     },
      "number": "LART-EN062",
      "rarity": "ultra_rare",
      "region": "EN",
-     "set": "the-lost-art-promotion-2023-i"
-    },
-    {
-     "artworkId": 38430673,
-     "id": "the-lost-art-promotion-series:38430673:LART-EN062:common",
-     "identifiers": {
-      "cardmarketProductId": 725317
-     },
-     "languages": {
-      "de": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-DE062",
-       "source": "ygojson",
-       "ygojsonId": "7a86ad82-dc1b-46d0-aaa3-c1f402dcecef"
-      },
-      "es": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-SP062",
-       "source": "ygojson",
-       "ygojsonId": "7a86ad82-dc1b-46d0-aaa3-c1f402dcecef"
-      },
-      "fr": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-FR062",
-       "source": "ygojson",
-       "ygojsonId": "7a86ad82-dc1b-46d0-aaa3-c1f402dcecef"
-      },
-      "it": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-IT062",
-       "source": "ygojson",
-       "ygojsonId": "7a86ad82-dc1b-46d0-aaa3-c1f402dcecef"
-      },
-      "pt": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-PT062",
-       "source": "ygojson",
-       "ygojsonId": "7a86ad82-dc1b-46d0-aaa3-c1f402dcecef"
-      }
-     },
-     "number": "LART-EN062",
-     "rarity": "common",
-     "region": "EN",
-     "scans": {
-      "limited": "https://ms.yugipedia.com//a/a2/GrandConvergence-LART-EN-UR-LE.png"
-     },
-     "set": "the-lost-art-promotion-series"
+     "set": "the-lost-art-promotion-2023-i",
+     "tcgplayer": {
+      "match": "number-other-set",
+      "name": "Grand Convergence"
+     }
     }
    ],
    "tcgDate": "2006-05-17",
@@ -30220,9 +30192,33 @@
        199849
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "AC19-DE008",
+       "scans": {
+        "first": "https://ms.yugipedia.com//0/0e/Junkuriboh-AC19-DE-SR-1E.png"
+       },
+       "source": "ygojson",
+       "ygojsonId": "f375c364-da8a-4bf7-9948-185837f43511"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "AC19-FR008",
+       "source": "ygojson",
+       "ygojsonId": "f375c364-da8a-4bf7-9948-185837f43511"
+      }
+     },
      "number": "AC19-EN008",
      "rarity": "super_rare",
      "region": "EN",
+     "scans": {
+      "first": "https://ms.yugipedia.com//1/11/Junkuriboh-AC19-EN-SR-1E.png"
+     },
      "set": "yu-gi-oh-advent-calendar-2019",
      "tcgplayer": {
       "match": "number+rarity",
@@ -51811,7 +51807,7 @@
   },
   {
    "archetypes": [
-    "assault-mode-2"
+    "assault-mode"
    ],
    "atk": 3300,
    "attribute": "dark",
@@ -56462,9 +56458,6 @@
      },
      "number": "MP1-002",
      "rarity": "ultra_rare",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//0/02/CosmoQueen-MP1-NA-UR-UE.jpg"
-     },
      "set": "mcdonald-s-promotional-cards",
      "tcgplayer": {
       "match": "number+rarity",

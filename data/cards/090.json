@@ -1427,9 +1427,6 @@
         "unlimited"
        ],
        "number": "SRL-G074",
-       "scans": {
-        "unlimited": "https://ms.yugipedia.com//2/22/JigenBakudan-SRL-DE-SSP-UE.png"
-       },
        "source": "ygojson",
        "ygojsonId": "82c7243d-0e81-4876-9696-cb94bec78ed3"
       },
@@ -1439,9 +1436,6 @@
         "unlimited"
        ],
        "number": "SDH-S074",
-       "scans": {
-        "unlimited": "https://ms.yugipedia.com//6/64/JigenBakudan-SDH-SP-SSP-UE.png"
-       },
        "source": "ygojson",
        "ygojsonId": "82c7243d-0e81-4876-9696-cb94bec78ed3"
       },
@@ -1665,19 +1659,64 @@
    "prints": [
     {
      "artworkId": 90020780,
-     "id": "2020-tin-of-lost-memories-mega-pack:90020780:MP20-EN049:super_rare",
+     "id": "2020-tin-of-lost-memories:90020780:MP20-EN049:super_rare",
      "identifiers": {
       "cardmarketProductId": 489514,
       "tcgplayerProductIds": [
        220725
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE049",
+       "source": "ygojson",
+       "ygojsonId": "d044e03e-9f52-44a7-95e7-8db74e40df4c"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP049",
+       "source": "ygojson",
+       "ygojsonId": "d044e03e-9f52-44a7-95e7-8db74e40df4c"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR049",
+       "source": "ygojson",
+       "ygojsonId": "d044e03e-9f52-44a7-95e7-8db74e40df4c"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT049",
+       "source": "ygojson",
+       "ygojsonId": "d044e03e-9f52-44a7-95e7-8db74e40df4c"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT049",
+       "source": "ygojson",
+       "ygojsonId": "d044e03e-9f52-44a7-95e7-8db74e40df4c"
+      }
+     },
      "number": "MP20-EN049",
      "rarity": "super_rare",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//5/5e/ShinobiNecro-MP20-EN-SR-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Shinobi Necro"
      }
     },
@@ -3163,6 +3202,43 @@
       "tcgplayerProductIds": [
        731526
       ]
+     },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MAMS-DE015",
+       "source": "yugipedia"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MAMS-SP015",
+       "source": "yugipedia"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MAMS-FR015",
+       "source": "yugipedia"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MAMS-IT015",
+       "source": "yugipedia"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MAMS-PT015",
+       "source": "yugipedia"
+      }
      },
      "number": "MAMS-EN015",
      "rarity": "ultra_rare",
@@ -9871,6 +9947,11 @@
     {
      "artworkId": 90238142,
      "id": "the-lost-art-promotion-2020-j:90238142:LART-EN022:ultra_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       223689
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -9920,69 +10001,11 @@
      "scans": {
       "limited": "https://img.yugipedia.com/d/da/HarpieChanneler-LART-EN-UR-LE.png"
      },
-     "set": "the-lost-art-promotion-2020-j"
-    },
-    {
-     "artworkId": 90238142,
-     "id": "the-lost-art-promotion-series:90238142:LART-EN022:common",
-     "identifiers": {
-      "cardmarketProductId": 491139
-     },
-     "languages": {
-      "de": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-DE022",
-       "scans": {
-        "limited": "https://ms.yugipedia.com//d/d7/HarpieChanneler-LART-DE-UR-LE.png"
-       },
-       "source": "ygojson",
-       "ygojsonId": "fb9f08ff-ac43-4598-b8dc-d95ffb96155d"
-      },
-      "es": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-SP022",
-       "source": "ygojson",
-       "ygojsonId": "fb9f08ff-ac43-4598-b8dc-d95ffb96155d"
-      },
-      "fr": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-FR022",
-       "source": "ygojson",
-       "ygojsonId": "fb9f08ff-ac43-4598-b8dc-d95ffb96155d"
-      },
-      "it": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-IT022",
-       "source": "ygojson",
-       "ygojsonId": "fb9f08ff-ac43-4598-b8dc-d95ffb96155d"
-      },
-      "pt": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-PT022",
-       "scans": {
-        "limited": "https://ms.yugipedia.com//1/1a/HarpieChanneler-LART-PT-UR-LE.png"
-       },
-       "source": "ygojson",
-       "ygojsonId": "fb9f08ff-ac43-4598-b8dc-d95ffb96155d"
-      }
-     },
-     "number": "LART-EN022",
-     "rarity": "common",
-     "region": "EN",
-     "scans": {
-      "limited": "https://ms.yugipedia.com//d/da/HarpieChanneler-LART-EN-UR-LE.png"
-     },
-     "set": "the-lost-art-promotion-series"
+     "set": "the-lost-art-promotion-2020-j",
+     "tcgplayer": {
+      "match": "number-other-set",
+      "name": "Harpie Channeler"
+     }
     },
     {
      "artworkId": 90238142,
@@ -14939,9 +14962,6 @@
      "number": "DL9-EN001",
      "rarity": "super_rare",
      "region": "EN",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//2/21/LastDayofWitch-DL9-EN-SR-UE.png"
-     },
      "set": "duelist-league-series-9-participation-card",
      "tcgplayer": {
       "match": "number-other-set",
@@ -41709,19 +41729,64 @@
    "prints": [
     {
      "artworkId": 90814668,
-     "id": "2020-tin-of-lost-memories-mega-pack:90814668:MP20-EN199:common",
+     "id": "2020-tin-of-lost-memories:90814668:MP20-EN199:common",
      "identifiers": {
       "cardmarketProductId": 490264,
       "tcgplayerProductIds": [
        220959
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE199",
+       "source": "ygojson",
+       "ygojsonId": "c698e7e5-5426-4bdd-a438-fba9b206434d"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP199",
+       "source": "ygojson",
+       "ygojsonId": "c698e7e5-5426-4bdd-a438-fba9b206434d"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR199",
+       "source": "ygojson",
+       "ygojsonId": "c698e7e5-5426-4bdd-a438-fba9b206434d"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT199",
+       "source": "ygojson",
+       "ygojsonId": "c698e7e5-5426-4bdd-a438-fba9b206434d"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT199",
+       "source": "ygojson",
+       "ygojsonId": "c698e7e5-5426-4bdd-a438-fba9b206434d"
+      }
+     },
      "number": "MP20-EN199",
      "rarity": "common",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//7/70/TyrantFarm-MP20-EN-C-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Tyrant Farm"
      }
     },

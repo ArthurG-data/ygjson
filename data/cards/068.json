@@ -13485,19 +13485,64 @@
    "prints": [
     {
      "artworkId": 68295149,
-     "id": "2020-tin-of-lost-memories-mega-pack:68295149:MP20-EN125:rare",
+     "id": "2020-tin-of-lost-memories:68295149:MP20-EN125:rare",
      "identifiers": {
       "cardmarketProductId": 489894,
       "tcgplayerProductIds": [
        220848
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE125",
+       "source": "ygojson",
+       "ygojsonId": "a4afebfb-4ba0-4b17-ad7e-2267141a0a90"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP125",
+       "source": "ygojson",
+       "ygojsonId": "a4afebfb-4ba0-4b17-ad7e-2267141a0a90"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR125",
+       "source": "ygojson",
+       "ygojsonId": "a4afebfb-4ba0-4b17-ad7e-2267141a0a90"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT125",
+       "source": "ygojson",
+       "ygojsonId": "a4afebfb-4ba0-4b17-ad7e-2267141a0a90"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT125",
+       "source": "ygojson",
+       "ygojsonId": "a4afebfb-4ba0-4b17-ad7e-2267141a0a90"
+      }
+     },
      "number": "MP20-EN125",
      "rarity": "rare",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//0/0f/LinkmailArchfiend-MP20-EN-R-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Linkmail Archfiend"
      }
     },
@@ -20640,9 +20685,6 @@
      },
      "number": "MP1-012",
      "rarity": "common",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//1/1d/FairysGift-MP1-NA-C-UE.jpg"
-     },
      "set": "mcdonald-s-promotional-cards",
      "tcgplayer": {
       "match": "number+rarity",
@@ -31452,9 +31494,6 @@
      "konamiIllustrationId": 1,
      "number": "FMR-003",
      "rarity": "prismatic_secret",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//2/21/Metalmorph-FMR-NA-PScR-UE.png"
-     },
      "set": "yu-gi-oh-forbidden-memories-promotional-cards",
      "tcgplayer": {
       "match": "number-other-set",
@@ -40391,6 +40430,11 @@
     {
      "artworkId": 68815132,
      "id": "the-lost-art-promotion-2020-k:68815132:LART-EN023:ultra_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       228814
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -40437,66 +40481,11 @@
      "scans": {
       "limited": "https://img.yugipedia.com/c/ca/HarpieDancer-LART-EN-UR-LE.png"
      },
-     "set": "the-lost-art-promotion-2020-k"
-    },
-    {
-     "artworkId": 68815132,
-     "id": "the-lost-art-promotion-series:68815132:LART-EN023:common",
-     "identifiers": {
-      "cardmarketProductId": 525680
-     },
-     "languages": {
-      "de": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-DE023",
-       "scans": {
-        "limited": "https://ms.yugipedia.com//a/a1/HarpieDancer-LART-DE-UR-LE.png"
-       },
-       "source": "ygojson",
-       "ygojsonId": "a2a15070-f4ed-4dd4-9b99-390795135c69"
-      },
-      "es": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-SP023",
-       "source": "ygojson",
-       "ygojsonId": "a2a15070-f4ed-4dd4-9b99-390795135c69"
-      },
-      "fr": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-FR023",
-       "source": "ygojson",
-       "ygojsonId": "a2a15070-f4ed-4dd4-9b99-390795135c69"
-      },
-      "it": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-IT023",
-       "source": "ygojson",
-       "ygojsonId": "a2a15070-f4ed-4dd4-9b99-390795135c69"
-      },
-      "pt": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-PT023",
-       "source": "ygojson",
-       "ygojsonId": "a2a15070-f4ed-4dd4-9b99-390795135c69"
-      }
-     },
-     "number": "LART-EN023",
-     "rarity": "common",
-     "region": "EN",
-     "scans": {
-      "limited": "https://ms.yugipedia.com//c/ca/HarpieDancer-LART-EN-UR-LE.png"
-     },
-     "set": "the-lost-art-promotion-series"
+     "set": "the-lost-art-promotion-2020-k",
+     "tcgplayer": {
+      "match": "number-other-set",
+      "name": "Harpie Dancer"
+     }
     },
     {
      "artworkId": 68815132,
@@ -45525,19 +45514,64 @@
    "prints": [
     {
      "artworkId": 68934651,
-     "id": "2020-tin-of-lost-memories-mega-pack:68934651:MP20-EN168:super_rare",
+     "id": "2020-tin-of-lost-memories:68934651:MP20-EN168:super_rare",
      "identifiers": {
       "cardmarketProductId": 490109,
       "tcgplayerProductIds": [
        220921
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE168",
+       "source": "ygojson",
+       "ygojsonId": "0e60ec89-5ce3-4608-9683-3352b8f94ba4"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP168",
+       "source": "ygojson",
+       "ygojsonId": "0e60ec89-5ce3-4608-9683-3352b8f94ba4"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR168",
+       "source": "ygojson",
+       "ygojsonId": "0e60ec89-5ce3-4608-9683-3352b8f94ba4"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT168",
+       "source": "ygojson",
+       "ygojsonId": "0e60ec89-5ce3-4608-9683-3352b8f94ba4"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT168",
+       "source": "ygojson",
+       "ygojsonId": "0e60ec89-5ce3-4608-9683-3352b8f94ba4"
+      }
+     },
      "number": "MP20-EN168",
      "rarity": "super_rare",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//6/6e/FirewallDragonDarkfluid-MP20-EN-SR-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Firewall Dragon Darkfluid"
      }
     },

@@ -2191,7 +2191,7 @@
   },
   {
    "archetypes": [
-    "roid-2"
+    "roid"
    ],
    "atk": 200,
    "attribute": "earth",
@@ -3409,6 +3409,11 @@
     },
     {
      "id": "the-lost-art-promotion-2023:88078306:LART-EN056:ultra_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       490976
+      ]
+     },
      "konamiIllustrationId": 2,
      "languages": {
       "de": {
@@ -3458,63 +3463,11 @@
      "scans": {
       "limited": "https://ms.yugipedia.com//5/54/TraptrixGenlisea-LART-EN-UR-LE.png"
      },
-     "set": "the-lost-art-promotion-2023"
-    },
-    {
-     "id": "the-lost-art-promotion-series:88078306:LART-EN056:common",
-     "identifiers": {
-      "cardmarketProductId": 691245
-     },
-     "konamiIllustrationId": 2,
-     "languages": {
-      "de": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-DE056",
-       "source": "ygojson",
-       "ygojsonId": "c18bc772-002c-48cc-88ea-40d79aa2817c"
-      },
-      "es": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-SP056",
-       "source": "ygojson",
-       "ygojsonId": "c18bc772-002c-48cc-88ea-40d79aa2817c"
-      },
-      "fr": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-FR056",
-       "source": "ygojson",
-       "ygojsonId": "c18bc772-002c-48cc-88ea-40d79aa2817c"
-      },
-      "it": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-IT056",
-       "source": "ygojson",
-       "ygojsonId": "c18bc772-002c-48cc-88ea-40d79aa2817c"
-      },
-      "pt": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-PT056",
-       "source": "ygojson",
-       "ygojsonId": "c18bc772-002c-48cc-88ea-40d79aa2817c"
-      }
-     },
-     "number": "LART-EN056",
-     "rarity": "common",
-     "region": "EN",
-     "scans": {
-      "limited": "https://ms.yugipedia.com//5/54/TraptrixGenlisea-LART-EN-UR-LE.png"
-     },
-     "set": "the-lost-art-promotion-series"
+     "set": "the-lost-art-promotion-2023",
+     "tcgplayer": {
+      "match": "number-other-set",
+      "name": "Traptrix Genlisea"
+     }
     },
     {
      "id": "world-premiere-pack-2020-jp:88078306:WPP1-JP074:secret_rare",
@@ -18720,9 +18673,6 @@
      "number": "BATT-EN007",
      "rarity": "starfoil_rare",
      "region": "EN",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//a/a9/SuperancientDeepseaKingCoelacanth-BATT-EN-SFR-UE.png"
-     },
      "set": "battle-pack-tournament-prize-cards",
      "tcgplayer": {
       "match": "number+rarity",
@@ -19379,7 +19329,7 @@
   },
   {
    "archetypes": [
-    "assault-mode-2"
+    "assault-mode"
    ],
    "frame": "spell",
    "games": [
@@ -20970,66 +20920,19 @@
     {
      "artworkId": 88369727,
      "id": "the-lost-art-promotion-2021-l:88369727:LART-EN042:ultra_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       257741
+      ]
+     },
      "number": "LART-EN042",
      "rarity": "ultra_rare",
      "region": "EN",
-     "set": "the-lost-art-promotion-2021-l"
-    },
-    {
-     "artworkId": 88369727,
-     "id": "the-lost-art-promotion-series:88369727:LART-EN042:common",
-     "identifiers": {
-      "cardmarketProductId": 576474
-     },
-     "languages": {
-      "de": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-DE042",
-       "source": "ygojson",
-       "ygojsonId": "d8ecb89c-2614-46d1-9de2-1486ced0f98f"
-      },
-      "es": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-SP042",
-       "source": "ygojson",
-       "ygojsonId": "d8ecb89c-2614-46d1-9de2-1486ced0f98f"
-      },
-      "fr": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-FR042",
-       "source": "ygojson",
-       "ygojsonId": "d8ecb89c-2614-46d1-9de2-1486ced0f98f"
-      },
-      "it": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-IT042",
-       "source": "ygojson",
-       "ygojsonId": "d8ecb89c-2614-46d1-9de2-1486ced0f98f"
-      },
-      "pt": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-PT042",
-       "source": "ygojson",
-       "ygojsonId": "d8ecb89c-2614-46d1-9de2-1486ced0f98f"
-      }
-     },
-     "number": "LART-EN042",
-     "rarity": "common",
-     "region": "EN",
-     "scans": {
-      "limited": "https://ms.yugipedia.com//1/1a/FoolishReturn-LART-EN-UR-LE.png"
-     },
-     "set": "the-lost-art-promotion-series"
+     "set": "the-lost-art-promotion-2021-l",
+     "tcgplayer": {
+      "match": "number-other-set",
+      "name": "Foolish Return"
+     }
     },
     {
      "artworkId": 88369727,
@@ -24140,66 +24043,19 @@
     {
      "artworkId": 88472456,
      "id": "the-lost-art-promotion-2023-f:88472456:LART-EN059:ultra_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       501484
+      ]
+     },
      "number": "LART-EN059",
      "rarity": "ultra_rare",
      "region": "EN",
-     "set": "the-lost-art-promotion-2023-f"
-    },
-    {
-     "artworkId": 88472456,
-     "id": "the-lost-art-promotion-series:88472456:LART-EN059:common",
-     "identifiers": {
-      "cardmarketProductId": 691249
-     },
-     "languages": {
-      "de": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-DE059",
-       "source": "ygojson",
-       "ygojsonId": "7f383ebb-efba-4a68-a647-b4c85bb31db1"
-      },
-      "es": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-SP059",
-       "source": "ygojson",
-       "ygojsonId": "7f383ebb-efba-4a68-a647-b4c85bb31db1"
-      },
-      "fr": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-FR059",
-       "source": "ygojson",
-       "ygojsonId": "7f383ebb-efba-4a68-a647-b4c85bb31db1"
-      },
-      "it": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-IT059",
-       "source": "ygojson",
-       "ygojsonId": "7f383ebb-efba-4a68-a647-b4c85bb31db1"
-      },
-      "pt": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-PT059",
-       "source": "ygojson",
-       "ygojsonId": "7f383ebb-efba-4a68-a647-b4c85bb31db1"
-      }
-     },
-     "number": "LART-EN059",
-     "rarity": "common",
-     "region": "EN",
-     "scans": {
-      "limited": "https://ms.yugipedia.com//6/6f/ZombyratheDark-LART-EN-UR-LE.png"
-     },
-     "set": "the-lost-art-promotion-series"
+     "set": "the-lost-art-promotion-2023-f",
+     "tcgplayer": {
+      "match": "number-other-set",
+      "name": "Zombyra the Dark"
+     }
     }
    ],
    "tcgDate": "2003-03-01",
@@ -28081,6 +27937,43 @@
        714702
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MAMO-DE001",
+       "source": "yugipedia"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MAMO-SP001",
+       "source": "yugipedia"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MAMO-FR001",
+       "source": "yugipedia"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MAMO-IT001",
+       "source": "yugipedia"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MAMO-PT001",
+       "source": "yugipedia"
+      }
+     },
      "number": "MAMO-EN001",
      "rarity": "ultra_rare",
      "region": "EN",
@@ -31434,19 +31327,64 @@
    "prints": [
     {
      "artworkId": 88667504,
-     "id": "2020-tin-of-lost-memories-mega-pack:88667504:MP20-EN195:common",
+     "id": "2020-tin-of-lost-memories:88667504:MP20-EN195:common",
      "identifiers": {
       "cardmarketProductId": 490244,
       "tcgplayerProductIds": [
        220955
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE195",
+       "source": "ygojson",
+       "ygojsonId": "dc091844-d391-425d-a903-e47bc1435146"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP195",
+       "source": "ygojson",
+       "ygojsonId": "dc091844-d391-425d-a903-e47bc1435146"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR195",
+       "source": "ygojson",
+       "ygojsonId": "dc091844-d391-425d-a903-e47bc1435146"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT195",
+       "source": "ygojson",
+       "ygojsonId": "dc091844-d391-425d-a903-e47bc1435146"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT195",
+       "source": "ygojson",
+       "ygojsonId": "dc091844-d391-425d-a903-e47bc1435146"
+      }
+     },
      "number": "MP20-EN195",
      "rarity": "common",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//f/f4/CrusherRun-MP20-EN-C-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Crusher Run"
      }
     },
@@ -32630,19 +32568,64 @@
    "prints": [
     {
      "artworkId": 88693151,
-     "id": "2020-tin-of-lost-memories-mega-pack:88693151:MP20-EN026:common",
+     "id": "2020-tin-of-lost-memories:88693151:MP20-EN026:common",
      "identifiers": {
       "cardmarketProductId": 489399,
       "tcgplayerProductIds": [
        220702
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE026",
+       "source": "ygojson",
+       "ygojsonId": "55b14767-def6-4954-a1c2-5dbe48364b0f"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP026",
+       "source": "ygojson",
+       "ygojsonId": "55b14767-def6-4954-a1c2-5dbe48364b0f"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR026",
+       "source": "ygojson",
+       "ygojsonId": "55b14767-def6-4954-a1c2-5dbe48364b0f"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT026",
+       "source": "ygojson",
+       "ygojsonId": "55b14767-def6-4954-a1c2-5dbe48364b0f"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT026",
+       "source": "ygojson",
+       "ygojsonId": "55b14767-def6-4954-a1c2-5dbe48364b0f"
+      }
+     },
      "number": "MP20-EN026",
      "rarity": "common",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//7/71/TrickstarFusion-MP20-EN-C-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Trickstar Fusion"
      }
     },
@@ -37188,19 +37171,64 @@
    "prints": [
     {
      "artworkId": 88774734,
-     "id": "2020-tin-of-lost-memories-mega-pack:88774734:MP20-EN160:common",
+     "id": "2020-tin-of-lost-memories:88774734:MP20-EN160:common",
      "identifiers": {
       "cardmarketProductId": 490069,
       "tcgplayerProductIds": [
        220885
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE160",
+       "source": "ygojson",
+       "ygojsonId": "61a15df1-b832-46e8-a59c-b20cde043e64"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP160",
+       "source": "ygojson",
+       "ygojsonId": "61a15df1-b832-46e8-a59c-b20cde043e64"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR160",
+       "source": "ygojson",
+       "ygojsonId": "61a15df1-b832-46e8-a59c-b20cde043e64"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT160",
+       "source": "ygojson",
+       "ygojsonId": "61a15df1-b832-46e8-a59c-b20cde043e64"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT160",
+       "source": "ygojson",
+       "ygojsonId": "61a15df1-b832-46e8-a59c-b20cde043e64"
+      }
+     },
      "number": "MP20-EN160",
      "rarity": "common",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//8/87/GalacticSpiralDragon-MP20-EN-C-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Galactic Spiral Dragon"
      }
     },
@@ -39279,8 +39307,7 @@
      "rarity": "ultimate_rare",
      "region": "EN",
      "scans": {
-      "first": "https://ms.yugipedia.com//f/f6/ElementalHEROShiningPhoenixEnforcer-EOJ-EN-UtR-1E.png",
-      "unlimited": "https://ms.yugipedia.com//a/aa/ElementalHEROShiningPhoenixEnforcer-EOJ-EN-UtR-UE.png"
+      "first": "https://ms.yugipedia.com//f/f6/ElementalHEROShiningPhoenixEnforcer-EOJ-EN-UtR-1E.png"
      },
      "set": "enemy-of-justice",
      "tcgplayer": {
@@ -46536,19 +46563,64 @@
    "prints": [
     {
      "artworkId": 88996322,
-     "id": "2020-tin-of-lost-memories-mega-pack:88996322:MP20-EN157:common",
+     "id": "2020-tin-of-lost-memories:88996322:MP20-EN157:common",
      "identifiers": {
       "cardmarketProductId": 490054,
       "tcgplayerProductIds": [
        220881
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE157",
+       "source": "ygojson",
+       "ygojsonId": "79c0c18b-8255-49af-8580-ec037ae487c4"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP157",
+       "source": "ygojson",
+       "ygojsonId": "79c0c18b-8255-49af-8580-ec037ae487c4"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR157",
+       "source": "ygojson",
+       "ygojsonId": "79c0c18b-8255-49af-8580-ec037ae487c4"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT157",
+       "source": "ygojson",
+       "ygojsonId": "79c0c18b-8255-49af-8580-ec037ae487c4"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT157",
+       "source": "ygojson",
+       "ygojsonId": "79c0c18b-8255-49af-8580-ec037ae487c4"
+      }
+     },
      "number": "MP20-EN157",
      "rarity": "common",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//6/68/GladiatorBeastVespasius-MP20-EN-C-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Gladiator Beast Vespasius"
      }
     },

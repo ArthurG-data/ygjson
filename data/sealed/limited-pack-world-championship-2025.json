@@ -1,7 +1,7 @@
 {
  "products": [
   {
-   "category": "other",
+   "category": "collectors_set",
    "contents": {},
    "contentsStatus": "unknown",
    "id": "limited-pack-world-championship-2025-box",
@@ -18,11 +18,18 @@
    ]
   },
   {
-   "category": "other",
-   "contents": {},
-   "contentsStatus": "unknown",
+   "category": "booster_pack",
+   "contents": {
+    "pool": [
+     {
+      "set": "limited-pack-world-championship-2025"
+     }
+    ]
+   },
+   "contentsStatus": "partial",
    "id": "limited-pack-world-championship-2025-pack",
    "identifiers": {
+    "cardmarketProductId": 834913,
     "tcgplayerProductIds": [
      646455
     ]

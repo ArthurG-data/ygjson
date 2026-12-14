@@ -165,14 +165,16 @@ def build_sets(card_list: list[dict], set_list: list[dict], eras: list[dict], ex
             if s.get("source") != SOURCE and not ygjson.is_ocg_set(s) and s["id"] not in ids.values()]
     written = {s["id"] for s in out}
     for alias, entry in aliases.items():
+        if entry.get("drop"):
+            continue
         if entry["set"] not in written:
             raise ValueError(f"set alias {alias}: owner {entry['set']} is not a set")
-    # An alias with a "language" field is a non-English duplicate set (e.g. Portuguese OTS Tournament Packs): its set
-    # is omitted and its rows are skipped here so import_languages places them under the owner's `languages.<lang>`.
+    # An alias with "drop": true (aggregate duplicate whose prints already live across multiple canonical sets) or
+    # "language" (non-English duplicate set, e.g. Portuguese OTS Tournament Packs) is omitted and its rows are skipped.
     return sorted(out, key=lambda s: s["id"]), {
         raw: aliases[sid]["set"] if sid in aliases else sid
         for raw, sid in ids.items()
-        if not (sid in aliases and "language" in aliases[sid])
+        if not (sid in aliases and (aliases[sid].get("drop") or "language" in aliases[sid]))
     }
 
 

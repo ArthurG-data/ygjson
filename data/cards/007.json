@@ -9720,6 +9720,11 @@
     {
      "artworkId": 7198399,
      "id": "the-lost-art-promotion-2022:7198399:LART-EN046:ultra_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       276711
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -9768,63 +9773,11 @@
      "scans": {
       "limited": "https://ms.yugipedia.com//archive/4/4f/20250301122533%21ChocolateMagicianGirl-LART-EN-UR-LE.png"
      },
-     "set": "the-lost-art-promotion-2022"
-    },
-    {
-     "artworkId": 7198399,
-     "id": "the-lost-art-promotion-series:7198399:LART-EN046:common",
-     "identifiers": {
-      "cardmarketProductId": 608985
-     },
-     "languages": {
-      "de": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-DE046",
-       "source": "ygojson",
-       "ygojsonId": "5ae3b8d5-7b60-481e-8a5e-d0426cbf408b"
-      },
-      "es": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-SP046",
-       "source": "ygojson",
-       "ygojsonId": "5ae3b8d5-7b60-481e-8a5e-d0426cbf408b"
-      },
-      "fr": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-FR046",
-       "source": "ygojson",
-       "ygojsonId": "5ae3b8d5-7b60-481e-8a5e-d0426cbf408b"
-      },
-      "it": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-IT046",
-       "source": "ygojson",
-       "ygojsonId": "5ae3b8d5-7b60-481e-8a5e-d0426cbf408b"
-      },
-      "pt": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-PT046",
-       "source": "ygojson",
-       "ygojsonId": "5ae3b8d5-7b60-481e-8a5e-d0426cbf408b"
-      }
-     },
-     "number": "LART-EN046",
-     "rarity": "common",
-     "region": "EN",
-     "scans": {
-      "limited": "https://ms.yugipedia.com//archive/4/4f/20250301122533%21ChocolateMagicianGirl-LART-EN-UR-LE.png"
-     },
-     "set": "the-lost-art-promotion-series"
+     "set": "the-lost-art-promotion-2022",
+     "tcgplayer": {
+      "match": "number-other-set",
+      "name": "Chocolate Magician Girl"
+     }
     },
     {
      "artworkId": 7198399,
@@ -25463,9 +25416,6 @@
      },
      "number": "MP1-008",
      "rarity": "common",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//d/da/MegasonicEye-MP1-NA-C-UE.png"
-     },
      "set": "mcdonald-s-promotional-cards",
      "tcgplayer": {
       "match": "number+rarity",
@@ -28564,9 +28514,6 @@
      "number": "GX02-EN002",
      "rarity": "super_rare",
      "region": "EN",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//d/dc/PhantomBeastWildHorn-GX02-EN-SR-UE.jpg"
-     },
      "set": "yu-gi-oh-gx-tag-force-promotional-cards",
      "tcgplayer": {
       "match": "number+rarity",
@@ -39431,19 +39378,64 @@
    "prints": [
     {
      "artworkId": 7850740,
-     "id": "2020-tin-of-lost-memories-mega-pack:7850740:MP20-EN061:common",
+     "id": "2020-tin-of-lost-memories:7850740:MP20-EN061:common",
      "identifiers": {
       "cardmarketProductId": 489574,
       "tcgplayerProductIds": [
        220737
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE061",
+       "source": "ygojson",
+       "ygojsonId": "4cbce856-8c49-435c-b5d0-de09c773053b"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP061",
+       "source": "ygojson",
+       "ygojsonId": "4cbce856-8c49-435c-b5d0-de09c773053b"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR061",
+       "source": "ygojson",
+       "ygojsonId": "4cbce856-8c49-435c-b5d0-de09c773053b"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT061",
+       "source": "ygojson",
+       "ygojsonId": "4cbce856-8c49-435c-b5d0-de09c773053b"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT061",
+       "source": "ygojson",
+       "ygojsonId": "4cbce856-8c49-435c-b5d0-de09c773053b"
+      }
+     },
      "number": "MP20-EN061",
      "rarity": "common",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//a/a9/XyzSlidolphin-MP20-EN-C-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Xyz Slidolphin"
      }
     },
@@ -42846,6 +42838,11 @@
     {
      "artworkId": 7902349,
      "id": "the-lost-art-promotion-e:7902349:LART-EN005:ultra_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       158236
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -42906,75 +42903,11 @@
      "scans": {
       "limited": "https://ms.yugipedia.com//a/a1/LeftArmoftheForbiddenOne-LART-EN-UR-LE.png"
      },
-     "set": "the-lost-art-promotion-e"
-    },
-    {
-     "artworkId": 7902349,
-     "id": "the-lost-art-promotion-series:7902349:LART-EN005:common",
-     "identifiers": {
-      "cardmarketProductId": 360642
-     },
-     "languages": {
-      "de": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-DE005",
-       "scans": {
-        "limited": "https://ms.yugipedia.com//3/3d/LeftArmoftheForbiddenOne-LART-DE-UR-LE.png"
-       },
-       "source": "ygojson",
-       "ygojsonId": "60a6bf61-d1d0-44fe-b258-7a1c4073f4a5"
-      },
-      "es": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-SP005",
-       "scans": {
-        "limited": "https://ms.yugipedia.com//f/fd/LeftArmoftheForbiddenOne-LART-SP-UR-LE.png"
-       },
-       "source": "ygojson",
-       "ygojsonId": "60a6bf61-d1d0-44fe-b258-7a1c4073f4a5"
-      },
-      "fr": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-FR005",
-       "source": "ygojson",
-       "ygojsonId": "60a6bf61-d1d0-44fe-b258-7a1c4073f4a5"
-      },
-      "it": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-IT005",
-       "scans": {
-        "limited": "https://ms.yugipedia.com//a/a9/LeftArmoftheForbiddenOne-LART-IT-UR-LE.png"
-       },
-       "source": "ygojson",
-       "ygojsonId": "60a6bf61-d1d0-44fe-b258-7a1c4073f4a5"
-      },
-      "pt": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-PT005",
-       "scans": {
-        "limited": "https://ms.yugipedia.com//5/51/LeftArmoftheForbiddenOne-LART-PT-UR-LE.png"
-       },
-       "source": "ygojson",
-       "ygojsonId": "60a6bf61-d1d0-44fe-b258-7a1c4073f4a5"
-      }
-     },
-     "number": "LART-EN005",
-     "rarity": "common",
-     "region": "EN",
-     "scans": {
-      "limited": "https://ms.yugipedia.com//a/a1/LeftArmoftheForbiddenOne-LART-EN-UR-LE.png"
-     },
-     "set": "the-lost-art-promotion-series"
+     "set": "the-lost-art-promotion-e",
+     "tcgplayer": {
+      "match": "number-other-set",
+      "name": "Left Arm of the Forbidden One"
+     }
     },
     {
      "artworkId": 7902349,
@@ -43045,9 +42978,6 @@
      "number": "UBP1-EN004",
      "rarity": "secret_rare",
      "region": "EN",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//9/9b/LeftArmoftheForbiddenOne-UBP1-EN-ScR-UE.jpg"
-     },
      "set": "yu-gi-oh-gx-ultimate-beginner-s-pack",
      "tcgplayer": {
       "match": "number+rarity",
@@ -44880,8 +44810,7 @@
      "rarity": "secret_rare",
      "region": "EN",
      "scans": {
-      "first": "https://ms.yugipedia.com//a/a8/MagicianNavigation-TDIL-EN-ScR-1E.png",
-      "unlimited": "https://ms.yugipedia.com//5/58/MagicianNavigation-TDIL-EN-ScR-UE.png"
+      "first": "https://ms.yugipedia.com//a/a8/MagicianNavigation-TDIL-EN-ScR-1E.png"
      },
      "set": "the-dark-illusion",
      "tcgplayer": {

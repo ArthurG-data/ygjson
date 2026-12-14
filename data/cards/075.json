@@ -1728,8 +1728,7 @@
      "rarity": "ultimate_rare",
      "region": "EN",
      "scans": {
-      "first": "https://ms.yugipedia.com//a/a3/ClockTowerPrison-EOJ-EN-UtR-1E.png",
-      "unlimited": "https://ms.yugipedia.com//a/af/ClockTowerPrison-EOJ-EN-UtR-UE.png"
+      "first": "https://ms.yugipedia.com//a/a3/ClockTowerPrison-EOJ-EN-UtR-1E.png"
      },
      "set": "enemy-of-justice",
      "tcgplayer": {
@@ -4062,6 +4061,11 @@
     {
      "artworkId": 75064463,
      "id": "the-lost-art-promotion-2020-i:75064463:LART-EN021:ultra_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       218920
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -4114,72 +4118,11 @@
      "scans": {
       "limited": "https://img.yugipedia.com/2/2a/HarpieQueen-LART-EN-UR-LE.png"
      },
-     "set": "the-lost-art-promotion-2020-i"
-    },
-    {
-     "artworkId": 75064463,
-     "id": "the-lost-art-promotion-series:75064463:LART-EN021:common",
-     "identifiers": {
-      "cardmarketProductId": 486134
-     },
-     "languages": {
-      "de": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-DE021",
-       "scans": {
-        "limited": "https://ms.yugipedia.com//d/d1/HarpieQueen-LART-DE-UR-LE.png"
-       },
-       "source": "ygojson",
-       "ygojsonId": "5025bd28-f50f-403c-b6d1-4eed52f570c0"
-      },
-      "es": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-SP021",
-       "scans": {
-        "limited": "https://ms.yugipedia.com//7/77/HarpieQueen-LART-SP-UR-LE.png"
-       },
-       "source": "ygojson",
-       "ygojsonId": "5025bd28-f50f-403c-b6d1-4eed52f570c0"
-      },
-      "fr": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-FR021",
-       "source": "ygojson",
-       "ygojsonId": "5025bd28-f50f-403c-b6d1-4eed52f570c0"
-      },
-      "it": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-IT021",
-       "source": "ygojson",
-       "ygojsonId": "5025bd28-f50f-403c-b6d1-4eed52f570c0"
-      },
-      "pt": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-PT021",
-       "scans": {
-        "limited": "https://ms.yugipedia.com//1/17/HarpieQueen-LART-PT-UR-LE.png"
-       },
-       "source": "ygojson",
-       "ygojsonId": "5025bd28-f50f-403c-b6d1-4eed52f570c0"
-      }
-     },
-     "number": "LART-EN021",
-     "rarity": "common",
-     "region": "EN",
-     "scans": {
-      "limited": "https://ms.yugipedia.com//2/2a/HarpieQueen-LART-EN-UR-LE.png"
-     },
-     "set": "the-lost-art-promotion-series"
+     "set": "the-lost-art-promotion-2020-i",
+     "tcgplayer": {
+      "match": "number-other-set",
+      "name": "Harpie Queen"
+     }
     },
     {
      "artworkId": 75064463,
@@ -16136,9 +16079,6 @@
      },
      "number": "SDD-001",
      "rarity": "prismatic_secret",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//3/3b/ValkyriontheMagnaWarrior-SDD-NA-PScR-UE.jpg"
-     },
      "set": "yu-gi-oh-worldwide-edition-stairway-to-the-destined-duel-promotional-cards",
      "tcgplayer": {
       "match": "number",
@@ -17658,19 +17598,64 @@
    "prints": [
     {
      "artworkId": 75366958,
-     "id": "2020-tin-of-lost-memories-mega-pack:75366958:MP20-EN053:common",
+     "id": "2020-tin-of-lost-memories:75366958:MP20-EN053:common",
      "identifiers": {
       "cardmarketProductId": 489534,
       "tcgplayerProductIds": [
        220729
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE053",
+       "source": "ygojson",
+       "ygojsonId": "39557f2f-8135-4826-ac71-c59f27a3ac9d"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP053",
+       "source": "ygojson",
+       "ygojsonId": "39557f2f-8135-4826-ac71-c59f27a3ac9d"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR053",
+       "source": "ygojson",
+       "ygojsonId": "39557f2f-8135-4826-ac71-c59f27a3ac9d"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT053",
+       "source": "ygojson",
+       "ygojsonId": "39557f2f-8135-4826-ac71-c59f27a3ac9d"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT053",
+       "source": "ygojson",
+       "ygojsonId": "39557f2f-8135-4826-ac71-c59f27a3ac9d"
+      }
+     },
      "number": "MP20-EN053",
      "rarity": "common",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//c/ca/DinowrestlerCoelasilat-MP20-EN-C-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Dinowrestler Coelasilat"
      }
     },
@@ -27505,6 +27490,24 @@
      "tcgplayer": {
       "match": "number+rarity",
       "name": "Gold Sarcophagus (Ultra Pharaoh's Rare)"
+     }
+    },
+    {
+     "artworkId": 75500286,
+     "id": "magnificent-mavens:75500286:MAMA-EN110:secret_pharaohs_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       453042
+      ]
+     },
+     "number": "MAMA-EN110",
+     "rarity": "secret_pharaohs_rare",
+     "region": "EN",
+     "set": "magnificent-mavens",
+     "source": "tcgplayer",
+     "tcgplayer": {
+      "match": "minted",
+      "name": "Gold Sarcophagus (Secret Pharaoh's Rare)"
      }
     },
     {
@@ -38898,6 +38901,43 @@
       "tcgplayerProductIds": [
        714726
       ]
+     },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MAMO-DE013",
+       "source": "yugipedia"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MAMO-SP013",
+       "source": "yugipedia"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MAMO-FR013",
+       "source": "yugipedia"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MAMO-IT013",
+       "source": "yugipedia"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MAMO-PT013",
+       "source": "yugipedia"
+      }
      },
      "number": "MAMO-EN013",
      "rarity": "ultra_rare",

@@ -859,9 +859,6 @@
      "konamiIllustrationId": 1,
      "number": "MP1-001",
      "rarity": "ultra_rare",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//7/75/MillenniumShield-MP1-NA-UR-UE.jpg"
-     },
      "set": "mcdonald-s-promotional-cards",
      "tcgplayer": {
       "match": "number+rarity",
@@ -27666,19 +27663,64 @@
    "prints": [
     {
      "artworkId": 32519092,
-     "id": "2020-tin-of-lost-memories-mega-pack:32519092:MP20-EN121:common",
+     "id": "2020-tin-of-lost-memories:32519092:MP20-EN121:common",
      "identifiers": {
       "cardmarketProductId": 489874,
       "tcgplayerProductIds": [
        220843
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE121",
+       "source": "ygojson",
+       "ygojsonId": "dc97558b-64a5-44fa-b521-8b0eec4d3249"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP121",
+       "source": "ygojson",
+       "ygojsonId": "dc97558b-64a5-44fa-b521-8b0eec4d3249"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR121",
+       "source": "ygojson",
+       "ygojsonId": "dc97558b-64a5-44fa-b521-8b0eec4d3249"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT121",
+       "source": "ygojson",
+       "ygojsonId": "dc97558b-64a5-44fa-b521-8b0eec4d3249"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT121",
+       "source": "ygojson",
+       "ygojsonId": "dc97558b-64a5-44fa-b521-8b0eec4d3249"
+      }
+     },
      "number": "MP20-EN121",
      "rarity": "common",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//c/c7/MonkoftheTenyi-MP20-EN-C-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Monk of the Tenyi"
      }
     },
@@ -28086,19 +28128,64 @@
    "prints": [
     {
      "artworkId": 32530043,
-     "id": "2020-tin-of-lost-memories-mega-pack:32530043:MP20-EN167:prismatic_secret",
+     "id": "2020-tin-of-lost-memories:32530043:MP20-EN167:prismatic_secret",
      "identifiers": {
       "cardmarketProductId": 490104,
       "tcgplayerProductIds": [
        220899
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE167",
+       "source": "ygojson",
+       "ygojsonId": "1c022809-b03c-4ee1-ab28-32b45397d4bb"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP167",
+       "source": "ygojson",
+       "ygojsonId": "1c022809-b03c-4ee1-ab28-32b45397d4bb"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR167",
+       "source": "ygojson",
+       "ygojsonId": "1c022809-b03c-4ee1-ab28-32b45397d4bb"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT167",
+       "source": "ygojson",
+       "ygojsonId": "1c022809-b03c-4ee1-ab28-32b45397d4bb"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT167",
+       "source": "ygojson",
+       "ygojsonId": "1c022809-b03c-4ee1-ab28-32b45397d4bb"
+      }
+     },
      "number": "MP20-EN167",
      "rarity": "prismatic_secret",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//c/cf/GallantGranite-MP20-EN-PScR-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Gallant Granite"
      }
     },
@@ -45713,6 +45800,25 @@
      "tcgplayer": {
       "match": "number+rarity",
       "name": "Reinforcement of the Army (Ultra Pharaoh's Rare)"
+     }
+    },
+    {
+     "artworkId": 32807846,
+     "id": "magnificent-mavens:32807846:MAMA-EN108:secret_pharaohs_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       453048
+      ]
+     },
+     "konamiIllustrationId": 1,
+     "number": "MAMA-EN108",
+     "rarity": "secret_pharaohs_rare",
+     "region": "EN",
+     "set": "magnificent-mavens",
+     "source": "tcgplayer",
+     "tcgplayer": {
+      "match": "minted",
+      "name": "Reinforcement of the Army (Secret Pharaoh's Rare)"
      }
     },
     {

@@ -643,11 +643,28 @@ def test_the_other_review_reasons():
                                   {"id": "p2", "suffix": "002", "rarity": "rare", "card": "stranger"}]),
                  ("de", ["1st"], [{"id": "p1", "suffix": "001", "rarity": "ultra"},
                                   {"id": "p2", "suffix": "002", "rarity": "rare", "card": "stranger"},
-                                  {"id": "p3", "suffix": "003", "rarity": "kcultra"}])])
+                                  {"id": "p3", "suffix": "003", "rarity": "not-a-rarity"}])])
     entries, new, review = languages_of(g, [])  # no print of ours at LOB-EN001
     assert (entries, new) == ({}, [])
     assert [(r["ygojsonId"], r["card"], r["reason"]) for r in review] == [
         ("p1", DM, "no-print"), ("p2", None, "card-unmatched"), ("p3", DM, "rarity-unknown")]
+
+
+def test_match_series_prefers_archetype_true_on_case_insensitive_match():
+    ours = [{"slug": "roid", "name": "Roid", "isArchetype": True}]
+    sers = [series("s-false", "roid", archetype=False, yugipedia=1),
+            series("s-true", "ROID", archetype=True, yugipedia=2)]
+    matched = imp.match_series(ours, sers)
+    assert matched["roid"]["id"] == "s-true"
+
+
+def test_gif_scans_are_ignored_in_language_entries():
+    g = ygo_set({"en": "LOB-EN", "sp": "LOB-SP"},
+                [("en", ["1st"], [{"id": "p1", "suffix": "001", "rarity": "ultra"}]),
+                 ("sp", ["1st"], [{"id": "p1", "suffix": "001", "rarity": "ultra"}])])
+    g["locales"]["sp"]["cardImages"] = {"1st": {"p1": "https://ms.yugipedia.com/foo.gif"}}
+    entries, _, _ = languages_of(g, [our_print("LOB-EN001", "ultra_rare")])
+    assert "scans" not in entries[f"lob:{DM}:LOB-EN001:ultra_rare"]["es"]
 
 
 def test_a_set_with_no_english_locale_goes_to_review():

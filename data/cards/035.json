@@ -7144,9 +7144,33 @@
        199861
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "AC19-DE016",
+       "scans": {
+        "first": "https://ms.yugipedia.com//9/96/Kuriphoton-AC19-DE-SR-1E.png"
+       },
+       "source": "ygojson",
+       "ygojsonId": "3acfbed5-4b8d-402f-a43b-87d740c10875"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "AC19-FR016",
+       "source": "ygojson",
+       "ygojsonId": "3acfbed5-4b8d-402f-a43b-87d740c10875"
+      }
+     },
      "number": "AC19-EN016",
      "rarity": "super_rare",
      "region": "EN",
+     "scans": {
+      "first": "https://ms.yugipedia.com//2/2e/Kuriphoton-AC19-EN-SR-1E.png"
+     },
      "set": "yu-gi-oh-advent-calendar-2019",
      "tcgplayer": {
       "match": "number+rarity",
@@ -9487,19 +9511,64 @@
    "prints": [
     {
      "artworkId": 35183584,
-     "id": "2020-tin-of-lost-memories-mega-pack:35183584:MP20-EN058:common",
+     "id": "2020-tin-of-lost-memories:35183584:MP20-EN058:common",
      "identifiers": {
       "cardmarketProductId": 489559,
       "tcgplayerProductIds": [
        220734
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE058",
+       "source": "ygojson",
+       "ygojsonId": "c423ae73-e71e-4c0c-b4b6-d922fa7a6ce3"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP058",
+       "source": "ygojson",
+       "ygojsonId": "c423ae73-e71e-4c0c-b4b6-d922fa7a6ce3"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR058",
+       "source": "ygojson",
+       "ygojsonId": "c423ae73-e71e-4c0c-b4b6-d922fa7a6ce3"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT058",
+       "source": "ygojson",
+       "ygojsonId": "c423ae73-e71e-4c0c-b4b6-d922fa7a6ce3"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT058",
+       "source": "ygojson",
+       "ygojsonId": "c423ae73-e71e-4c0c-b4b6-d922fa7a6ce3"
+      }
+     },
      "number": "MP20-EN058",
      "rarity": "common",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//2/2a/WorldLegacyGuardragonMardark-MP20-EN-C-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "World Legacy Guardragon Mardark"
      }
     },
@@ -12762,6 +12831,64 @@
      "tcgplayer": {
       "match": "number+rarity-from-tcgplayer",
       "name": "Saber Combination (Secret Rare)"
+     }
+    },
+    {
+     "artworkId": 35240714,
+     "id": "legendary-modern-decks-2026:35240714:L26D-ENX25:starlight_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       683280
+      ]
+     },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "L26D-DEX25",
+       "source": "yugipedia"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "L26D-SPX25",
+       "source": "yugipedia"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "L26D-FRX25",
+       "source": "yugipedia"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "L26D-ITX25",
+       "source": "yugipedia"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "L26D-PTX25",
+       "source": "yugipedia"
+      }
+     },
+     "number": "L26D-ENX25",
+     "rarity": "starlight_rare",
+     "region": "EN",
+     "scans": {
+      "first": "https://img.yugipedia.com/a/a3/SaberCombination-L26D-EN-StR-1E.png"
+     },
+     "set": "legendary-modern-decks-2026",
+     "source": "tcgplayer",
+     "tcgplayer": {
+      "match": "minted",
+      "name": "Saber Combination (Starlight Rare)"
      }
     },
     {
@@ -29524,8 +29651,7 @@
      "rarity": "ultimate_rare",
      "region": "EN",
      "scans": {
-      "first": "https://ms.yugipedia.com//1/12/Birthright-STON-EN-UtR-1E.jpg",
-      "unlimited": "https://ms.yugipedia.com//0/02/Birthright-STON-EN-UtR-UE.jpg"
+      "first": "https://ms.yugipedia.com//1/12/Birthright-STON-EN-UtR-1E.jpg"
      },
      "set": "strike-of-neos",
      "tcgplayer": {
@@ -34896,19 +35022,64 @@
    "prints": [
     {
      "artworkId": 35645105,
-     "id": "2020-tin-of-lost-memories-mega-pack:35645105:MP20-EN206:ultra_rare",
+     "id": "2020-tin-of-lost-memories:35645105:MP20-EN206:ultra_rare",
      "identifiers": {
       "cardmarketProductId": 490299,
       "tcgplayerProductIds": [
        220966
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE206",
+       "source": "ygojson",
+       "ygojsonId": "b34f4574-73e6-47c9-8d15-70af768572ee"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP206",
+       "source": "ygojson",
+       "ygojsonId": "b34f4574-73e6-47c9-8d15-70af768572ee"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR206",
+       "source": "ygojson",
+       "ygojsonId": "b34f4574-73e6-47c9-8d15-70af768572ee"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT206",
+       "source": "ygojson",
+       "ygojsonId": "b34f4574-73e6-47c9-8d15-70af768572ee"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT206",
+       "source": "ygojson",
+       "ygojsonId": "b34f4574-73e6-47c9-8d15-70af768572ee"
+      }
+     },
      "number": "MP20-EN206",
      "rarity": "ultra_rare",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//8/80/InfinitrackHarvester-MP20-EN-UR-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Infinitrack Harvester"
      }
     },
@@ -36130,6 +36301,11 @@
     {
      "artworkId": 35686187,
      "id": "the-lost-art-promotion-2020-r:35686188:LART-EN030:ultra_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       227097
+      ]
+     },
      "konamiIllustrationId": 2,
      "languages": {
       "de": {
@@ -36189,79 +36365,11 @@
      "scans": {
       "limited": "https://img.yugipedia.com/8/8e/Tragedy-LART-EN-UR-LE.png"
      },
-     "set": "the-lost-art-promotion-2020-r"
-    },
-    {
-     "artworkId": 35686187,
-     "id": "the-lost-art-promotion-series:35686188:LART-EN030:common",
-     "identifiers": {
-      "cardmarketProductId": 522955
-     },
-     "konamiIllustrationId": 2,
-     "languages": {
-      "de": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-DE030",
-       "scans": {
-        "limited": "https://ms.yugipedia.com//a/a6/Tragedy-LART-DE-UR-LE.png"
-       },
-       "source": "ygojson",
-       "ygojsonId": "82413299-57f1-494e-89dc-6423c27031b6"
-      },
-      "es": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-SP030",
-       "scans": {
-        "limited": "https://ms.yugipedia.com//5/53/Tragedy-LART-SP-UR-LE.png"
-       },
-       "source": "ygojson",
-       "ygojsonId": "82413299-57f1-494e-89dc-6423c27031b6"
-      },
-      "fr": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-FR030",
-       "scans": {
-        "limited": "https://ms.yugipedia.com//e/e3/Tragedy-LART-FR-UR-LE.png"
-       },
-       "source": "ygojson",
-       "ygojsonId": "82413299-57f1-494e-89dc-6423c27031b6"
-      },
-      "it": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-IT030",
-       "scans": {
-        "limited": "https://ms.yugipedia.com//5/53/Tragedy-LART-IT-UR-LE.png"
-       },
-       "source": "ygojson",
-       "ygojsonId": "82413299-57f1-494e-89dc-6423c27031b6"
-      },
-      "pt": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-PT030",
-       "scans": {
-        "limited": "https://ms.yugipedia.com//2/20/Tragedy-LART-PT-UR-LE.png"
-       },
-       "source": "ygojson",
-       "ygojsonId": "82413299-57f1-494e-89dc-6423c27031b6"
-      }
-     },
-     "number": "LART-EN030",
-     "rarity": "common",
-     "region": "EN",
-     "scans": {
-      "limited": "https://ms.yugipedia.com//8/8e/Tragedy-LART-EN-UR-LE.png"
-     },
-     "set": "the-lost-art-promotion-series"
+     "set": "the-lost-art-promotion-2020-r",
+     "tcgplayer": {
+      "match": "number-other-set",
+      "name": "Tragedy"
+     }
     },
     {
      "artworkId": 35686187,
@@ -38817,9 +38925,6 @@
         "unlimited"
        ],
        "number": "IOC-DE032",
-       "scans": {
-        "unlimited": "https://ms.yugipedia.com//b/b5/HeartoftheUnderdog-IOC-DE-SP-UE.jpg"
-       },
        "source": "ygojson",
        "ygojsonId": "d2b3e38a-f859-463c-ba91-270dea24c111"
       },
@@ -39507,19 +39612,64 @@
    "prints": [
     {
      "artworkId": 35770983,
-     "id": "2020-tin-of-lost-memories-mega-pack:35770983:MP20-EN104:common",
+     "id": "2020-tin-of-lost-memories:35770983:MP20-EN104:common",
      "identifiers": {
       "cardmarketProductId": 489789,
       "tcgplayerProductIds": [
        220821
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE104",
+       "source": "ygojson",
+       "ygojsonId": "fc9fd4f8-8a58-4c95-b487-9f161875ffb8"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP104",
+       "source": "ygojson",
+       "ygojsonId": "fc9fd4f8-8a58-4c95-b487-9f161875ffb8"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR104",
+       "source": "ygojson",
+       "ygojsonId": "fc9fd4f8-8a58-4c95-b487-9f161875ffb8"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT104",
+       "source": "ygojson",
+       "ygojsonId": "fc9fd4f8-8a58-4c95-b487-9f161875ffb8"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT104",
+       "source": "ygojson",
+       "ygojsonId": "fc9fd4f8-8a58-4c95-b487-9f161875ffb8"
+      }
+     },
      "number": "MP20-EN104",
      "rarity": "common",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//c/c9/DinowrestlerMartialAnkylo-MP20-EN-C-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Dinowrestler Martial Ankylo"
      }
     },
@@ -43154,8 +43304,7 @@
      "rarity": "ultimate_rare",
      "region": "EN",
      "scans": {
-      "first": "https://ms.yugipedia.com//e/e8/ElementalHEROFlameWingman-TLM-EN-UtR-1E.jpg",
-      "unlimited": "https://ms.yugipedia.com//b/b9/ElementalHEROFlameWingman-TLM-EN-UtR-UE.png"
+      "first": "https://ms.yugipedia.com//e/e8/ElementalHEROFlameWingman-TLM-EN-UtR-1E.jpg"
      },
      "set": "the-lost-millennium",
      "tcgplayer": {

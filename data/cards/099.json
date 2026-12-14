@@ -483,9 +483,6 @@
      "number": "WC11-EN001",
      "rarity": "super_rare",
      "region": "EN",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//d/d5/NecroFleur-WC11-EU-SR-UE.jpg"
-     },
      "set": "yu-gi-oh-5d-s-world-championship-2011-over-the-nexus-promotional-cards"
     },
     {
@@ -502,9 +499,6 @@
      "number": "WC11-EN001",
      "rarity": "ultra_rare",
      "region": "EN",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//2/20/NecroFleur-WC11-NA-UR-UE.png"
-     },
      "set": "yu-gi-oh-5d-s-world-championship-2011-over-the-nexus-promotional-cards",
      "tcgplayer": {
       "match": "number+rarity",
@@ -5011,19 +5005,64 @@
    "prints": [
     {
      "artworkId": 99115354,
-     "id": "2020-tin-of-lost-memories-mega-pack:99115354:MP20-EN019:common",
+     "id": "2020-tin-of-lost-memories:99115354:MP20-EN019:common",
      "identifiers": {
       "cardmarketProductId": 489364,
       "tcgplayerProductIds": [
        220695
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE019",
+       "source": "ygojson",
+       "ygojsonId": "5487ee50-a2e5-4365-a427-4bd990ad7ed2"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP019",
+       "source": "ygojson",
+       "ygojsonId": "5487ee50-a2e5-4365-a427-4bd990ad7ed2"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR019",
+       "source": "ygojson",
+       "ygojsonId": "5487ee50-a2e5-4365-a427-4bd990ad7ed2"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT019",
+       "source": "ygojson",
+       "ygojsonId": "5487ee50-a2e5-4365-a427-4bd990ad7ed2"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT019",
+       "source": "ygojson",
+       "ygojsonId": "5487ee50-a2e5-4365-a427-4bd990ad7ed2"
+      }
+     },
      "number": "MP20-EN019",
      "rarity": "common",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//2/2c/HyperPsychicRiser-MP20-EN-C-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Hyper Psychic Riser"
      }
     },
@@ -8495,12 +8534,9 @@
      "number": "WC09-EN001",
      "rarity": "ultra_rare",
      "region": "EN",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//8/83/InfernityArchfiend-WC09-NA-UR-UE.png"
-     },
      "set": "yu-gi-oh-5d-s-world-championship-2009-stardust-accelerator-promotional-cards",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Infernity Archfiend"
      }
     }
@@ -24856,9 +24892,6 @@
      "number": "DL5-EN001",
      "rarity": "super_rare",
      "region": "EN",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//1/1a/RestructerRevolution-DL5-EN-SR-UE.png"
-     },
      "set": "duelist-league-series-5-participation-card",
      "tcgplayer": {
       "match": "number-other-set",
@@ -37683,7 +37716,7 @@
     "Meteorush - Blackwhiteroid"
    ],
    "archetypes": [
-    "roid-2"
+    "roid"
    ],
    "atk": 0,
    "attribute": "earth",

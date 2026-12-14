@@ -10954,9 +10954,6 @@
         "unlimited"
        ],
        "number": "STOR-SP036",
-       "scans": {
-        "first": "https://ms.yugipedia.com//8/83/Majioshaleon-STOR-SP-C-1E.png"
-       },
        "source": "ygojson",
        "ygojsonId": "f5e24d88-242a-4ced-8c20-a1dedeb3b91c"
       },
@@ -10966,9 +10963,6 @@
         "unlimited"
        ],
        "number": "STOR-FR036",
-       "scans": {
-        "first": "https://ms.yugipedia.com//a/ad/Majioshaleon-STOR-FR-C-1E.png"
-       },
        "source": "ygojson",
        "ygojsonId": "f5e24d88-242a-4ced-8c20-a1dedeb3b91c"
       },
@@ -16047,66 +16041,19 @@
     {
      "artworkId": 67282505,
      "id": "the-lost-art-promotion-2023-h:67282505:LART-EN061:ultra_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       512585
+      ]
+     },
      "number": "LART-EN061",
      "rarity": "ultra_rare",
      "region": "EN",
-     "set": "the-lost-art-promotion-2023-h"
-    },
-    {
-     "artworkId": 67282505,
-     "id": "the-lost-art-promotion-series:67282505:LART-EN061:common",
-     "identifiers": {
-      "cardmarketProductId": 725313
-     },
-     "languages": {
-      "de": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-DE061",
-       "source": "ygojson",
-       "ygojsonId": "65343c7b-ee1b-4118-8dd4-e90ae1c0d02e"
-      },
-      "es": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-SP061",
-       "source": "ygojson",
-       "ygojsonId": "65343c7b-ee1b-4118-8dd4-e90ae1c0d02e"
-      },
-      "fr": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-FR061",
-       "source": "ygojson",
-       "ygojsonId": "65343c7b-ee1b-4118-8dd4-e90ae1c0d02e"
-      },
-      "it": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-IT061",
-       "source": "ygojson",
-       "ygojsonId": "65343c7b-ee1b-4118-8dd4-e90ae1c0d02e"
-      },
-      "pt": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-PT061",
-       "source": "ygojson",
-       "ygojsonId": "65343c7b-ee1b-4118-8dd4-e90ae1c0d02e"
-      }
-     },
-     "number": "LART-EN061",
-     "rarity": "common",
-     "region": "EN",
-     "scans": {
-      "limited": "https://ms.yugipedia.com//a/a7/MitsutheInsectNinja-LART-EN-UR-LE.png"
-     },
-     "set": "the-lost-art-promotion-series"
+     "set": "the-lost-art-promotion-2023-h",
+     "tcgplayer": {
+      "match": "number-other-set",
+      "name": "Mitsu the Insect Ninja"
+     }
     }
    ],
    "tcgDate": "2022-10-20",
@@ -19288,9 +19235,6 @@
      "number": "GX06-EN002",
      "rarity": "super_rare",
      "region": "EN",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//e/e0/RedEyesWyvern-GX06-EU-SR-UE.png"
-     },
      "set": "yu-gi-oh-gx-tag-force-3-promotional-cards",
      "tcgplayer": {
       "match": "number-other-set",
@@ -20179,7 +20123,7 @@
      "region": "EN",
      "set": "yu-gi-oh-gx-tag-force-evolution-promotional-cards",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Nurse Reficule the Fallen One"
      }
     }
@@ -33826,19 +33770,64 @@
    "prints": [
     {
      "artworkId": 67680512,
-     "id": "2020-tin-of-lost-memories-mega-pack:67680512:MP20-EN173:ultra_rare",
+     "id": "2020-tin-of-lost-memories:67680512:MP20-EN173:ultra_rare",
      "identifiers": {
       "cardmarketProductId": 490134,
       "tcgplayerProductIds": [
        220928
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE173",
+       "source": "ygojson",
+       "ygojsonId": "0bca2c85-0743-40d2-827b-00e3f8de54b3"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP173",
+       "source": "ygojson",
+       "ygojsonId": "0bca2c85-0743-40d2-827b-00e3f8de54b3"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR173",
+       "source": "ygojson",
+       "ygojsonId": "0bca2c85-0743-40d2-827b-00e3f8de54b3"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT173",
+       "source": "ygojson",
+       "ygojsonId": "0bca2c85-0743-40d2-827b-00e3f8de54b3"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT173",
+       "source": "ygojson",
+       "ygojsonId": "0bca2c85-0743-40d2-827b-00e3f8de54b3"
+      }
+     },
      "number": "MP20-EN173",
      "rarity": "ultra_rare",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//e/e0/UnchainedSoulofRage-MP20-EN-UR-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Unchained Soul of Rage"
      }
     },
@@ -35892,19 +35881,64 @@
    "prints": [
     {
      "artworkId": 67712104,
-     "id": "2020-tin-of-lost-memories-mega-pack:67712104:MP20-EN170:rare",
+     "id": "2020-tin-of-lost-memories:67712104:MP20-EN170:rare",
      "identifiers": {
       "cardmarketProductId": 490119,
       "tcgplayerProductIds": [
        220924
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE170",
+       "source": "ygojson",
+       "ygojsonId": "746ec67f-debc-40df-be1f-0587d83386bc"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP170",
+       "source": "ygojson",
+       "ygojsonId": "746ec67f-debc-40df-be1f-0587d83386bc"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR170",
+       "source": "ygojson",
+       "ygojsonId": "746ec67f-debc-40df-be1f-0587d83386bc"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT170",
+       "source": "ygojson",
+       "ygojsonId": "746ec67f-debc-40df-be1f-0587d83386bc"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT170",
+       "source": "ygojson",
+       "ygojsonId": "746ec67f-debc-40df-be1f-0587d83386bc"
+      }
+     },
      "number": "MP20-EN170",
      "rarity": "rare",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//6/69/MarincessCrystalHeart-MP20-EN-R-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Marincess Crystal Heart"
      }
     },
@@ -45648,6 +45682,43 @@
        731474
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MAMS-DE002",
+       "source": "yugipedia"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MAMS-SP002",
+       "source": "yugipedia"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MAMS-FR002",
+       "source": "yugipedia"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MAMS-IT002",
+       "source": "yugipedia"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MAMS-PT002",
+       "source": "yugipedia"
+      }
+     },
      "number": "MAMS-EN002",
      "rarity": "ultra_rare",
      "region": "EN",
@@ -49400,9 +49471,6 @@
      },
      "number": "MP1-003",
      "rarity": "super_rare",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//e/ee/GoddessofWhim-MP1-NA-SR-UE.jpg"
-     },
      "set": "mcdonald-s-promotional-cards",
      "tcgplayer": {
       "match": "number+rarity",

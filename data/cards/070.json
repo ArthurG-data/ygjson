@@ -11179,19 +11179,64 @@
    "prints": [
     {
      "artworkId": 70122149,
-     "id": "2020-tin-of-lost-memories-mega-pack:70122149:MP20-EN238:ultra_rare",
+     "id": "2020-tin-of-lost-memories:70122149:MP20-EN238:ultra_rare",
      "identifiers": {
       "cardmarketProductId": 490459,
       "tcgplayerProductIds": [
        220898
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE238",
+       "source": "ygojson",
+       "ygojsonId": "93d960de-d24a-49d6-8ec7-940df4b1125e"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP238",
+       "source": "ygojson",
+       "ygojsonId": "93d960de-d24a-49d6-8ec7-940df4b1125e"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR238",
+       "source": "ygojson",
+       "ygojsonId": "93d960de-d24a-49d6-8ec7-940df4b1125e"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT238",
+       "source": "ygojson",
+       "ygojsonId": "93d960de-d24a-49d6-8ec7-940df4b1125e"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT238",
+       "source": "ygojson",
+       "ygojsonId": "93d960de-d24a-49d6-8ec7-940df4b1125e"
+      }
+     },
      "number": "MP20-EN238",
      "rarity": "ultra_rare",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//1/19/EvilEyeDomainPareidolia-MP20-EN-UR-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Evil Eye Domain - Pareidolia"
      }
     },
@@ -20574,9 +20619,6 @@
      "number": "WC08-EN003",
      "rarity": "super_rare",
      "region": "EN",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//4/40/DimensionalPrison-WC08-EN-SR-UE.png"
-     },
      "set": "yu-gi-oh-world-championship-2008-promotional-cards",
      "tcgplayer": {
       "match": "number+rarity",
@@ -21349,9 +21391,6 @@
      },
      "number": "MP1-009",
      "rarity": "common",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//8/81/Yamadron-MP1-NA-C-UE.png"
-     },
      "set": "mcdonald-s-promotional-cards",
      "tcgplayer": {
       "match": "number+rarity",
@@ -48703,8 +48742,7 @@
      "rarity": "common",
      "region": "EN",
      "scans": {
-      "first": "https://ms.yugipedia.com//d/d8/AbsoluteCrusader-LEDD-EN-C-1E.png",
-      "unlimited": "https://ms.yugipedia.com//8/83/AbsoluteCrusader-LEDD-EN-C-UE.png"
+      "first": "https://ms.yugipedia.com//d/d8/AbsoluteCrusader-LEDD-EN-C-1E.png"
      },
      "set": "legendary-dragon-decks",
      "tcgplayer": {
@@ -54081,6 +54119,11 @@
     {
      "artworkId": 70903634,
      "id": "the-lost-art-promotion-f:70903634:LART-EN006:ultra_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       158237
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -54141,75 +54184,11 @@
      "scans": {
       "limited": "https://ms.yugipedia.com//8/80/RightArmoftheForbiddenOne-LART-EN-UR-LE.png"
      },
-     "set": "the-lost-art-promotion-f"
-    },
-    {
-     "artworkId": 70903634,
-     "id": "the-lost-art-promotion-series:70903634:LART-EN006:common",
-     "identifiers": {
-      "cardmarketProductId": 360643
-     },
-     "languages": {
-      "de": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-DE006",
-       "scans": {
-        "limited": "https://ms.yugipedia.com//0/00/RightArmoftheForbiddenOne-LART-DE-UR-LE.png"
-       },
-       "source": "ygojson",
-       "ygojsonId": "d04d3bd7-ff6d-419a-b4dd-41536d474179"
-      },
-      "es": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-SP006",
-       "scans": {
-        "limited": "https://ms.yugipedia.com//9/97/RightArmoftheForbiddenOne-LART-SP-UR-LE.png"
-       },
-       "source": "ygojson",
-       "ygojsonId": "d04d3bd7-ff6d-419a-b4dd-41536d474179"
-      },
-      "fr": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-FR006",
-       "source": "ygojson",
-       "ygojsonId": "d04d3bd7-ff6d-419a-b4dd-41536d474179"
-      },
-      "it": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-IT006",
-       "scans": {
-        "limited": "https://ms.yugipedia.com//0/0b/RightArmoftheForbiddenOne-LART-IT-UR-LE.png"
-       },
-       "source": "ygojson",
-       "ygojsonId": "d04d3bd7-ff6d-419a-b4dd-41536d474179"
-      },
-      "pt": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-PT006",
-       "scans": {
-        "limited": "https://ms.yugipedia.com//0/0e/RightArmoftheForbiddenOne-LART-PT-UR-LE.png"
-       },
-       "source": "ygojson",
-       "ygojsonId": "d04d3bd7-ff6d-419a-b4dd-41536d474179"
-      }
-     },
-     "number": "LART-EN006",
-     "rarity": "common",
-     "region": "EN",
-     "scans": {
-      "limited": "https://ms.yugipedia.com//8/80/RightArmoftheForbiddenOne-LART-EN-UR-LE.png"
-     },
-     "set": "the-lost-art-promotion-series"
+     "set": "the-lost-art-promotion-f",
+     "tcgplayer": {
+      "match": "number-other-set",
+      "name": "Right Arm of the Forbidden One"
+     }
     },
     {
      "artworkId": 70903634,
@@ -54280,9 +54259,6 @@
      "number": "UBP1-EN003",
      "rarity": "secret_rare",
      "region": "EN",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//4/4b/RightArmoftheForbiddenOne-UBP1-EN-ScR-UE.jpg"
-     },
      "set": "yu-gi-oh-gx-ultimate-beginner-s-pack",
      "tcgplayer": {
       "match": "number+rarity",

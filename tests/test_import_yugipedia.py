@@ -146,9 +146,11 @@ def test_apply_infobox_fills_unknown_code_only():
 
 def test_apply_infobox_unmapped_type_keeps_current_type_and_reviews():
     s = our_set("a", "Elemental Hero Collection 1", "EHC", kind="box_set")
-    _, unmapped = apply(s, ib(type="", series=""))
+    _, blank_unmapped = apply(s, ib(type="", series=""))
+    assert s["type"] == "box_set" and blank_unmapped == []
+    _, unmapped = apply(s, ib(type="Mystery Product", series=""))
     assert s["type"] == "box_set"
-    assert unmapped == [{"id": "a", "name": "Elemental Hero Collection 1", "type": "", "series": ""}]
+    assert unmapped == [{"id": "a", "name": "Elemental Hero Collection 1", "type": "Mystery Product", "series": ""}]
 
 
 # --- parents -------------------------------------------------------------------------------------------------
@@ -260,7 +262,7 @@ def test_build_end_to_end_is_idempotent_and_reviews():
     assert "yugipediaId" not in by_id["alias"].get("identifiers", {})  # page 1 belongs to dcr
     assert review["noPage"] == [{"id": "gone", "name": "Gone"}]
     assert review["noInfobox"] == [{"id": "nobox", "name": "No Box"}]
-    assert review["unmappedType"] == [{"id": "blank", "name": "Blank", "type": "", "series": ""}]
+    assert review["unmappedType"] == []
     assert review["sharedPage"] == [{"id": "alias", "name": "Dark Crisis Alias", "page": "Dark Crisis", "pageid": 1,
                                      "ownedBy": "dcr"}]
     assert stats["parents"] == 1 and evidence == {"name": 1}

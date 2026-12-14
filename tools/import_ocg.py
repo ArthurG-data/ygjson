@@ -239,6 +239,20 @@ def _infobox_date(ib: Mapping[str, str], date_keys: Sequence[str], allow_plain: 
     return None
 
 
+def _era_from_year(ib: Mapping[str, str], date_keys: Sequence[str], eras: Sequence[dict]) -> str | None:
+    """Return the era code when a regional `*_release_date` is a 4-digit year wholly contained in one era."""
+    for region in date_keys:
+        keys = [k for k in ib if k.endswith("_release_date") and region in k.removesuffix("_release_date").split("/")]
+        for key in sorted(keys, key=lambda k: ("/" in k, k)):
+            raw = ib[key].strip()
+            if len(raw) == 4 and raw.isdigit():
+                start = ygjson.era_of(f"{raw}-01-01", eras)
+                end = ygjson.era_of(f"{raw}-12-31", eras)
+                if start and start == end:
+                    return start
+    return None
+
+
 def _infobox_local_name(ib: Mapping[str, str], name_keys: Sequence[str]) -> str | None:
     for key in name_keys:
         if val := ygjson.clean_name(ib.get(key, "")):
@@ -722,6 +736,8 @@ def build(
         if ib.get("series"):
             ocg_set["series"] = ib["series"]
         if release_date and (era := ygjson.era_of(release_date, eras)):
+            ocg_set["era"] = era
+        elif era := _era_from_year(ib, spec.date_keys, eras):
             ocg_set["era"] = era
 
         ident: dict = {}

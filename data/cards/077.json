@@ -1066,7 +1066,7 @@
   },
   {
    "archetypes": [
-    "assault-mode-2"
+    "assault-mode"
    ],
    "atk": 1800,
    "attribute": "earth",
@@ -12683,69 +12683,19 @@
     {
      "artworkId": 77235086,
      "id": "the-lost-art-promotion-2022-g:77235086:LART-EN049:ultra_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       279480
+      ]
+     },
      "number": "LART-EN049",
      "rarity": "ultra_rare",
      "region": "EN",
-     "set": "the-lost-art-promotion-2022-g"
-    },
-    {
-     "artworkId": 77235086,
-     "id": "the-lost-art-promotion-series:77235086:LART-EN049:common",
-     "identifiers": {
-      "cardmarketProductId": 670489
-     },
-     "languages": {
-      "de": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-DE049",
-       "source": "ygojson",
-       "ygojsonId": "bdb8a2a0-eed6-47d0-8464-657fb1b87870"
-      },
-      "es": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-SP049",
-       "source": "ygojson",
-       "ygojsonId": "bdb8a2a0-eed6-47d0-8464-657fb1b87870"
-      },
-      "fr": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-FR049",
-       "source": "ygojson",
-       "ygojsonId": "bdb8a2a0-eed6-47d0-8464-657fb1b87870"
-      },
-      "it": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-IT049",
-       "source": "ygojson",
-       "ygojsonId": "bdb8a2a0-eed6-47d0-8464-657fb1b87870"
-      },
-      "pt": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-PT049",
-       "scans": {
-        "limited": "https://ms.yugipedia.com//7/75/CyberAngelBenten-LART-PT-UR-LE.png"
-       },
-       "source": "ygojson",
-       "ygojsonId": "bdb8a2a0-eed6-47d0-8464-657fb1b87870"
-      }
-     },
-     "number": "LART-EN049",
-     "rarity": "common",
-     "region": "EN",
-     "scans": {
-      "limited": "https://ms.yugipedia.com//archive/2/2d/20231115155447%21CyberAngelBenten-LART-EN-UR-LE.png"
-     },
-     "set": "the-lost-art-promotion-series"
+     "set": "the-lost-art-promotion-2022-g",
+     "tcgplayer": {
+      "match": "number-other-set",
+      "name": "Cyber Angel Benten"
+     }
     }
    ],
    "tcgDate": "2016-08-18",
@@ -15278,7 +15228,7 @@
   },
   {
    "archetypes": [
-    "assault-mode-2",
+    "assault-mode",
     "red-dragon-archfiend"
    ],
    "atk": 3500,
@@ -42485,9 +42435,6 @@
      "konamiIllustrationId": 1,
      "number": "DOD-003",
      "rarity": "prismatic_secret",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//e/ec/WidespreadRuin-DOD-NA-PScR-UE.png"
-     },
      "set": "yu-gi-oh-the-dawn-of-destiny-promotional-cards",
      "tcgplayer": {
       "match": "number+rarity",
@@ -46442,19 +46389,64 @@
    "prints": [
     {
      "artworkId": 77848740,
-     "id": "2020-tin-of-lost-memories-mega-pack:77848740:MP20-EN013:common",
+     "id": "2020-tin-of-lost-memories:77848740:MP20-EN013:common",
      "identifiers": {
       "cardmarketProductId": 489334,
       "tcgplayerProductIds": [
        220689
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE013",
+       "source": "ygojson",
+       "ygojsonId": "987b08f6-4c10-4f5a-af6c-205286fdc0f5"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP013",
+       "source": "ygojson",
+       "ygojsonId": "987b08f6-4c10-4f5a-af6c-205286fdc0f5"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR013",
+       "source": "ygojson",
+       "ygojsonId": "987b08f6-4c10-4f5a-af6c-205286fdc0f5"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT013",
+       "source": "ygojson",
+       "ygojsonId": "987b08f6-4c10-4f5a-af6c-205286fdc0f5"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT013",
+       "source": "ygojson",
+       "ygojsonId": "987b08f6-4c10-4f5a-af6c-205286fdc0f5"
+      }
+     },
      "number": "MP20-EN013",
      "rarity": "common",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//d/df/MadolchePetingcessoeur-MP20-EN-C-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Madolche Petingcessoeur"
      }
     },

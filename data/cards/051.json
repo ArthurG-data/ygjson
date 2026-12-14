@@ -16025,9 +16025,6 @@
         "unlimited"
        ],
        "number": "SOD-SP059",
-       "scans": {
-        "first": "https://ms.yugipedia.com//6/63/CemetaryBomb-SOD-SP-SP-1E.png"
-       },
        "source": "ygojson",
        "ygojsonId": "a76d239a-cc04-48aa-8e01-11c4dd77f5ec"
       },
@@ -16340,12 +16337,9 @@
      "number": "EP1-EN003",
      "rarity": "ultra_rare",
      "region": "EN",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//f/f9/SphinxTeleia-EP1-EN-UR-UE.jpg"
-     },
      "set": "exclusive-pack",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Sphinx Teleia"
      }
     },
@@ -27068,37 +27062,6 @@
     },
     {
      "artworkId": 51566770,
-     "editions": [
-      "limited"
-     ],
-     "id": "yu-gi-oh-5d-s-stardust-accelerator-promotional-cards:51566770:WC09-EN003:super_rare",
-     "number": "WC09-EN003",
-     "rarity": "super_rare",
-     "region": "EN",
-     "set": "yu-gi-oh-5d-s-stardust-accelerator-promotional-cards"
-    },
-    {
-     "artworkId": 51566770,
-     "editions": [
-      "limited"
-     ],
-     "id": "yu-gi-oh-5d-s-stardust-accelerator-promotional-cards:51566770:WC09-EN003:ultra_rare",
-     "identifiers": {
-      "tcgplayerProductIds": [
-       34472
-      ]
-     },
-     "number": "WC09-EN003",
-     "rarity": "ultra_rare",
-     "region": "EN",
-     "set": "yu-gi-oh-5d-s-stardust-accelerator-promotional-cards",
-     "tcgplayer": {
-      "match": "number-other-set",
-      "name": "Infernity Guardian"
-     }
-    },
-    {
-     "artworkId": 51566770,
      "id": "yu-gi-oh-5d-s-world-championship-2009-stardust-accelerator-promotional-cards-jp:51566770:WC09-JP003:ultra_rare",
      "number": "WC09-JP003",
      "rarity": "ultra_rare",
@@ -27175,6 +27138,37 @@
      "region": "DE",
      "set": "yu-gi-oh-5d-s-world-championship-2009-stardust-accelerator-promotional-cards",
      "source": "ygojson"
+    },
+    {
+     "artworkId": 51566770,
+     "editions": [
+      "limited"
+     ],
+     "id": "yu-gi-oh-5d-s-world-championship-2009-stardust-accelerator-promotional-cards:51566770:WC09-EN003:super_rare",
+     "number": "WC09-EN003",
+     "rarity": "super_rare",
+     "region": "EN",
+     "set": "yu-gi-oh-5d-s-world-championship-2009-stardust-accelerator-promotional-cards"
+    },
+    {
+     "artworkId": 51566770,
+     "editions": [
+      "limited"
+     ],
+     "id": "yu-gi-oh-5d-s-world-championship-2009-stardust-accelerator-promotional-cards:51566770:WC09-EN003:ultra_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       34472
+      ]
+     },
+     "number": "WC09-EN003",
+     "rarity": "ultra_rare",
+     "region": "EN",
+     "set": "yu-gi-oh-5d-s-world-championship-2009-stardust-accelerator-promotional-cards",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Infernity Guardian"
+     }
     }
    ],
    "tcgDate": "2009-05-19",
@@ -35531,19 +35525,64 @@
    "prints": [
     {
      "artworkId": 51786039,
-     "id": "2020-tin-of-lost-memories-mega-pack:51786039:MP20-EN159:common",
+     "id": "2020-tin-of-lost-memories:51786039:MP20-EN159:common",
      "identifiers": {
       "cardmarketProductId": 490064,
       "tcgplayerProductIds": [
        220883
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE159",
+       "source": "ygojson",
+       "ygojsonId": "4d83cadf-d480-4555-86e1-3f6f1c6fd703"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP159",
+       "source": "ygojson",
+       "ygojsonId": "4d83cadf-d480-4555-86e1-3f6f1c6fd703"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR159",
+       "source": "ygojson",
+       "ygojsonId": "4d83cadf-d480-4555-86e1-3f6f1c6fd703"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT159",
+       "source": "ygojson",
+       "ygojsonId": "4d83cadf-d480-4555-86e1-3f6f1c6fd703"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT159",
+       "source": "ygojson",
+       "ygojsonId": "4d83cadf-d480-4555-86e1-3f6f1c6fd703"
+      }
+     },
      "number": "MP20-EN159",
      "rarity": "common",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//a/a4/NebulaDragon-MP20-EN-C-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Nebula Dragon"
      }
     },
@@ -45457,9 +45496,6 @@
      "number": "GX03-EN002",
      "rarity": "super_rare",
      "region": "EN",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//3/3e/HunterOwl-GX03-EN-SR-UE.jpg"
-     },
      "set": "yu-gi-oh-gx-spirit-caller-promotional-cards",
      "tcgplayer": {
       "match": "number+rarity",

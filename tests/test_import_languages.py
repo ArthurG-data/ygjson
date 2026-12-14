@@ -124,20 +124,28 @@ def bpro_lists(fr=BPRO_FR):
 def test_set_list_rows_reads_number_name_and_rarities_with_the_default():
     rows = lang.set_list_rows(yugipedia.wikitext(BPRO_FR))
     assert len(rows) == 20
-    assert rows[1] == ("BPRO-FR002", "Hollowrokket Dragon", ["Common"])
-    assert rows[0] == ("BPRO-FR001", "Rokket Loader", ["Ultra Rare", "Starlight Rare"])
+    assert rows[1] == ("BPRO-FR002", "Hollowrokket Dragon", ["Common"], None)
+    assert rows[0] == ("BPRO-FR001", "Rokket Loader", ["Ultra Rare", "Starlight Rare"], None)
     text = ("{{Set list|region=DE|rarities=Rare|\n// the reprints\n\nX-DE001; A; ; New // description::(alternate)\n"
-            "X-DE002;  B ;Super Rare , Ultra Rare\n}}\n== Bonus ==\n{{Set list|region=DE|rarities=Common|\nX-DE003; C\n}}")
-    assert lang.set_list_rows(text) == [("X-DE001", "A", ["Rare"]), ("X-DE002", "B", ["Super Rare", "Ultra Rare"]),
-                                        ("X-DE003", "C", ["Common"])]
+            "X-DE002;  B ;Super Rare , Ultra Rare // description::(extended art)\n"
+            "X-DE004; D; Common // description::(stamp artwork)\n"
+            "X-DE005; E; Common // description::(alternate artwork)\n"
+            "}}\n== Bonus ==\n{{Set list|region=DE|rarities=Common|\nX-DE003; C\n}}")
+    assert lang.set_list_rows(text) == [
+        ("X-DE001", "A", ["Rare"], None),
+        ("X-DE002", "B", ["Super Rare", "Ultra Rare"], "extended-art"),
+        ("X-DE004", "D", ["Common"], "stamp"),
+        ("X-DE005", "E", ["Common"], "alternate-art"),
+        ("X-DE003", "C", ["Common"], None),
+    ]
     assert lang.set_list_rows("{{Set page header}}") == []
 
 
 def test_set_list_rows_skip_any_template_parameter_and_drop_yugipedias_card_disambiguation():
     text = ("{{Set list|region=FR|print=Reprint|rarities=Ultra Rare|$columns=Pool::Pool $1|\n"
             "MAMS-FR045; Mind Scan (card); Secret Rare\nMAMS-FR046; Mind Scan Card\n}}")
-    assert lang.set_list_rows(text) == [("MAMS-FR045", "Mind Scan", ["Secret Rare"]),
-                                        ("MAMS-FR046", "Mind Scan Card", ["Ultra Rare"])]
+    assert lang.set_list_rows(text) == [("MAMS-FR045", "Mind Scan", ["Secret Rare"], None),
+                                        ("MAMS-FR046", "Mind Scan Card", ["Ultra Rare"], None)]
 
 
 def test_place_rows_puts_a_row_on_the_english_print_of_its_number_and_rarity():
@@ -147,6 +155,26 @@ def test_place_rows_puts_a_row_on_the_english_print_of_its_number_and_rarity():
     assert entries == {ur["id"]: {"number": "BPRO-FR001", "source": "yugipedia"},
                        slr["id"]: {"number": "BPRO-FR001", "source": "yugipedia"},
                        cards[1]["prints"][0]["id"]: {"number": "BPRO-FR002", "source": "yugipedia"}}
+    assert review == []
+
+
+def test_place_rows_matches_variant_annotations_and_falls_back_to_base_print():
+    base = bpro_print(ROKKET, "BPRO-EN001", "ultra_rare")
+    ext = {**bpro_print(ROKKET, "BPRO-EN001", "ultra_rare"),
+           "id": f"{BPRO}:{ROKKET}:BPRO-EN001:ultra_rare:extended-art", "variant": "extended-art"}
+    alt_only_base = bpro_print(HOLLOW, "BPRO-EN002", "common")
+    cards = [card(ROKKET, "Rokket Loader", base, ext), card(HOLLOW, "Hollowrokket Dragon", alt_only_base)]
+    rows = [
+        ("BPRO-FR001", "Rokket Loader", ["Ultra Rare"], None),
+        ("BPRO-FR001", "Rokket Loader", ["Ultra Rare"], "extended-art"),
+        ("BPRO-FR002", "Hollowrokket Dragon", ["Common"], "alternate-art"),
+    ]
+    entries, review = place(rows, cards)
+    assert entries == {
+        base["id"]: {"number": "BPRO-FR001", "source": "yugipedia"},
+        ext["id"]: {"number": "BPRO-FR001", "source": "yugipedia"},
+        alt_only_base["id"]: {"number": "BPRO-FR002", "source": "yugipedia"},
+    }
     assert review == []
 
 
@@ -164,7 +192,7 @@ def test_of_two_cards_whose_names_compare_alike_the_one_with_a_print_at_the_numb
     entries, review = place([("BPRO-FR001", "Rokket Loader", ["Ultra Rare"]),
                              ("BPRO-FR099", "Rokket Loader", ["Ultra Rare"])], [*cards, skill])
     assert list(entries) == [cards[0]["prints"][1]["id"]]
-    assert [(r["card"], r["reason"]) for r in review] == [(None, "ambiguous")]  # neither has a print at 099
+    assert [(r["card"], r["reason"]) for r in review] == [(None, "card-ambiguous")]  # neither has a print at 099
 
 
 def test_place_rows_picks_the_print_of_the_rows_region():
@@ -190,8 +218,8 @@ def test_place_rows_sends_an_unknown_card_name_to_review():
     assert review == [why(None, "Nobody Here", "BPRO-FR098", "Common", "card-unmatched"),
                       why(ROKKET, "Rokket Loader", "BPRO-FR001", "Mystery Rare", "rarity-unknown"),
                       why(ROKKET, "Rokket Loader", "BPRO-FR003", "Common", "no-print"),
-                      why(HOLLOW, "Hollowrokket Dragon", "BPRO-FR002", "Common", "ambiguous"),  # it has fr already
-                      why(ROKKET, "Rokket Loader", "BPRO-FR001", "Ultra Rare", "ambiguous")]  # listed twice
+                      why(HOLLOW, "Hollowrokket Dragon", "BPRO-FR002", "Common", "already-present"),
+                      why(ROKKET, "Rokket Loader", "BPRO-FR001", "Ultra Rare", "duplicate-row")]
 
 
 def test_a_row_keeps_an_english_number_and_one_held_by_another_set_goes_to_review_as_ygojsons_do():

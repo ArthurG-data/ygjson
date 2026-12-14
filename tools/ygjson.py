@@ -316,9 +316,20 @@ def clean_name(name: str) -> str:
     return _ASCII_SPACE.sub(" ", name).strip(" ")
 
 
+# YGOPRODeck duplicate archetype spellings merged into their canonical archetype via ids.cleaned_archetype_merges.
+_ARCHETYPE_ALIASES: dict[str, str] = {
+    "Assault Mode": "/Assault Mode",
+    "roid": "Roid",
+    "sphinx": "Sphinx",
+    "tellarknight": "Tellarknight",
+}
+
+
 def clean_archetype_name(raw: str) -> str:
-    """An archetype name without a leaked wiki template key (YGOPRODeck lists one), cleaned as clean_name."""
-    return clean_name(_TEMPLATE_KEY.sub("", raw))
+    """An archetype name without a leaked wiki template key (YGOPRODeck lists one), cleaned as clean_name and
+    normalised for known YGOPRODeck duplicate spellings."""
+    cleaned = clean_name(_TEMPLATE_KEY.sub("", raw))
+    return _ARCHETYPE_ALIASES.get(cleaned, cleaned)
 
 
 def spacing_errors(label: str, name: str) -> list[str]:
@@ -502,6 +513,18 @@ def _check_cards(sets: list[dict], files: dict[str, dict], archetype_slugs: set[
                     for lang, entry in sorted(p.get("languages", {}).items()):
                         if err := _region_language_error(p["set"], pid, lang, region_of(entry["number"])):
                             errors.append(err)
+                        l_eds = set(language_editions(entry, set_editions.get(p["set"], [])))
+                        for ed, url in sorted((entry.get("scans") or {}).items()):
+                            if ed not in l_eds:
+                                errors.append(f"print {pid} ({lang}): scan edition {ed!r} is not in its editions")
+                            if url.lower().endswith(".gif"):
+                                errors.append(f"print {pid} ({lang}): scan URL {url!r} must not be a .gif")
+                p_eds = set(print_editions(p, set_editions.get(p["set"], [])))
+                for ed, url in sorted((p.get("scans") or {}).items()):
+                    if ed not in p_eds:
+                        errors.append(f"print {pid}: scan edition {ed!r} is not in its editions")
+                    if url.lower().endswith(".gif"):
+                        errors.append(f"print {pid}: scan URL {url!r} must not be a .gif")
                 for edition, product_id in p.get("tcgplayer", {}).get("editionProducts", {}).items():
                     if product_id not in held or edition not in print_editions(p, set_editions.get(p["set"], [])):
                         errors.append(f"print {pid}: editionProducts names {edition} {product_id}, which is not one "

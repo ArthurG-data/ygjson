@@ -364,8 +364,22 @@ def test_flatten_archetype_members_and_products():
 
 
 FRENCH = {"number": "LOB-FR005", "editions": ["unlimited"], "ygojsonId": "y1",
-          "scans": {"unlimited": "https://ms.yugipedia.com/fr.png", "first": "https://ms.yugipedia.com/x.png"},
+          "scans": {"unlimited": "https://ms.yugipedia.com/fr.png"},
           "source": "ygojson"}
+
+
+def test_validate_refuses_out_of_edition_and_gif_scans():
+    bad_primary = edit(cards=lambda c: c["046"]["cards"][0]["prints"][1].update(
+        scans={"first": "https://ms.yugipedia.com/a.png"}))
+    assert any("scan edition 'first' is not in its editions" in e for e in errors(**bad_primary))
+    bad_gif = edit(cards=lambda c: c["046"]["cards"][0]["prints"][1].update(
+        scans={"unlimited": "https://ms.yugipedia.com/a.gif"}))
+    assert any("must not be a .gif" in e for e in errors(**bad_gif))
+    bad_lang_ed = edit(cards=_french({"scans": {"unlimited": "https://ms.yugipedia.com/fr.png",
+                                                "first": "https://ms.yugipedia.com/x.png"}}))
+    assert any("(fr): scan edition 'first' is not in its editions" in e for e in errors(**bad_lang_ed))
+    bad_lang_gif = edit(cards=_french({"scans": {"unlimited": "https://ms.yugipedia.com/fr.GIF"}}))
+    assert any("(fr): scan URL" in e and "must not be a .gif" in e for e in errors(**bad_lang_gif))
 
 
 def _with_french(print_fields=None):

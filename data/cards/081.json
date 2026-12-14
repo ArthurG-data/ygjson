@@ -6913,9 +6913,6 @@
         "unlimited"
        ],
        "number": "MACR-DE035",
-       "scans": {
-        "first": "https://ms.yugipedia.com//6/69/FireCracker-MACR-DE-SP-1E.png"
-       },
        "source": "ygojson",
        "ygojsonId": "c62a17dc-6e4a-4418-a002-b28b2227b62c"
       },
@@ -6934,9 +6931,6 @@
         "unlimited"
        ],
        "number": "MACR-FR035",
-       "scans": {
-        "first": "https://ms.yugipedia.com//a/a8/FireCracker-MACR-FR-SP-1E.png"
-       },
        "source": "ygojson",
        "ygojsonId": "c62a17dc-6e4a-4418-a002-b28b2227b62c"
       },
@@ -19135,19 +19129,64 @@
    "prints": [
     {
      "artworkId": 81344637,
-     "id": "2020-tin-of-lost-memories-mega-pack:81344637:MP20-EN235:common",
+     "id": "2020-tin-of-lost-memories:81344637:MP20-EN235:common",
      "identifiers": {
       "cardmarketProductId": 490444,
       "tcgplayerProductIds": [
        220902
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE235",
+       "source": "ygojson",
+       "ygojsonId": "010fd61c-92cb-4f59-904a-ca65be6d62c5"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP235",
+       "source": "ygojson",
+       "ygojsonId": "010fd61c-92cb-4f59-904a-ca65be6d62c5"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR235",
+       "source": "ygojson",
+       "ygojsonId": "010fd61c-92cb-4f59-904a-ca65be6d62c5"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT235",
+       "source": "ygojson",
+       "ygojsonId": "010fd61c-92cb-4f59-904a-ca65be6d62c5"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT235",
+       "source": "ygojson",
+       "ygojsonId": "010fd61c-92cb-4f59-904a-ca65be6d62c5"
+      }
+     },
      "number": "MP20-EN235",
      "rarity": "common",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//b/b8/BasiliusFamiliaroftheEvilEye-MP20-EN-C-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Basilius, Familiar of the Evil Eye"
      }
     },
@@ -25625,6 +25664,11 @@
     },
     {
      "id": "the-lost-art-promotion-2020-d:81439173:LART-EN016:ultra_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       215605
+      ]
+     },
      "konamiIllustrationId": 2,
      "languages": {
       "de": {
@@ -25678,72 +25722,11 @@
      "scans": {
       "limited": "https://img.yugipedia.com/4/4f/FoolishBurial-LART-EN-UR-LE.png"
      },
-     "set": "the-lost-art-promotion-2020-d"
-    },
-    {
-     "id": "the-lost-art-promotion-series:81439173:LART-EN016:common",
-     "identifiers": {
-      "cardmarketProductId": 469499
-     },
-     "konamiIllustrationId": 2,
-     "languages": {
-      "de": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-DE016",
-       "scans": {
-        "limited": "https://ms.yugipedia.com//archive/2/24/20250818123026%21FoolishBurial-LART-DE-UR-LE.png"
-       },
-       "source": "ygojson",
-       "ygojsonId": "4216616b-2e74-4d60-8076-0587c3d13cf6"
-      },
-      "es": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-SP016",
-       "scans": {
-        "limited": "https://ms.yugipedia.com//1/1d/FoolishBurial-LART-SP-UR-LE.png"
-       },
-       "source": "ygojson",
-       "ygojsonId": "4216616b-2e74-4d60-8076-0587c3d13cf6"
-      },
-      "fr": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-FR016",
-       "source": "ygojson",
-       "ygojsonId": "4216616b-2e74-4d60-8076-0587c3d13cf6"
-      },
-      "it": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-IT016",
-       "source": "ygojson",
-       "ygojsonId": "4216616b-2e74-4d60-8076-0587c3d13cf6"
-      },
-      "pt": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-PT016",
-       "scans": {
-        "limited": "https://ms.yugipedia.com//e/e1/FoolishBurial-LART-PT-UR-LE.png"
-       },
-       "source": "ygojson",
-       "ygojsonId": "4216616b-2e74-4d60-8076-0587c3d13cf6"
-      }
-     },
-     "number": "LART-EN016",
-     "rarity": "common",
-     "region": "EN",
-     "scans": {
-      "limited": "https://ms.yugipedia.com//4/4f/FoolishBurial-LART-EN-UR-LE.png"
-     },
-     "set": "the-lost-art-promotion-series"
+     "set": "the-lost-art-promotion-2020-d",
+     "tcgplayer": {
+      "match": "number-other-set",
+      "name": "Foolish Burial"
+     }
     },
     {
      "id": "the-lost-art-promotion-vol-2-kr:81439173:LART-KR016:secret_rare",
@@ -28262,9 +28245,6 @@
      "number": "DL1-E002",
      "rarity": "super_rare",
      "region": "E",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//6/66/BarrelDragon-DL1-EU-SR-UE.png"
-     },
      "set": "duelist-league-series-1-participation-cards"
     },
     {
@@ -29920,66 +29900,19 @@
     {
      "artworkId": 81489939,
      "id": "the-lost-art-promotion-2023-e:81489939:LART-EN058:ultra_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       497986
+      ]
+     },
      "number": "LART-EN058",
      "rarity": "ultra_rare",
      "region": "EN",
-     "set": "the-lost-art-promotion-2023-e"
-    },
-    {
-     "artworkId": 81489939,
-     "id": "the-lost-art-promotion-series:81489939:LART-EN058:common",
-     "identifiers": {
-      "cardmarketProductId": 691247
-     },
-     "languages": {
-      "de": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-DE058",
-       "source": "ygojson",
-       "ygojsonId": "9330a470-f3b1-477d-9f89-c30f2f8160c1"
-      },
-      "es": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-SP058",
-       "source": "ygojson",
-       "ygojsonId": "9330a470-f3b1-477d-9f89-c30f2f8160c1"
-      },
-      "fr": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-FR058",
-       "source": "ygojson",
-       "ygojsonId": "9330a470-f3b1-477d-9f89-c30f2f8160c1"
-      },
-      "it": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-IT058",
-       "source": "ygojson",
-       "ygojsonId": "9330a470-f3b1-477d-9f89-c30f2f8160c1"
-      },
-      "pt": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-PT058",
-       "source": "ygojson",
-       "ygojsonId": "9330a470-f3b1-477d-9f89-c30f2f8160c1"
-      }
-     },
-     "number": "LART-EN058",
-     "rarity": "common",
-     "region": "EN",
-     "scans": {
-      "limited": "https://ms.yugipedia.com//b/ba/StygianDirge-LART-EN-UR-LE.png"
-     },
-     "set": "the-lost-art-promotion-series"
+     "set": "the-lost-art-promotion-2023-e",
+     "tcgplayer": {
+      "match": "number-other-set",
+      "name": "Stygian Dirge"
+     }
     }
    ],
    "tcgDate": "2009-11-17",
@@ -31234,8 +31167,7 @@
      "rarity": "secret_rare",
      "region": "EN",
      "scans": {
-      "first": "https://ms.yugipedia.com//2/26/SoulTaker-GLAS-EN-ScR-1E.png",
-      "unlimited": "https://ms.yugipedia.com//e/e7/SoulTaker-GLAS-EN-ScR-UE.png"
+      "first": "https://ms.yugipedia.com//2/26/SoulTaker-GLAS-EN-ScR-1E.png"
      },
      "set": "gladiator-s-assault",
      "tcgplayer": {
@@ -33412,7 +33344,7 @@
    "prints": [
     {
      "artworkId": 81558967,
-     "id": "2020-tin-of-lost-memories-mega-pack:81558967:MP20-EN044:rare",
+     "id": "2020-tin-of-lost-memories:81558967:MP20-EN044:rare",
      "identifiers": {
       "cardmarketProductId": 489489,
       "tcgplayerProductIds": [
@@ -33420,12 +33352,57 @@
       ]
      },
      "konamiIllustrationId": 1,
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE044",
+       "source": "ygojson",
+       "ygojsonId": "00339e60-c5ee-4b30-94f3-a7a9ae39a874"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP044",
+       "source": "ygojson",
+       "ygojsonId": "00339e60-c5ee-4b30-94f3-a7a9ae39a874"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR044",
+       "source": "ygojson",
+       "ygojsonId": "00339e60-c5ee-4b30-94f3-a7a9ae39a874"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT044",
+       "source": "ygojson",
+       "ygojsonId": "00339e60-c5ee-4b30-94f3-a7a9ae39a874"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT044",
+       "source": "ygojson",
+       "ygojsonId": "00339e60-c5ee-4b30-94f3-a7a9ae39a874"
+      }
+     },
      "number": "MP20-EN044",
      "rarity": "rare",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//7/7e/ValkyrieVierte-MP20-EN-R-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Valkyrie Vierte"
      }
     },
@@ -38100,19 +38077,64 @@
    "prints": [
     {
      "artworkId": 81670445,
-     "id": "2020-tin-of-lost-memories-mega-pack:81670445:MP20-EN041:common",
+     "id": "2020-tin-of-lost-memories:81670445:MP20-EN041:common",
      "identifiers": {
       "cardmarketProductId": 489474,
       "tcgplayerProductIds": [
        220717
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE041",
+       "source": "ygojson",
+       "ygojsonId": "f2cee135-ee6f-47e9-ae56-8a0b42d2e6a0"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP041",
+       "source": "ygojson",
+       "ygojsonId": "f2cee135-ee6f-47e9-ae56-8a0b42d2e6a0"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR041",
+       "source": "ygojson",
+       "ygojsonId": "f2cee135-ee6f-47e9-ae56-8a0b42d2e6a0"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT041",
+       "source": "ygojson",
+       "ygojsonId": "f2cee135-ee6f-47e9-ae56-8a0b42d2e6a0"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT041",
+       "source": "ygojson",
+       "ygojsonId": "f2cee135-ee6f-47e9-ae56-8a0b42d2e6a0"
+      }
+     },
      "number": "MP20-EN041",
      "rarity": "common",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//3/3c/TimeThiefHack-MP20-EN-C-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Time Thief Hack"
      }
     },
@@ -51543,9 +51565,6 @@
      "number": "GX03-EN001",
      "rarity": "super_rare",
      "region": "EN",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//d/dd/BrainCrusher-GX03-EN-SR-UE.jpg"
-     },
      "set": "yu-gi-oh-gx-spirit-caller-promotional-cards",
      "tcgplayer": {
       "match": "number+rarity",

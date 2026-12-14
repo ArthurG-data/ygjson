@@ -6589,37 +6589,6 @@
     },
     {
      "artworkId": 25171661,
-     "editions": [
-      "limited"
-     ],
-     "id": "yu-gi-oh-5d-s-stardust-accelerator-promotional-cards:25171661:WC09-EN002:super_rare",
-     "number": "WC09-EN002",
-     "rarity": "super_rare",
-     "region": "EN",
-     "set": "yu-gi-oh-5d-s-stardust-accelerator-promotional-cards"
-    },
-    {
-     "artworkId": 25171661,
-     "editions": [
-      "limited"
-     ],
-     "id": "yu-gi-oh-5d-s-stardust-accelerator-promotional-cards:25171661:WC09-EN002:ultra_rare",
-     "identifiers": {
-      "tcgplayerProductIds": [
-       34471
-      ]
-     },
-     "number": "WC09-EN002",
-     "rarity": "ultra_rare",
-     "region": "EN",
-     "set": "yu-gi-oh-5d-s-stardust-accelerator-promotional-cards",
-     "tcgplayer": {
-      "match": "number-other-set",
-      "name": "Infernity Dwarf"
-     }
-    },
-    {
-     "artworkId": 25171661,
      "id": "yu-gi-oh-5d-s-world-championship-2009-stardust-accelerator-promotional-cards-jp:25171661:WC09-JP002:ultra_rare",
      "number": "WC09-JP002",
      "rarity": "ultra_rare",
@@ -6696,6 +6665,37 @@
      "region": "DE",
      "set": "yu-gi-oh-5d-s-world-championship-2009-stardust-accelerator-promotional-cards",
      "source": "ygojson"
+    },
+    {
+     "artworkId": 25171661,
+     "editions": [
+      "limited"
+     ],
+     "id": "yu-gi-oh-5d-s-world-championship-2009-stardust-accelerator-promotional-cards:25171661:WC09-EN002:super_rare",
+     "number": "WC09-EN002",
+     "rarity": "super_rare",
+     "region": "EN",
+     "set": "yu-gi-oh-5d-s-world-championship-2009-stardust-accelerator-promotional-cards"
+    },
+    {
+     "artworkId": 25171661,
+     "editions": [
+      "limited"
+     ],
+     "id": "yu-gi-oh-5d-s-world-championship-2009-stardust-accelerator-promotional-cards:25171661:WC09-EN002:ultra_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       34471
+      ]
+     },
+     "number": "WC09-EN002",
+     "rarity": "ultra_rare",
+     "region": "EN",
+     "set": "yu-gi-oh-5d-s-world-championship-2009-stardust-accelerator-promotional-cards",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Infernity Dwarf"
+     }
     }
    ],
    "tcgDate": "2009-05-19",
@@ -9375,12 +9375,9 @@
      "number": "EP1-EN004",
      "rarity": "common",
      "region": "EN",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//1/11/RareMetalDragon-EP1-EN-C-UE.png"
-     },
      "set": "exclusive-pack",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Rare Metal Dragon"
      }
     },
@@ -14338,6 +14335,24 @@
      "tcgplayer": {
       "match": "number+rarity",
       "name": "Triple Tactics Talent (Ultra Pharaoh's Rare)"
+     }
+    },
+    {
+     "artworkId": 25311006,
+     "id": "magnificent-mavens:25311006:MAMA-EN090:secret_pharaohs_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       453052
+      ]
+     },
+     "number": "MAMA-EN090",
+     "rarity": "secret_pharaohs_rare",
+     "region": "EN",
+     "set": "magnificent-mavens",
+     "source": "tcgplayer",
+     "tcgplayer": {
+      "match": "minted",
+      "name": "Triple Tactics Talent (Secret Pharaoh's Rare)"
      }
     },
     {
@@ -29473,9 +29488,33 @@
        199869
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "AC19-DE022",
+       "scans": {
+        "first": "https://ms.yugipedia.com//2/2a/TranscendentWings-AC19-DE-SR-1E.png"
+       },
+       "source": "ygojson",
+       "ygojsonId": "b11c6462-baeb-4480-82a4-9fdbb4b23714"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "AC19-FR022",
+       "source": "ygojson",
+       "ygojsonId": "b11c6462-baeb-4480-82a4-9fdbb4b23714"
+      }
+     },
      "number": "AC19-EN022",
      "rarity": "super_rare",
      "region": "EN",
+     "scans": {
+      "first": "https://ms.yugipedia.com//8/82/TranscendentWings-AC19-EN-SR-1E.png"
+     },
      "set": "yu-gi-oh-advent-calendar-2019",
      "tcgplayer": {
       "match": "number+rarity",
@@ -44366,19 +44405,64 @@
    "prints": [
     {
      "artworkId": 25800447,
-     "id": "2020-tin-of-lost-memories-mega-pack:25800447:MP20-EN025:common",
+     "id": "2020-tin-of-lost-memories:25800447:MP20-EN025:common",
      "identifiers": {
       "cardmarketProductId": 489394,
       "tcgplayerProductIds": [
        220701
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE025",
+       "source": "ygojson",
+       "ygojsonId": "62439ad2-5efd-4d04-aad2-257f71a170ed"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP025",
+       "source": "ygojson",
+       "ygojsonId": "62439ad2-5efd-4d04-aad2-257f71a170ed"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR025",
+       "source": "ygojson",
+       "ygojsonId": "62439ad2-5efd-4d04-aad2-257f71a170ed"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT025",
+       "source": "ygojson",
+       "ygojsonId": "62439ad2-5efd-4d04-aad2-257f71a170ed"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT025",
+       "source": "ygojson",
+       "ygojsonId": "62439ad2-5efd-4d04-aad2-257f71a170ed"
+      }
+     },
      "number": "MP20-EN025",
      "rarity": "common",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//9/9e/FusionofFire-MP20-EN-C-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Fusion of Fire"
      }
     },

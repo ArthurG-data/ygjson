@@ -2626,7 +2626,22 @@
     },
     {
      "artworkId": 45037489,
-     "id": "yu-gi-oh-5d-s-tag-force-5-promotional-cards-2:45037489:TF05-EN002:super_rare",
+     "id": "yu-gi-oh-5d-s-tag-force-5-promotional-cards-jp:45037489:TF05-JP002:ultra_rare",
+     "number": "TF05-JP002",
+     "rarity": "ultra_rare",
+     "region": "JP",
+     "scans": {
+      "standard": "https://img.yugipedia.com/d/d9/ChevalierdeFleur-TF05-JP-UR.png"
+     },
+     "set": "yu-gi-oh-5d-s-tag-force-5-promotional-cards-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 45037489,
+     "editions": [
+      "limited"
+     ],
+     "id": "yu-gi-oh-5d-s-tag-force-5-promotional-cards:45037489:TF05-EN002:super_rare",
      "languages": {
       "de": {
        "editions": [
@@ -2673,22 +2688,7 @@
      "number": "TF05-EN002",
      "rarity": "super_rare",
      "region": "EN",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//c/ce/ChevalierdeFleur-TF05-EU-SR-UE.png"
-     },
-     "set": "yu-gi-oh-5d-s-tag-force-5-promotional-cards-2"
-    },
-    {
-     "artworkId": 45037489,
-     "id": "yu-gi-oh-5d-s-tag-force-5-promotional-cards-jp:45037489:TF05-JP002:ultra_rare",
-     "number": "TF05-JP002",
-     "rarity": "ultra_rare",
-     "region": "JP",
-     "scans": {
-      "standard": "https://img.yugipedia.com/d/d9/ChevalierdeFleur-TF05-JP-UR.png"
-     },
-     "set": "yu-gi-oh-5d-s-tag-force-5-promotional-cards-jp",
-     "source": "yugipedia"
+     "set": "yu-gi-oh-5d-s-tag-force-5-promotional-cards"
     },
     {
      "artworkId": 45037489,
@@ -2696,10 +2696,19 @@
       "limited"
      ],
      "id": "yu-gi-oh-5d-s-tag-force-5-promotional-cards:45037489:TF05-EN002:ultra_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       57796
+      ]
+     },
      "number": "TF05-EN002",
      "rarity": "ultra_rare",
      "region": "EN",
-     "set": "yu-gi-oh-5d-s-tag-force-5-promotional-cards"
+     "set": "yu-gi-oh-5d-s-tag-force-5-promotional-cards",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Chevalier de Fleur"
+     }
     }
    ],
    "tcgDate": "2010-10-26",
@@ -20550,9 +20559,6 @@
      },
      "number": "WC4-001",
      "rarity": "prismatic_secret",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//6/6c/FairyKingTruesdale-WC4-NA-PScR-UE.png"
-     },
      "set": "yu-gi-oh-world-championship-tournament-2004-promotional-cards",
      "tcgplayer": {
       "match": "number",
@@ -28650,19 +28656,64 @@
    "prints": [
     {
      "artworkId": 45584727,
-     "id": "2020-tin-of-lost-memories-mega-pack:45584727:MP20-EN091:rare",
+     "id": "2020-tin-of-lost-memories:45584727:MP20-EN091:rare",
      "identifiers": {
       "cardmarketProductId": 489724,
       "tcgplayerProductIds": [
        220808
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE091",
+       "source": "ygojson",
+       "ygojsonId": "ec2caaf6-d1b4-41d5-82b5-4c8a78a6b3dc"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP091",
+       "source": "ygojson",
+       "ygojsonId": "ec2caaf6-d1b4-41d5-82b5-4c8a78a6b3dc"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR091",
+       "source": "ygojson",
+       "ygojsonId": "ec2caaf6-d1b4-41d5-82b5-4c8a78a6b3dc"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT091",
+       "source": "ygojson",
+       "ygojsonId": "ec2caaf6-d1b4-41d5-82b5-4c8a78a6b3dc"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT091",
+       "source": "ygojson",
+       "ygojsonId": "ec2caaf6-d1b4-41d5-82b5-4c8a78a6b3dc"
+      }
+     },
      "number": "MP20-EN091",
      "rarity": "rare",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//2/24/ValkyriesEmbrace-MP20-EN-R-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Valkyrie's Embrace"
      }
     },
@@ -46909,9 +46960,6 @@
      },
      "number": "MP1-015",
      "rarity": "super_rare",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//0/09/DarkPiercingLight-MP1-NA-SR-UE.jpg"
-     },
      "set": "mcdonald-s-promotional-cards",
      "tcgplayer": {
       "match": "number+rarity",
@@ -52509,19 +52557,64 @@
    "prints": [
     {
      "artworkId": 45955628,
-     "id": "2020-tin-of-lost-memories-mega-pack:45955628:MP20-EN234:common",
+     "id": "2020-tin-of-lost-memories:45955628:MP20-EN234:common",
      "identifiers": {
       "cardmarketProductId": 490439,
       "tcgplayerProductIds": [
        220903
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE234",
+       "source": "ygojson",
+       "ygojsonId": "f48fd8a5-7e6e-42be-9b38-97dea399ae2a"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP234",
+       "source": "ygojson",
+       "ygojsonId": "f48fd8a5-7e6e-42be-9b38-97dea399ae2a"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR234",
+       "source": "ygojson",
+       "ygojsonId": "f48fd8a5-7e6e-42be-9b38-97dea399ae2a"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT234",
+       "source": "ygojson",
+       "ygojsonId": "f48fd8a5-7e6e-42be-9b38-97dea399ae2a"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT234",
+       "source": "ygojson",
+       "ygojsonId": "f48fd8a5-7e6e-42be-9b38-97dea399ae2a"
+      }
+     },
      "number": "MP20-EN234",
      "rarity": "common",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//a/a4/CatoblepasFamiliaroftheEvilEye-MP20-EN-C-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Catoblepas, Familiar of the Evil Eye"
      }
     },

@@ -1,7 +1,7 @@
 {
  "products": [
   {
-   "category": "other",
+   "category": "collectors_set",
    "contents": {},
    "contentsStatus": "unknown",
    "id": "hidden-arsenal-chapter-1-box",
@@ -19,8 +19,14 @@
   },
   {
    "category": "display",
-   "contents": {},
-   "contentsStatus": "unknown",
+   "contents": {
+    "sealed": [
+     {
+      "product": "hidden-arsenal-chapter-1-pack"
+     }
+    ]
+   },
+   "contentsStatus": "partial",
    "id": "hidden-arsenal-chapter-1-box-display",
    "identifiers": {
     "tcgplayerProductIds": [
@@ -34,9 +40,18 @@
    ]
   },
   {
-   "category": "other",
-   "contents": {},
-   "contentsStatus": "unknown",
+   "category": "booster_pack",
+   "contents": {
+    "pool": [
+     {
+      "editions": [
+       "first"
+      ],
+      "set": "hidden-arsenal-chapter-1"
+     }
+    ]
+   },
+   "contentsStatus": "partial",
    "id": "hidden-arsenal-chapter-1-pack",
    "identifiers": {
     "tcgplayerProductIds": [

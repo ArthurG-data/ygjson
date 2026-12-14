@@ -15751,6 +15751,11 @@
     {
      "artworkId": 39275698,
      "id": "the-lost-art-promotion-2020-q:39275698:LART-EN029:ultra_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       224943
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -15800,69 +15805,11 @@
      "scans": {
       "limited": "https://img.yugipedia.com/2/26/HarpiesFeatherRest-LART-EN-UR-LE.png"
      },
-     "set": "the-lost-art-promotion-2020-q"
-    },
-    {
-     "artworkId": 39275698,
-     "id": "the-lost-art-promotion-series:39275698:LART-EN029:common",
-     "identifiers": {
-      "cardmarketProductId": 516044
-     },
-     "languages": {
-      "de": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-DE029",
-       "scans": {
-        "limited": "https://ms.yugipedia.com//5/51/HarpiesFeatherRest-LART-DE-UR-LE.png"
-       },
-       "source": "ygojson",
-       "ygojsonId": "4b3acd0d-5057-4474-81ce-a2c05e9a1844"
-      },
-      "es": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-SP029",
-       "source": "ygojson",
-       "ygojsonId": "4b3acd0d-5057-4474-81ce-a2c05e9a1844"
-      },
-      "fr": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-FR029",
-       "source": "ygojson",
-       "ygojsonId": "4b3acd0d-5057-4474-81ce-a2c05e9a1844"
-      },
-      "it": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-IT029",
-       "source": "ygojson",
-       "ygojsonId": "4b3acd0d-5057-4474-81ce-a2c05e9a1844"
-      },
-      "pt": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-PT029",
-       "scans": {
-        "limited": "https://ms.yugipedia.com//d/d3/HarpiesFeatherRest-LART-PT-UR-LE.png"
-       },
-       "source": "ygojson",
-       "ygojsonId": "4b3acd0d-5057-4474-81ce-a2c05e9a1844"
-      }
-     },
-     "number": "LART-EN029",
-     "rarity": "common",
-     "region": "EN",
-     "scans": {
-      "limited": "https://ms.yugipedia.com//2/26/HarpiesFeatherRest-LART-EN-UR-LE.png"
-     },
-     "set": "the-lost-art-promotion-series"
+     "set": "the-lost-art-promotion-2020-q",
+     "tcgplayer": {
+      "match": "number-other-set",
+      "name": "Harpie's Feather Rest"
+     }
     },
     {
      "artworkId": 39275698,
@@ -28504,9 +28451,6 @@
      "number": "BATT-EN014",
      "rarity": "starfoil_rare",
      "region": "EN",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//7/7e/MysticalShineBall-BATT-EN-SFR-UE.png"
-     },
      "set": "battle-pack-tournament-prize-cards",
      "tcgplayer": {
       "match": "number+rarity",
@@ -35766,19 +35710,64 @@
    "prints": [
     {
      "artworkId": 39730727,
-     "id": "2020-tin-of-lost-memories-mega-pack:39730727:MP20-EN130:common",
+     "id": "2020-tin-of-lost-memories:39730727:MP20-EN130:common",
      "identifiers": {
       "cardmarketProductId": 489919,
       "tcgplayerProductIds": [
        220855
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE130",
+       "source": "ygojson",
+       "ygojsonId": "75b02eaa-7f9d-47e6-995f-9bc8c2dcdba9"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP130",
+       "source": "ygojson",
+       "ygojsonId": "75b02eaa-7f9d-47e6-995f-9bc8c2dcdba9"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR130",
+       "source": "ygojson",
+       "ygojsonId": "75b02eaa-7f9d-47e6-995f-9bc8c2dcdba9"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT130",
+       "source": "ygojson",
+       "ygojsonId": "75b02eaa-7f9d-47e6-995f-9bc8c2dcdba9"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT130",
+       "source": "ygojson",
+       "ygojsonId": "75b02eaa-7f9d-47e6-995f-9bc8c2dcdba9"
+      }
+     },
      "number": "MP20-EN130",
      "rarity": "common",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//8/81/FlawlessPerfectionoftheTenyi-MP20-EN-C-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Flawless Perfection of the Tenyi"
      }
     },
@@ -44131,6 +44120,24 @@
      "tcgplayer": {
       "match": "number+rarity",
       "name": "The True Name (Ultra Pharaoh's Rare)"
+     }
+    },
+    {
+     "artworkId": 39913299,
+     "id": "magnificent-mavens:39913299:MAMA-EN113:secret_pharaohs_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       453050
+      ]
+     },
+     "number": "MAMA-EN113",
+     "rarity": "secret_pharaohs_rare",
+     "region": "EN",
+     "set": "magnificent-mavens",
+     "source": "tcgplayer",
+     "tcgplayer": {
+      "match": "minted",
+      "name": "The True Name (Secret Pharaoh's Rare)"
      }
     },
     {

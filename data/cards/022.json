@@ -15980,19 +15980,64 @@
    "prints": [
     {
      "artworkId": 22373487,
-     "id": "2020-tin-of-lost-memories-mega-pack:22373487:MP20-EN137:ultra_rare",
+     "id": "2020-tin-of-lost-memories:22373487:MP20-EN137:ultra_rare",
      "identifiers": {
       "cardmarketProductId": 489954,
       "tcgplayerProductIds": [
        220862
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE137",
+       "source": "ygojson",
+       "ygojsonId": "7f9ea55a-b2df-4723-881f-248e2b4646a5"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP137",
+       "source": "ygojson",
+       "ygojsonId": "7f9ea55a-b2df-4723-881f-248e2b4646a5"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR137",
+       "source": "ygojson",
+       "ygojsonId": "7f9ea55a-b2df-4723-881f-248e2b4646a5"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT137",
+       "source": "ygojson",
+       "ygojsonId": "7f9ea55a-b2df-4723-881f-248e2b4646a5"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT137",
+       "source": "ygojson",
+       "ygojsonId": "7f9ea55a-b2df-4723-881f-248e2b4646a5"
+      }
+     },
      "number": "MP20-EN137",
      "rarity": "ultra_rare",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//b/bd/GetOut-MP20-EN-UR-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Get Out!"
      }
     },
@@ -16935,9 +16980,6 @@
         "unlimited"
        ],
        "number": "EXVC-DE036",
-       "scans": {
-        "first": "https://ms.yugipedia.com//c/cb/AuroraParagon-EXVC-DE-C-1E.jpg"
-       },
        "source": "ygojson",
        "ygojsonId": "1ce04dd6-11cb-41cd-aecc-e613eedea304"
       },
@@ -16959,9 +17001,6 @@
         "unlimited"
        ],
        "number": "EXVC-FR036",
-       "scans": {
-        "first": "https://ms.yugipedia.com//5/54/AuroraParagon-EXVC-FR-C-1E.jpg"
-       },
        "source": "ygojson",
        "ygojsonId": "1ce04dd6-11cb-41cd-aecc-e613eedea304"
       },
@@ -16971,9 +17010,6 @@
         "unlimited"
        ],
        "number": "EXVC-IT036",
-       "scans": {
-        "first": "https://ms.yugipedia.com//6/6e/AuroraParagon-EXVC-IT-C-1E.jpg"
-       },
        "source": "ygojson",
        "ygojsonId": "1ce04dd6-11cb-41cd-aecc-e613eedea304"
       }
@@ -24206,6 +24242,11 @@
     {
      "artworkId": 22512406,
      "id": "the-lost-art-promotion-2023:22512406:LART-EN064:ultra_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       527782
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -24254,63 +24295,11 @@
      "scans": {
       "limited": "https://ms.yugipedia.com//7/79/MaskedNinjaEbisu-LART-EN-UR-LE.png"
      },
-     "set": "the-lost-art-promotion-2023"
-    },
-    {
-     "artworkId": 22512406,
-     "id": "the-lost-art-promotion-series:22512406:LART-EN064:common",
-     "identifiers": {
-      "cardmarketProductId": 725315
-     },
-     "languages": {
-      "de": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-DE064",
-       "source": "ygojson",
-       "ygojsonId": "c78a113d-00d9-497b-b95a-9341c1f3a1fa"
-      },
-      "es": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-SP064",
-       "source": "ygojson",
-       "ygojsonId": "c78a113d-00d9-497b-b95a-9341c1f3a1fa"
-      },
-      "fr": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-FR064",
-       "source": "ygojson",
-       "ygojsonId": "c78a113d-00d9-497b-b95a-9341c1f3a1fa"
-      },
-      "it": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-IT064",
-       "source": "ygojson",
-       "ygojsonId": "c78a113d-00d9-497b-b95a-9341c1f3a1fa"
-      },
-      "pt": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-PT064",
-       "source": "ygojson",
-       "ygojsonId": "c78a113d-00d9-497b-b95a-9341c1f3a1fa"
-      }
-     },
-     "number": "LART-EN064",
-     "rarity": "common",
-     "region": "EN",
-     "scans": {
-      "limited": "https://ms.yugipedia.com//7/79/MaskedNinjaEbisu-LART-EN-UR-LE.png"
-     },
-     "set": "the-lost-art-promotion-series"
+     "set": "the-lost-art-promotion-2023",
+     "tcgplayer": {
+      "match": "number-other-set",
+      "name": "Masked Ninja Ebisu"
+     }
     },
     {
      "artworkId": 22512406,
@@ -24968,9 +24957,6 @@
      "number": "PCJ-EN002",
      "rarity": "prismatic_secret",
      "region": "EN",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//3/3d/SebeksBlessing-PCJ-EN-PScR-UE.jpg"
-     },
      "set": "yu-gi-oh-power-of-chaos-joey-the-passion-promotional-cards",
      "tcgplayer": {
       "match": "number+rarity",
@@ -31374,6 +31360,7 @@
      "artworkId": 22634473,
      "id": "2020-tin-of-lost-memories:22634473:MP20-EN248:ultra_rare",
      "identifiers": {
+      "cardmarketProductId": 490509,
       "tcgplayerProductIds": [
        220553
       ]
@@ -44008,19 +43995,64 @@
    "prints": [
     {
      "artworkId": 22866836,
-     "id": "2020-tin-of-lost-memories-mega-pack:22866836:MP20-EN218:ultra_rare",
+     "id": "2020-tin-of-lost-memories:22866836:MP20-EN218:ultra_rare",
      "identifiers": {
       "cardmarketProductId": 490359,
       "tcgplayerProductIds": [
        220919
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE218",
+       "source": "ygojson",
+       "ygojsonId": "ddfde58a-25e9-4229-9ef6-b10d4b2e4e7d"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP218",
+       "source": "ygojson",
+       "ygojsonId": "ddfde58a-25e9-4229-9ef6-b10d4b2e4e7d"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR218",
+       "source": "ygojson",
+       "ygojsonId": "ddfde58a-25e9-4229-9ef6-b10d4b2e4e7d"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT218",
+       "source": "ygojson",
+       "ygojsonId": "ddfde58a-25e9-4229-9ef6-b10d4b2e4e7d"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT218",
+       "source": "ygojson",
+       "ygojsonId": "ddfde58a-25e9-4229-9ef6-b10d4b2e4e7d"
+      }
+     },
      "number": "MP20-EN218",
      "rarity": "ultra_rare",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//9/9e/SpinTurn-MP20-EN-UR-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Spin Turn"
      }
     },
@@ -45232,19 +45264,64 @@
    "prints": [
     {
      "artworkId": 22900219,
-     "id": "2020-tin-of-lost-memories-mega-pack:22900219:MP20-EN063:common",
+     "id": "2020-tin-of-lost-memories:22900219:MP20-EN063:common",
      "identifiers": {
       "cardmarketProductId": 489584,
       "tcgplayerProductIds": [
        220739
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE063",
+       "source": "ygojson",
+       "ygojsonId": "b24eef48-196a-484c-931b-57c93e6514bb"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP063",
+       "source": "ygojson",
+       "ygojsonId": "b24eef48-196a-484c-931b-57c93e6514bb"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR063",
+       "source": "ygojson",
+       "ygojsonId": "b24eef48-196a-484c-931b-57c93e6514bb"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT063",
+       "source": "ygojson",
+       "ygojsonId": "b24eef48-196a-484c-931b-57c93e6514bb"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT063",
+       "source": "ygojson",
+       "ygojsonId": "b24eef48-196a-484c-931b-57c93e6514bb"
+      }
+     },
      "number": "MP20-EN063",
      "rarity": "common",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//b/bd/DinowrestlerChimeraTWrextle-MP20-EN-C-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Dinowrestler Chimera T Wrextle"
      }
     },

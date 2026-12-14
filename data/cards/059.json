@@ -5175,6 +5175,11 @@
     {
      "artworkId": 59071624,
      "id": "the-lost-art-promotion-2023:59071624:LART-EN055:ultra_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       484286
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -5223,63 +5228,11 @@
      "scans": {
       "limited": "https://ms.yugipedia.com//6/6c/TraptrixAllomerus-LART-EN-UR-LE.png"
      },
-     "set": "the-lost-art-promotion-2023"
-    },
-    {
-     "artworkId": 59071624,
-     "id": "the-lost-art-promotion-series:59071624:LART-EN055:common",
-     "identifiers": {
-      "cardmarketProductId": 691246
-     },
-     "languages": {
-      "de": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-DE055",
-       "source": "ygojson",
-       "ygojsonId": "a5896505-27e6-4f5a-bfa4-093a0b3f095c"
-      },
-      "es": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-SP055",
-       "source": "ygojson",
-       "ygojsonId": "a5896505-27e6-4f5a-bfa4-093a0b3f095c"
-      },
-      "fr": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-FR055",
-       "source": "ygojson",
-       "ygojsonId": "a5896505-27e6-4f5a-bfa4-093a0b3f095c"
-      },
-      "it": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-IT055",
-       "source": "ygojson",
-       "ygojsonId": "a5896505-27e6-4f5a-bfa4-093a0b3f095c"
-      },
-      "pt": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-PT055",
-       "source": "ygojson",
-       "ygojsonId": "a5896505-27e6-4f5a-bfa4-093a0b3f095c"
-      }
-     },
-     "number": "LART-EN055",
-     "rarity": "common",
-     "region": "EN",
-     "scans": {
-      "limited": "https://ms.yugipedia.com//6/6c/TraptrixAllomerus-LART-EN-UR-LE.png"
-     },
-     "set": "the-lost-art-promotion-series"
+     "set": "the-lost-art-promotion-2023",
+     "tcgplayer": {
+      "match": "number-other-set",
+      "name": "Traptrix Allomerus"
+     }
     },
     {
      "artworkId": 59071624,
@@ -31743,19 +31696,64 @@
    "prints": [
     {
      "artworkId": 59577547,
-     "id": "2020-tin-of-lost-memories-mega-pack:59577547:MP20-EN003:common",
+     "id": "2020-tin-of-lost-memories:59577547:MP20-EN003:common",
      "identifiers": {
       "cardmarketProductId": 489284,
       "tcgplayerProductIds": [
        220679
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE003",
+       "source": "ygojson",
+       "ygojsonId": "ccd5233b-fa69-45cc-adfa-37046c065800"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP003",
+       "source": "ygojson",
+       "ygojsonId": "ccd5233b-fa69-45cc-adfa-37046c065800"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR003",
+       "source": "ygojson",
+       "ygojsonId": "ccd5233b-fa69-45cc-adfa-37046c065800"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT003",
+       "source": "ygojson",
+       "ygojsonId": "ccd5233b-fa69-45cc-adfa-37046c065800"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT003",
+       "source": "ygojson",
+       "ygojsonId": "ccd5233b-fa69-45cc-adfa-37046c065800"
+      }
+     },
      "number": "MP20-EN003",
      "rarity": "common",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//8/88/SalamangreatParro-MP20-EN-C-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Salamangreat Parro"
      }
     },
@@ -48483,19 +48481,64 @@
    "prints": [
     {
      "artworkId": 59851535,
-     "id": "2020-tin-of-lost-memories-mega-pack:59851535:MP20-EN219:ultra_rare",
+     "id": "2020-tin-of-lost-memories:59851535:MP20-EN219:ultra_rare",
      "identifiers": {
       "cardmarketProductId": 490364,
       "tcgplayerProductIds": [
        220918
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE219",
+       "source": "ygojson",
+       "ygojsonId": "3091274f-ac68-40f7-8157-978d93765b11"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP219",
+       "source": "ygojson",
+       "ygojsonId": "3091274f-ac68-40f7-8157-978d93765b11"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR219",
+       "source": "ygojson",
+       "ygojsonId": "3091274f-ac68-40f7-8157-978d93765b11"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT219",
+       "source": "ygojson",
+       "ygojsonId": "3091274f-ac68-40f7-8157-978d93765b11"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT219",
+       "source": "ygojson",
+       "ygojsonId": "3091274f-ac68-40f7-8157-978d93765b11"
+      }
+     },
      "number": "MP20-EN219",
      "rarity": "ultra_rare",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//0/0c/WitchcrafterPotterie-MP20-EN-UR-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Witchcrafter Potterie"
      }
     },
