@@ -646,3 +646,66 @@ def test_main_prints_each_steps_own_uncached_count(monkeypatch, tmp_path, capsys
     out = capsys.readouterr().out
     assert "set card lists: 3 asked for in 1 sets, 2 of them not cached" in out
     assert "card pages: 2 cards read, 1 of their pages not cached" in out
+
+
+def test_card_texts_preserves_plain_newlines_and_routes_normal_flavor_text():
+    page = card_page(
+        ("fr_text", "Première ligne\nDeuxième ligne<br />● Troisième<!-- note\nmultiline --><ref>r\n2</ref>"),
+        ("fr_pendulum_effect", "Pendule 1\nPendule 2"),
+    )
+    wt = yugipedia.wikitext(page)
+    assert lang.card_texts(wt) == {
+        "fr": {"effect": "Première ligne\nDeuxième ligne\n● Troisième", "pendulumEffect": "Pendule 1\nPendule 2"}
+    }
+    assert lang.card_texts(wt, frame="normal_pendulum") == {
+        "fr": {"flavorText": "Première ligne\nDeuxième ligne\n● Troisième", "pendulumEffect": "Pendule 1\nPendule 2"}
+    }
+
+
+def test_card_pages_disambiguation_fallback_verified_by_id_or_skill(monkeypatch, tmp_path):
+    store = {
+        # Base title lands on a set/mechanics page (no CardTable2)
+        "Power of the Duelist": {"pageid": 10, "title": "Power of the Duelist",
+                                 "revisions": [{"slots": {"main": {"content": "{{Infobox set|name=POTD}}"}}}]},
+        "Power of the Duelist (card)": card_page(("password", "71599345"), ("database_id", "23878"),
+                                                 ("ja_name", "パワー・オブ・ザ・デュエリスト")),
+        # Mismatched passcode must be rejected
+        "Wrong Card": {"pageid": 11, "title": "Wrong Card",
+                       "revisions": [{"slots": {"main": {"content": "Disambiguation page"}}}]},
+        "Wrong Card (card)": card_page(("password", "99999999"), ("ja_name", "別カード")),
+        # Skill card fallback verified by Skill types
+        "Spell of Mask": {"pageid": 12, "title": "Spell of Mask",
+                          "revisions": [{"slots": {"main": {"content": "{{Infobox set|name=SM}}"}}}]},
+        "Spell of Mask (Skill Card)": card_page(("types", "Umbra & Lumis / Skill"), ("fr_name", "Magie du Masque")),
+    }
+    fetched: list[str] = []
+
+    def fake(params):
+        titles = params["titles"].split("|")
+        fetched.extend(titles)
+        pages = []
+        for t in titles:
+            if t in store:
+                pages.append({**store[t], "title": t})
+            else:
+                pages.append({"title": t, "missing": True})
+        return {"query": {"pages": pages}}
+
+    monkeypatch.setattr(yugipedia, "_query", fake)
+    today = datetime.date(2026, 11, 28)
+    cards = [
+        our_card("71599345", name="Power of the Duelist", passcode=71599345, identifiers={"konamiId": 23878}),
+        our_card("12345678", name="Wrong Card", passcode=12345678),
+        our_card("300302018", name="Spell of Mask", kind="skill"),
+        our_card("44444444", name="No Page At All", passcode=44444444),
+    ]
+    found = lang.card_pages(cards, today, tmp_path)
+    # Power of the Duelist -> adopted disambiguated page
+    assert lang.card_names(yugipedia.wikitext(found["71599345"])) == {"ja": "パワー・オブ・ザ・デュエリスト"}
+    # Wrong Card -> passcode mismatch, stays on base non-card page (gives no card names)
+    assert lang.card_names(yugipedia.wikitext(found["12345678"])) == {}
+    # Spell of Mask (Skill Card) -> adopted Skill Card page
+    assert lang.card_names(yugipedia.wikitext(found["300302018"])) == {"fr": "Magie du Masque"}
+    # Missing base page did NOT trigger a spurious `(card)` lookup
+    assert "No Page At All (card)" not in fetched
+

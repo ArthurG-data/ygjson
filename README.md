@@ -72,10 +72,12 @@ Beside them the release attaches:
   record: `sets`, `cards`, `card_names`, `card_texts`, `card_legalities`, `printings`, `archetypes`, `archetype_members`,
   `products`, `formats`, `legality_events`, `ids` and `former_keys`, and `meta` holds the build's `meta`. The fields most
   queries filter on are columns (`sets` has `market`, `counterpart`, `type`, `era`, `release_date`; `cards` has
-  `is_tournament_legal`, `is_match_winner`, `is_physical`; `card_legalities` holds `(card, format, status)` indexed by
-  `(format, status)`; `printings` has `card`, `set`, `market`, `language`, `number`, `rarity`, `edition`,
-  `illustration_id`, `artwork_id`, `scan`, `tcgplayer_product_id`, `tcgplayer_subtype`, `cardmarket_product_id` and so
-  on; `products` has `cardmarket_product_id`), and `data` holds the record's other fields as JSON.
+  `kind`, `frame`, `monster_type`, `spell_trap_subtype`, `skill_character`, `atk`, `def`, `atk_unknown`, `def_unknown`,
+  `treated_as_name`, `is_tournament_legal`, `is_match_winner`, `is_physical`; `card_texts` has `effect`, `flavor_text`,
+  `pendulum_effect`; `card_legalities` holds `(card, format, status)` indexed by `(format, status)`; `printings` has
+  `card`, `set`, `market`, `language`, `number`, `region`, `rarity`, `edition`, `illustration_id`, `artwork_id`, `scan`,
+  `tcgplayer_product_id`, `tcgplayer_subtype`, `cardmarket_product_id` and so on; `products` has
+  `cardmarket_product_id`), and `data` holds the record's other fields as JSON.
   `tools/package.py` lists them all.
 - `AllSets.schema.json`, `AllCards.schema.json`, `AllPrintings.schema.json` and `AllProducts.schema.json`, the JSON
   Schema (draft 2020-12) each of the four record files was checked against before the release was written. Each
@@ -384,10 +386,21 @@ A card has an `id`, an optional `passcode`, a `name` that equals `names.en`, and
 
 - `kind`: monster, spell, trap, token or skill. <!--n:cards_monster-->9,453<!--/n--> cards are monsters.
 - `frame`: YGOPRODeck's `frameType`.
-- `attribute` (lower case), `monsterType` (YGOPRODeck's `race`: the monster type, or the spell or trap subtype),
-  `level`, `rank`, `linkRating`, `linkArrows`, `scale`, `atk` and `def`. `rank` is the level of a Xyz monster,
-  which YGOPRODeck reports as `level`. A card that prints `?` has no `atk` or `def`, and a Link monster has no `def`.
-- `hasEffect`, `isTuner` and `typeline`, the tokens of the type line in order (`Cyberse`, `Link`, `Effect`).
+- `attribute` (lower case), `monsterType` (on monsters and tokens: the 26 official monster types), `spellTrapSubtype`
+  (on spells and traps: `Normal`, `Quick-Play`, `Continuous`, `Field`, `Equip`, `Ritual`, `Counter`), `skillCharacter`
+  (on Speed Duel Skill Cards: the character name, with YGOPRODeck truncations fixed), `level`, `rank`, `linkRating`,
+  `linkArrows`, `scale`, `atk`, `def`, `atkUnknown` and `defUnknown`. `rank` is the level of a Xyz monster, which
+  YGOPRODeck reports as `level`. A monster that prints `?` omits `atk`/`def` and sets `atkUnknown: true` /
+  `defUnknown: true`; a Link monster has neither `def` nor `defUnknown`.
+- `hasEffect`, `isTuner`, `typeline` (the tokens of the type line in order, e.g. `["Cyberse", "Link", "Effect"]`),
+  `subtypes` (summoning/card subtypes from the type line: `Normal`, `Effect`, `Ritual`, `Fusion`, `Synchro`, `Xyz`,
+  `Pendulum`, `Link`), and `abilities` (monster abilities from the type line: `Flip`, `Gemini`, `Spirit`, `Toon`,
+  `Tuner`, `Union`).
+- `treatedAsName` and `treatedAsArchetypes`: structured rules parsed from `"always treated as"` clauses in the
+  English card text (e.g. `A Legendary Ocean` -> `treatedAsName: "Umi"`, `Summoned Skull` ->
+  `treatedAsArchetypes: ["Archfiend"]`).
+- `rulings`: links to Konami's Official Card Database FAQ (`konami`) and YGOResources (`ygoresources`) for every card
+  with an `identifiers.konamiId`.
 - `isTournamentLegal`, `isMatchWinner`, `isPhysical` and `games`: whether the card is legal for official tournament play
   (<!--n:cards_tournament_legal-->14,462<!--/n--> cards; false for Tokens, Skill Cards, Konami-marked illegal prize Match
   Winners, illegal promos such as `Get Your Game On!`, 1-of-1 gifts `Tyler the Great Warrior` and `Decoy`, and
@@ -396,7 +409,8 @@ A card has an `id`, an optional `passcode`, a `name` that equals `names.en`, and
   release (<!--n:cards_non_physical-->71<!--/n--> digital-only/unprinted cards have `isPhysical: false`), and the games
   it exists in (`paper`, `master_duel`, `duel_links`). `AllCards.json` also adds evaluated `legalities` across all seven
   formats (see [Legality](#legality)).
-- `text`: the card's effect text by language (see Card text below).
+- `text`: the card's effect text, flavor text (on Normal and Normal Pendulum monsters) and Pendulum effect by language
+  (see Card text below).
 - `archetypes`: archetype slugs.
 - `tcgDate` and `ocgDate`: the card's first release in each (YGOPRODeck, backfilled from dated TCG prints, Konami's Card Database and OCG sets).
 - `images`: links to YGOPRODeck's full image, small image and cropped art, one entry per artwork, plus
@@ -540,14 +554,15 @@ and the reason, and `conflicts` lists a product that would share a print with an
 another product already prices.
 `tools/coverage_report.py` accounts for every product in category 2.
 
-**Card text.** A card's `text` maps a language to `effect` and, on a Pendulum monster, `pendulumEffect`. The text is
-Konami's, reproduced as Konami published it. English comes from YGOPRODeck (`desc`, or `monster_desc` and `pend_desc`
-on a Pendulum monster). The other eight languages (`de`, `fr`, `it`, `es`, `pt`, `ja`, `ko`, `zh-CN`) come from
-Konami's Official Card Database (`"source": "konami"`), with YGOJSON and Yugipedia (`"source": "yugipedia"`) filling
-what Konami's database lacks. A text YGOJSON marks `official: false`, an empty text and Yugipedia's `translated_text`
-are never shipped. `import_konami` and `import_ygojson` rewrite their non-English texts on each run. The database
-holds it in `card_texts`. ygjson still copies no product description or card art, and its image fields are links. See
-`NOTICE`.
+**Card text.** A card's `text` maps a language to `effect` (or `flavorText` on Normal and Normal Pendulum monsters)
+and, on a Pendulum monster, `pendulumEffect`. The text is Konami's, reproduced as Konami published it, with leaked
+wiki markup stripped and rejected by `validate.py`. English comes from YGOPRODeck (`desc`, or `monster_desc` and
+`pend_desc` on a Pendulum monster). The other eight languages (`de`, `fr`, `it`, `es`, `pt`, `ja`, `ko`, `zh-CN`) come
+from Konami's Official Card Database (`"source": "konami"`), with YGOJSON and Yugipedia (`"source": "yugipedia"`)
+filling what Konami's database lacks. A text YGOJSON marks `official: false`, an empty text and Yugipedia's
+`translated_text` are never shipped. `import_konami` and `import_ygojson` rewrite their non-English texts on each run.
+The database holds it in `card_texts`. ygjson still copies no product description or card art, and its image fields
+are links. See `NOTICE`.
 
 ## Languages
 
@@ -770,7 +785,7 @@ uv run python tools/package.py             # dist/*.json.gz, ygjson.sqlite.gz, S
 | `import_ygojson` | editions, ids, names and series |
 | `import_yugipedia` | set types, series, parents and database ids, and the editions of a set YGOJSON gives none |
 | `import_tcgcsv` | TCGplayer groups and products, and every set's and print's editions |
-| `import_konami` | official Konami Card DB names and card text in eight non-English languages (`de`, `fr`, `it`, `es`, `pt`, `ja`, `ko`, `zh-CN`), missing `konamiId` / `konamiDatabaseIds`, missing Spell/Trap `monsterType` (via Konami DB or BabelCDB), and missing `tcgDate` / `ocgDate` |
+| `import_konami` | official Konami Card DB names and card text in eight non-English languages (`de`, `fr`, `it`, `es`, `pt`, `ja`, `ko`, `zh-CN`), missing `konamiId` / `konamiDatabaseIds`, missing Spell/Trap `spellTrapSubtype` and monster stats/typeline (via Konami DB or BabelCDB), and missing `tcgDate` / `ocgDate` |
 | `import_languages` | the prints in French, German, Italian, Spanish and Portuguese, from YGOJSON, and from Yugipedia's set card lists where YGOJSON lists none; then the card text and names Konami and YGOJSON lack, from the cards' Yugipedia pages |
 | `import_ocg` | OCG sets (`market: "ocg"`, `ja`/`ko`/`en-AE`/`zh-CN`/`zh-TW`) and prints from Yugipedia's set card lists and Konami's OCG pack lists, TCG↔OCG `counterpart` links, and missing `ocgDate` |
 | `import_artworks` | per-print `artworkId` and Konami `konamiIllustrationId` (single-art fallback + Konami Card DB detail pages for multi-art candidates) |

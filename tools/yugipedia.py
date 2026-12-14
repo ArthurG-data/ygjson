@@ -362,10 +362,15 @@ def _link_text(m: re.Match) -> str:
     return target.rsplit("|", 1)[-1] if "|" in target else target
 
 
+def strip_comments_and_refs(value: str) -> str:
+    """Remove HTML comments and <ref>...</ref> tags (which may span multiple lines)."""
+    return _REF.sub("", _COMMENT.sub("", value))
+
+
 def clean(value: str) -> str:
     """Strip the markup from one infobox value: [[A|B]] -> B, [[A]] -> A, '' italics, {{Ruby|a|b}} -> a, <ref>, <br>
     (-> "; "), HTML tags. A bullet list ("* a\\n* b") becomes "a; b"."""
-    value = _REF.sub("", _COMMENT.sub("", value))
+    value = strip_comments_and_refs(value)
     value = _BR.sub("; ", value)
     value = _RUBY.sub(r"\1", value)
     for _ in range(3):  # a link inside a link's label is rare; three passes cover it

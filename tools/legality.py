@@ -38,8 +38,10 @@ import re
 import sys
 import unicodedata
 from collections.abc import Iterable, Mapping, Sequence
+from pathlib import Path
 
 import konami_db
+import pipeline
 import sources
 import ygjson
 import yugipedia
@@ -506,6 +508,16 @@ def _counts(events: list[dict]) -> None:
                                     for k, v in sorted(collections.Counter(e["status"] for e in events).items())))
 
 
+def record_yugipedia_source(pages_read: dict, *, root: Path = ygjson.ROOT, state_path: Path | None = None) -> None:
+    """Update sources.json's yugipedia snapshot while keeping a clean pipeline.py --from state valid."""
+    state_file = state_path or (root / ".cache" / "pipeline.json")
+    state = pipeline.load_state(state_file)
+    was_clean = isinstance(state.get("completed"), str) and state.get("outputs") == pipeline.outputs_hash(root)
+    sources.record("yugipedia", pages_read, root / "sources.json")
+    if was_clean:
+        pipeline.save_state(state["completed"], state_file, root)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--check", action="store_true",
@@ -548,7 +560,7 @@ def main() -> None:
         sys.exit("refusing to write:\n" + "\n".join(errors[:20]))
     ygjson.save_json(BANS, {"events": events})
     if (pages_read := sources.yugipedia(yugipedia.DEFAULT_CACHE)) is not None:
-        sources.record("yugipedia", pages_read)
+        record_yugipedia_source(pages_read)
     _counts(events)
     print(f"{len(new)} new today, {len(existing) + len(new) - len(events)} undated rows replaced")
     if unmatched:

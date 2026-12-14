@@ -48,6 +48,21 @@ NON_TOURNAMENT_LEGAL_IDS = frozenset({"68811206", "20240828"})
 TOURNAMENT_LEGAL_MATCH_WINNER_IDS = frozenset({"44910027"})
 # The sources of a TCG print that has no English printing: it was printed only in its `languages`.
 NO_ENGLISH = frozenset({"ygojson", "yugipedia"})
+# Monster frames whose main text box holds lore (flavorText) rather than rules/effect text.
+NORMAL_FRAMES = frozenset({"normal", "normal_pendulum"})
+# Official Yu-Gi-Oh! Monster Types, Spell/Trap subtypes, Monster subtypes, and Monster abilities.
+MONSTER_TYPES = frozenset({
+    "Aqua", "Beast", "Beast-Warrior", "Creator God", "Cyberse", "Dinosaur", "Divine-Beast",
+    "Dragon", "Fairy", "Fiend", "Fish", "Illusion", "Insect", "Machine", "Plant", "Psychic",
+    "Pyro", "Reptile", "Rock", "Sea Serpent", "Spellcaster", "Thunder", "Warrior",
+    "Winged Beast", "Wyrm", "Zombie",
+})
+SPELL_SUBTYPES = frozenset({"Continuous", "Equip", "Field", "Normal", "Quick-Play", "Ritual"})
+TRAP_SUBTYPES = frozenset({"Continuous", "Counter", "Normal"})
+MONSTER_SUBTYPES = frozenset({"Effect", "Fusion", "Link", "Normal", "Pendulum", "Ritual", "Synchro", "Xyz"})
+MONSTER_ABILITIES = frozenset({"Flip", "Gemini", "Spirit", "Toon", "Tuner", "Union"})
+KONAMI_FAQ_URL = "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid={cid}&request_locale=ja"
+YGORESOURCES_CARD_URL = "https://db.ygoresources.com/card#{cid}"
 
 _REGION = re.compile(r"^[^-]+-([A-Z]+)\d")
 _COLOUR_OR_ART_VARIANT = re.compile(r"^(blue|green|purple|red|silver|bronze|[a-g]|version-\d+)$")
@@ -56,18 +71,122 @@ _ILLEGAL_TEXT_RE = re.compile(
     r"cannot be used in a duel|cannot be used in official duels|only play this card if you were present at",
     re.IGNORECASE,
 )
+_WIKITEXT_LEAK_RE = re.compile(r"''|\[\[|\]\]|\{\{|\}\}|<br\b|<ref\b|<!--", re.IGNORECASE)
+_WIKI_TEMPLATE_RE = re.compile(r"\{\{[^{}]*\}\}")
+_QUOTED_RE = re.compile(r'"([^"]+)"')
+_TREATED_AS_ARCH_RE = re.compile(
+    r"This card is (?:also )?always treated as an? "
+    r'(?:((?:"[^"]+"(?:,\s*|\s+and\s+|,\s*and\s+)?)+)\s+card|card\s+("[^"]+"))\.',
+    re.IGNORECASE,
+)
+_TREATED_AS_NAME_RE = re.compile(
+    r'This card(?:\'s name)? is (?:also )?always treated as "([^"]+)"\.',
+    re.IGNORECASE,
+)
+
+
+def text_field_for(frame: str) -> str:
+    """The card text field holding a card's main text box: `flavorText` on Normal / Normal Pendulum monsters."""
+    return "flavorText" if frame in NORMAL_FRAMES else "effect"
+
+
+def clean_card_text(value: str) -> str:
+    """Clean raw card text: normalize CRLF to LF, strip MediaWiki italic/bold quotes and stray template braces."""
+    text = value.replace("\r\n", "\n").replace("\r", "\n")
+    text = _WIKI_TEMPLATE_RE.sub("", text)
+    text = text.replace("'''", "").replace("''", "")
+    text = text.replace("{{", "").replace("}}", "")
+    return text.strip()
+
+
+def wikitext_errors(where: str, text: str) -> list[str]:
+    """One error message if `text` contains raw MediaWiki / HTML markup leaks (e.g. `''`, `[[`, `{{`, `}}`, `<br>`)."""
+    if m := _WIKITEXT_LEAK_RE.search(text):
+        return [f"{where}: raw wikitext markup {m.group(0)!r} in text"]
+    return []
+
+
+def parse_always_treated_as(text: str) -> tuple[str | None, list[str]]:
+    """Extract `(treatedAsName, treatedAsArchetypes)` from English rules text ('always treated as')."""
+    if "always treated as" not in text.lower():
+        return None, []
+    name_m = _TREATED_AS_NAME_RE.search(text)
+    treated_name = name_m.group(1) if name_m else None
+    treated_archetypes: list[str] = []
+    for m in _TREATED_AS_ARCH_RE.finditer(text):
+        for arch in _QUOTED_RE.findall(m.group(1) or m.group(2)):
+            if arch not in treated_archetypes:
+                treated_archetypes.append(arch)
+    return treated_name, treated_archetypes
+
+
+def rulings_for(konami_id: int) -> dict[str, str]:
+    """Official ruling and Q&A URLs derived from a card's Konami Card Database `cid`."""
+    return {
+        "konami": KONAMI_FAQ_URL.format(cid=konami_id),
+        "ygoresources": YGORESOURCES_CARD_URL.format(cid=konami_id),
+    }
+
+
+def sync_card_mechanics(card: dict) -> dict:
+    """Recompute structured mechanics fields on `card` in place from its `typeline`, English text, and `konamiId`:
+    `subtypes`, `abilities`, `isTuner`, `hasEffect` (on monsters), `treatedAsName`, `treatedAsArchetypes`,
+    and `rulings`.
+    """
+    if card.get("kind") == "monster":
+        typeline = card.get("typeline") or []
+        subtypes = [t for t in typeline if t in MONSTER_SUBTYPES]
+        abilities = [t for t in typeline if t in MONSTER_ABILITIES]
+        if subtypes:
+            card["subtypes"] = subtypes
+        else:
+            card.pop("subtypes", None)
+        if abilities:
+            card["abilities"] = abilities
+        else:
+            card.pop("abilities", None)
+        if typeline:
+            card["isTuner"] = "Tuner" in abilities
+            card["hasEffect"] = False if card.get("frame") in NORMAL_FRAMES else ("Effect" in subtypes)
+        elif card.get("frame") in NORMAL_FRAMES:
+            card["hasEffect"] = False
+    else:
+        card.pop("subtypes", None)
+        card.pop("abilities", None)
+
+    en = (card.get("text") or {}).get("en") or {}
+    blob = "\n".join(v for k in ("effect", "flavorText", "pendulumEffect") if (v := en.get(k)))
+    treated_name, treated_archetypes = parse_always_treated_as(blob)
+    if treated_name:
+        card["treatedAsName"] = treated_name
+    else:
+        card.pop("treatedAsName", None)
+    if treated_archetypes:
+        card["treatedAsArchetypes"] = treated_archetypes
+    else:
+        card.pop("treatedAsArchetypes", None)
+
+    konami_id = (card.get("identifiers") or {}).get("konamiId")
+    if isinstance(konami_id, int):
+        card["rulings"] = rulings_for(konami_id)
+    else:
+        card.pop("rulings", None)
+    return card
+
+
+def _en_main_text(card: Mapping) -> str:
+    en = (card.get("text") or {}).get("en") or {}
+    return en.get("effect") or en.get("flavorText") or ""
 
 
 def is_match_winner_text(card: Mapping) -> bool:
-    """True when the card's English effect text carries a Match-winning condition."""
-    effect = ((card.get("text") or {}).get("en") or {}).get("effect") or ""
-    return bool(_MATCH_WINNER_RE.search(effect))
+    """True when the card's English text carries a Match-winning condition."""
+    return bool(_MATCH_WINNER_RE.search(_en_main_text(card)))
 
 
 def has_illegal_text(card: Mapping) -> bool:
-    """True when the card's English effect text states it cannot be played in official Duels."""
-    effect = ((card.get("text") or {}).get("en") or {}).get("effect") or ""
-    return bool(_ILLEGAL_TEXT_RE.search(effect))
+    """True when the card's English text states it cannot be played in official Duels."""
+    return bool(_ILLEGAL_TEXT_RE.search(_en_main_text(card)))
 
 
 def sync_playability(
@@ -415,6 +534,95 @@ def _region_language_error(set_id: str, pid: str, lang: str, region: str | None)
     return f"print {pid}: region {region!r} disagrees with language {lang!r}"
 
 
+def _check_card_hygiene(card: dict) -> list[str]:
+    """Check text hygiene, typed subtype fields, unknown ATK/DEF, typeline/subtypes/abilities, and rulings."""
+    errors: list[str] = []
+    cid, kind, frame = card["id"], card["kind"], card["frame"]
+    is_normal = frame in NORMAL_FRAMES
+    for lang, entry in sorted((card.get("text") or {}).items()):
+        for field in ("effect", "flavorText", "pendulumEffect"):
+            if val := entry.get(field):
+                errors += wikitext_errors(f"card {cid} ({lang}.{field})", val)
+        if is_normal and "effect" in entry:
+            errors.append(f"card {cid} ({lang}): Normal monster must store lore in flavorText, not effect")
+        if not is_normal and "flavorText" in entry:
+            errors.append(f"card {cid} ({lang}): non-Normal card must not carry flavorText")
+    if is_normal and card["hasEffect"]:
+        errors.append(f"card {cid}: Normal monster cannot have hasEffect=True")
+
+    if kind in ("monster", "token"):
+        if "monsterType" not in card:
+            errors.append(f"card {cid}: {kind} must declare monsterType")
+        if "spellTrapSubtype" in card or "skillCharacter" in card:
+            errors.append(f"card {cid}: {kind} must not carry spellTrapSubtype or skillCharacter")
+    elif kind == "spell":
+        if card.get("spellTrapSubtype") not in SPELL_SUBTYPES:
+            errors.append(f"card {cid}: spell must have spellTrapSubtype in {sorted(SPELL_SUBTYPES)}")
+        if "monsterType" in card or "skillCharacter" in card:
+            errors.append(f"card {cid}: spell must not carry monsterType or skillCharacter")
+    elif kind == "trap":
+        if card.get("spellTrapSubtype") not in TRAP_SUBTYPES:
+            errors.append(f"card {cid}: trap must have spellTrapSubtype in {sorted(TRAP_SUBTYPES)}")
+        if "monsterType" in card or "skillCharacter" in card:
+            errors.append(f"card {cid}: trap must not carry monsterType or skillCharacter")
+    elif kind == "skill":
+        if "skillCharacter" not in card:
+            errors.append(f"card {cid}: skill must declare skillCharacter")
+        if "monsterType" in card or "spellTrapSubtype" in card:
+            errors.append(f"card {cid}: skill must not carry monsterType or spellTrapSubtype")
+
+    if "atk" in card and card.get("atkUnknown"):
+        errors.append(f"card {cid}: cannot have both atk and atkUnknown")
+    if "def" in card and card.get("defUnknown"):
+        errors.append(f"card {cid}: cannot have both def and defUnknown")
+    if kind == "monster":
+        if "atk" not in card and not card.get("atkUnknown"):
+            errors.append(f"card {cid}: monster must declare atk or atkUnknown")
+        if frame == "link":
+            if "def" in card or card.get("defUnknown"):
+                errors.append(f"card {cid}: link monster cannot have def or defUnknown")
+        elif "def" not in card and not card.get("defUnknown"):
+            errors.append(f"card {cid}: non-link monster must declare def or defUnknown")
+        typeline = card.get("typeline")
+        if not typeline:
+            errors.append(f"card {cid}: monster must declare typeline")
+        else:
+            if "monsterType" in card and typeline[0] != card["monsterType"]:
+                errors.append(
+                    f"card {cid}: typeline[0] {typeline[0]!r} does not match monsterType {card['monsterType']!r}"
+                )
+            rest = typeline[1:]
+            subtypes = [t for t in rest if t in MONSTER_SUBTYPES]
+            abilities = [t for t in rest if t in MONSTER_ABILITIES]
+            if len(subtypes) + len(abilities) != len(rest):
+                errors.append(f"card {cid}: typeline {typeline!r} has unexpected token after monsterType")
+            if card.get("subtypes") != subtypes:
+                errors.append(f"card {cid}: subtypes {card.get('subtypes')!r} does not match typeline {subtypes!r}")
+            expected_abilities = abilities or None
+            if card.get("abilities") != expected_abilities:
+                errors.append(
+                    f"card {cid}: abilities {card.get('abilities')!r} does not match typeline {expected_abilities!r}"
+                )
+            if card["isTuner"] != ("Tuner" in abilities):
+                errors.append(f"card {cid}: isTuner={card['isTuner']} disagrees with typeline {typeline!r}")
+            expected_effect = False if is_normal else ("Effect" in subtypes)
+            if card["hasEffect"] != expected_effect:
+                errors.append(f"card {cid}: hasEffect={card['hasEffect']} disagrees with typeline {typeline!r}")
+    else:
+        if card.get("atkUnknown") or card.get("defUnknown"):
+            errors.append(f"card {cid}: {kind} cannot have atkUnknown or defUnknown")
+        if "typeline" in card or "subtypes" in card or "abilities" in card:
+            errors.append(f"card {cid}: {kind} must not carry typeline, subtypes, or abilities")
+
+    kid = (card.get("identifiers") or {}).get("konamiId")
+    if isinstance(kid, int):
+        if card.get("rulings") != rulings_for(kid):
+            errors.append(f"card {cid}: rulings {card.get('rulings')!r} does not match konamiId {kid}")
+    elif "rulings" in card:
+        errors.append(f"card {cid}: rulings present without identifiers.konamiId")
+    return errors
+
+
 def _check_cards(sets: list[dict], files: dict[str, dict], archetype_slugs: set[str],
                  product_owner: dict[int, str],
                  cm_owner: dict[int, str] | None = None) -> tuple[list[str], set[str], set[str]]:
@@ -441,6 +649,7 @@ def _check_cards(sets: list[dict], files: dict[str, dict], archetype_slugs: set[
                 errors.append(f"card {cid}: name must equal names.en")
             for lang, name in sorted(card["names"].items()):
                 errors += spacing_errors(f"card {cid} ({lang})", name)
+            errors += _check_card_hygiene(card)
             errors += [f"card {cid}: archetype {a} is not in archetypes.json" for a in card.get("archetypes", [])
                        if a not in archetype_slugs]
             if (cm_meta := (card.get("identifiers") or {}).get("cardmarketMetacardId")) is not None:

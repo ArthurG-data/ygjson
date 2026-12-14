@@ -269,15 +269,21 @@ def ygojson_names(g: dict) -> dict[str, str]:
     return {lang: name for lang, name in names.items() if lang != "en"}
 
 
-def ygojson_text(g: dict) -> dict[str, dict]:
-    """{language: {effect?, pendulumEffect?}} YGOJSON's card `g` gives in the languages but English: never a text it
-    marks `official: false`, nor an empty one (a null entry is one)."""
+def ygojson_text(g: dict, frame: str = "") -> dict[str, dict]:
+    """{language: {effect?, flavorText?, pendulumEffect?}} YGOJSON's card `g` gives in the languages but English: never
+    a text it marks `official: false`, nor an empty one (a null entry is one). Normal / Normal Pendulum lore goes to
+    `flavorText`."""
+    main_field = ygjson.text_field_for(frame)
     out = {}
     for lang, entry in (g.get("text") or {}).items():
         t = entry or {}
         if lang == "en" or t.get("official") is False:
             continue
-        found = {k: t[k] for k in ("effect", "pendulumEffect") if t.get(k) and t[k].strip()}
+        found = {}
+        if (raw_eff := t.get("effect")) and (cleaned := ygjson.clean_card_text(raw_eff)):
+            found[main_field] = cleaned
+        if (raw_pend := t.get("pendulumEffect")) and (cleaned := ygjson.clean_card_text(raw_pend)):
+            found["pendulumEffect"] = cleaned
         if found and languages({lang: "x"}):
             out[lang] = found
     return out
@@ -299,13 +305,14 @@ def apply_card(card: dict, g: dict) -> None:
     # YGOJSON's text is rewritten afresh: official Konami text and Yugipedia fallbacks outlive a run.
     text = {lang: t for lang, t in (card.get("text") or {}).items()
             if lang == "en" or t.get("source") in ("konami", "yugipedia")}
-    for lang, entry in ygojson_text(g).items():
+    for lang, entry in ygojson_text(g, card.get("frame", "")).items():
         if text.get(lang, {}).get("source") != "konami":
             text[lang] = entry
     if text:
         card["text"] = text
     else:
         card.pop("text", None)
+    ygjson.sync_card_mechanics(card)
 
 
 def match_series(archetypes: list[dict], series: list[dict]) -> dict[str, dict]:

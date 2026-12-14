@@ -27,12 +27,12 @@
    "isTournamentLegal": false,
    "isTuner": false,
    "kind": "spell",
-   "monsterType": "Normal",
    "name": "Ojamandala",
    "names": {
     "en": "Ojamandala"
    },
    "prints": [],
+   "spellTrapSubtype": "Normal",
    "text": {
     "en": {
      "effect": "Pay 1000 Life Points. Special Summon 1 \"Ojama Green\", \"Ojama Yellow\" and \"Ojama Black\" from your Graveyard."
@@ -65,7 +65,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "spell",
-   "monsterType": "Normal",
    "name": "Conviction of the Unchained",
    "names": {
     "en": "Conviction of the Unchained",
@@ -83,6 +82,7 @@
      "source": "yugipedia"
     }
    ],
+   "spellTrapSubtype": "Normal",
    "text": {
     "en": {
      "effect": "Target up to 2 Spells/Traps on the field, including a card you control; destroy them, then if you destroyed a face-down card, you can send 1 \"Unchained\" monster from your Deck to the GY. If this card on the field is destroyed by an \"Unchained\" card's effect: You can Special Summon 1 Level 8 \"Unchained\" monster from your Deck, then you can shuffle 1 card each from both your hand and your opponent's GY into the Deck. You can only use each effect of \"Conviction of the Unchained\" once per turn."
@@ -136,6 +136,9 @@
      "set": "yu-gi-oh-ocg-stories-volume-8-promotional-card-jp",
      "source": "yugipedia"
     }
+   ],
+   "subtypes": [
+    "Effect"
    ],
    "text": {
     "en": {
@@ -195,6 +198,9 @@
      "source": "yugipedia"
     }
    ],
+   "subtypes": [
+    "Effect"
+   ],
    "text": {
     "en": {
      "effect": "If \"Sinful Spoils of Subversion - Snake-Eye\" or \"Snake-Eyes Poplar\" is in either GY, you can Special Summon this card (from your hand). You can only Special Summon \"Diabellstar, the Seeker of Sinful Spoils\" once per turn this way. You can only use each of the following effects of \"Diabellstar, the Seeker of Sinful Spoils\" once per turn. You can banish 1 \"Sinful Spoils of Doom - Rciela\" from your GY; destroy all Spells/Traps your opponent controls. During your opponent's turn (Quick Effect): You can banish 1 \"Sinful Spoils of Betrayal - Silvera\" from your GY; destroy all monsters your opponent controls."
@@ -240,6 +246,9 @@
     "ja": "極限を超えし者－バスター・ブレイダー"
    },
    "prints": [],
+   "subtypes": [
+    "Effect"
+   ],
    "text": {
     "en": {
      "effect": "If this card is in your hand or GY: You can discard 1 Spell; Special Summon this card, and if you do, its name becomes \"Buster Blader\", also banish it when it leaves the field. You can only use this effect of \"Buster Blader, the One Who Surpasses the Limits\" once per turn. Gains 500 ATK for each Attack Position monster your opponent controls. When this card destroys a monster by battle: You can discard 1 card; Special Summon that monster to your field."
@@ -273,7 +282,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "spell",
-   "monsterType": "Continuous",
    "name": "Wicked Canon",
    "names": {
     "en": "Wicked Canon",
@@ -291,6 +299,7 @@
      "source": "yugipedia"
     }
    ],
+   "spellTrapSubtype": "Continuous",
    "tcgDate": "2027-02-16",
    "text": {
     "en": {
@@ -321,7 +330,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "trap",
-   "monsterType": "Normal",
    "name": "Hope for the Future",
    "names": {
     "en": "Hope for the Future",
@@ -339,6 +347,7 @@
      "source": "yugipedia"
     }
    ],
+   "spellTrapSubtype": "Normal",
    "tcgDate": "2027-02-16",
    "text": {
     "en": {
@@ -395,10 +404,13 @@
      "source": "yugipedia"
     }
    ],
+   "subtypes": [
+    "Effect"
+   ],
    "tcgDate": "2027-02-25",
    "text": {
     "en": {
-     "effect": "If this card is in your hand and a card that has a coin tossing effect is on the field: You can Special Summon this card. You can only use this effect of \"Arcana Force VIII - The Strength\" once per turn. If this card is Summoned: Toss a coin.\r\n● Heads: Take control of 1 monster your opponent controls.\r\n● Tails: Your opponent takes control of 1 other monster you control."
+     "effect": "If this card is in your hand and a card that has a coin tossing effect is on the field: You can Special Summon this card. You can only use this effect of \"Arcana Force VIII - The Strength\" once per turn. If this card is Summoned: Toss a coin.\n● Heads: Take control of 1 monster your opponent controls.\n● Tails: Your opponent takes control of 1 other monster you control."
     }
    },
    "typeline": [
@@ -484,9 +496,17 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24075&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#24075"
+   },
+   "subtypes": [
+    "Link",
+    "Effect"
+   ],
    "text": {
     "en": {
-     "effect": "2+ Spellcaster monsters\r\nIf this card is Special Summoned from the Extra Deck: You can equip 1 \"Magistus\" or Spellcaster monster from your Extra Deck to this card as an Equip Spell. You can discard 1 card; return all Fusion, Synchro, Xyz, and Link Monsters from your opponent's field and GY to the Extra Deck. During your opponent's Main Phase (Quick Effect): You can add 1 \"Magistus\" card from your GY or banishment to your hand. You can only use 1 \"Trinitas Magistus\" effect per turn, and only once that turn."
+     "effect": "2+ Spellcaster monsters\nIf this card is Special Summoned from the Extra Deck: You can equip 1 \"Magistus\" or Spellcaster monster from your Extra Deck to this card as an Equip Spell. You can discard 1 card; return all Fusion, Synchro, Xyz, and Link Monsters from your opponent's field and GY to the Extra Deck. During your opponent's Main Phase (Quick Effect): You can add 1 \"Magistus\" card from your GY or banishment to your hand. You can only use 1 \"Trinitas Magistus\" effect per turn, and only once that turn."
     },
     "ja": {
      "effect": "魔法使い族モンスター２体以上\nこのカード名の①②③の効果は１ターンに１度、いずれか１つしか使用できない。\n①：このカードがEXデッキから特殊召喚した場合に発動できる。EXデッキから「マギストス」モンスターか魔法使い族モンスター１体を装備魔法カード扱いでこのカードに装備する。\n②：手札を１枚捨てて発動できる。相手のフィールド・墓地の融合・S・X・Lモンスターを全てEXデッキに戻す。\n③：相手メインフェイズに発動できる。自分の墓地・除外状態の「マギストス」カード１枚を手札に加える。",
@@ -573,9 +593,17 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24076&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#24076"
+   },
+   "subtypes": [
+    "Fusion",
+    "Effect"
+   ],
    "text": {
     "en": {
-     "effect": "1 \"Magistus\" monster + 1 Spellcaster monster\r\nIf this card is Special Summoned from the Extra Deck: You can target 1 card your opponent controls; destroy it. When your opponent activates a monster effect, or their monster declares an attack, except during the turn this card was Special Summoned (Quick Effect): You can banish this card; Special Summon 1 \"Magistus\" or \"Invoked\" monster from your Extra Deck, except \"Invoked Magistus Heruvim\". You can only use each effect of \"Invoked Magistus Heruvim\" once per turn."
+     "effect": "1 \"Magistus\" monster + 1 Spellcaster monster\nIf this card is Special Summoned from the Extra Deck: You can target 1 card your opponent controls; destroy it. When your opponent activates a monster effect, or their monster declares an attack, except during the turn this card was Special Summoned (Quick Effect): You can banish this card; Special Summon 1 \"Magistus\" or \"Invoked\" monster from your Extra Deck, except \"Invoked Magistus Heruvim\". You can only use each effect of \"Invoked Magistus Heruvim\" once per turn."
     },
     "ja": {
      "effect": "「マギストス」モンスター＋魔法使い族モンスター\nこのカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。\n①：このカードがEXデッキから特殊召喚した場合、相手フィールドのカード１枚を対象として発動できる。そのカードを破壊する。\n②：相手がモンスターの効果を発動した時、または相手モンスターの攻撃宣言時、このターンに特殊召喚されていないこのカードを除外して発動できる。「召喚獣マギストス・ヘルヴィム」を除く、「マギストス」モンスターか「召喚獣」モンスター１体をEXデッキから特殊召喚する。",
@@ -662,7 +690,15 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24077&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#24077"
+   },
    "scale": 9,
+   "subtypes": [
+    "Pendulum",
+    "Effect"
+   ],
    "text": {
     "en": {
      "effect": "[ Pendulum Effect ] Each time a Spell Card is activated, place 1 Spell Counter on this card when it resolves. During your Main Phase: You can destroy this card, and if you do, add 1 \"Magistus\" or \"Endymion\" monster from your Deck to your hand, except a Level 7 monster. You can only use this effect of \"Endymion, the Lord of Magistus\" once per turn.\n[ Monster Effect ] Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand or Extra Deck) by banishing 1 face-up Spell you control. You can only Special Summon \"Endymion, the Lord of Magistus\" once per turn this way. Cannot be destroyed by battle or card effects while equipped with an Equip Card. At the end of the Damage Step, if this card attacked: You can banish 1 face-up Spell you control, or remove 3 Spell Counters from your field; this card gains 500 ATK, also it can attack again in a row.",
@@ -754,6 +790,13 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24078&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#24078"
+   },
+   "subtypes": [
+    "Effect"
+   ],
    "text": {
     "en": {
      "effect": "If this card is in your hand and a \"Magistus\" monster is on the field: You can Special Summon this card. You can target 1 face-up monster your opponent controls; negate its effects until the end of this turn. If this card is sent to the GY: You can banish it, then target 1 \"Magistus\" or \"Witchcrafter\" monster in your GY; Special Summon it. You can only use each effect of \"Magistus Witchcrafter Aruru\" once per turn."
@@ -796,7 +839,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "spell",
-   "monsterType": "Quick-Play",
    "name": "Wisprath Magistus",
    "names": {
     "en": "Wisprath Magistus",
@@ -838,6 +880,11 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24079&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#24079"
+   },
+   "spellTrapSubtype": "Quick-Play",
    "text": {
     "en": {
      "effect": "Target 1 \"Magistus\" or Spellcaster monster you control and 1 face-up monster your opponent controls; equip that opponent's face-up monster to your monster as an Equip Spell that gives it 500 ATK. During your Main Phase, if this card is in your GY: You can target 1 Fusion, Synchro, Xyz, or Link Monster in your GY; shuffle both it and this card into the Deck. You can only use 1 \"Wisprath Magistus\" effect per turn, and only once that turn."
@@ -876,7 +923,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "spell",
-   "monsterType": "Quick-Play",
    "name": "Dunamis Magistus",
    "names": {
     "en": "Dunamis Magistus",
@@ -900,6 +946,11 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24074&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#24074"
+   },
+   "spellTrapSubtype": "Quick-Play",
    "text": {
     "en": {
      "effect": "Target 1 Fusion, Synchro, Xyz, or Link Monster Card you control; return it to the Extra Deck, then you can Special Summon 1 \"Magistus\" monster of the same type (Fusion, Synchro, Xyz, Link) from your Extra Deck. During your Main Phase: You can banish this card from your GY, then target 1 Xyz Monster you control; attach 1 \"Magistus\" monster from your Deck to it. You can only use each effect of \"Dunamis Magistus\" once per turn."
@@ -966,6 +1017,9 @@
      "set": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp",
      "source": "yugipedia"
     }
+   ],
+   "subtypes": [
+    "Effect"
    ],
    "text": {
     "en": {
@@ -1034,6 +1088,9 @@
      "source": "yugipedia"
     }
    ],
+   "subtypes": [
+    "Effect"
+   ],
    "text": {
     "en": {
      "effect": "If this card is added from the Deck to your hand, except by drawing it: You can Special Summon it. If this card is Special Summoned: You can pay half your LP; destroy as many other monsters on the field as possible, and if you do, inflict damage to your opponent equal to the highest ATK on the field among the destroyed face-up monsters they own, and if you do that, this card gains that much ATK. If this card is destroyed: You can add 1 \"Final Geas\" from your Deck to your hand. You can only use each effect of \"Gandora-X the Blackmetal Rampaging Dragon\" once per turn."
@@ -1101,6 +1158,9 @@
      "source": "yugipedia"
     }
    ],
+   "subtypes": [
+    "Effect"
+   ],
    "text": {
     "en": {
      "effect": "If you have a banished LIGHT or DARK monster, you can Special Summon this card (from your hand). You can only Special Summon \"Illusion Palladium Oracle Mahad\" once per turn this way. This card's original ATK is doubled while a DARK monster is on the field. If this card destroys a monster by battle and you have \"Dark Magician\" in your field or GY: Inflict damage to your opponent equal to the destroyed monster's original ATK."
@@ -1137,7 +1197,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "spell",
-   "monsterType": "Normal",
    "name": "Cubic Vajra",
    "names": {
     "en": "Cubic Vajra",
@@ -1164,6 +1223,7 @@
      "source": "yugipedia"
     }
    ],
+   "spellTrapSubtype": "Normal",
    "text": {
     "en": {
      "effect": "Add 1 card from your Deck to your hand that has an effect that places Cubic Counter(s), then if you added a monster, inflict 800 damage to your opponent. You can banish this card from your GY; Special Summon 1 \"Vijam the Cubic Seed\" from your GY, then you can Fusion Summon 1 \"Cubic\" Fusion Monster from your Extra Deck, using monsters from your hand or field. You can only use each effect of \"Cubic Vajra\" once per turn."
@@ -1193,7 +1253,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "trap",
-   "monsterType": "Continuous",
    "name": "Time Chain",
    "names": {
     "en": "Time Chain",
@@ -1211,6 +1270,7 @@
      "source": "yugipedia"
     }
    ],
+   "spellTrapSubtype": "Continuous",
    "text": {
     "en": {
      "effect": "Destroy this card during your opponent's 2nd Standby Phase after activation. Activate this card when your monster is targeted for an attack: Neither battling monster can be destroyed by that battle, also banish them after damage calculation until their controller's 2nd Standby Phase. Negate the activated effects of monsters with the same original name as monsters that are currently banished by this card's effect. During your Draw Phase, instead of conducting your normal draw: You can add 1 monster from your Deck to your hand."
@@ -1243,7 +1303,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "trap",
-   "monsterType": "Normal",
    "name": "Enhanced Counter",
    "names": {
     "en": "Enhanced Counter",
@@ -1261,9 +1320,10 @@
      "source": "yugipedia"
     }
    ],
+   "spellTrapSubtype": "Normal",
    "text": {
     "en": {
-     "effect": "Activate 1 of these effects;\r\n● When a card or effect is activated that would inflict damage to you: Make that effect damage to you 0. Immediately after that effect resolves, 1 face-up monster you control gains ATK equal to the damage you would have taken.\r\n● During damage calculation, if your monster battles an opponent's monster: Your battling monster gains ATK equal to that opponent's monster's ATK during damage calculation only.\r\n● When you take battle or effect damage: Inflict damage to your opponent equal to the damage you took."
+     "effect": "Activate 1 of these effects;\n● When a card or effect is activated that would inflict damage to you: Make that effect damage to you 0. Immediately after that effect resolves, 1 face-up monster you control gains ATK equal to the damage you would have taken.\n● During damage calculation, if your monster battles an opponent's monster: Your battling monster gains ATK equal to that opponent's monster's ATK during damage calculation only.\n● When you take battle or effect damage: Inflict damage to your opponent equal to the damage you took."
     }
    }
   },
@@ -1290,7 +1350,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "trap",
-   "monsterType": "Normal",
    "name": "Dragon's Orb",
    "names": {
     "en": "Dragon's Orb",
@@ -1308,6 +1367,7 @@
      "source": "yugipedia"
     }
    ],
+   "spellTrapSubtype": "Normal",
    "text": {
     "en": {
      "effect": "The activation and effects of Dragon monster effects activated on your field cannot be negated this turn. If you control a Dragon monster that is a Normal Monster or whose effects are negated: You can banish this card from your GY; add 2 Dragon monsters from your Deck to your hand with the same ATK/DEF as each other, but different names. You can only use this effect of \"Dragon's Orb\" once per turn."
@@ -1337,7 +1397,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "trap",
-   "monsterType": "Normal",
    "name": "Warrior's Devotion",
    "names": {
     "en": "Warrior's Devotion",
@@ -1355,6 +1414,7 @@
      "source": "yugipedia"
     }
    ],
+   "spellTrapSubtype": "Normal",
    "text": {
     "en": {
      "effect": "Send 1 Warrior monster from your hand or Deck to the GY, then target 1 face-up monster your opponent controls; it loses ATK equal to the sent monster's ATK. If a Warrior monster(s) you control would be destroyed by battle or card effect, you can banish this card from your GY instead. You can only use each effect of \"Warrior's Devotion\" once per turn."
@@ -1384,7 +1444,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "trap",
-   "monsterType": "Normal",
    "name": "High Speed Aria",
    "names": {
     "en": "High Speed Aria",
@@ -1402,9 +1461,10 @@
      "source": "yugipedia"
     }
    ],
+   "spellTrapSubtype": "Normal",
    "text": {
     "en": {
-     "effect": "Activate 1 of these effects, then send 1 card from your hand to the GY;\r\n● Target 1 monster in either GY; Special Summon it to your field.\r\n● Fusion Summon 1 Fusion Monster from your Extra Deck, using monsters from your hand or field.\r\n● Ritual Summon 1 Ritual Monster from your hand, by Tributing monsters from your hand or field whose total Levels equal or exceed its Level."
+     "effect": "Activate 1 of these effects, then send 1 card from your hand to the GY;\n● Target 1 monster in either GY; Special Summon it to your field.\n● Fusion Summon 1 Fusion Monster from your Extra Deck, using monsters from your hand or field.\n● Ritual Summon 1 Ritual Monster from your hand, by Tributing monsters from your hand or field whose total Levels equal or exceed its Level."
     }
    }
   },
@@ -1416,7 +1476,7 @@
    "games": [
     "paper"
    ],
-   "hasEffect": true,
+   "hasEffect": false,
    "id": "100464001",
    "identifiers": {
     "ygoprodeckId": 100464001
@@ -1453,9 +1513,12 @@
      "source": "yugipedia"
     }
    ],
+   "subtypes": [
+    "Normal"
+   ],
    "text": {
     "en": {
-     "effect": "''Records everything in this world and makes judgments on the souls that travel to the underworld. The voice that hands down the verdict has a \"Gwawwaa\" sound to it.''"
+     "flavorText": "Records everything in this world and makes judgments on the souls that travel to the underworld. The voice that hands down the verdict has a \"Gwawwaa\" sound to it."
     }
    },
    "typeline": [
@@ -1511,9 +1574,12 @@
      "source": "yugipedia"
     }
    ],
+   "subtypes": [
+    "Effect"
+   ],
    "text": {
     "en": {
-     "effect": "If this card is in your hand and you control a Normal Monster or a Dinosaur monster: You can Special Summon this card. If this card is destroyed by battle or card effect and sent to the GY: You can equip this card to 1 face-up monster on the field as an Equip Spell with these effects.\r\n● The equipped monster loses 2400 ATK.\r\n● If the equipped monster has 2500 or more original ATK, neither player can activate its effects.\r\nYou can only use each effect of \"Black Shasta\" once per turn."
+     "effect": "If this card is in your hand and you control a Normal Monster or a Dinosaur monster: You can Special Summon this card. If this card is destroyed by battle or card effect and sent to the GY: You can equip this card to 1 face-up monster on the field as an Equip Spell with these effects.\n● The equipped monster loses 2400 ATK.\n● If the equipped monster has 2500 or more original ATK, neither player can activate its effects.\nYou can only use each effect of \"Black Shasta\" once per turn."
     }
    },
    "typeline": [
@@ -1566,9 +1632,13 @@
      "source": "yugipedia"
     }
    ],
+   "subtypes": [
+    "Synchro",
+    "Effect"
+   ],
    "text": {
     "en": {
-     "effect": "1 Tuner + 1+ non-Tuners\r\nWhen the fourth attack of each turn is declared: You can make this card's ATK become 4000. You can banish up to 4 cards from your hand, then activate this effect based on the number banished (but you can only use each of these effects of \"Craydeath the Four Dimensional Dragon\" once per turn);\r\n● 1: Special Summon 1 Level 4 or lower monster from your hand.\r\n● 2: Banish 1 Level 4 or lower monster on the field.\r\n● 3: Send 1 DARK monster from your Deck to the GY.\r\n● 4: Draw 5 cards instead of 1 for your normal draw during your next Draw Phase."
+     "effect": "1 Tuner + 1+ non-Tuners\nWhen the fourth attack of each turn is declared: You can make this card's ATK become 4000. You can banish up to 4 cards from your hand, then activate this effect based on the number banished (but you can only use each of these effects of \"Craydeath the Four Dimensional Dragon\" once per turn);\n● 1: Special Summon 1 Level 4 or lower monster from your hand.\n● 2: Banish 1 Level 4 or lower monster on the field.\n● 3: Send 1 DARK monster from your Deck to the GY.\n● 4: Draw 5 cards instead of 1 for your normal draw during your next Draw Phase."
     }
    },
    "typeline": [
@@ -1625,9 +1695,13 @@
      "source": "yugipedia"
     }
    ],
+   "subtypes": [
+    "Link",
+    "Effect"
+   ],
    "text": {
     "en": {
-     "effect": "2 Effect Monsters\r\nIf this card is Special Summoned: You can discard 1 card; this card gains this effect based on the discarded card's type (Monster, Spell, Trap).\r\n● Monster: Gains 800 ATK.\r\n● Spell: If a monster(s) you control would be destroyed by card effect, you can destroy this card instead.\r\n● Trap: Once per turn, if a monster(s) is Special Summoned to a zone(s) this card points to: You can destroy all monsters this card points to.\r\nYou can only use this effect of \"Triad Proteus\" once per turn."
+     "effect": "2 Effect Monsters\nIf this card is Special Summoned: You can discard 1 card; this card gains this effect based on the discarded card's type (Monster, Spell, Trap).\n● Monster: Gains 800 ATK.\n● Spell: If a monster(s) you control would be destroyed by card effect, you can destroy this card instead.\n● Trap: Once per turn, if a monster(s) is Special Summoned to a zone(s) this card points to: You can destroy all monsters this card points to.\nYou can only use this effect of \"Triad Proteus\" once per turn."
     }
    },
    "typeline": [
@@ -1659,7 +1733,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "spell",
-   "monsterType": "Normal",
    "name": "Finger Game",
    "names": {
     "en": "Finger Game",
@@ -1677,6 +1750,7 @@
      "source": "yugipedia"
     }
    ],
+   "spellTrapSubtype": "Normal",
    "text": {
     "en": {
      "effect": "Each player places 2 cards from their Deck on top of their Deck in any order, then they declare a number from 0 to 4, then they excavate the top 2 cards of their Deck. The player(s) whose declared number is the same as the number of monsters among all 4 excavated cards adds 1 of their excavated cards to their hand, also they place the other on the bottom of their Deck. The player(s) whose declared number is not the same places their excavated cards on the bottom of their Deck in any order. You can only activate 1 \"Finger Game\" per turn."
@@ -1768,6 +1842,9 @@
      "source": "yugipedia"
     }
    ],
+   "subtypes": [
+    "Effect"
+   ],
    "text": {
     "en": {
      "effect": "If this card is Normal or Special Summoned: You can add 1 Level 7 or higher DARK monster with 2500 DEF, 1 \"Stairway to the Underworld\", or 1 \"Domain of the Dark Ruler\" from your Deck to your hand. If this card is Tributed or banished: You can target 1 Counter Trap in your GY; add it to your hand. You can only use each effect of \"Bau the Black Dog Beast\" once per turn."
@@ -1804,7 +1881,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "trap",
-   "monsterType": "Normal",
    "name": "Stairway to the Underworld",
    "names": {
     "en": "Stairway to the Underworld",
@@ -1859,6 +1935,7 @@
      "source": "yugipedia"
     }
    ],
+   "spellTrapSubtype": "Normal",
    "text": {
     "en": {
      "effect": "When your opponent activates a monster effect, or their monster declares an attack: Add up to 2 Level 7 or higher DARK monsters with 2500 DEF from your Deck to your hand. If a face-up DARK monster(s) you control is destroyed by battle or card effect while this card is in your GY: You can banish this card, then target 1 face-up monster your opponent controls; negate its effects. You can only use each effect of \"Stairway to the Underworld\" once per turn."
@@ -1891,7 +1968,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "trap",
-   "monsterType": "Counter",
    "name": "Domain of the Dark Ruler",
    "names": {
     "en": "Domain of the Dark Ruler",
@@ -1946,9 +2022,10 @@
      "source": "yugipedia"
     }
    ],
+   "spellTrapSubtype": "Counter",
    "text": {
     "en": {
-     "effect": "If you control no monsters, you can activate this card the turn it was Set. When your opponent activates a Spell/Trap Card and you have a Level 7 or higher DARK monster with 2500 DEF in your field or GY: Negate the activation, and if you do, destroy that card, then if this card was activated during your turn, you can apply this effect.\r\n● Neither player can activate Spell/Trap Cards for the rest of this turn.\r\nYou can only activate 1 \"Domain of the Dark Ruler\" per turn."
+     "effect": "If you control no monsters, you can activate this card the turn it was Set. When your opponent activates a Spell/Trap Card and you have a Level 7 or higher DARK monster with 2500 DEF in your field or GY: Negate the activation, and if you do, destroy that card, then if this card was activated during your turn, you can apply this effect.\n● Neither player can activate Spell/Trap Cards for the rest of this turn.\nYou can only activate 1 \"Domain of the Dark Ruler\" per turn."
     }
    }
   },
@@ -2037,9 +2114,12 @@
      "source": "yugipedia"
     }
    ],
+   "subtypes": [
+    "Effect"
+   ],
    "text": {
     "en": {
-     "effect": "Cannot be Normal Summoned/Set. Must first be Special Summoned (from your hand) by banishing 1 \"Cyber\" Spell/Trap from your GY. If this card is Special Summoned: You can add 1 of these cards from your Deck to your hand.\r\n● Machine \"Cyber\" monster, except a Level 6 monster\r\n● Spell/Trap that mentions \"Cyber Dragon\"\r\nYou cannot activate monster effects the turn you activate this effect, except Machine \"Cyber\" monsters'. You can only use this effect of \"Cyber Struve\" once per turn."
+     "effect": "Cannot be Normal Summoned/Set. Must first be Special Summoned (from your hand) by banishing 1 \"Cyber\" Spell/Trap from your GY. If this card is Special Summoned: You can add 1 of these cards from your Deck to your hand.\n● Machine \"Cyber\" monster, except a Level 6 monster\n● Spell/Trap that mentions \"Cyber Dragon\"\nYou cannot activate monster effects the turn you activate this effect, except Machine \"Cyber\" monsters'. You can only use this effect of \"Cyber Struve\" once per turn."
     }
    },
    "typeline": [
@@ -2131,6 +2211,9 @@
      "set": "premium-pack-2027-jp",
      "source": "yugipedia"
     }
+   ],
+   "subtypes": [
+    "Effect"
    ],
    "text": {
     "en": {
@@ -2227,6 +2310,9 @@
      "source": "yugipedia"
     }
    ],
+   "subtypes": [
+    "Effect"
+   ],
    "text": {
     "en": {
      "effect": "Cannot be Normal Summoned/Set. Must first be Special Summoned (from your hand) while you control a Machine \"Cyber\" monster. If this card is Special Summoned: You can add 1 \"Cyber Emergency\" from your Deck to your hand. If this card is banished: You can activate this effect; during the End Phase of this turn, shuffle up to 7 of your banished Machine \"Cyber\" monsters into the Deck. You can only use each effect of \"Cyber Alnair\" once per turn."
@@ -2321,6 +2407,9 @@
      "set": "premium-pack-2027-jp",
      "source": "yugipedia"
     }
+   ],
+   "subtypes": [
+    "Effect"
    ],
    "text": {
     "en": {
@@ -2417,6 +2506,9 @@
      "source": "yugipedia"
     }
    ],
+   "subtypes": [
+    "Effect"
+   ],
    "text": {
     "en": {
      "effect": "Gains 800 ATK while you have no cards in your hand. You can only use each of the following effects of \"Infernity Spear Bearer\" once per turn. If this card is Normal Summoned: You can Special Summon 1 \"Infernity\" monster with 0 ATK from your Deck, also you cannot Special Summon from the Extra Deck for the rest of this turn, except Synchro Monsters. You can banish this card and 1 other \"Infernity\" card from your GY; send 1 \"Void\" Spell/Trap from your Deck to the GY."
@@ -2511,6 +2603,9 @@
      "set": "premium-pack-2027-jp",
      "source": "yugipedia"
     }
+   ],
+   "subtypes": [
+    "Effect"
    ],
    "text": {
     "en": {
@@ -2607,9 +2702,13 @@
      "source": "yugipedia"
     }
    ],
+   "subtypes": [
+    "Synchro",
+    "Effect"
+   ],
    "text": {
     "en": {
-     "effect": "1 DARK Tuner + 2+ non-Tuners\r\nCannot be destroyed by card effects while you have a DARK monster with 0 ATK or DEF in your GY. You can only use each of the following effects of \"Void Ogre Dragon Zero\" once per turn. If this card is Synchro Summoned: You can send 1 \"Infernity\" monster from your Deck to the GY. When your opponent activates a card or effect and you have no cards in your hand (Quick Effect): You can negate the activation, and if you do, destroy that card, and if you do that, this card gains 500 ATK."
+     "effect": "1 DARK Tuner + 2+ non-Tuners\nCannot be destroyed by card effects while you have a DARK monster with 0 ATK or DEF in your GY. You can only use each of the following effects of \"Void Ogre Dragon Zero\" once per turn. If this card is Synchro Summoned: You can send 1 \"Infernity\" monster from your Deck to the GY. When your opponent activates a card or effect and you have no cards in your hand (Quick Effect): You can negate the activation, and if you do, destroy that card, and if you do that, this card gains 500 ATK."
     }
    },
    "typeline": [
@@ -2644,7 +2743,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "trap",
-   "monsterType": "Normal",
    "name": "Zero Gate of the Void",
    "names": {
     "en": "Zero Gate of the Void",
@@ -2699,6 +2797,7 @@
      "source": "yugipedia"
     }
    ],
+   "spellTrapSubtype": "Normal",
    "text": {
     "en": {
      "effect": "Skip your next Draw Phase. When an opponent's monster with ATK greater than or equal to your LP declares a direct attack and you have no cards in your hand: You can banish this card from your GY; negate the attack, and if you do, Special Summon 1 \"Void Ogre Dragon\" monster from your Extra Deck (this is treated as a Synchro Summon). While it is face-up in the Monster Zone, you take no damage. When it leaves the field, take 4000 damage."
@@ -2789,6 +2888,9 @@
      "set": "premium-pack-2027-jp",
      "source": "yugipedia"
     }
+   ],
+   "subtypes": [
+    "Effect"
    ],
    "text": {
     "en": {
@@ -2882,6 +2984,9 @@
      "source": "yugipedia"
     }
    ],
+   "subtypes": [
+    "Effect"
+   ],
    "text": {
     "en": {
      "effect": "If this card is Normal Summoned or flipped face-up: You can target 1 monster in your opponent's GY; Special Summon it to your field in Defense Position, but its effects are negated, also it becomes an Insect monster. If this card is sent to the GY and you control a face-up non-Insect monster: You can banish 1 face-up monster on the field until the End Phase. You can only use each effect of \"Beetle Gardna\" once per turn."
@@ -2918,7 +3023,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "spell",
-   "monsterType": "Normal",
    "name": "Arachno-Cannibalism",
    "names": {
     "en": "Arachno-Cannibalism",
@@ -2973,6 +3077,7 @@
      "source": "yugipedia"
     }
    ],
+   "spellTrapSubtype": "Normal",
    "text": {
     "en": {
      "effect": "Tribute 1 Insect monster from your hand or field; increase the Levels of all Insect monsters you currently control by the Level the Tributed monster had, then you can add 1 Insect monster from your Deck to your hand with the same Level as an Insect monster you control. You can banish this card from your GY and Tribute 1 Insect monster; draw 1 card. You can only use each effect of \"Arachno-Cannibalism\" once per turn."
@@ -3005,7 +3110,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "spell",
-   "monsterType": "Normal",
    "name": "White Prosperity",
    "names": {
     "en": "White Prosperity",
@@ -3060,6 +3164,7 @@
      "source": "yugipedia"
     }
    ],
+   "spellTrapSubtype": "Normal",
    "text": {
     "en": {
      "effect": "Special Summon up to 2 Level 4 or lower WATER monsters from your hand, then if you control 2 or more monsters with the same name, you can treat 1 of them as a Tuner. If a WATER monster(s) is Special Summoned from your GY while this card is in your GY, and you have another monster in your field or GY with the same name as 1 of them: You can banish this card from your GY; draw 2 cards. You can only use each effect of \"White Prosperity\" once per turn."
@@ -3092,7 +3197,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "spell",
-   "monsterType": "Continuous",
    "name": "White Nightmare",
    "names": {
     "en": "White Nightmare",
@@ -3147,6 +3251,7 @@
      "source": "yugipedia"
     }
    ],
+   "spellTrapSubtype": "Continuous",
    "text": {
     "en": {
      "effect": "Your WATER monsters with 3000 or more ATK can make up to 2 attacks on monsters during each Battle Phase. You can only use each of the following effects of \"White Nightmare\" once per turn. You can send any number of WATER monsters from your hand to the GY; WATER monsters you control gain 500 ATK for each monster sent to the GY this way for the rest of this turn. If this card is sent to the GY: You can Special Summon 1 WATER monster from your GY in Defense Position, and if you do, it is treated as a Tuner."
@@ -3179,7 +3284,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "trap",
-   "monsterType": "Normal",
    "name": "White Line",
    "names": {
     "en": "White Line",
@@ -3234,6 +3338,7 @@
      "source": "yugipedia"
     }
    ],
+   "spellTrapSubtype": "Normal",
    "text": {
     "en": {
      "effect": "If you control a WATER monster: Target 1 Attack Position monster your opponent controls; you take no effect damage for the rest of this turn, also change that monster to Defense Position, and if you do, negate its effects. If you control 2 or more monsters with the same name and this card is in your GY: You can Set this card, but banish it when it leaves the field. You can only use each effect of \"White Line\" once per turn."
@@ -3241,6 +3346,9 @@
    }
   },
   {
+   "abilities": [
+    "Tuner"
+   ],
    "archetypes": [
     "invoked"
    ],
@@ -3267,7 +3375,7 @@
    "isMatchWinner": false,
    "isPhysical": true,
    "isTournamentLegal": true,
-   "isTuner": false,
+   "isTuner": true,
    "kind": "monster",
    "level": 8,
    "monsterType": "Spellcaster",
@@ -3325,11 +3433,19 @@
      "source": "yugipedia"
     }
    ],
+   "subtypes": [
+    "Fusion",
+    "Effect"
+   ],
    "text": {
     "en": {
-     "effect": "1 Fusion, Synchro, Xyz, or Link Monster + 1 Spellcaster monster\r\n(This card is always treated as an \"Invoked\" and \"Magistus\" card.)\r\nIf this card is Fusion Summoned: You can activate this effect; until the end of this turn, all face-up monsters your opponent currently controls lose 1800 ATK, also negate their effects. You can banish this card from your GY, then target 1 \"Magistus\" or \"Aleister\" monster in your GY; Special Summon it. You can only use each effect of \"Ancient Dragon Priestess\" once per turn."
+     "effect": "1 Fusion, Synchro, Xyz, or Link Monster + 1 Spellcaster monster\n(This card is always treated as an \"Invoked\" and \"Magistus\" card.)\nIf this card is Fusion Summoned: You can activate this effect; until the end of this turn, all face-up monsters your opponent currently controls lose 1800 ATK, also negate their effects. You can banish this card from your GY, then target 1 \"Magistus\" or \"Aleister\" monster in your GY; Special Summon it. You can only use each effect of \"Ancient Dragon Priestess\" once per turn."
     }
    },
+   "treatedAsArchetypes": [
+    "Invoked",
+    "Magistus"
+   ],
    "typeline": [
     "Spellcaster",
     "Fusion",
@@ -3422,6 +3538,9 @@
      "source": "yugipedia"
     }
    ],
+   "subtypes": [
+    "Effect"
+   ],
    "text": {
     "en": {
      "effect": "If this card is Normal or Special Summoned: You can add 1 card that mentions \"Spell Counter\" in its effect  or 1 \"Endymion\" card from your Deck to your hand, except \"Rogue, the Dagger of Endymion\". During the Main Phase, if you have \"Regulus, the Prince of Endymion\" in your field or GY (Quick Effect): You can target 1 card your opponent controls; give control of this card to your opponent, and if you do, destroy that card. You can only use each effect of \"Rogue, the Dagger of Endymion\" once per turn."
@@ -3513,6 +3632,9 @@
      "set": "premium-pack-2027-jp",
      "source": "yugipedia"
     }
+   ],
+   "subtypes": [
+    "Effect"
    ],
    "text": {
     "en": {

@@ -54,7 +54,7 @@ def test_enrich_cards_updates_multilingual_text_backfills_dates_and_fixes_spell_
     cards = [
         # Missing konamiId + missing tcgDate despite dated TCG print
         {"id": "4031928", "passcode": 4031928, "name": "Change of Heart", "names": {"en": "Change of Heart"},
-         "kind": "spell", "frame": "spell", "monsterType": "Normal", "hasEffect": True, "isTuner": False,
+         "kind": "spell", "frame": "spell", "spellTrapSubtype": "Normal", "hasEffect": True, "isTuner": False,
          "identifiers": {"ygoprodeckId": 4031928},
          "text": {"en": {"effect": "Target 1 monster."}, "fr": {"effect": "Old stale YGOJSON text."}},
          "prints": [{"id": "mrd:4031928:MRD-060:ultra_rare", "set": "mrd", "number": "MRD-060", "rarity": "ultra_rare"}]},
@@ -64,7 +64,7 @@ def test_enrich_cards_updates_multilingual_text_backfills_dates_and_fixes_spell_
          "identifiers": {"ygoprodeckId": 10000030, "konamiId": 10113},
          "prints": [{"id": "misc:10000030:WJMP-JP018:ultra_rare", "set": "misc", "number": "WJMP-JP018",
                      "region": "JP", "rarity": "ultra_rare"}]},
-        # OCG Spell missing monsterType and ocgDate (Capsule Monster Chess)
+        # OCG Spell missing spellTrapSubtype and ocgDate (Capsule Monster Chess)
         {"id": "24056179", "passcode": 24056179, "name": "Capsule Monster Chess", "names": {"en": "Capsule Monster Chess"},
          "kind": "spell", "frame": "spell", "hasEffect": True, "isTuner": False,
          "identifiers": {"ygoprodeckId": 24056179, "konamiId": 23409}, "prints": []},
@@ -86,7 +86,7 @@ def test_enrich_cards_updates_multilingual_text_backfills_dates_and_fixes_spell_
 
     stats = imp.enrich_cards(cards, sets, by_locale, cdb, ja_details)
     assert stats["konamiIdsAdded"] == 1
-    assert stats["monsterTypesAdded"] == 1
+    assert stats["spellTrapSubtypesAdded"] == 1
     assert stats["tcgDatesAdded"] == 1
     assert stats["ocgDatesAdded"] == 1
 
@@ -96,7 +96,8 @@ def test_enrich_cards_updates_multilingual_text_backfills_dates_and_fixes_spell_
     assert coh["names"]["fr"] == "Changement de Cœur"
     assert coh["text"]["fr"] == {"effect": "Ciblez 1 monstre.", "source": "konami"}
     assert "tcgDate" not in magi
-    assert cmc["monsterType"] == "Field"
+    assert cmc["spellTrapSubtype"] == "Field"
+    assert "monsterType" not in cmc
     assert cmc["ocgDate"] == "2026-06-19"
     assert cmc["names"]["ja"] == "カプセル・モンスター・チェス"
 
@@ -112,13 +113,15 @@ def test_skill_character_truncation_and_missing_character_are_fixed():
         "id": 300101001, "name": "Test Skill", "type": "Skill Card", "frameType": "skill",
         "race": "Syrus Truesda", "misc_info": [{"has_effect": 1}],
     })
-    assert truncated["monsterType"] == "Syrus Truesdale"
+    assert truncated["skillCharacter"] == "Syrus Truesdale"
+    assert "monsterType" not in truncated
 
     missing = import_ygoprodeck.card_entry({
         "id": 300302044, "name": "Believe in your Bro", "type": "Skill Card", "frameType": "skill",
         "race": "", "misc_info": [{"has_effect": 1}],
     })
-    assert missing["monsterType"] == "Jaden & Syrus"
+    assert missing["skillCharacter"] == "Jaden & Syrus"
+    assert "monsterType" not in missing
 
 
 def test_rarities_konami_maps_numeric_ids_and_falls_back_to_canonical():
@@ -266,5 +269,43 @@ def test_konami_aware_import_ygojson_and_import_languages():
     assert import_languages.cards_to_read([tcg_first], [ygo]) == [tcg_first]
     skill_card = {**tcg_first, "id": "102", "kind": "skill"}
     assert import_languages.cards_to_read([skill_card], [ygo]) == []
+
+
+def test_backfill_monster_fields_from_babelcdb_and_konami_normal_flavor_text():
+    cards = [
+        # Monster missing monsterType/attribute/level/atk/def/typeline (like Ilios)
+        {"id": "19438484", "passcode": 19438484, "name": "Ilios the Black Sun Dragon",
+         "names": {"en": "Ilios the Black Sun Dragon"}, "kind": "monster", "frame": "effect",
+         "hasEffect": True, "isTuner": False, "identifiers": {"ygoprodeckId": 19438484, "konamiId": 23141},
+         "prints": []},
+        # Monster with unknown ATK/DEF in BabelCDB (-2)
+        {"id": "20000001", "passcode": 20000001, "name": "Mystery", "names": {"en": "Mystery"},
+         "kind": "monster", "frame": "effect", "hasEffect": True, "isTuner": False,
+         "identifiers": {"ygoprodeckId": 20000001}, "prints": []},
+        # Normal Monster receiving Konami DE text -> must land in flavorText
+        {"id": "46986414", "passcode": 46986414, "name": "Dark Magician", "names": {"en": "Dark Magician"},
+         "kind": "monster", "frame": "normal", "monsterType": "Spellcaster", "atk": 2500, "def": 2100,
+         "typeline": ["Spellcaster", "Normal"], "subtypes": ["Normal"], "hasEffect": False, "isTuner": False,
+         "identifiers": {"ygoprodeckId": 46986414, "konamiId": 4041}, "prints": []},
+    ]
+    cdb = {
+        19438484: babelcdb.CdbCard(19438484, 1, 0, 0, 0x21, 1500, 0, 4, 0x2000, 0x20, "Ilios", "Effect."),
+        20000001: babelcdb.CdbCard(20000001, 1, 0, 0, 0x21, -2, -2, 8, 0x2, 0x10, "Mystery", "Effect."),
+    }
+    by_locale = {
+        "de": {4041: _card_row(4041, "Dunkler Magier", kind="monster", effect="Der ultimative Hexer.")},
+    }
+    stats = imp.enrich_cards(cards, [], by_locale, cdb)
+    assert stats["monsterFieldsBackfilled"] == 2
+    ilios, mystery, dm = cards
+    assert (ilios["monsterType"], ilios["attribute"], ilios["level"], ilios["atk"], ilios["def"]) == (
+        "Dragon", "dark", 4, 1500, 0
+    )
+    assert ilios["typeline"] == ["Dragon", "Effect"] and ilios["subtypes"] == ["Effect"]
+    assert "rulings" in ilios
+    assert mystery["atkUnknown"] is True and mystery["defUnknown"] is True
+    assert "atk" not in mystery and "def" not in mystery
+    assert dm["text"]["de"] == {"flavorText": "Der ultimative Hexer.", "source": "konami"}
+
 
 
