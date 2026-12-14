@@ -10030,7 +10030,7 @@
   },
   {
    "archetypes": [
-    "tellarknight-2"
+    "tellarknight"
    ],
    "atk": 0,
    "attribute": "light",
@@ -12096,6 +12096,7 @@
      "artworkId": 96239878,
      "id": "2020-tin-of-lost-memories:96239878:MP20-EN247:ultra_rare",
      "identifiers": {
+      "cardmarketProductId": 490504,
       "tcgplayerProductIds": [
        220552
       ]
@@ -12356,9 +12357,6 @@
         "unlimited"
        ],
        "number": "EXVC-DE035",
-       "scans": {
-        "first": "https://ms.yugipedia.com//c/cd/JarTurtle-EXVC-DE-C-1E.jpg"
-       },
        "source": "ygojson",
        "ygojsonId": "b5bb6ef8-1bad-4ba1-b141-e45a8d3177c8"
       },
@@ -12380,9 +12378,6 @@
         "unlimited"
        ],
        "number": "EXVC-FR035",
-       "scans": {
-        "first": "https://ms.yugipedia.com//2/20/JarTurtle-EXVC-FR-C-1E.png"
-       },
        "source": "ygojson",
        "ygojsonId": "b5bb6ef8-1bad-4ba1-b141-e45a8d3177c8"
       },
@@ -12392,9 +12387,6 @@
         "unlimited"
        ],
        "number": "EXVC-IT035",
-       "scans": {
-        "first": "https://ms.yugipedia.com//e/ee/JarTurtle-EXVC-IT-C-1E.png"
-       },
        "source": "ygojson",
        "ygojsonId": "b5bb6ef8-1bad-4ba1-b141-e45a8d3177c8"
       }
@@ -16534,6 +16526,43 @@
       ]
      },
      "konamiIllustrationId": 2,
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "L5DD-DEY20",
+       "source": "yugipedia"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "L5DD-SPY20",
+       "source": "yugipedia"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "L5DD-FRY20",
+       "source": "yugipedia"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "L5DD-ITY20",
+       "source": "yugipedia"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "L5DD-PTY20",
+       "source": "yugipedia"
+      }
+     },
      "number": "L5DD-ENY20",
      "rarity": "common",
      "region": "EN",
@@ -24122,19 +24151,64 @@
    "prints": [
     {
      "artworkId": 96462121,
-     "id": "2020-tin-of-lost-memories-mega-pack:96462121:MP20-EN217:ultra_rare",
+     "id": "2020-tin-of-lost-memories:96462121:MP20-EN217:ultra_rare",
      "identifiers": {
       "cardmarketProductId": 490354,
       "tcgplayerProductIds": [
        220920
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE217",
+       "source": "ygojson",
+       "ygojsonId": "a3bcdc59-748e-40dd-bbe9-f341a70d7224"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP217",
+       "source": "ygojson",
+       "ygojsonId": "a3bcdc59-748e-40dd-bbe9-f341a70d7224"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR217",
+       "source": "ygojson",
+       "ygojsonId": "a3bcdc59-748e-40dd-bbe9-f341a70d7224"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT217",
+       "source": "ygojson",
+       "ygojsonId": "a3bcdc59-748e-40dd-bbe9-f341a70d7224"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT217",
+       "source": "ygojson",
+       "ygojsonId": "a3bcdc59-748e-40dd-bbe9-f341a70d7224"
+      }
+     },
      "number": "MP20-EN217",
      "rarity": "ultra_rare",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//7/70/OutriggerExtension-MP20-EN-UR-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Outrigger Extension"
      }
     },

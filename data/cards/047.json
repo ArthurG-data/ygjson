@@ -1461,7 +1461,7 @@
   },
   {
    "archetypes": [
-    "assault-mode-2"
+    "assault-mode"
    ],
    "atk": 4500,
    "attribute": "earth",
@@ -19673,9 +19673,6 @@
      },
      "number": "DL3-001",
      "rarity": "rare",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//d/d6/Necrovalley-DL3-NA-R-UE.png"
-     },
      "set": "duelist-league-series-3-participation-card",
      "tcgplayer": {
       "match": "number-other-set",
@@ -20084,6 +20081,24 @@
      "tcgplayer": {
       "match": "number+rarity",
       "name": "Necrovalley (Ultra Pharaoh's Rare)"
+     }
+    },
+    {
+     "artworkId": 47355498,
+     "id": "magnificent-mavens:47355498:MAMA-EN109:secret_pharaohs_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       453047
+      ]
+     },
+     "number": "MAMA-EN109",
+     "rarity": "secret_pharaohs_rare",
+     "region": "EN",
+     "set": "magnificent-mavens",
+     "source": "tcgplayer",
+     "tcgplayer": {
+      "match": "minted",
+      "name": "Necrovalley (Secret Pharaoh's Rare)"
      }
     },
     {
@@ -21901,19 +21916,64 @@
    "prints": [
     {
      "artworkId": 47393199,
-     "id": "2020-tin-of-lost-memories-mega-pack:47393199:MP20-EN032:common",
+     "id": "2020-tin-of-lost-memories:47393199:MP20-EN032:common",
      "identifiers": {
       "cardmarketProductId": 489429,
       "tcgplayerProductIds": [
        220708
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE032",
+       "source": "ygojson",
+       "ygojsonId": "9aa3055e-a914-4f18-99ee-5c1cced44c59"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP032",
+       "source": "ygojson",
+       "ygojsonId": "9aa3055e-a914-4f18-99ee-5c1cced44c59"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR032",
+       "source": "ygojson",
+       "ygojsonId": "9aa3055e-a914-4f18-99ee-5c1cced44c59"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT032",
+       "source": "ygojson",
+       "ygojsonId": "9aa3055e-a914-4f18-99ee-5c1cced44c59"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT032",
+       "source": "ygojson",
+       "ygojsonId": "9aa3055e-a914-4f18-99ee-5c1cced44c59"
+      }
+     },
      "number": "MP20-EN032",
      "rarity": "common",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//5/51/GuardragonCataclysm-MP20-EN-C-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Guardragon Cataclysm"
      }
     },
@@ -24355,9 +24415,33 @@
        199863
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "AC19-DE017",
+       "scans": {
+        "first": "https://ms.yugipedia.com//5/5a/Kuribon-AC19-DE-SR-1E.png"
+       },
+       "source": "ygojson",
+       "ygojsonId": "b385e1eb-64f6-45e7-9779-8e93b17df2bd"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "AC19-FR017",
+       "source": "ygojson",
+       "ygojsonId": "b385e1eb-64f6-45e7-9779-8e93b17df2bd"
+      }
+     },
      "number": "AC19-EN017",
      "rarity": "super_rare",
      "region": "EN",
+     "scans": {
+      "first": "https://ms.yugipedia.com//6/6a/Kuribon-AC19-EN-SR-1E.png"
+     },
      "set": "yu-gi-oh-advent-calendar-2019",
      "tcgplayer": {
       "match": "number+rarity",

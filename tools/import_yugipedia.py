@@ -141,8 +141,9 @@ def apply_infobox(s: dict, ib: dict[str, str], page: dict, write_id: bool, mappi
     """Fold one infobox into set s, touching only the fields the module docstring lists."""
     kind = map_type(ib, s["name"], mapping)
     if kind is None:
-        review_unmapped.append({"id": s["id"], "name": s["name"], "type": ib.get("type", ""),
-                                "series": ib.get("series", "")})
+        if ib.get("type", "").strip():
+            review_unmapped.append({"id": s["id"], "name": s["name"], "type": ib.get("type", ""),
+                                    "series": ib.get("series", "")})
     else:
         s["type"] = kind
     if ib.get("series"):

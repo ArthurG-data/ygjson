@@ -106,6 +106,8 @@ _GALLERY_RARITIES: dict[str, str] = {
     "kcur": "kc_ultra",
     "gmr": "grand_master_rare",
     "phr": "pharaohs_rare",
+    "urpr": "pharaohs_rare",
+    "scrpr": "secret_pharaohs_rare",
 }
 
 _COLOUR_TOKENS = frozenset({"red", "blue", "green", "purple", "silver", "gold", "black", "white", "bronze", "teal"})
@@ -130,6 +132,58 @@ def _yugipedia_page_of_set(s: dict) -> str | None:
             tail = src.split("/wiki/", 1)[1].split("#", 1)[0]
             return urllib.parse.unquote(tail).replace("_", " ")
     return None
+
+
+def prune_invalid_scans(sets: list[dict], cards: list[dict]) -> int:
+    """Remove scans that violate settled print/language editions, point to `.gif` files, or carry a filename rarity
+    that matches a different sibling print at the same `(set, card, number)` (e.g. a Ghost Rare scan attached to an
+    Ultra Rare print when a Ghost Rare print exists at that number). Returns the number of scans removed."""
+    set_editions = {
+        s["id"]: s.get("editions") or (["standard"] if s.get("market") == "ocg" else [])
+        for s in sets
+    }
+    sibling_rarities: dict[tuple[str, str, str], set[str]] = collections.defaultdict(set)
+    for c in cards:
+        for p in c.get("prints", []):
+            if num := p.get("number"):
+                sibling_rarities[(p["set"], c["id"], num)].add(p["rarity"])
+
+    def _is_valid(p: dict, cid: str, ed: str, url: str, allowed_eds: set[str]) -> bool:
+        if ed not in allowed_eds:
+            return False
+        if url.lower().endswith(".gif"):
+            return False
+        if num := p.get("number"):
+            fname = urllib.parse.unquote(url.rsplit("/", 1)[-1])
+            parsed = parse_scan_filename(fname)
+            if parsed and parsed[3] and parsed[3] != p["rarity"]:
+                if parsed[3] in sibling_rarities.get((p["set"], cid, num), ()):
+                    return False
+        return True
+
+    removed = 0
+    for c in cards:
+        cid = c["id"]
+        for p in c.get("prints", []):
+            set_eds = set_editions.get(p["set"], [])
+            if scans := p.get("scans"):
+                allowed = set(ygjson.print_editions(p, set_eds))
+                kept = {ed: url for ed, url in scans.items() if _is_valid(p, cid, ed, url, allowed)}
+                removed += len(scans) - len(kept)
+                if kept:
+                    p["scans"] = _order_scans(kept)
+                else:
+                    p.pop("scans", None)
+            for entry in (p.get("languages") or {}).values():
+                if l_scans := entry.get("scans"):
+                    allowed = set(ygjson.language_editions(entry, set_eds))
+                    kept = {ed: url for ed, url in l_scans.items() if _is_valid(p, cid, ed, url, allowed)}
+                    removed += len(l_scans) - len(kept)
+                    if kept:
+                        entry["scans"] = _order_scans(kept)
+                    else:
+                        entry.pop("scans", None)
+    return removed
 
 
 def backfill_from_ygojson(sets: list[dict], cards: list[dict], ygojson_cache: Path = import_ygojson.CACHE) -> int:
@@ -165,6 +219,7 @@ def backfill_from_ygojson(sets: list[dict], cards: list[dict], ygojson_cache: Pa
         if g is None:
             continue
         sid = s["id"]
+        set_eds = s.get("editions") or []
         for code, locale in sorted((g.get("locales") or {}).items()):
             if code not in import_ygojson.ENGLISH_LOCALES:
                 continue
@@ -186,6 +241,7 @@ def backfill_from_ygojson(sets: list[dict], cards: list[dict], ygojson_cache: Pa
                         import_ygojson._EDITIONS[ed]: urls[e["id"]]
                         for ed, urls in images.items()
                         if ed in import_ygojson._EDITIONS and e["id"] in urls
+                        and not str(urls[e["id"]]).lower().endswith(".gif")
                     }
                     if not scanned:
                         continue
@@ -207,11 +263,13 @@ def backfill_from_ygojson(sets: list[dict], cards: list[dict], ygojson_cache: Pa
                             target = plain_prints[0]
                     if target is None:
                         continue
+                    allowed = set(ygjson.print_editions(target, set_eds))
                     cur = target.get("scans") or {}
                     before = len(cur)
                     merged = dict(cur)
                     for ed, url in scanned.items():
-                        merged.setdefault(ed, url)
+                        if ed in allowed:
+                            merged.setdefault(ed, url)
                     if len(merged) > before:
                         target["scans"] = _order_scans(merged)
                         added += len(merged) - before
@@ -496,6 +554,7 @@ def run(
     files = ygjson.load_cards()
     cards = [c for body in files.values() for c in body.get("cards", [])]
 
+    pruned = prune_invalid_scans(sets, cards)
     ygo_added = backfill_from_ygojson(sets, cards, ygojson_cache=ygojson_cache)
     galleries, primary_added, non_en_added = backfill_from_galleries(
         sets, cards, yugipedia_cache=yugipedia_cache, refresh=refresh
@@ -510,6 +569,7 @@ def run(
     total_prints = sum(len(c.get("prints", [])) for c in cards)
     with_scans = sum(1 for c in cards for p in c.get("prints", []) if p.get("scans"))
     return {
+        "pruned": pruned,
         "ygojsonAdded": ygo_added,
         "galleries": galleries,
         "galleryPrimaryAdded": primary_added,
@@ -538,7 +598,7 @@ def main(argv: list[str] | None = None) -> None:
             else:
                 os.environ[fetch.OFFLINE] = prev
     print(
-        f"scans: +{stats['ygojsonAdded']} from cached YGOJSON, "
+        f"scans: -{stats['pruned']} pruned, +{stats['ygojsonAdded']} from cached YGOJSON, "
         f"+{stats['galleryPrimaryAdded']} primary & +{stats['galleryNonEnAdded']} non-EN from "
         f"{stats['galleries']} Yugipedia galleries "
         f"({stats['printsWithScans']}/{stats['totalPrints']} prints now have scans)"

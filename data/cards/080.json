@@ -14526,66 +14526,19 @@
     {
      "artworkId": 80230510,
      "id": "the-lost-art-promotion-2022-k:80230510:LART-EN053:ultra_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       287170
+      ]
+     },
      "number": "LART-EN053",
      "rarity": "ultra_rare",
      "region": "EN",
-     "set": "the-lost-art-promotion-2022-k"
-    },
-    {
-     "artworkId": 80230510,
-     "id": "the-lost-art-promotion-series:80230510:LART-EN053:common",
-     "identifiers": {
-      "cardmarketProductId": 670491
-     },
-     "languages": {
-      "de": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-DE053",
-       "source": "ygojson",
-       "ygojsonId": "0b69a117-8d88-4440-9aab-66bb4d07c019"
-      },
-      "es": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-SP053",
-       "source": "ygojson",
-       "ygojsonId": "0b69a117-8d88-4440-9aab-66bb4d07c019"
-      },
-      "fr": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-FR053",
-       "source": "ygojson",
-       "ygojsonId": "0b69a117-8d88-4440-9aab-66bb4d07c019"
-      },
-      "it": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-IT053",
-       "source": "ygojson",
-       "ygojsonId": "0b69a117-8d88-4440-9aab-66bb4d07c019"
-      },
-      "pt": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-PT053",
-       "source": "ygojson",
-       "ygojsonId": "0b69a117-8d88-4440-9aab-66bb4d07c019"
-      }
-     },
-     "number": "LART-EN053",
-     "rarity": "common",
-     "region": "EN",
-     "scans": {
-      "limited": "https://ms.yugipedia.com//2/2d/TributeBurial-LART-EN-UR-LE.png"
-     },
-     "set": "the-lost-art-promotion-series"
+     "set": "the-lost-art-promotion-2022-k",
+     "tcgplayer": {
+      "match": "number-other-set",
+      "name": "Tribute Burial"
+     }
     }
    ],
    "tcgDate": "2016-09-15",
@@ -16675,7 +16628,7 @@
   },
   {
    "archetypes": [
-    "assault-mode-2"
+    "assault-mode"
    ],
    "frame": "trap",
    "games": [
@@ -18845,9 +18798,6 @@
      "number": "BATT-EN012",
      "rarity": "starfoil_rare",
      "region": "EN",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//e/ea/CyberHarpieLady-BATT-EN-SFR-UE.png"
-     },
      "set": "battle-pack-tournament-prize-cards",
      "tcgplayer": {
       "match": "number+rarity",
@@ -35049,19 +34999,64 @@
    "prints": [
     {
      "artworkId": 80627281,
-     "id": "2020-tin-of-lost-memories-mega-pack:80627281:MP20-EN189:common",
+     "id": "2020-tin-of-lost-memories:80627281:MP20-EN189:common",
      "identifiers": {
       "cardmarketProductId": 490214,
       "tcgplayerProductIds": [
        220949
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE189",
+       "source": "ygojson",
+       "ygojsonId": "4a382e44-b1ae-4212-88d2-f74aa9239b24"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP189",
+       "source": "ygojson",
+       "ygojsonId": "4a382e44-b1ae-4212-88d2-f74aa9239b24"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR189",
+       "source": "ygojson",
+       "ygojsonId": "4a382e44-b1ae-4212-88d2-f74aa9239b24"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT189",
+       "source": "ygojson",
+       "ygojsonId": "4a382e44-b1ae-4212-88d2-f74aa9239b24"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT189",
+       "source": "ygojson",
+       "ygojsonId": "4a382e44-b1ae-4212-88d2-f74aa9239b24"
+      }
+     },
      "number": "MP20-EN189",
      "rarity": "common",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//f/f8/MarincessSnow-MP20-EN-C-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Marincess Snow"
      }
     },
@@ -44503,19 +44498,64 @@
    "prints": [
     {
      "artworkId": 80801743,
-     "id": "2020-tin-of-lost-memories-mega-pack:80801743:MP20-EN192:common",
+     "id": "2020-tin-of-lost-memories:80801743:MP20-EN192:common",
      "identifiers": {
       "cardmarketProductId": 490229,
       "tcgplayerProductIds": [
        220952
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE192",
+       "source": "ygojson",
+       "ygojsonId": "8c6215b8-f49b-4efb-85fa-134525d3434c"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP192",
+       "source": "ygojson",
+       "ygojsonId": "8c6215b8-f49b-4efb-85fa-134525d3434c"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR192",
+       "source": "ygojson",
+       "ygojsonId": "8c6215b8-f49b-4efb-85fa-134525d3434c"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT192",
+       "source": "ygojson",
+       "ygojsonId": "8c6215b8-f49b-4efb-85fa-134525d3434c"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT192",
+       "source": "ygojson",
+       "ygojsonId": "8c6215b8-f49b-4efb-85fa-134525d3434c"
+      }
+     },
      "number": "MP20-EN192",
      "rarity": "common",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//c/c3/AbominableChamberoftheUnchained-MP20-EN-C-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Abominable Chamber of the Unchained"
      }
     },
@@ -45788,19 +45828,64 @@
    "prints": [
     {
      "artworkId": 80831552,
-     "id": "2020-tin-of-lost-memories-mega-pack:80831552:MP20-EN151:common",
+     "id": "2020-tin-of-lost-memories:80831552:MP20-EN151:common",
      "identifiers": {
       "cardmarketProductId": 490024,
       "tcgplayerProductIds": [
        221296
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE151",
+       "source": "ygojson",
+       "ygojsonId": "25459138-aedd-4ca8-b26b-66919fb1612b"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP151",
+       "source": "ygojson",
+       "ygojsonId": "25459138-aedd-4ca8-b26b-66919fb1612b"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR151",
+       "source": "ygojson",
+       "ygojsonId": "25459138-aedd-4ca8-b26b-66919fb1612b"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT151",
+       "source": "ygojson",
+       "ygojsonId": "25459138-aedd-4ca8-b26b-66919fb1612b"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT151",
+       "source": "ygojson",
+       "ygojsonId": "25459138-aedd-4ca8-b26b-66919fb1612b"
+      }
+     },
      "number": "MP20-EN151",
      "rarity": "common",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//0/06/DinowrestlerValeonyx-MP20-EN-C-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Dinowrestler Valeonyx"
      }
     },
@@ -46284,9 +46369,33 @@
        199847
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "AC19-DE006",
+       "scans": {
+        "first": "https://ms.yugipedia.com//8/8b/SabatielThePhilosophersStone-AC19-DE-SR-1E.png"
+       },
+       "source": "ygojson",
+       "ygojsonId": "7b5bdcf3-dd2d-4dbd-ae32-be734e10ae52"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "AC19-FR006",
+       "source": "ygojson",
+       "ygojsonId": "7b5bdcf3-dd2d-4dbd-ae32-be734e10ae52"
+      }
+     },
      "number": "AC19-EN006",
      "rarity": "super_rare",
      "region": "EN",
+     "scans": {
+      "first": "https://ms.yugipedia.com//d/da/SabatielThePhilosophersStone-AC19-EN-SR-1E.png"
+     },
      "set": "yu-gi-oh-advent-calendar-2019",
      "tcgplayer": {
       "match": "number+rarity",
@@ -49652,9 +49761,6 @@
      "number": "WC6-EN003",
      "rarity": "super_rare",
      "region": "EN",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//2/20/HeliosDuoMegistus-WC6-EN-SR-UE.png"
-     },
      "set": "yu-gi-oh-ultimate-masters-world-championship-tournament-2006-promotional-cards",
      "tcgplayer": {
       "match": "number+rarity",

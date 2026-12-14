@@ -9282,19 +9282,64 @@
    "prints": [
     {
      "artworkId": 19190082,
-     "id": "2020-tin-of-lost-memories-mega-pack:19190082:MP20-EN090:common",
+     "id": "2020-tin-of-lost-memories:19190082:MP20-EN090:common",
      "identifiers": {
       "cardmarketProductId": 489719,
       "tcgplayerProductIds": [
        220807
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE090",
+       "source": "ygojson",
+       "ygojsonId": "de5775f5-19e6-4941-8467-bbf093dc9842"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP090",
+       "source": "ygojson",
+       "ygojsonId": "de5775f5-19e6-4941-8467-bbf093dc9842"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR090",
+       "source": "ygojson",
+       "ygojsonId": "de5775f5-19e6-4941-8467-bbf093dc9842"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT090",
+       "source": "ygojson",
+       "ygojsonId": "de5775f5-19e6-4941-8467-bbf093dc9842"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT090",
+       "source": "ygojson",
+       "ygojsonId": "de5775f5-19e6-4941-8467-bbf093dc9842"
+      }
+     },
      "number": "MP20-EN090",
      "rarity": "common",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//a/a3/ValkyrieChariot-MP20-EN-C-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Valkyrie Chariot"
      }
     },
@@ -11974,6 +12019,11 @@
     {
      "artworkId": 19230407,
      "id": "the-lost-art-promotion-2020-e:19230408:LART-EN017:ultra_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       216501
+      ]
+     },
      "konamiIllustrationId": 2,
      "languages": {
       "de": {
@@ -12030,76 +12080,11 @@
      "scans": {
       "limited": "https://img.yugipedia.com/6/65/OfferingstotheDoomed-LART-EN-UR-LE.png"
      },
-     "set": "the-lost-art-promotion-2020-e"
-    },
-    {
-     "artworkId": 19230407,
-     "id": "the-lost-art-promotion-series:19230408:LART-EN017:common",
-     "identifiers": {
-      "cardmarketProductId": 469504
-     },
-     "konamiIllustrationId": 2,
-     "languages": {
-      "de": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-DE017",
-       "scans": {
-        "limited": "https://ms.yugipedia.com//7/7d/OfferingstotheDoomed-LART-DE-UR-LE.png"
-       },
-       "source": "ygojson",
-       "ygojsonId": "4d2c9d57-f500-4362-ab1b-d329a00ab6c1"
-      },
-      "es": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-SP017",
-       "scans": {
-        "limited": "https://ms.yugipedia.com//6/6d/OfferingstotheDoomed-LART-SP-UR-LE.png"
-       },
-       "source": "ygojson",
-       "ygojsonId": "4d2c9d57-f500-4362-ab1b-d329a00ab6c1"
-      },
-      "fr": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-FR017",
-       "source": "ygojson",
-       "ygojsonId": "4d2c9d57-f500-4362-ab1b-d329a00ab6c1"
-      },
-      "it": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-IT017",
-       "scans": {
-        "limited": "https://ms.yugipedia.com//0/08/OfferingstotheDoomed-LART-IT-UR-LE.png"
-       },
-       "source": "ygojson",
-       "ygojsonId": "4d2c9d57-f500-4362-ab1b-d329a00ab6c1"
-      },
-      "pt": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-PT017",
-       "scans": {
-        "limited": "https://ms.yugipedia.com//7/70/OfferingstotheDoomed-LART-PT-UR-LE.png"
-       },
-       "source": "ygojson",
-       "ygojsonId": "4d2c9d57-f500-4362-ab1b-d329a00ab6c1"
-      }
-     },
-     "number": "LART-EN017",
-     "rarity": "common",
-     "region": "EN",
-     "scans": {
-      "limited": "https://ms.yugipedia.com//6/65/OfferingstotheDoomed-LART-EN-UR-LE.png"
-     },
-     "set": "the-lost-art-promotion-series"
+     "set": "the-lost-art-promotion-2020-e",
+     "tcgplayer": {
+      "match": "number-other-set",
+      "name": "Offerings to the Doomed"
+     }
     },
     {
      "artworkId": 19230407,
@@ -15712,19 +15697,64 @@
    "prints": [
     {
      "artworkId": 19307353,
-     "id": "2020-tin-of-lost-memories-mega-pack:19307353:MP20-EN116:rare",
+     "id": "2020-tin-of-lost-memories:19307353:MP20-EN116:rare",
      "identifiers": {
       "cardmarketProductId": 489849,
       "tcgplayerProductIds": [
        220836
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE116",
+       "source": "ygojson",
+       "ygojsonId": "5d00a3ee-203d-4234-801f-8064598e741e"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP116",
+       "source": "ygojson",
+       "ygojsonId": "5d00a3ee-203d-4234-801f-8064598e741e"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR116",
+       "source": "ygojson",
+       "ygojsonId": "5d00a3ee-203d-4234-801f-8064598e741e"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT116",
+       "source": "ygojson",
+       "ygojsonId": "5d00a3ee-203d-4234-801f-8064598e741e"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT116",
+       "source": "ygojson",
+       "ygojsonId": "5d00a3ee-203d-4234-801f-8064598e741e"
+      }
+     },
      "number": "MP20-EN116",
      "rarity": "rare",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//e/ed/SpiritSculptor-MP20-EN-R-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Spirit Sculptor"
      }
     },
@@ -31583,8 +31613,7 @@
      "rarity": "common",
      "region": "EN",
      "scans": {
-      "first": "https://ms.yugipedia.com//5/57/HeavyStorm-YSDS-EN-C-1E.png",
-      "unlimited": "https://ms.yugipedia.com//f/f2/HeavyStorm-YSDS-EN-C-UE.png"
+      "first": "https://ms.yugipedia.com//5/57/HeavyStorm-YSDS-EN-C-1E.png"
      },
      "set": "starter-deck-syrus-truesdale",
      "tcgplayer": {
@@ -33657,7 +33686,22 @@
     },
     {
      "artworkId": 19642774,
-     "id": "yu-gi-oh-5d-s-tag-force-5-promotional-cards-2:19642774:TF05-EN001:super_rare",
+     "id": "yu-gi-oh-5d-s-tag-force-5-promotional-cards-jp:19642774:TF05-JP001:ultra_rare",
+     "number": "TF05-JP001",
+     "rarity": "ultra_rare",
+     "region": "JP",
+     "scans": {
+      "standard": "https://img.yugipedia.com/7/7d/FleurSynchron-TF05-JP-UR.png"
+     },
+     "set": "yu-gi-oh-5d-s-tag-force-5-promotional-cards-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 19642774,
+     "editions": [
+      "limited"
+     ],
+     "id": "yu-gi-oh-5d-s-tag-force-5-promotional-cards:19642774:TF05-EN001:super_rare",
      "languages": {
       "de": {
        "editions": [
@@ -33707,22 +33751,7 @@
      "number": "TF05-EN001",
      "rarity": "super_rare",
      "region": "EN",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//9/91/FleurSynchron-TF05-EU-SR-UE.png"
-     },
-     "set": "yu-gi-oh-5d-s-tag-force-5-promotional-cards-2"
-    },
-    {
-     "artworkId": 19642774,
-     "id": "yu-gi-oh-5d-s-tag-force-5-promotional-cards-jp:19642774:TF05-JP001:ultra_rare",
-     "number": "TF05-JP001",
-     "rarity": "ultra_rare",
-     "region": "JP",
-     "scans": {
-      "standard": "https://img.yugipedia.com/7/7d/FleurSynchron-TF05-JP-UR.png"
-     },
-     "set": "yu-gi-oh-5d-s-tag-force-5-promotional-cards-jp",
-     "source": "yugipedia"
+     "set": "yu-gi-oh-5d-s-tag-force-5-promotional-cards"
     },
     {
      "artworkId": 19642774,
@@ -33730,10 +33759,19 @@
       "limited"
      ],
      "id": "yu-gi-oh-5d-s-tag-force-5-promotional-cards:19642774:TF05-EN001:ultra_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       57797
+      ]
+     },
      "number": "TF05-EN001",
      "rarity": "ultra_rare",
      "region": "EN",
-     "set": "yu-gi-oh-5d-s-tag-force-5-promotional-cards"
+     "set": "yu-gi-oh-5d-s-tag-force-5-promotional-cards",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Fleur Synchron"
+     }
     }
    ],
    "tcgDate": "2010-10-26",
@@ -36807,19 +36845,64 @@
    "prints": [
     {
      "artworkId": 19673561,
-     "id": "2020-tin-of-lost-memories-mega-pack:19673561:MP20-EN230:super_rare",
+     "id": "2020-tin-of-lost-memories:19673561:MP20-EN230:super_rare",
      "identifiers": {
       "cardmarketProductId": 490419,
       "tcgplayerProductIds": [
        220907
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE230",
+       "source": "ygojson",
+       "ygojsonId": "28b13128-1b13-4fad-9b37-3c718d994433"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP230",
+       "source": "ygojson",
+       "ygojsonId": "28b13128-1b13-4fad-9b37-3c718d994433"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR230",
+       "source": "ygojson",
+       "ygojsonId": "28b13128-1b13-4fad-9b37-3c718d994433"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT230",
+       "source": "ygojson",
+       "ygojsonId": "28b13128-1b13-4fad-9b37-3c718d994433"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT230",
+       "source": "ygojson",
+       "ygojsonId": "28b13128-1b13-4fad-9b37-3c718d994433"
+      }
+     },
      "number": "MP20-EN230",
      "rarity": "super_rare",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//c/ce/WitchcrafterScroll-MP20-EN-SR-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Witchcrafter Scroll"
      }
     },
@@ -45004,19 +45087,64 @@
    "prints": [
     {
      "artworkId": 19891131,
-     "id": "2020-tin-of-lost-memories-mega-pack:19891131:MP20-EN039:rare",
+     "id": "2020-tin-of-lost-memories:19891131:MP20-EN039:rare",
      "identifiers": {
       "cardmarketProductId": 489464,
       "tcgplayerProductIds": [
        220715
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE039",
+       "source": "ygojson",
+       "ygojsonId": "d52c24bb-94b5-4134-88ef-cc6c7d72abf8"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP039",
+       "source": "ygojson",
+       "ygojsonId": "d52c24bb-94b5-4134-88ef-cc6c7d72abf8"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR039",
+       "source": "ygojson",
+       "ygojsonId": "d52c24bb-94b5-4134-88ef-cc6c7d72abf8"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT039",
+       "source": "ygojson",
+       "ygojsonId": "d52c24bb-94b5-4134-88ef-cc6c7d72abf8"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT039",
+       "source": "ygojson",
+       "ygojsonId": "d52c24bb-94b5-4134-88ef-cc6c7d72abf8"
+      }
+     },
      "number": "MP20-EN039",
      "rarity": "rare",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//0/0b/TimeThiefRegulator-MP20-EN-R-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Time Thief Regulator"
      }
     },

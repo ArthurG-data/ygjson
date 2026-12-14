@@ -314,11 +314,14 @@ def match_series(archetypes: list[dict], series: list[dict]) -> dict[str, dict]:
     by_name = {a["name"]: a for a in archetypes}
     by_id = {g["id"]: g for g in series}
     found: dict[str, dict] = {}
-    # A series we matched on an earlier run keeps its archetype, so two series that share a name stay put.
+    # A series we matched on an earlier run keeps its archetype, unless it was a non-archetype series and an
+    # archetype-flagged series exists with the same name.
+    arch_names = {g["name"]["en"].casefold() for g in series if g["archetype"]}
     for a in archetypes:
         g = by_id.get((a.get("identifiers") or {}).get("ygojsonId"))
         if g and g["name"]["en"].casefold() == a["name"].casefold():
-            found[a["slug"]] = g
+            if g["archetype"] or g["name"]["en"].casefold() not in arch_names:
+                found[a["slug"]] = g
     used = {g["id"] for g in found.values()}
     # Series that share a name: the one flagged archetype first, then by id, whatever order the file is in.
     for g in sorted(series, key=lambda g: (not g["archetype"], g["id"])):
@@ -336,7 +339,11 @@ def match_series(archetypes: list[dict], series: list[dict]) -> dict[str, dict]:
         if g["id"] not in used:
             left_g[g["name"]["en"].casefold()].append(g)
     for key, group in left_g.items():
-        if len(group) == 1 and len(left_a.get(key, [])) == 1:
+        if len(left_a.get(key, [])) != 1:
+            continue
+        if len(group) > 1:
+            group = [g for g in group if g["archetype"]]
+        if len(group) == 1:
             found[left_a[key][0]["slug"]] = group[0]
     return found
 
@@ -501,7 +508,8 @@ def match_scans(found: Mapping[str, tuple[dict, str]], card_found: Mapping[str, 
         if _is_colour(at.entry):
             continue
         images = at.locale.get("cardImages") or {}
-        scanned = {_EDITIONS[ed]: urls[at.entry["id"]] for ed, urls in images.items() if at.entry["id"] in urls}
+        scanned = {_EDITIONS[ed]: urls[at.entry["id"]] for ed, urls in images.items()
+                   if at.entry["id"] in urls and not str(urls[at.entry["id"]]).lower().endswith(".gif")}
         if not scanned:
             continue
         if at.target is None:
@@ -558,7 +566,8 @@ def _language_entry(locale: dict, content: dict, e: dict) -> dict:
     gives none: the set's apply) and the locale's scans of the printing."""
     editions = {_EDITIONS[ed] for ed in content.get("editions") or [] if ed in _EDITIONS}
     images = locale.get("cardImages") or {}
-    scans = {_EDITIONS[ed]: urls[e["id"]] for ed, urls in images.items() if ed in _EDITIONS and e["id"] in urls}
+    scans = {_EDITIONS[ed]: urls[e["id"]] for ed, urls in images.items()
+             if ed in _EDITIONS and e["id"] in urls and not str(urls[e["id"]]).lower().endswith(".gif")}
     return {"number": number_of(locale, e),
             **({"editions": [ed for ed in _EDITION_ORDER if ed in editions]} if editions else {}),
             "ygojsonId": e["id"],

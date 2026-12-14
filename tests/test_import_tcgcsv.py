@@ -1486,3 +1486,35 @@ def test_a_reprint_set_takes_its_held_slug_else_avoids_the_reserved_ones():
     assert minted() == {"ret-2020-reprint"}
     assert minted(reserved={"ret-2020-reprint"}) == {"ret-2020-reprint-2"}
     assert minted(held={"Retro Pack (2020 Date Reprint)": "rp-reprint"}, reserved={"rp-reprint"}) == {"rp-reprint"}
+
+
+def test_reprint_set_inherits_parent_english_key_art():
+    parent = mkset("ret", "Retro Pack", "RP01", **{"tcgplayerGroupIds": [1]})
+    parent["releases"][0]["keyArt"] = {"url": "https://images.ygoprodeck.com/images/sets/RP01.jpg",
+                                       "source": "https://ygoprodeck.com/sets/RP01"}
+    cards = [mkcard("100", "Alpha", [mkprint("ret", "100", "RP01-EN001", "ultra_rare")])]
+    groups = [mkgroup(1, "Retro Pack", "RP01"), mkgroup(2, "Retro Pack (2020 Date Reprint)", "RP01")]
+    products = {1: [], 2: [single(2, "Alpha", "RP01-EN001", "Ultra Rare")]}
+    out = go(groups, products, {}, [parent], cards)
+    assert out["sets_by_id"]["ret-2020-reprint"]["releases"][0]["keyArt"] == parent["releases"][0]["keyArt"]
+
+
+def test_sibling_rarity_mints_when_parenthetical_tag_confirms_rarity_and_rejects_typos():
+    w = world([
+        mkprint("lob", "100", "LOB-EN001", "ultra_rare"),
+        mkprint("lob", "100", "LOB-EN001", "pharaohs_rare"),
+    ])
+    products = {1: [
+        single(1, "Alpha", "LOB-EN001", "Ultra Rare", 10),
+        single(1, "Alpha (Ultra Pharaoh's Rare)", "LOB-EN001", "Ultra Pharaoh's Rare", 11),
+        single(1, "Alpha (Secret Pharaoh's Rare)", "LOB-EN001", "Secret Pharaoh's Rare", 12),
+        # TCGplayer typo: Rarity field says Starfoil Rare, but name says (Starlight Rare) -> must NOT mint.
+        single(1, "Alpha (Starlight Rare)", "LOB-EN001", "Starfoil Rare", 13),
+    ]}
+    out = go(products=products, **w)
+    prints = prints_of(out, "100")
+    assert prints["lob:100:LOB-EN001:secret_pharaohs_rare"]["identifiers"] == {"tcgplayerProductIds": [12]}
+    assert prints["lob:100:LOB-EN001:secret_pharaohs_rare"]["source"] == "tcgplayer"
+    assert "lob:100:LOB-EN001:starfoil_rare" not in prints
+    assert [r["productId"] for r in out["review"]["unmatched"]] == [13]
+

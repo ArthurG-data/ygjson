@@ -111,23 +111,38 @@ def run(sets: list[dict], cards: list[dict], ygo_sets: list[dict]) -> tuple[dict
 
 # --- Yugipedia's set card lists ----------------------------------------------------------------------------------
 
-def set_list_rows(text: str) -> list[tuple[str, str, list[str]]]:
-    """(number, English name, rarities) of each row of the page's {{Set list}} templates, in page order. A row is
-    `number; name; rarities; ...`, its rarities split on commas; a row without rarities takes the template's
-    `rarities=` default. A `//` comment line, the `// options` after a row and blank lines are skipped, and a name
-    loses the ` (card)` Yugipedia gives a card whose name another page has."""
-    rows = []
+_DESC_RE = re.compile(r"description::\(([^)]+)\)", re.IGNORECASE)
+# Yugipedia `// description::(...)` labels that name a distinct TCG artwork/treatment variant.
+_DESCRIPTION_VARIANTS: dict[str, str] = {
+    "extended art": "extended-art",
+    "stamp artwork": "stamp",
+    "alternate artwork": "alternate-art",
+    "alternate art": "alternate-art",
+    "new artwork": "new-art",
+}
+
+
+def set_list_rows(text: str) -> list[tuple[str, str, list[str], str | None]]:
+    """(number, English name, rarities, variant) of each row of the page's {{Set list}} templates, in page order. A row
+    is `number; name; rarities; ...`, its rarities split on commas; a row without rarities takes the template's
+    `rarities=` default. A `//` comment line and blank lines are skipped, a `// description::(...)` naming a known art
+    or treatment variant (`extended art`, `stamp artwork`, `alternate artwork`) becomes its canonical variant slug, and
+    a name loses the ` (card)` Yugipedia gives a card whose name another page has."""
+    rows: list[tuple[str, str, list[str], str | None]] = []
     for fields in yugipedia.templates(text, _SET_LIST):
         named = {k.strip().lower(): v.strip() for f in fields if _NAMED.match(f) for k, _, v in [f.partition("=")]}
         default = named.get("rarities", "")
         for field in (f for f in fields if not _NAMED.match(f)):
             for line in field.splitlines():
-                parts = [part.strip() for part in line.split("//", 1)[0].split(";")]
+                head, _, comment = line.partition("//")
+                parts = [part.strip() for part in head.split(";")]
                 if not parts[0] and len(parts) == 1:
                     continue
                 listed = parts[2] if len(parts) > 2 and parts[2] else default
+                m_desc = _DESC_RE.search(comment)
+                variant = _DESCRIPTION_VARIANTS.get(ygjson.fold_name(m_desc.group(1))) if m_desc else None
                 rows.append((parts[0], _DISAMBIGUATION.sub("", parts[1]) if len(parts) > 1 else "",
-                             [r.strip() for r in listed.split(",") if r.strip()]))
+                             [r.strip() for r in listed.split(",") if r.strip()], variant))
     return rows
 
 
@@ -157,8 +172,10 @@ def unregioned(number: str) -> str:
     return number
 
 
-def place_rows(set_id: str, lang: str, rows: Sequence[tuple[str, str, list[str]]], cards: Mapping[str, list[str]],
-               prints: Iterable[dict], held: Mapping[tuple[str, str], set[str]] | None = None,
+def place_rows(set_id: str, lang: str,
+               rows: Sequence[tuple[str, str, list[str]] | tuple[str, str, list[str], str | None]],
+               cards: Mapping[str, list[str]], prints: Iterable[dict],
+               held: Mapping[tuple[str, str], set[str]] | None = None,
                alone: Mapping[tuple[str, str], set[str]] | None = None,
                editions: Sequence[str] | None = None) -> tuple[dict[str, dict], list[dict]]:
     """({print id: language entry}, review rows) for one set card list of the set `set_id` in `lang`. `cards` is
@@ -168,39 +185,52 @@ def place_rows(set_id: str, lang: str, rows: Sequence[tuple[str, str, list[str]]
     A row's card is the one card its name names, or of several, the one card of them with a print of the set at the
     row's number. Each of its rarities (rarities.canonical) is one printing, which goes on our print of the set with
     that card, that rarity and the same number but for the region (unregioned: BPRO-FR001 on BPRO-EN001),
-    import_ygojson.pick_print choosing among several (LOB-EN001, LOB-E001). The entry is {number, source} plus
-    `editions` when `editions` is given (from the set page's Yugipedia card galleries); otherwise the print's/set's
-    editions apply. Our versions of a print (a colour, an art) are passed over: a list names no colour, and gives an
-    art version as a row of its own (`// description::(extended art)`), which lands on the plain print when no other
-    row of the number gives its rarity, else goes to review as given twice. The rest goes to review, one row per
-    printing, with a reason: card-unmatched, ambiguous (several cards have the name, pick_print chose none, the print
-    has the language already, or the list gives it twice), no-print (no number, or no such print), rarity-unknown, and
-    the one import_ygojson.refusal gives (number-taken). A number keeps the region the list gives, English or not."""
+    import_ygojson.pick_print choosing among several (LOB-EN001, LOB-E001). When the row carries a variant slug from
+    `// description::(...)` (e.g. `extended-art`, `stamp`, `alternate-art`), the matching variant print is chosen
+    first, falling back to the base print when no variant print exists at that rarity. The entry is {number, source}
+    plus `editions` when `editions` is given (from the set page's Yugipedia card galleries); otherwise the print's/set's
+    editions apply. The rest goes to review, one row per printing, with an explicit reason: `card-unmatched`,
+    `card-ambiguous` (several cards have the name), `rarity-unknown`, `no-print` (no number, or no such print),
+    `print-ambiguous` (pick_print chose none), `already-present` (the print already has `lang`), `duplicate-row` (the
+    list gives the print twice), and the one import_ygojson.refusal gives (`number-taken`). A number keeps the region
+    the list gives, English or not."""
     by_number: dict[tuple[str, str], list[dict]] = collections.defaultdict(list)
     for p in prints:
-        if p["set"] == set_id and p.get("number") and not p.get("variant"):
+        if p["set"] == set_id and p.get("number"):
             by_number[(p["id"].split(":", 2)[1], unregioned(p["number"]))].append(p)
     entries: dict[str, dict] = {}
     review: list[dict] = []
-    for number, name, listed in rows:
+    for row in rows:
+        number, name, listed = row[0], row[1], row[2]
+        row_variant = row[3] if len(row) > 3 else None
         ids = cards.get(ygjson.normalise(name), [])
         if len(ids) > 1:  # Ectoplasmic Fortification and the Speed Duel skill Ectoplasmic Fortification!
             ids = [i for i in ids if (i, unregioned(number)) in by_number] or ids
         card = ids[0] if len(ids) == 1 else None
         for raw in listed:
             rarity = rarities.canonical(raw)
-            found = [p for p in by_number.get((card or "", unregioned(number)), []) if p["rarity"] == rarity]
+            at_num = by_number.get((card or "", unregioned(number)), [])
+            if row_variant:
+                found = [p for p in at_num if p["rarity"] == rarity and p.get("variant") == row_variant]
+                if not found:
+                    found = [p for p in at_num if p["rarity"] == rarity and not p.get("variant")]
+            else:
+                found = [p for p in at_num if p["rarity"] == rarity and not p.get("variant")]
             target = imp.pick_print(found, number) if found else None
             if not ids:
                 reason: str | None = "card-unmatched"
             elif card is None:
-                reason = "ambiguous"
+                reason = "card-ambiguous"
             elif rarity == rarities.UNKNOWN:
                 reason = "rarity-unknown"
             elif not number or not found:
                 reason = "no-print"
-            elif target is None or lang in target.get("languages", {}) or target["id"] in entries:
-                reason = "ambiguous"
+            elif target is None:
+                reason = "print-ambiguous"
+            elif lang in target.get("languages", {}):
+                reason = "already-present"
+            elif target["id"] in entries:
+                reason = "duplicate-row"
             else:
                 claims = held if ygjson.has_english(target) or alone is None else alone
                 reason = imp.refusal(claims or {}, card, set_id, number)

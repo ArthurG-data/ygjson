@@ -317,9 +317,6 @@
      "number": "BATT-EN003",
      "rarity": "starfoil_rare",
      "region": "EN",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//2/2f/StrikeNinja-BATT-EN-SFR-UE.png"
-     },
      "set": "battle-pack-tournament-prize-cards",
      "tcgplayer": {
       "match": "number+rarity",
@@ -11796,8 +11793,7 @@
      "rarity": "ultra_rare",
      "region": "EN",
      "scans": {
-      "first": "https://ms.yugipedia.com//4/44/StarvingVenomFusionDragon-LEDD-EN-UR-1E.png",
-      "unlimited": "https://ms.yugipedia.com//1/10/StarvingVenomFusionDragon-LEDD-EN-UR-UE.png"
+      "first": "https://ms.yugipedia.com//4/44/StarvingVenomFusionDragon-LEDD-EN-UR-1E.png"
      },
      "set": "legendary-dragon-decks",
      "tcgplayer": {
@@ -18142,6 +18138,43 @@
       "tcgplayerProductIds": [
        714706
       ]
+     },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MAMO-DE003",
+       "source": "yugipedia"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MAMO-SP003",
+       "source": "yugipedia"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MAMO-FR003",
+       "source": "yugipedia"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MAMO-IT003",
+       "source": "yugipedia"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MAMO-PT003",
+       "source": "yugipedia"
+      }
      },
      "number": "MAMO-EN003",
      "rarity": "ultra_rare",
@@ -27061,6 +27094,11 @@
     {
      "artworkId": 41420027,
      "id": "the-lost-art-promotion-n:41420027:LART-EN014:ultra_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       209098
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -27101,72 +27139,11 @@
      "number": "LART-EN014",
      "rarity": "ultra_rare",
      "region": "EN",
-     "set": "the-lost-art-promotion-n"
-    },
-    {
-     "artworkId": 41420027,
-     "id": "the-lost-art-promotion-series:41420027:LART-EN014:common",
-     "identifiers": {
-      "cardmarketProductId": 439139
-     },
-     "languages": {
-      "de": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-DE014",
-       "scans": {
-        "limited": "https://ms.yugipedia.com//3/3c/SolemnJudgment-LART-DE-UR-LE.png"
-       },
-       "source": "ygojson",
-       "ygojsonId": "91b82977-2acf-4884-85a2-e4d14f0b83b4"
-      },
-      "es": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-SP014",
-       "scans": {
-        "limited": "https://ms.yugipedia.com//e/e4/SolemnJudgment-LART-SP-UR-LE.png"
-       },
-       "source": "ygojson",
-       "ygojsonId": "91b82977-2acf-4884-85a2-e4d14f0b83b4"
-      },
-      "fr": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-FR014",
-       "source": "ygojson",
-       "ygojsonId": "91b82977-2acf-4884-85a2-e4d14f0b83b4"
-      },
-      "it": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-IT014",
-       "source": "ygojson",
-       "ygojsonId": "91b82977-2acf-4884-85a2-e4d14f0b83b4"
-      },
-      "pt": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-PT014",
-       "scans": {
-        "limited": "https://ms.yugipedia.com//1/17/SolemnJudgment-LART-PT-UR-LE.png"
-       },
-       "source": "ygojson",
-       "ygojsonId": "91b82977-2acf-4884-85a2-e4d14f0b83b4"
-      }
-     },
-     "number": "LART-EN014",
-     "rarity": "common",
-     "region": "EN",
-     "scans": {
-      "limited": "https://ms.yugipedia.com//3/36/SolemnJudgment-LART-EN-UR-LE.png"
-     },
-     "set": "the-lost-art-promotion-series"
+     "set": "the-lost-art-promotion-n",
+     "tcgplayer": {
+      "match": "number-other-set",
+      "name": "Solemn Judgment"
+     }
     },
     {
      "artworkId": 41420027,
@@ -29385,8 +29362,7 @@
      "rarity": "ultimate_rare",
      "region": "EN",
      "scans": {
-      "first": "https://ms.yugipedia.com//6/69/ElementalHEROPhoenixEnforcer-EOJ-EN-UtR-1E.jpg",
-      "unlimited": "https://ms.yugipedia.com//2/20/ElementalHEROPhoenixEnforcer-EOJ-EN-UtR-UE.png"
+      "first": "https://ms.yugipedia.com//6/69/ElementalHEROPhoenixEnforcer-EOJ-EN-UtR-1E.jpg"
      },
      "set": "enemy-of-justice",
      "tcgplayer": {
@@ -30224,19 +30200,64 @@
    "prints": [
     {
      "artworkId": 41440817,
-     "id": "2020-tin-of-lost-memories-mega-pack:41440817:MP20-EN197:common",
+     "id": "2020-tin-of-lost-memories:41440817:MP20-EN197:common",
      "identifiers": {
       "cardmarketProductId": 490254,
       "tcgplayerProductIds": [
        220957
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE197",
+       "source": "ygojson",
+       "ygojsonId": "16013141-113d-4065-b319-b260ed37f19b"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP197",
+       "source": "ygojson",
+       "ygojsonId": "16013141-113d-4065-b319-b260ed37f19b"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR197",
+       "source": "ygojson",
+       "ygojsonId": "16013141-113d-4065-b319-b260ed37f19b"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT197",
+       "source": "ygojson",
+       "ygojsonId": "16013141-113d-4065-b319-b260ed37f19b"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT197",
+       "source": "ygojson",
+       "ygojsonId": "16013141-113d-4065-b319-b260ed37f19b"
+      }
+     },
      "number": "MP20-EN197",
      "rarity": "common",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//b/bf/JellyCannon-MP20-EN-C-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Jelly Cannon"
      }
     },
@@ -39493,6 +39514,24 @@
     },
     {
      "artworkId": 41578483,
+     "id": "magnificent-mavens:41578483:MAMA-EN064:secret_pharaohs_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       453045
+      ]
+     },
+     "number": "MAMA-EN064",
+     "rarity": "secret_pharaohs_rare",
+     "region": "EN",
+     "set": "magnificent-mavens",
+     "source": "tcgplayer",
+     "tcgplayer": {
+      "match": "minted",
+      "name": "Millennium-Eyes Restrict (Secret Pharaoh's Rare)"
+     }
+    },
+    {
+     "artworkId": 41578483,
      "id": "magnificent-mavens:41578483:MAMA-EN064:ultra_rare",
      "identifiers": {
       "tcgplayerProductIds": [
@@ -43478,8 +43517,7 @@
      "rarity": "ultra_rare",
      "region": "EN",
      "scans": {
-      "first": "https://ms.yugipedia.com//d/d4/DarkMagiciantheDragonKnight-LEDD-EN-UR-1E.png",
-      "unlimited": "https://ms.yugipedia.com//d/da/DarkMagiciantheDragonKnight-LEDD-EN-UR-UE.png"
+      "first": "https://ms.yugipedia.com//d/d4/DarkMagiciantheDragonKnight-LEDD-EN-UR-1E.png"
      },
      "set": "legendary-dragon-decks",
      "tcgplayer": {
@@ -55826,9 +55864,33 @@
        199854
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "AC19-DE011",
+       "scans": {
+        "first": "https://ms.yugipedia.com//a/a9/Linkuriboh-AC19-DE-UR-1E.png"
+       },
+       "source": "ygojson",
+       "ygojsonId": "30bd4acc-069c-43be-a062-c5c22e8c9fe6"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "AC19-FR011",
+       "source": "ygojson",
+       "ygojsonId": "30bd4acc-069c-43be-a062-c5c22e8c9fe6"
+      }
+     },
      "number": "AC19-EN011",
      "rarity": "ultra_rare",
      "region": "EN",
+     "scans": {
+      "first": "https://ms.yugipedia.com//e/e4/Linkuriboh-AC19-EN-UR-1E.png"
+     },
      "set": "yu-gi-oh-advent-calendar-2019",
      "tcgplayer": {
       "match": "number+rarity",

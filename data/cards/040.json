@@ -55,19 +55,64 @@
    "prints": [
     {
      "artworkId": 40003819,
-     "id": "2020-tin-of-lost-memories-mega-pack:40003819:MP20-EN077:common",
+     "id": "2020-tin-of-lost-memories:40003819:MP20-EN077:common",
      "identifiers": {
       "cardmarketProductId": 489654,
       "tcgplayerProductIds": [
        220794
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE077",
+       "source": "ygojson",
+       "ygojsonId": "e52313b9-68da-407b-854b-a10ba7f33bc7"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP077",
+       "source": "ygojson",
+       "ygojsonId": "e52313b9-68da-407b-854b-a10ba7f33bc7"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR077",
+       "source": "ygojson",
+       "ygojsonId": "e52313b9-68da-407b-854b-a10ba7f33bc7"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT077",
+       "source": "ygojson",
+       "ygojsonId": "e52313b9-68da-407b-854b-a10ba7f33bc7"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT077",
+       "source": "ygojson",
+       "ygojsonId": "e52313b9-68da-407b-854b-a10ba7f33bc7"
+      }
+     },
      "number": "MP20-EN077",
      "rarity": "common",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//b/bc/GuardragonReincarnation-MP20-EN-C-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Guardragon Reincarnation"
      }
     },
@@ -488,7 +533,7 @@
   },
   {
    "archetypes": [
-    "assault-mode-2"
+    "assault-mode"
    ],
    "frame": "trap",
    "games": [
@@ -2675,7 +2720,7 @@
   },
   {
    "archetypes": [
-    "assault-mode-2"
+    "assault-mode"
    ],
    "atk": 1000,
    "attribute": "fire",
@@ -13437,6 +13482,43 @@
        714712
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MAMO-DE006",
+       "source": "yugipedia"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MAMO-SP006",
+       "source": "yugipedia"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MAMO-FR006",
+       "source": "yugipedia"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MAMO-IT006",
+       "source": "yugipedia"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MAMO-PT006",
+       "source": "yugipedia"
+      }
+     },
      "number": "MAMO-EN006",
      "rarity": "ultra_rare",
      "region": "EN",
@@ -16959,9 +17041,6 @@
         "unlimited"
        ],
        "number": "IOC-DE028",
-       "scans": {
-        "unlimited": "https://ms.yugipedia.com//e/eb/LordPoison-IOC-DE-SP-UE.jpg"
-       },
        "source": "ygojson",
        "ygojsonId": "a5b9a65e-cdfd-4eae-bf62-4a7371d7493c"
       },
@@ -16970,9 +17049,6 @@
         "unlimited"
        ],
        "number": "IOC-SP028",
-       "scans": {
-        "unlimited": "https://ms.yugipedia.com//c/cd/LordPoison-IOC-SP-SP-UE.png"
-       },
        "source": "ygojson",
        "ygojsonId": "a5b9a65e-cdfd-4eae-bf62-4a7371d7493c"
       },
@@ -22927,6 +23003,11 @@
     {
      "artworkId": 40398073,
      "id": "the-lost-art-promotion-2022:40398073:LART-EN048:ultra_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       271491
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -22975,63 +23056,11 @@
      "scans": {
       "limited": "https://ms.yugipedia.com//1/14/NurseDragonmaid-LART-EN-UR-LE.png"
      },
-     "set": "the-lost-art-promotion-2022"
-    },
-    {
-     "artworkId": 40398073,
-     "id": "the-lost-art-promotion-series:40398073:LART-EN048:common",
-     "identifiers": {
-      "cardmarketProductId": 608986
-     },
-     "languages": {
-      "de": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-DE048",
-       "source": "ygojson",
-       "ygojsonId": "168ec9e8-cfe8-43cd-b3af-ff682b07adea"
-      },
-      "es": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-SP048",
-       "source": "ygojson",
-       "ygojsonId": "168ec9e8-cfe8-43cd-b3af-ff682b07adea"
-      },
-      "fr": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-FR048",
-       "source": "ygojson",
-       "ygojsonId": "168ec9e8-cfe8-43cd-b3af-ff682b07adea"
-      },
-      "it": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-IT048",
-       "source": "ygojson",
-       "ygojsonId": "168ec9e8-cfe8-43cd-b3af-ff682b07adea"
-      },
-      "pt": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-PT048",
-       "source": "ygojson",
-       "ygojsonId": "168ec9e8-cfe8-43cd-b3af-ff682b07adea"
-      }
-     },
-     "number": "LART-EN048",
-     "rarity": "common",
-     "region": "EN",
-     "scans": {
-      "limited": "https://ms.yugipedia.com//1/14/NurseDragonmaid-LART-EN-UR-LE.png"
-     },
-     "set": "the-lost-art-promotion-series"
+     "set": "the-lost-art-promotion-2022",
+     "tcgplayer": {
+      "match": "number-other-set",
+      "name": "Nurse Dragonmaid"
+     }
     },
     {
      "artworkId": 40398073,
@@ -23762,8 +23791,7 @@
      "rarity": "ultimate_rare",
      "region": "EN",
      "scans": {
-      "first": "https://ms.yugipedia.com//1/11/CyberdarkDragon-CDIP-EN-UtR-1E.jpg",
-      "unlimited": "https://ms.yugipedia.com//0/00/CyberdarkDragon-CDIP-EN-UtR-UE.png"
+      "first": "https://ms.yugipedia.com//1/11/CyberdarkDragon-CDIP-EN-UtR-1E.jpg"
      },
      "set": "cyberdark-impact",
      "tcgplayer": {
@@ -35710,6 +35738,11 @@
     {
      "artworkId": 40619825,
      "id": "the-lost-art-promotion-2022:40619825:LART-EN051:ultra_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       475750
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -35758,63 +35791,11 @@
      "scans": {
       "limited": "https://ms.yugipedia.com//f/f1/AxeofDespair-LART-EN-UR-LE.png"
      },
-     "set": "the-lost-art-promotion-2022"
-    },
-    {
-     "artworkId": 40619825,
-     "id": "the-lost-art-promotion-series:40619825:LART-EN051:common",
-     "identifiers": {
-      "cardmarketProductId": 670492
-     },
-     "languages": {
-      "de": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-DE051",
-       "source": "ygojson",
-       "ygojsonId": "164aa06d-cd1c-49b7-9c42-b7cb6d6f533a"
-      },
-      "es": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-SP051",
-       "source": "ygojson",
-       "ygojsonId": "164aa06d-cd1c-49b7-9c42-b7cb6d6f533a"
-      },
-      "fr": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-FR051",
-       "source": "ygojson",
-       "ygojsonId": "164aa06d-cd1c-49b7-9c42-b7cb6d6f533a"
-      },
-      "it": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-IT051",
-       "source": "ygojson",
-       "ygojsonId": "164aa06d-cd1c-49b7-9c42-b7cb6d6f533a"
-      },
-      "pt": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-PT051",
-       "source": "ygojson",
-       "ygojsonId": "164aa06d-cd1c-49b7-9c42-b7cb6d6f533a"
-      }
-     },
-     "number": "LART-EN051",
-     "rarity": "common",
-     "region": "EN",
-     "scans": {
-      "limited": "https://ms.yugipedia.com//f/f1/AxeofDespair-LART-EN-UR-LE.png"
-     },
-     "set": "the-lost-art-promotion-series"
+     "set": "the-lost-art-promotion-2022",
+     "tcgplayer": {
+      "match": "number-other-set",
+      "name": "Axe of Despair"
+     }
     }
    ],
    "tcgDate": "2002-09-16",
@@ -38920,9 +38901,33 @@
       ]
      },
      "konamiIllustrationId": 1,
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "AC19-DE001",
+       "scans": {
+        "first": "https://ms.yugipedia.com//1/1f/Kuriboh-AC19-DE-UR-1E.png"
+       },
+       "source": "ygojson",
+       "ygojsonId": "5f79557c-9e26-4f08-b22e-166fbe39e914"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "AC19-FR001",
+       "source": "ygojson",
+       "ygojsonId": "5f79557c-9e26-4f08-b22e-166fbe39e914"
+      }
+     },
      "number": "AC19-EN001",
      "rarity": "ultra_rare",
      "region": "EN",
+     "scans": {
+      "first": "https://ms.yugipedia.com//3/32/Kuriboh-AC19-EN-UR-1E.png"
+     },
      "set": "yu-gi-oh-advent-calendar-2019",
      "tcgplayer": {
       "match": "number+rarity",
@@ -43113,9 +43118,33 @@
        199843
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "AC19-DE002",
+       "scans": {
+        "first": "https://ms.yugipedia.com//f/fe/Multiply-AC19-DE-SR-1E.png"
+       },
+       "source": "ygojson",
+       "ygojsonId": "b8edad01-013a-41e7-9155-9f4c802d280a"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "AC19-FR002",
+       "source": "ygojson",
+       "ygojsonId": "b8edad01-013a-41e7-9155-9f4c802d280a"
+      }
+     },
      "number": "AC19-EN002",
      "rarity": "super_rare",
      "region": "EN",
+     "scans": {
+      "first": "https://ms.yugipedia.com//c/c7/Multiply-AC19-EN-SR-1E.png"
+     },
      "set": "yu-gi-oh-advent-calendar-2019",
      "tcgplayer": {
       "match": "number+rarity",
@@ -43623,9 +43652,33 @@
        199844
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "AC19-DE003",
+       "scans": {
+        "first": "https://ms.yugipedia.com//6/6c/KuribohToken-AC19-DE-SR-1E.png"
+       },
+       "source": "ygojson",
+       "ygojsonId": "c3028e4a-f2f7-47cf-a848-cb35287b5ffa"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "AC19-FR003",
+       "source": "ygojson",
+       "ygojsonId": "c3028e4a-f2f7-47cf-a848-cb35287b5ffa"
+      }
+     },
      "number": "AC19-EN003",
      "rarity": "super_rare",
      "region": "EN",
+     "scans": {
+      "first": "https://ms.yugipedia.com//9/9b/KuribohToken-AC19-EN-SR-1E.png"
+     },
      "set": "yu-gi-oh-advent-calendar-2019",
      "tcgplayer": {
       "match": "number+rarity",
@@ -45221,9 +45274,6 @@
         "unlimited"
        ],
        "number": "STOR-SP077",
-       "scans": {
-        "first": "https://ms.yugipedia.com//4/49/XingZhenHuReplica-STOR-SP-C-1E.jpg"
-       },
        "source": "ygojson",
        "ygojsonId": "a8b2ba4c-4f2b-4b26-9ee6-754dead4f885"
       },
@@ -48332,9 +48382,33 @@
        199850
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "AC19-DE009",
+       "scans": {
+        "first": "https://ms.yugipedia.com//d/df/Kurivolt-AC19-DE-SR-1E.png"
+       },
+       "source": "ygojson",
+       "ygojsonId": "f2c47b2d-ab5b-4764-9eb7-e85cae91c844"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "AC19-FR009",
+       "source": "ygojson",
+       "ygojsonId": "f2c47b2d-ab5b-4764-9eb7-e85cae91c844"
+      }
+     },
      "number": "AC19-EN009",
      "rarity": "super_rare",
      "region": "EN",
+     "scans": {
+      "first": "https://ms.yugipedia.com//8/88/Kurivolt-AC19-EN-SR-1E.png"
+     },
      "set": "yu-gi-oh-advent-calendar-2019",
      "tcgplayer": {
       "match": "number+rarity",
@@ -56947,19 +57021,64 @@
    "prints": [
     {
      "artworkId": 40971261,
-     "id": "2020-tin-of-lost-memories-mega-pack:40971261:MP20-EN079:ultra_rare",
+     "id": "2020-tin-of-lost-memories:40971261:MP20-EN079:ultra_rare",
      "identifiers": {
       "cardmarketProductId": 489664,
       "tcgplayerProductIds": [
        220796
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE079",
+       "source": "ygojson",
+       "ygojsonId": "90f61bb9-2b06-44df-9b2b-a944d325fed9"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP079",
+       "source": "ygojson",
+       "ygojsonId": "90f61bb9-2b06-44df-9b2b-a944d325fed9"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR079",
+       "source": "ygojson",
+       "ygojsonId": "90f61bb9-2b06-44df-9b2b-a944d325fed9"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT079",
+       "source": "ygojson",
+       "ygojsonId": "90f61bb9-2b06-44df-9b2b-a944d325fed9"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT079",
+       "source": "ygojson",
+       "ygojsonId": "90f61bb9-2b06-44df-9b2b-a944d325fed9"
+      }
+     },
      "number": "MP20-EN079",
      "rarity": "ultra_rare",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//c/c1/DirgeoftheLostDragon-MP20-EN-UR-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Dirge of the Lost Dragon"
      }
     },

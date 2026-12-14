@@ -17,7 +17,7 @@ settle goes to a review file instead of into a guess.
 
 Release <!--n:release.version-->0.5.0<!--/n--> holds <!--n:release.sets-->1,066<!--/n--> sets, <!--n:release.cards-->14,708<!--/n--> cards, <!--n:release.prints-->48,752<!--/n--> prints, <!--n:release.printings-->62,857<!--/n--> English printings,
 <!--n:release.archetypes-->913<!--/n--> archetypes, <!--n:release.sealed-->1,160<!--/n--> sealed products and <!--n:release.events-->3,105<!--/n--> legality events. <!--n:release.prints_with_product-->46,499<!--/n--> prints have a TCGplayer
-product. On `main`, the dataset holds <!--n:sets-->3,526<!--/n--> sets (<!--n:sets.tcg-->1,052<!--/n--> TCG and <!--n:sets.ocg-->2,474<!--/n--> OCG) and <!--n:prints-->155,063<!--/n--> prints (<!--n:prints.tcg-->48,411<!--/n--> TCG and <!--n:prints.ocg-->106,652<!--/n--> OCG). Beside the <!--n:printings-->62,389<!--/n--> English TCG printings come <!--n:printings.fr-->51,099<!--/n--> in French, <!--n:printings.de-->52,362<!--/n--> in German, <!--n:printings.it-->51,305<!--/n--> in Italian, <!--n:printings.es-->48,650<!--/n--> in Spanish and <!--n:printings.pt-->36,575<!--/n--> in Portuguese, plus <!--n:printings.ocg-->106,652<!--/n--> OCG printings (<!--n:printings.ja-->42,440<!--/n--> Japanese, <!--n:printings.ko-->35,374<!--/n--> Korean, <!--n:printings.zh-CN-->15,761<!--/n--> Simplified Chinese, <!--n:printings.en-AE-->12,025<!--/n--> Asian-English and <!--n:printings.zh-TW-->1,052<!--/n--> Traditional Chinese). The numbers below
+product. On `main`, the dataset holds <!--n:sets-->3,521<!--/n--> sets (<!--n:sets.tcg-->1,047<!--/n--> TCG and <!--n:sets.ocg-->2,474<!--/n--> OCG) and <!--n:prints-->155,037<!--/n--> prints (<!--n:prints.tcg-->48,385<!--/n--> TCG and <!--n:prints.ocg-->106,652<!--/n--> OCG). Beside the <!--n:printings-->62,363<!--/n--> English TCG printings come <!--n:printings.fr-->51,369<!--/n--> in French, <!--n:printings.de-->52,632<!--/n--> in German, <!--n:printings.it-->51,552<!--/n--> in Italian, <!--n:printings.es-->48,897<!--/n--> in Spanish and <!--n:printings.pt-->36,821<!--/n--> in Portuguese, plus <!--n:printings.ocg-->106,652<!--/n--> OCG printings (<!--n:printings.ja-->42,440<!--/n--> Japanese, <!--n:printings.ko-->35,374<!--/n--> Korean, <!--n:printings.zh-CN-->15,761<!--/n--> Simplified Chinese, <!--n:printings.en-AE-->12,025<!--/n--> Asian-English and <!--n:printings.zh-TW-->1,052<!--/n--> Traditional Chinese). The numbers below
 describe the data on `main`.
 
 ## Using the data
@@ -137,7 +137,7 @@ UNION SELECT id FROM former_keys WHERE kind = 'prints' AND key = :key;
   `Yu-Gi-Oh! 5D's Tag Force 5 promotional cards` (`...-promotional-cards-2`). A set minted from a TCGplayer group gets
   its parent's id plus `-2020-reprint` or `-25th-anniversary-edition`. An OCG set takes its base set slug plus its
   regional suffix (`-jp`, `-ja`, `-kr`, `-ae`, `-sc`, `-tc`), such as `phantom-nightmare-jp` and `phantom-nightmare-kr`.
-  `code` is the prefix (`LOB`, `PHNI`) and is not unique: <!--n:prefixes_shared-->676<!--/n--> prefixes belong to more than one set.
+  `code` is the prefix (`LOB`, `PHNI`) and is not unique: <!--n:prefixes_shared-->674<!--/n--> prefixes belong to more than one set.
 - **Card id.** YGOPRODeck's card id, as a string. `passcode` is the same number when it is below 100,000,000, which is
   the 8-digit number printed on the card. YGOPRODeck gives cards that have no passcode an id above that line, and
   those cards have no `passcode`.
@@ -301,13 +301,13 @@ To settle a review row:
 | booster | <!--n:type.booster-->1,527<!--/n--> | expansion |
 | structure_deck | <!--n:type.structure_deck-->229<!--/n--> | structure_deck |
 | starter_deck | <!--n:type.starter_deck-->133<!--/n--> | starter |
-| tin | <!--n:type.tin-->50<!--/n--> | tin |
+| tin | <!--n:type.tin-->49<!--/n--> | tin |
 | special_edition | <!--n:type.special_edition-->119<!--/n--> | special_edition |
 | sneak_peek | <!--n:type.sneak_peek-->61<!--/n--> | sneak_peek |
 | duel_terminal | <!--n:type.duel_terminal-->33<!--/n--> | duel_terminal |
 | speed_duel | <!--n:type.speed_duel-->29<!--/n--> | speed_duel |
-| promo | <!--n:type.promo-->1,238<!--/n--> | promo |
-| box_set | <!--n:type.box_set-->107<!--/n--> | box |
+| promo | <!--n:type.promo-->1,235<!--/n--> | promo |
+| box_set | <!--n:type.box_set-->106<!--/n--> | box |
 
 The schema also allows `other` for a set no rule places. No set has it today. `series` is Yugipedia's series for the
 set (`Core Booster`, `Duelist Pack`, `Battles of Legend`), and <!--n:sets_with_series-->1,519<!--/n--> sets have one.
@@ -324,17 +324,17 @@ and a few others.
 - `retro-pack-2020-reprint` has parent `retro-pack`.
 
 **Eras.** A set's `era` is the era whose window holds its release date (beginning `1999-02-04` for the OCG launch). A
-set with no date takes its parent's. <!--n:sets_no_era-->2<!--/n--> undated sets have no era.
+set with no date takes its parent's. <!--n:sets_no_era-->0<!--/n--> undated sets have no era.
 
 | era | Name | Mechanic | From | To | Sets |
 |---|---|---|---|---|---|
 | `dm` | Duel Monsters | Fusion | 1999-02-04 | 2005-05-31 | <!--n:era.dm-->322<!--/n--> |
 | `gx` | GX | Fusion | 2005-06-01 | 2008-09-01 | <!--n:era.gx-->407<!--/n--> |
-| `5ds` | 5D's | Synchro | 2008-09-02 | 2011-08-15 | <!--n:era.5ds-->400<!--/n--> |
+| `5ds` | 5D's | Synchro | 2008-09-02 | 2011-08-15 | <!--n:era.5ds-->398<!--/n--> |
 | `zexal` | ZEXAL | Xyz | 2011-08-16 | 2014-08-14 | <!--n:era.zexal-->407<!--/n--> |
-| `arc_v` | ARC-V | Pendulum | 2014-08-15 | 2017-08-03 | <!--n:era.arc_v-->361<!--/n--> |
-| `vrains` | VRAINS | Link | 2017-08-04 | 2020-08-06 | <!--n:era.vrains-->437<!--/n--> |
-| `sevens` | SEVENS and beyond | None | 2020-08-07 | | <!--n:era.sevens-->1,190<!--/n--> |
+| `arc_v` | ARC-V | Pendulum | 2014-08-15 | 2017-08-03 | <!--n:era.arc_v-->363<!--/n--> |
+| `vrains` | VRAINS | Link | 2017-08-04 | 2020-08-06 | <!--n:era.vrains-->436<!--/n--> |
+| `sevens` | SEVENS and beyond | None | 2020-08-07 | | <!--n:era.sevens-->1,188<!--/n--> |
 
 **Editions.** A TCG set lists the editions it was printed in: `first`, `unlimited` and `limited`. Every run states them
 afresh, so nothing an earlier run wrote stays. YGOPRODeck states none. YGOJSON states the editions of a set it matches
@@ -351,7 +351,7 @@ Yugipedia calls it the only core booster with no English Unlimited release. A ha
 decisions](#hand-decisions)). `review/tcgplayer-2.json` lists in `unpricedEditions` each edition of a set that none of
 its priced products is priced in, for a person to check.
 
-A print lists its own `editions` only when they differ from its set's: <!--n:prints_own_editions-->6,664<!--/n--> prints do. A print holding products
+A print lists its own `editions` only when they differ from its set's: <!--n:prints_own_editions-->6,666<!--/n--> prints do. A print holding products
 has the editions they are priced in. That is mostly fewer than its set's, but a product of another group that lands in
 a 2020 reprint set keeps the original's editions on its print. A print whose products TCGplayer prices in no edition
 has the editions of the set it has a scan in (The Sacred Cards' Graceful Dice is Unlimited). Otherwise a print with
@@ -361,8 +361,8 @@ print has the editions most of the set's priced prints have, unless two lists ti
 this way. A scan alone does not narrow a print with no product: most European prints of the early sets have a 1st
 Edition scan and no Unlimited one, though both were printed.
 
-**Key art.** `releases[0].keyArt` links to YGOPRODeck's set image (<!--n:keyart.ygoprodeck-->898<!--/n--> TCG sets), else to the pack art YGOJSON gives from
-Yugipedia (<!--n:keyart.ygojson-->128<!--/n--> TCG sets), and Yugipedia's set infobox image for OCG sets (<!--n:keyart.ocg-->2,460<!--/n--> sets). The `source` is the page the image is on. The images are links and are never copied. No source
+**Key art.** `releases[0].keyArt` links to YGOPRODeck's set image (<!--n:keyart.ygoprodeck-->905<!--/n--> TCG sets), else to the pack art YGOJSON gives from
+Yugipedia (<!--n:keyart.ygojson-->126<!--/n--> TCG sets), and Yugipedia's set infobox image for OCG sets (<!--n:keyart.ocg-->2,460<!--/n--> sets). The `source` is the page the image is on. The images are links and are never copied. No source
 hosts set logos: Konami's product pages show pack mockups and Yugipedia has no logo file for a set. So ygjson has key
 art and no logos.
 
@@ -418,9 +418,9 @@ optional `artworkId` / `konamiIllustrationId`, `identifiers.tcgplayerProductIds`
 and `tcgplayer`. `region` is the region/language letters between the set prefix and
 the digits of the number: `LOB-EN001` has `EN`, `LOB-001` and `IOC-SE1` have none (`SE` marks a Special Edition slot;
 `EXPP-SEKR1` has `KR`), `LAVD-ENS05` has `EN` because the letter after the region is a slot, and `TDIL-ENSE3` has `EN`
-because `SE` marks a special edition. The commonest regions are `EN` (<!--n:region.EN-->45,569<!--/n--> prints), `JP` (<!--n:region.JP-->38,045<!--/n-->), `KR` (<!--n:region.KR-->34,756<!--/n-->), `SC` (<!--n:region.SC-->15,760<!--/n-->), `AE` (<!--n:region.AE-->10,905<!--/n-->), `TC` (<!--n:region.TC-->1,052<!--/n-->), `E` (<!--n:region.E-->732<!--/n-->) and `PT` (<!--n:region.PT-->229<!--/n-->).
+because `SE` marks a special edition. The commonest regions are `EN` (<!--n:region.EN-->45,543<!--/n--> prints), `JP` (<!--n:region.JP-->38,045<!--/n-->), `KR` (<!--n:region.KR-->34,756<!--/n-->), `SC` (<!--n:region.SC-->15,760<!--/n-->), `AE` (<!--n:region.AE-->10,905<!--/n-->), `TC` (<!--n:region.TC-->1,052<!--/n-->), `E` (<!--n:region.E-->732<!--/n-->) and `PT` (<!--n:region.PT-->229<!--/n-->).
 
-**Artwork identity.** `import_artworks.py` resolves which artwork each print depicts (`<!--n:prints_with_artwork-->151,738<!--/n-->`
+**Artwork identity.** `import_artworks.py` resolves which artwork each print depicts (`<!--n:prints_with_artwork-->151,712<!--/n-->`
 prints). Single-art cards carry their sole `card.images[0].id` as `artworkId` on every print. Multi-art candidates
 (cards with multiple `images`, BabelCDB alternate-art passcodes, or art-related print variants) are matched against
 Konami's Official Card Database (`card_en_<cid>.html` and `card_ja_<cid>.html`), whose `pack_iid_<N>` illustration
@@ -435,20 +435,20 @@ the one of its language and edition as `scan`. `import_ygojson.py` attaches YGOJ
 and `import_scans.py` backfills missing scans after minting: first from cached YGOJSON `cardImages` for
 TCGplayer-minted prints and colour variants, then from Yugipedia's `Set Card Galleries:` (namespace `3024`),
 verifying that each referenced `File:` is uploaded (never emitting redlinks) and matching filenames uniquely by card
-name, set, region and rarity. Today <!--n:prints_with_scan-->98,895<!--/n--> prints have scans, with
-<!--n:printings_with_scan-->110,798<!--/n--> primary (English TCG and OCG) printings and
-<!--n:printings_with_scan.non_en-->60,396<!--/n--> non-English TCG printings carrying a `scan`.
+name, set, region and rarity. Today <!--n:prints_with_scan-->98,979<!--/n--> prints have scans, with
+<!--n:printings_with_scan-->111,015<!--/n--> primary (English TCG and OCG) printings and
+<!--n:printings_with_scan.non_en-->60,275<!--/n--> non-English TCG printings carrying a `scan`.
 
 **Cardmarket.** `import_cardmarket.py` reads Cardmarket's public Yu-Gi-Oh! (`idGame=3`) S3 catalogues
 (`products_singles_3.json` and `products_nonsingles_3.json`) and attaches strictly 1:1 `cardmarketMetacardId` on cards
-(<!--n:cards_cardmarket-->14,432<!--/n--> cards) and `cardmarketProductId` on prints (<!--n:prints_cardmarket-->49,750<!--/n-->
-prints) and sealed products (<!--n:sealed.cardmarket-->327<!--/n--> products). Expansions are matched market-aware
+(<!--n:cards_cardmarket-->14,432<!--/n--> cards) and `cardmarketProductId` on prints (<!--n:prints_cardmarket-->49,696<!--/n-->
+prints) and sealed products (<!--n:sealed.cardmarket-->333<!--/n--> products). Expansions are matched market-aware
 (skipping legacy European split-code sets and guarding TCG vs OCG overlap), with curated overrides in
 `mappings/cardmarket_expansions.json`. Multi-rarity / multi-print collisions inside an expansion and metacard
 collisions are never guessed and go to `review/cardmarket.json`.
 
 **Rarity.** A print's `rarity` is a code from `tools/rarities.py`, which maps YGOPRODeck's, TCGplayer's and Yugipedia's
-free text onto <!--n:rarity_codes-->49<!--/n--> codes (`common`, `rare`, `super_rare`, `ultra_rare`, `secret_rare`, `qc_secret_rare`, `starlight_rare`,
+free text onto <!--n:rarity_codes-->50<!--/n--> codes (`common`, `rare`, `super_rare`, `ultra_rare`, `secret_rare`, `qc_secret_rare`, `starlight_rare`,
 `dt_normal_parallel`, `holographic_rare`, `20th_secret_rare` and so on). Text the table does not know becomes `unknown`, and the print keeps the source's
 string as `rawRarity`, also once TCGplayer's rarity replaces `unknown` (`number+rarity-from-tcgplayer` below). The text
 is often a note rather than a rarity: YGOPRODeck lists each new card of Magnificent Monsters a fourth time at `New`,
@@ -490,11 +490,11 @@ products only when they are the same card at the same rarity, like the Red and B
 
 | `match` | Prints | Evidence |
 |---|---|---|
-| `number+rarity` | <!--n:match.number+rarity-->41,932<!--/n--> | the group's set has a print with this number and this rarity |
+| `number+rarity` | <!--n:match.number+rarity-->42,195<!--/n--> | the group's set has a print with this number and this rarity |
 | `number+rarity-from-tcgplayer` | <!--n:match.number+rarity-from-tcgplayer-->193<!--/n--> | one print of the number had an `unknown` rarity, which takes TCGplayer's rarity and a new id |
 | `number` | <!--n:match.number-->437<!--/n--> | the group's set has exactly one print of this number |
-| `number-other-set` | <!--n:match.number-other-set-->3,261<!--/n--> | the group's set lacks the number, and exactly one other set has it |
-| `minted` | <!--n:match.minted-->664<!--/n--> | no print has the number, or the number is held at another rarity, and the product's name is one card: the print is created from the product |
+| `number-other-set` | <!--n:match.number-other-set-->3,059<!--/n--> | the group's set lacks the number, and exactly one other set has it |
+| `minted` | <!--n:match.minted-->697<!--/n--> | no print has the number, or the number is held at another rarity, and the product's name is one card: the print is created from the product |
 
 **Prints from TCGplayer.** YGOPRODeck lags TCGplayer and omits whole sets. When no print anywhere has a product's number
 and its name is exactly one card, `import_tcgcsv.py` creates the print with `source: "tcgplayer"`, in the group's set, or
@@ -535,7 +535,7 @@ run of `import_tcgcsv` starts a card's aliases from its `betaName` and adds TCGp
 in that run, so a name it wrote before never mints a print by itself, and a beta name TCGplayer spells the same way
 stays when the product moves.
 
-<!--n:prints_no_product-->1,656<!--/n--> prints have no product. A single no rule settles goes to `review/tcgplayer-2.json`: `unmatched` has the product
+<!--n:prints_no_product-->1,536<!--/n--> prints have no product. A single no rule settles goes to `review/tcgplayer-2.json`: `unmatched` has the product
 and the reason, and `conflicts` lists a product that would share a print with another card, another rarity, or an edition
 another product already prices.
 `tools/coverage_report.py` accounts for every product in category 2.
@@ -566,9 +566,9 @@ English TCG printings come from the print itself. A TCG print holds its printing
 `number` and `source` are always there. `editions`, `ygojsonId` and `scans` are optional: with no `editions`, the set's
 apply. A language entry's `source` says who gave it:
 
-- `ygojson`: YGOJSON lists the printing in that locale of the set (<!--n:languages.ygojson-->175,973<!--/n--> entries).
+- `ygojson`: YGOJSON lists the printing in that locale of the set (<!--n:languages.ygojson-->176,963<!--/n--> entries).
 - `yugipedia`: YGOJSON lists none for that language and set, and Yugipedia's set card list for it (`Set Card Lists:<set>
-  (TCG-FR)` and so on) does (<!--n:languages.yugipedia-->13,733<!--/n--> entries). Its `editions` are parsed from the set page's
+  (TCG-FR)` and so on) does (<!--n:languages.yugipedia-->14,023<!--/n--> entries). Its `editions` are parsed from the set page's
   Yugipedia card galleries for that language when present. This is how newer sets get their printings before YGOJSON
   does.
 
@@ -578,7 +578,7 @@ no `tcgplayer`, no `tcgplayerPrice` and no `tcgplayerProductIds`, since TCGplaye
 `uuid` and `oracleId` are derived as the English ones are. Its `source`, when it has one, is its print's: a French
 printing of a colour version TCGplayer minted says `tcgplayer`, so `source` on a non-English printing never says who
 gave the language, only the entry's `source` does.
-Today <!--n:printings.fr-->51,099<!--/n--> printings are French, <!--n:printings.de-->52,362<!--/n--> German, <!--n:printings.it-->51,305<!--/n--> Italian, <!--n:printings.es-->48,650<!--/n--> Spanish and <!--n:printings.pt-->36,575<!--/n--> Portuguese, and <!--n:printings.ja-->42,440<!--/n--> are Japanese, <!--n:printings.ko-->35,374<!--/n--> Korean, <!--n:printings.zh-CN-->15,761<!--/n--> Simplified Chinese, <!--n:printings.en-AE-->12,025<!--/n--> Asian-English and <!--n:printings.zh-TW-->1,052<!--/n--> Traditional Chinese.
+Today <!--n:printings.fr-->51,369<!--/n--> printings are French, <!--n:printings.de-->52,632<!--/n--> German, <!--n:printings.it-->51,552<!--/n--> Italian, <!--n:printings.es-->48,897<!--/n--> Spanish and <!--n:printings.pt-->36,821<!--/n--> Portuguese, and <!--n:printings.ja-->42,440<!--/n--> are Japanese, <!--n:printings.ko-->35,374<!--/n--> Korean, <!--n:printings.zh-CN-->15,761<!--/n--> Simplified Chinese, <!--n:printings.en-AE-->12,025<!--/n--> Asian-English and <!--n:printings.zh-TW-->1,052<!--/n--> Traditional Chinese.
 
 **Prints with no English printing.** <!--n:prints_no_english-->268<!--/n--> TCG prints have no English printing. Each is in a set with an English
 release (most in the OTS Tournament Packs 7 to 29, the others in Collectible Tins 2006 Wave 1, promotional sets and
@@ -596,8 +596,8 @@ and `pt.json` hold the other TCG languages, and `ja.json`, `ko.json`, `en-AE.jso
 the OCG languages — each `{"printings": [...]}` sorted by id, with the same fields. A printing is
 `<print uuid>:<language>:<edition>` in every language.
 
-**Review.** `review/languages.json` lists what no rule placed, under `ygojson` (<!--n:review.languages.ygojson-->3,177<!--/n-->) and
-`yugipedia` (<!--n:review.languages.yugipedia-->330<!--/n-->). A row has the card, language, number, rarity and a `reason`. Reasons: `card-unmatched` (no card of ours has
+**Review.** `review/languages.json` lists what no rule placed, under `ygojson` (<!--n:review.languages.ygojson-->1,827<!--/n-->) and
+`yugipedia` (<!--n:review.languages.yugipedia-->40<!--/n-->). A row has the card, language, number, rarity and a `reason`. Reasons: `card-unmatched` (no card of ours has
 that name or id), `no-print` (we hold no print for it), `ambiguous` (several prints or cards could take it, or the print has
 that language already), `rarity-unknown`, `number-taken` (the same card already holds that number in another set, so
 the printing would give one card a second printing id; a printing on an English print is never refused by another
@@ -612,23 +612,23 @@ its Yugipedia text is dropped and written again on each run.
 
 ## Archetypes
 
-`data/archetypes.json` holds the archetypes YGOPRODeck names (<!--n:archetypes.ygoprodeck-->674<!--/n-->) plus the YGOJSON series that Konami calls an
+`data/archetypes.json` holds the archetypes YGOPRODeck names (<!--n:archetypes.ygoprodeck-->670<!--/n-->) plus the YGOJSON series that Konami calls an
 archetype and YGOPRODeck lacks (<!--n:archetypes.ygojson-->239<!--/n-->). `source` says which. A YGOJSON series that matches one of ours by English name
 adds `names` in ten languages, `isArchetype` and its YGOJSON id. `isArchetype` is false for a series Konami does not
-call an archetype (<!--n:archetypes.not_archetype-->109<!--/n--> today). A card's `archetypes` lists slugs, and `AllArchetypes.json` derives `members`, the card
+call an archetype (<!--n:archetypes.not_archetype-->106<!--/n--> today). A card's `archetypes` lists slugs, and `AllArchetypes.json` derives `members`, the card
 ids of the archetype in numeric order, at build time. <!--n:archetypes.no_member-->130<!--/n--> archetypes have no member card yet.
 
 ## Sealed products
 
 A sealed product is a TCGCSV product with neither a card number nor a rarity, in a group matched to a set. It lives
-in `data/sealed/<set id>.json`. <!--n:sealed-->1,157<!--/n--> are listed.
+in `data/sealed/<set id>.json`. <!--n:sealed-->1,161<!--/n--> are listed.
 
-`category` is one of booster_pack (<!--n:sealed.booster_pack-->384<!--/n-->), booster_box (<!--n:sealed.booster_box-->285<!--/n-->), display (<!--n:sealed.display-->114<!--/n-->),
-structure_deck (<!--n:sealed.structure_deck-->79<!--/n-->), special_edition (<!--n:sealed.special_edition-->63<!--/n-->), tin (<!--n:sealed.tin-->43<!--/n-->),
-collectors_set (<!--n:sealed.collectors_set-->44<!--/n-->), starter_deck (<!--n:sealed.starter_deck-->37<!--/n-->), deck (<!--n:sealed.deck-->22<!--/n-->),
-mega_tin (<!--n:sealed.mega_tin-->15<!--/n-->), case (<!--n:sealed.case-->15<!--/n-->), bundle (<!--n:sealed.bundle-->6<!--/n-->),
-promo_pack (<!--n:sealed.promo_pack-->5<!--/n-->) or other (<!--n:sealed.other-->45<!--/n-->). The category comes from ordered name rules, first match wins. A product that is an accessory, such as a
-binder or a card box for a field center, is skipped and appears in no file. <!--n:sealed.no_set-->58<!--/n--> products in groups
+`category` is one of booster_pack (<!--n:sealed.booster_pack-->393<!--/n-->), booster_box (<!--n:sealed.booster_box-->286<!--/n-->), display (<!--n:sealed.display-->114<!--/n-->),
+structure_deck (<!--n:sealed.structure_deck-->79<!--/n-->), special_edition (<!--n:sealed.special_edition-->64<!--/n-->), tin (<!--n:sealed.tin-->43<!--/n-->),
+collectors_set (<!--n:sealed.collectors_set-->74<!--/n-->), starter_deck (<!--n:sealed.starter_deck-->37<!--/n-->), deck (<!--n:sealed.deck-->22<!--/n-->),
+mega_tin (<!--n:sealed.mega_tin-->15<!--/n-->), case (<!--n:sealed.case-->16<!--/n-->), bundle (<!--n:sealed.bundle-->6<!--/n-->),
+promo_pack (<!--n:sealed.promo_pack-->5<!--/n-->) or other (<!--n:sealed.other-->7<!--/n-->). The category comes from ordered name rules, first match wins. A product that is an accessory, such as a
+binder or a card box for a field center, is skipped and appears in no file. <!--n:sealed.no_set-->54<!--/n--> products in groups
 with no set go to `review/sealed.json` under `noSet`.
 
 `contents` lists only what a rule or a source states:
@@ -643,12 +643,12 @@ with no set go to `review/sealed.json` under `noSet`.
 - anything else has no contents.
 
 **YGOJSON.** A product YGOJSON names the same (normalised English name) gains `identifiers.ygojsonId` and the packs
-YGOJSON lists for it: <!--n:sealed.ygojson-->199<!--/n--> products. A pack of one of our sets becomes a `sealed` entry for that set's booster pack with
+YGOJSON lists for it: <!--n:sealed.ygojson-->200<!--/n--> products. A pack of one of our sets becomes a `sealed` entry for that set's booster pack with
 YGOJSON's quantity. A pack that names a card becomes a `cards` entry for that card's print. Contents YGOJSON states
 replace the rule-written `cards`, and the product is `complete` when every pack resolved with a quantity.
 
-`contentsStatus` is `complete` when every item and count is stated (<!--n:sealed.status.complete-->235<!--/n--> products), `partial` when what is listed is
-right but items or counts are missing (<!--n:sealed.status.partial-->674<!--/n-->), and `unknown` when nothing is stated (<!--n:sealed.status.unknown-->248<!--/n-->). Each product's `sources` cite
+`contentsStatus` is `complete` when every item and count is stated (<!--n:sealed.status.complete-->237<!--/n--> products), `partial` when what is listed is
+right but items or counts are missing (<!--n:sealed.status.partial-->686<!--/n-->), and `unknown` when nothing is stated (<!--n:sealed.status.unknown-->238<!--/n-->). Each product's `sources` cite
 TCGplayer's product page and the YGOJSON record.
 
 ## Legality

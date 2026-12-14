@@ -257,18 +257,43 @@ def test_cards_are_bucketed_and_sorted_by_numeric_id():
 
 def test_archetype_slugs_collide_deterministically_and_reruns_keep_names():
     cards = [raw_card(archetype="D/D"), raw_card(id=2, archetype="D.D."), raw_card(id=3)]
-    arch, slugs = imp.build_archetypes(cards, ["Roid", "roid"], {})
-    assert slugs == {"D.D.": "d-d", "D/D": "d-d-2", "Roid": "roid", "roid": "roid-2"}
-    assert [a["slug"] for a in arch["archetypes"]] == ["d-d", "d-d-2", "roid", "roid-2"]
-    assert imp.collisions(slugs) == {"d-d": ["D.D.", "D/D"], "roid": ["Roid", "roid"]}
+    arch, slugs = imp.build_archetypes(cards, ["Foo", "foo"], {})
+    assert slugs == {"D.D.": "d-d", "D/D": "d-d-2", "Foo": "foo", "foo": "foo-2"}
+    assert [a["slug"] for a in arch["archetypes"]] == ["d-d", "d-d-2", "foo", "foo-2"]
+    assert imp.collisions(slugs) == {"d-d": ["D.D.", "D/D"], "foo": ["Foo", "foo"]}
     files, _ = imp.build_cards(cards, {LOB: LOB_ID}, slugs, {})
     by_id = {c["id"]: c for body in files.values() for c in body["cards"]}
     assert by_id["46986414"]["archetypes"] == ["d-d-2"] and by_id["2"]["archetypes"] == ["d-d"]
     assert "archetypes" not in by_id["3"]
 
     arch["archetypes"][0].update({"names": {"fr": "x"}, "isArchetype": False, "identifiers": {"ygojsonId": "s"}})
-    again, _ = imp.build_archetypes(cards, ["Roid", "roid"], arch)
+    again, _ = imp.build_archetypes(cards, ["Foo", "foo"], arch)
     assert again["archetypes"][0]["names"] == {"fr": "x"} and again["archetypes"][0]["isArchetype"] is False
+
+
+def test_duplicate_archetype_aliases_merge_into_canonical_name():
+    cards = [raw_card(id=1, archetype="roid"), raw_card(id=2, archetype="Assault Mode")]
+    arch, slugs = imp.build_archetypes(cards, ["Roid", "roid", "/Assault Mode", "Assault Mode"], {})
+    assert slugs == {"/Assault Mode": "assault-mode", "Roid": "roid"}
+    assert [a["slug"] for a in arch["archetypes"]] == ["assault-mode", "roid"]
+    files, _ = imp.build_cards(cards, {LOB: LOB_ID}, slugs, {})
+    by_id = {c["id"]: c for body in files.values() for c in body["cards"]}
+    assert by_id["1"]["archetypes"] == ["roid"]
+    assert by_id["2"]["archetypes"] == ["assault-mode"]
+
+
+def test_a_drop_set_alias_omits_the_set_and_drops_its_prints():
+    agg = "The Lost Art Promotion (series)"
+    cards = [raw_card(card_sets=[
+        {"set_name": LOB, "set_code": "LOB-EN005", "set_rarity": "Ultra Rare"},
+        {"set_name": agg, "set_code": "LART-EN001", "set_rarity": "Common"}])]
+    aliases = {"the-lost-art-promotion-series": {"drop": True, "why": "aggregate duplicate"}}
+    sets, ids = imp.build_sets(cards, [{"set_name": agg, "set_code": "LART"}], ERAS, [], aliases)
+    assert [s["id"] for s in sets] == [LOB_ID]
+    assert ids == {LOB: LOB_ID}
+    prints, duplicates, unknown = imp.build_prints(cards[0], ids)
+    assert [p["id"] for p in prints] == [f"{LOB_ID}:46986414:LOB-EN005:ultra_rare"]
+    assert duplicates == 0 and unknown == []
 
 
 def test_output_validates():

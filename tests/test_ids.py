@@ -723,3 +723,17 @@ def test_printing_language_and_printing_files_reject_bad_ids(bad):
     with pytest.raises(ValueError, match="invalid printing language"):
         ids.printing_files({bad: _printing(bad)})
 
+
+def test_cli_ignores_drop_only_set_aliases(monkeypatch, tmp_path):
+    from test_ygjson import SETS
+    _cli(monkeypatch, tmp_path, {k: {} for k in ids.KINDS}, SETS)
+    (tmp_path / "mappings").mkdir(parents=True, exist_ok=True)
+    (tmp_path / "mappings" / "aliases.json").write_text(json.dumps({
+        "split-set": {"set": SETS[0]["id"], "why": "merged"},
+        "aggregate-set": {"drop": True, "why": "dropped aggregate"},
+    }))
+    ids.main([])
+    assert SETS[0]["id"] in ids.load_ledger(tmp_path / "ids")["sets"]
+
+
+

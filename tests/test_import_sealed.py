@@ -64,9 +64,10 @@ def build(products, sets, cards=(), ygo=()):
     ("Ultimate Predators Speed Duel Deck", "deck"),
     ("2016 Mega-Tin [Kaiba & Obelisk]", "mega_tin"),
     ("2007 Collectors Tin: Rainbow Dragon", "tin"),
-    ("Ghosts From the Past: The 2nd Haunting Pack", "other"),  # "tin" inside a word is not a tin
+    ("Ghosts From the Past: The 2nd Haunting Pack", "booster_pack"),  # "tin" inside Haunting is not a tin
     ("Dark Neostorm: Special Edition Box", "special_edition"),
     ("Cosmo Blazer SE", "special_edition"),
+    ("Cybernetic Horizon Advance Edition", "special_edition"),
     ("Legendary Dragon Decks Collector's Set", "deck"),
     ("Premium Gold Mini-Box Set", "collectors_set"),
     ("Duel Power Promo Pack", "promo_pack"),
@@ -77,8 +78,9 @@ def build(products, sets, cards=(), ygo=()):
     ("Master Collection Volume 1 Binder", "accessory"),
     ("Yugi Deck Box", "accessory"),
     ("Duel Monsters Playmat", "accessory"),
-    ("25th Anniversary Ultimate Kaiba Set Briefcase", "other"),
-    ("Magnificent Mavens Box", "other"),
+    ("25th Anniversary Ultimate Kaiba Set Briefcase", "collectors_set"),
+    ("Magnificent Mavens Box", "collectors_set"),
+    ("Duel Master's Guide", "other"),
     ("Lots of Fun Set", "collectors_set"),
 ])
 def test_category_rules(name, expected):

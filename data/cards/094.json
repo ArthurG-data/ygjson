@@ -16216,19 +16216,64 @@
    "prints": [
     {
      "artworkId": 94207108,
-     "id": "2020-tin-of-lost-memories-mega-pack:94207108:MP20-EN171:common",
+     "id": "2020-tin-of-lost-memories:94207108:MP20-EN171:common",
      "identifiers": {
       "cardmarketProductId": 490124,
       "tcgplayerProductIds": [
        220926
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE171",
+       "source": "ygojson",
+       "ygojsonId": "25b52a73-53b1-4b8f-a34e-c492e4f169c8"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP171",
+       "source": "ygojson",
+       "ygojsonId": "25b52a73-53b1-4b8f-a34e-c492e4f169c8"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR171",
+       "source": "ygojson",
+       "ygojsonId": "25b52a73-53b1-4b8f-a34e-c492e4f169c8"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT171",
+       "source": "ygojson",
+       "ygojsonId": "25b52a73-53b1-4b8f-a34e-c492e4f169c8"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT171",
+       "source": "ygojson",
+       "ygojsonId": "25b52a73-53b1-4b8f-a34e-c492e4f169c8"
+      }
+     },
      "number": "MP20-EN171",
      "rarity": "common",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//2/27/MarincessWonderHeart-MP20-EN-C-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Marincess Wonder Heart"
      }
     },
@@ -17477,9 +17522,6 @@
         "unlimited"
        ],
        "number": "STOR-SP037",
-       "scans": {
-        "first": "https://ms.yugipedia.com//0/09/Yaksha-STOR-SP-C-1E.png"
-       },
        "source": "ygojson",
        "ygojsonId": "38867ffa-1e04-4610-a1d7-fbaf3b684e88"
       },
@@ -24510,66 +24552,19 @@
     {
      "artworkId": 94381039,
      "id": "the-lost-art-promotion-2021-f:94381039:LART-EN036:ultra_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       242961
+      ]
+     },
      "number": "LART-EN036",
      "rarity": "ultra_rare",
      "region": "EN",
-     "set": "the-lost-art-promotion-2021-f"
-    },
-    {
-     "artworkId": 94381039,
-     "id": "the-lost-art-promotion-series:94381039:LART-EN036:common",
-     "identifiers": {
-      "cardmarketProductId": 569764
-     },
-     "languages": {
-      "de": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-DE036",
-       "source": "ygojson",
-       "ygojsonId": "daf0b655-3d81-4698-97eb-ec4b926cffec"
-      },
-      "es": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-SP036",
-       "source": "ygojson",
-       "ygojsonId": "daf0b655-3d81-4698-97eb-ec4b926cffec"
-      },
-      "fr": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-FR036",
-       "source": "ygojson",
-       "ygojsonId": "daf0b655-3d81-4698-97eb-ec4b926cffec"
-      },
-      "it": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-IT036",
-       "source": "ygojson",
-       "ygojsonId": "daf0b655-3d81-4698-97eb-ec4b926cffec"
-      },
-      "pt": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-PT036",
-       "source": "ygojson",
-       "ygojsonId": "daf0b655-3d81-4698-97eb-ec4b926cffec"
-      }
-     },
-     "number": "LART-EN036",
-     "rarity": "common",
-     "region": "EN",
-     "scans": {
-      "limited": "https://ms.yugipedia.com//e/ed/CelestiaLightswornAngel-LART-EN-UR-LE.png"
-     },
-     "set": "the-lost-art-promotion-series"
+     "set": "the-lost-art-promotion-2021-f",
+     "tcgplayer": {
+      "match": "number-other-set",
+      "name": "Celestia, Lightsworn Angel"
+     }
     },
     {
      "artworkId": 94381039,
@@ -45896,8 +45891,7 @@
      "rarity": "ultra_rare",
      "region": "EN",
      "scans": {
-      "first": "https://ms.yugipedia.com//d/d4/ShiranuiSolitaire-TDIL-EN-UR-1E.png",
-      "unlimited": "https://ms.yugipedia.com//a/a4/ShiranuiSolitaire-TDIL-EN-UR-UE.png"
+      "first": "https://ms.yugipedia.com//d/d4/ShiranuiSolitaire-TDIL-EN-UR-1E.png"
      },
      "set": "the-dark-illusion",
      "tcgplayer": {

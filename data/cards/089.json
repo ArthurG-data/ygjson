@@ -519,19 +519,64 @@
    "prints": [
     {
      "artworkId": 89019964,
-     "id": "2020-tin-of-lost-memories-mega-pack:89019964:MP20-EN154:super_rare",
+     "id": "2020-tin-of-lost-memories:89019964:MP20-EN154:super_rare",
      "identifiers": {
       "cardmarketProductId": 490039,
       "tcgplayerProductIds": [
        220878
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE154",
+       "source": "ygojson",
+       "ygojsonId": "fde99bf2-1e0f-4288-a765-769ad3275470"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP154",
+       "source": "ygojson",
+       "ygojsonId": "fde99bf2-1e0f-4288-a765-769ad3275470"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR154",
+       "source": "ygojson",
+       "ygojsonId": "fde99bf2-1e0f-4288-a765-769ad3275470"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT154",
+       "source": "ygojson",
+       "ygojsonId": "fde99bf2-1e0f-4288-a765-769ad3275470"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT154",
+       "source": "ygojson",
+       "ygojsonId": "fde99bf2-1e0f-4288-a765-769ad3275470"
+      }
+     },
      "number": "MP20-EN154",
      "rarity": "super_rare",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//0/04/UnchainedSoulofDisaster-MP20-EN-SR-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Unchained Soul of Disaster"
      }
     },
@@ -3074,9 +3119,33 @@
        199860
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "AC19-DE015",
+       "scans": {
+        "first": "https://ms.yugipedia.com//5/5d/Detonate-AC19-DE-SR-1E.png"
+       },
+       "source": "ygojson",
+       "ygojsonId": "17a25da1-1be4-45c5-a22c-80e4458c5ce7"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "AC19-FR015",
+       "source": "ygojson",
+       "ygojsonId": "17a25da1-1be4-45c5-a22c-80e4458c5ce7"
+      }
+     },
      "number": "AC19-EN015",
      "rarity": "super_rare",
      "region": "EN",
+     "scans": {
+      "first": "https://ms.yugipedia.com//a/a2/Detonate-AC19-EN-SR-1E.png"
+     },
      "set": "yu-gi-oh-advent-calendar-2019",
      "tcgplayer": {
       "match": "number+rarity",
@@ -11828,9 +11897,6 @@
      "number": "GX1-EN001",
      "rarity": "super_rare",
      "region": "EN",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//b/b2/ElementalHERONecroshade-GX1-EN-SR-UE.jpg"
-     },
      "set": "yu-gi-oh-gx-duel-academy-promotional-cards",
      "tcgplayer": {
       "match": "number+rarity",
@@ -32747,6 +32813,24 @@
      }
     },
     {
+     "id": "magnificent-mavens:89631139:MAMA-EN104:secret_pharaohs_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       453037
+      ]
+     },
+     "konamiIllustrationId": 2,
+     "number": "MAMA-EN104",
+     "rarity": "secret_pharaohs_rare",
+     "region": "EN",
+     "set": "magnificent-mavens",
+     "source": "tcgplayer",
+     "tcgplayer": {
+      "match": "minted",
+      "name": "Blue-Eyes White Dragon (Secret Pharaoh's Rare)"
+     }
+    },
+    {
      "id": "maximum-gold-el-dorado:89631139:MGED-EN001:premium_gold_rare",
      "identifiers": {
       "cardmarketProductId": 582251,
@@ -38774,12 +38858,9 @@
      "number": "EP1-EN006",
      "rarity": "common",
      "region": "EN",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//a/a3/FamiliarKnight-EP1-EN-C-UE.jpg"
-     },
      "set": "exclusive-pack",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Familiar Knight"
      }
     },
@@ -42850,9 +42931,6 @@
         "unlimited"
        ],
        "number": "SOD-SP040",
-       "scans": {
-        "first": "https://ms.yugipedia.com//a/a8/AbyssalDesignator-SOD-SP-SP-1E.png"
-       },
        "source": "ygojson",
        "ygojsonId": "152e692b-ccff-408c-acd6-d8003c181748"
       },
@@ -46040,6 +46118,43 @@
       "tcgplayerProductIds": [
        731538
       ]
+     },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MAMS-DE018",
+       "source": "yugipedia"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MAMS-SP018",
+       "source": "yugipedia"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MAMS-FR018",
+       "source": "yugipedia"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MAMS-IT018",
+       "source": "yugipedia"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MAMS-PT018",
+       "source": "yugipedia"
+      }
      },
      "number": "MAMS-EN018",
      "rarity": "ultra_rare",
@@ -50782,6 +50897,25 @@
      "tcgplayer": {
       "match": "minted",
       "name": "Elemental HERO Neos (Ultra Pharaoh's Rare)"
+     }
+    },
+    {
+     "artworkId": 89943723,
+     "id": "magnificent-mavens:89943723:MAMA-EN106:secret_pharaohs_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       453041
+      ]
+     },
+     "konamiIllustrationId": 1,
+     "number": "MAMA-EN106",
+     "rarity": "secret_pharaohs_rare",
+     "region": "EN",
+     "set": "magnificent-mavens",
+     "source": "tcgplayer",
+     "tcgplayer": {
+      "match": "minted",
+      "name": "Elemental HERO Neos (Secret Pharaoh's Rare)"
      }
     },
     {

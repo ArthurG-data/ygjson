@@ -31,6 +31,7 @@ ALIASES: dict[str, str] = {
     "Platinum Rare": "platinum_rare",
     "Grand Master Rare": "grand_master_rare",
     "Ultra Rare (Pharaoh's Rare)": "pharaohs_rare",
+    "Secret Rare (Pharaoh's Rare)": "secret_pharaohs_rare",
     "Extra Secret Rare": "extra_secret_rare",
     "Ultra Secret Rare": "ultra_secret_rare",
     "10000 Secret Rare": "10000_secret_rare",
@@ -64,6 +65,8 @@ ALIASES: dict[str, str] = {
     "Parallel Rare": "normal_parallel_rare",
     "Ultra Pharaoh's Rare": "pharaohs_rare",
     "Ultra Pharaoh\u2019s Rare": "pharaohs_rare",
+    "Secret Pharaoh's Rare": "secret_pharaohs_rare",
+    "Secret Pharaoh\u2019s Rare": "secret_pharaohs_rare",
     # Emblazoned is a foil treatment of an Ultra or Secret Rare, not a rarity of its own. TCGplayer says it in the
     # Rarity field for Limited Pack World Championship 2025 and in the name for 2026; the name's "(EUR)" or "(ESR)"
     # makes the product a version beside the plain one (import_tcgcsv._SPELLED_OUT), as 2026's "(Emblazoned)" does.
@@ -87,6 +90,9 @@ ALIASES: dict[str, str] = {
     "ScR": "secret_rare",
     "UtR": "ultimate_rare",
     "QCScR": "qc_secret_rare",
+    "PlScR": "platinum_secret_rare",
+    "URPR": "pharaohs_rare",
+    "ScRPR": "secret_pharaohs_rare",
     "NPR": "normal_parallel_rare",
     "PScR": "prismatic_secret",
     "NR": "short_print",
@@ -114,8 +120,8 @@ ALIASES: dict[str, str] = {
 }
 
 # YGOJSON's rarity names, in its sets' contents. A colour suffix ("rare-blue") marks a version, which is not here.
-# kcultra, kccommon and kcrare (Kaiba Corporation), the Duel Terminal short print dtpsp and the few parallels of
-# extra secret, ghost and rare have no code of ours and are left out too.
+# The Duel Terminal short print dtpsp and the few parallels of extra secret, ghost and rare have no code of ours and
+# are left out too.
 YGOJSON: dict[str, str] = {
     "common": "common", "rare": "rare", "super": "super_rare", "ultra": "ultra_rare", "secret": "secret_rare",
     "25thsecret": "qc_secret_rare", "ultimate": "ultimate_rare", "commonparallel": "normal_parallel_rare",
@@ -129,6 +135,7 @@ YGOJSON: dict[str, str] = {
     "dtscpr": "dt_secret_parallel", "dtrpr": "dt_rare_parallel", "goldghost": "ghost_gold_rare",
     "ultrasecret": "ultra_secret_rare", "milleniumultra": "millennium_ultra", "milleniumgold": "millennium_gold_rare",
     "10000secret": "10000_secret_rare", "milleniumsecret": "millennium_secret",
+    "kccommon": "kc_common", "kcrare": "kc_rare", "kcultra": "kc_ultra",
 }
 
 # Konami Card Database numeric rarity IDs (`rid_<N>` / `t_rid_<N>`), language-independent across TCG and OCG.

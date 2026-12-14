@@ -13493,19 +13493,64 @@
    "prints": [
     {
      "artworkId": 3233859,
-     "id": "2020-tin-of-lost-memories-mega-pack:3233859:MP20-EN014:ultra_rare",
+     "id": "2020-tin-of-lost-memories:3233859:MP20-EN014:ultra_rare",
      "identifiers": {
       "cardmarketProductId": 489339,
       "tcgplayerProductIds": [
        220690
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE014",
+       "source": "ygojson",
+       "ygojsonId": "2a78ffe6-430f-4593-a857-33b1d95014d9"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP014",
+       "source": "ygojson",
+       "ygojsonId": "2a78ffe6-430f-4593-a857-33b1d95014d9"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR014",
+       "source": "ygojson",
+       "ygojsonId": "2a78ffe6-430f-4593-a857-33b1d95014d9"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT014",
+       "source": "ygojson",
+       "ygojsonId": "2a78ffe6-430f-4593-a857-33b1d95014d9"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT014",
+       "source": "ygojson",
+       "ygojsonId": "2a78ffe6-430f-4593-a857-33b1d95014d9"
+      }
+     },
      "number": "MP20-EN014",
      "rarity": "ultra_rare",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//a/a4/PsychicWheeleder-MP20-EN-UR-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Psychic Wheeleder"
      }
     },
@@ -19892,8 +19937,7 @@
      "rarity": "ultimate_rare",
      "region": "EN",
      "scans": {
-      "first": "https://ms.yugipedia.com//8/8e/CyberPhoenix-EOJ-EN-UtR-1E.jpg",
-      "unlimited": "https://ms.yugipedia.com//f/fa/CyberPhoenix-EOJ-EN-UtR-UE.png"
+      "first": "https://ms.yugipedia.com//8/8e/CyberPhoenix-EOJ-EN-UtR-1E.jpg"
      },
      "set": "enemy-of-justice",
      "tcgplayer": {
@@ -23933,7 +23977,7 @@
   },
   {
    "archetypes": [
-    "assault-mode-2"
+    "assault-mode"
    ],
    "atk": 1900,
    "attribute": "earth",
@@ -33646,6 +33690,11 @@
     {
      "artworkId": 3629090,
      "id": "the-lost-art-promotion-2022:3629090:LART-EN050:ultra_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       285227
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -33697,66 +33746,11 @@
      "scans": {
       "limited": "https://ms.yugipedia.com//0/02/CyberAngelIdaten-LART-EN-UR-LE.png"
      },
-     "set": "the-lost-art-promotion-2022"
-    },
-    {
-     "artworkId": 3629090,
-     "id": "the-lost-art-promotion-series:3629090:LART-EN050:common",
-     "identifiers": {
-      "cardmarketProductId": 670490
-     },
-     "languages": {
-      "de": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-DE050",
-       "source": "ygojson",
-       "ygojsonId": "6cf9be9b-3d46-4595-9223-94fb967d45c8"
-      },
-      "es": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-SP050",
-       "source": "ygojson",
-       "ygojsonId": "6cf9be9b-3d46-4595-9223-94fb967d45c8"
-      },
-      "fr": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-FR050",
-       "source": "ygojson",
-       "ygojsonId": "6cf9be9b-3d46-4595-9223-94fb967d45c8"
-      },
-      "it": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-IT050",
-       "source": "ygojson",
-       "ygojsonId": "6cf9be9b-3d46-4595-9223-94fb967d45c8"
-      },
-      "pt": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-PT050",
-       "scans": {
-        "limited": "https://ms.yugipedia.com//8/82/CyberAngelIdaten-LART-PT-UR-LE.png"
-       },
-       "source": "ygojson",
-       "ygojsonId": "6cf9be9b-3d46-4595-9223-94fb967d45c8"
-      }
-     },
-     "number": "LART-EN050",
-     "rarity": "common",
-     "region": "EN",
-     "scans": {
-      "limited": "https://ms.yugipedia.com//0/02/CyberAngelIdaten-LART-EN-UR-LE.png"
-     },
-     "set": "the-lost-art-promotion-series"
+     "set": "the-lost-art-promotion-2022",
+     "tcgplayer": {
+      "match": "number-other-set",
+      "name": "Cyber Angel Idaten"
+     }
     }
    ],
    "tcgDate": "2016-08-18",
@@ -35438,6 +35432,11 @@
     {
      "artworkId": 3643300,
      "id": "the-lost-art-promotion-2020-h:3643300:LART-EN020:ultra_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       220653
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -35490,72 +35489,11 @@
      "scans": {
       "limited": "https://img.yugipedia.com/c/cf/TheLegendaryFisherman-LART-EN-UR-LE.png"
      },
-     "set": "the-lost-art-promotion-2020-h"
-    },
-    {
-     "artworkId": 3643300,
-     "id": "the-lost-art-promotion-series:3643300:LART-EN020:common",
-     "identifiers": {
-      "cardmarketProductId": 491129
-     },
-     "languages": {
-      "de": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-DE020",
-       "scans": {
-        "limited": "https://ms.yugipedia.com//4/4c/TheLegendaryFisherman-LART-DE-UR-LE.png"
-       },
-       "source": "ygojson",
-       "ygojsonId": "73db8b8a-c3ff-40b0-acb8-747c2e7cb32c"
-      },
-      "es": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-SP020",
-       "scans": {
-        "limited": "https://ms.yugipedia.com//1/16/TheLegendaryFisherman-LART-SP-UR-LE.png"
-       },
-       "source": "ygojson",
-       "ygojsonId": "73db8b8a-c3ff-40b0-acb8-747c2e7cb32c"
-      },
-      "fr": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-FR020",
-       "source": "ygojson",
-       "ygojsonId": "73db8b8a-c3ff-40b0-acb8-747c2e7cb32c"
-      },
-      "it": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-IT020",
-       "source": "ygojson",
-       "ygojsonId": "73db8b8a-c3ff-40b0-acb8-747c2e7cb32c"
-      },
-      "pt": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-PT020",
-       "scans": {
-        "limited": "https://ms.yugipedia.com//2/27/TheLegendaryFisherman-LART-PT-UR-LE.png"
-       },
-       "source": "ygojson",
-       "ygojsonId": "73db8b8a-c3ff-40b0-acb8-747c2e7cb32c"
-      }
-     },
-     "number": "LART-EN020",
-     "rarity": "common",
-     "region": "EN",
-     "scans": {
-      "limited": "https://ms.yugipedia.com//c/cf/TheLegendaryFisherman-LART-EN-UR-LE.png"
-     },
-     "set": "the-lost-art-promotion-series"
+     "set": "the-lost-art-promotion-2020-h",
+     "tcgplayer": {
+      "match": "number-other-set",
+      "name": "The Legendary Fisherman"
+     }
     },
     {
      "artworkId": 3643300,

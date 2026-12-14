@@ -3968,9 +3968,6 @@
      "number": "NTR-EN003",
      "rarity": "super_rare",
      "region": "EN",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//7/73/MagiciansCircle-NTR-EN-SR-UE.png"
-     },
      "set": "yu-gi-oh-nightmare-troubadour-promotional-cards",
      "tcgplayer": {
       "match": "number+rarity",
@@ -5408,6 +5405,43 @@
       "tcgplayerProductIds": [
        714734
       ]
+     },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MAMO-DE017",
+       "source": "yugipedia"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MAMO-SP017",
+       "source": "yugipedia"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MAMO-FR017",
+       "source": "yugipedia"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MAMO-IT017",
+       "source": "yugipedia"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MAMO-PT017",
+       "source": "yugipedia"
+      }
      },
      "number": "MAMO-EN017",
      "rarity": "ultra_rare",
@@ -9591,9 +9625,6 @@
      },
      "number": "EDS-003",
      "rarity": "prismatic_secret",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//5/52/SkullDice-EDS-NA-PScR-UE.png"
-     },
      "set": "yu-gi-oh-the-eternal-duelist-soul-promotional-cards",
      "tcgplayer": {
       "match": "number",
@@ -45276,19 +45307,64 @@
    "prints": [
     {
      "artworkId": 816427,
-     "id": "2020-tin-of-lost-memories-mega-pack:816427:MP20-EN056:common",
+     "id": "2020-tin-of-lost-memories:816427:MP20-EN056:common",
      "identifiers": {
       "cardmarketProductId": 489549,
       "tcgplayerProductIds": [
        220732
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE056",
+       "source": "ygojson",
+       "ygojsonId": "0d08462b-b857-40ad-b24a-b9bfa50fbbcf"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP056",
+       "source": "ygojson",
+       "ygojsonId": "0d08462b-b857-40ad-b24a-b9bfa50fbbcf"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR056",
+       "source": "ygojson",
+       "ygojsonId": "0d08462b-b857-40ad-b24a-b9bfa50fbbcf"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT056",
+       "source": "ygojson",
+       "ygojsonId": "0d08462b-b857-40ad-b24a-b9bfa50fbbcf"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT056",
+       "source": "ygojson",
+       "ygojsonId": "0d08462b-b857-40ad-b24a-b9bfa50fbbcf"
+      }
+     },
      "number": "MP20-EN056",
      "rarity": "common",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//d/db/NeoFlamvellLady-MP20-EN-C-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Neo Flamvell Lady"
      }
     },

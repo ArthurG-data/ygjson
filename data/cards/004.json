@@ -2155,6 +2155,24 @@
     },
     {
      "artworkId": 4031928,
+     "id": "magnificent-mavens:4031928:MAMA-EN078:secret_pharaohs_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       453038
+      ]
+     },
+     "number": "MAMA-EN078",
+     "rarity": "secret_pharaohs_rare",
+     "region": "EN",
+     "set": "magnificent-mavens",
+     "source": "tcgplayer",
+     "tcgplayer": {
+      "match": "minted",
+      "name": "Change of Heart (Secret Pharaoh's Rare)"
+     }
+    },
+    {
+     "artworkId": 4031928,
      "id": "magnificent-mavens:4031928:MAMA-EN078:ultra_rare",
      "identifiers": {
       "tcgplayerProductIds": [
@@ -11167,9 +11185,6 @@
      },
      "number": "TFK-003",
      "rarity": "prismatic_secret",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//5/50/GoblinFan-TFK-NA-PScR-UE.jpg"
-     },
      "set": "yu-gi-oh-the-falsebound-kingdom-promotional-cards",
      "tcgplayer": {
       "match": "number+rarity",
@@ -20717,7 +20732,7 @@
    "prints": [
     {
      "artworkId": 4280258,
-     "id": "2020-tin-of-lost-memories-mega-pack:4280258:MP20-EN126:ultra_rare",
+     "id": "2020-tin-of-lost-memories:4280258:MP20-EN126:ultra_rare",
      "identifiers": {
       "cardmarketProductId": 489899,
       "tcgplayerProductIds": [
@@ -20725,12 +20740,57 @@
       ]
      },
      "konamiIllustrationId": 1,
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE126",
+       "source": "ygojson",
+       "ygojsonId": "8e0f8c36-8ec0-4a39-9096-3f15f4ff10bb"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP126",
+       "source": "ygojson",
+       "ygojsonId": "8e0f8c36-8ec0-4a39-9096-3f15f4ff10bb"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR126",
+       "source": "ygojson",
+       "ygojsonId": "8e0f8c36-8ec0-4a39-9096-3f15f4ff10bb"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT126",
+       "source": "ygojson",
+       "ygojsonId": "8e0f8c36-8ec0-4a39-9096-3f15f4ff10bb"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT126",
+       "source": "ygojson",
+       "ygojsonId": "8e0f8c36-8ec0-4a39-9096-3f15f4ff10bb"
+      }
+     },
      "number": "MP20-EN126",
      "rarity": "ultra_rare",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//a/a4/ApollousaBowoftheGoddess-MP20-EN-UR-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Apollousa, Bow of the Goddess"
      }
     },
@@ -32923,9 +32983,6 @@
      "number": "YDT1-EN003",
      "rarity": "ultra_rare",
      "region": "EN",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//1/14/RoaringEarth-YDT1-EN-UR-UE.png"
-     },
      "set": "yu-gi-oh-5d-s-duel-transer-promotional-cards",
      "tcgplayer": {
       "match": "number-other-set",

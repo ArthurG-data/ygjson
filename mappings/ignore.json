@@ -237,6 +237,40 @@
      "id": "f8b633b2-bef3-5c0e-95fe-8b2b7319ee3c"
     },
     "why": "YGOPRODeck lists MAMS-EN018 (Triple Borrel Launch) a fourth time at rarity 'New', a note that the card is new to Magnificent Maestros, beside its Ultra Rare, Starlight Rare and Grand Master Rare rows. import_tcgcsv drops it (Importer.drop_unknown_duplicates), as no TCGplayer product gives it a rarity. The row named none of the card's prints, so every live print at the number is its successor."
+   },
+   {
+    "match": {
+     "id": "3fe79689-3acc-5e2c-a47f-80c6aa3248c5"
+    },
+    "why": "RA04-EN109 (Red-Eyes Black Dragon, Quarter Century Secret Rare) was split from one base print into 3 distinct alternate-art variant prints when TCGCSV multi-art splitting landed. The original base print did not distinguish artworks, so all 3 live art-variant prints are its successors."
+   },
+   {
+    "match": {
+     "id": "4d3f1622-ec1e-5f15-aa3a-01232bab25d2"
+    },
+    "why": "RA04-EN109 (Red-Eyes Black Dragon, Platinum Secret Rare) was split from one base print into 3 distinct alternate-art variant prints when TCGCSV multi-art splitting landed. The original base print did not distinguish artworks, so all 3 live art-variant prints are its successors."
+   },
+   {
+    "match": {
+     "id": "8d60e1a3-4449-5fbf-bc71-6128fd01c181"
+    },
+    "why": "RA04-EN106 (Dark Magician, Platinum Secret Rare) was split from one base print into 5 distinct alternate-art variant prints when TCGCSV multi-art splitting landed. The original base print did not distinguish artworks, so all 5 live art-variant prints are its successors."
+   },
+   {
+    "match": {
+     "id": "afd77475-8c2c-522a-9589-070f375ae46a"
+    },
+    "why": "RA04-EN106 (Dark Magician, Quarter Century Secret Rare) was split from one base print into 5 distinct alternate-art variant prints when TCGCSV multi-art splitting landed. The original base print did not distinguish artworks, so all 5 live art-variant prints are its successors."
+   }
+  ]
+ },
+ "yugipedia": {
+  "sharedPage": [
+   {
+    "match": {
+     "id": "magic-ruler"
+    },
+    "why": "Magic Ruler (MRL) and Spell Ruler (SRL) are distinct physical printings (MRL was renamed SRL after Konami retired 'Magic Card' for 'Spell Card'), so ygjson keeps both sets separate even though Yugipedia covers both on the single Spell Ruler page."
    }
   ]
  }

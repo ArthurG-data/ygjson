@@ -9,11 +9,6 @@
    "id": "e0f43c5a-d146-461c-97ab-99d02567808a",
    "name": "Magnet Warrior Σ",
    "slug": "magnet-warrior"
-  },
-  {
-   "id": "bc5db931-b6bc-4f4b-a928-82c0feff1149",
-   "name": "lswarm",
-   "slug": "lswarm"
   }
  ],
  "cardsUnmatched": [
@@ -3762,14 +3757,6 @@
    "ygojsonName": "The Lost Art Promotion"
   },
   {
-   "code": "LART",
-   "id": "the-lost-art-promotion-series",
-   "name": "The Lost Art Promotion (series)",
-   "prefix": "LART-EN",
-   "rule": "yugipedia_name",
-   "ygojsonName": "The Lost Art Promotion"
-  },
-  {
    "code": "JUMP",
    "id": "weekly-shonen-jump-alpha-april-2012-membership-promotional-card",
    "name": "Weekly Shonen Jump Alpha April 2012 membership promotional card",
@@ -3995,10 +3982,10 @@
   },
   {
    "code": "TF05",
-   "id": "yu-gi-oh-5d-s-tag-force-5-promotional-cards-2",
-   "name": "Yu-Gi-Oh! 5D's Tag Force 5 promotional cards",
+   "id": "yu-gi-oh-5d-s-tag-force-5-promotional-cards",
+   "name": "Yu-Gi-Oh! 5D's Tag Force 5 Promotional Cards",
    "prefix": "TF05-EN",
-   "rule": "yugipedia_name",
+   "rule": "prefix",
    "ygojsonName": "Yu-Gi-Oh! 5D's Tag Force 5 Bundles"
   },
   {
@@ -4118,6 +4105,14 @@
    "id": "yu-gi-oh-advent-calendar-2018",
    "name": "Yu-Gi-Oh! Advent Calendar (2018)",
    "prefix": "AC18-EN",
+   "rule": "yugipedia_name",
+   "ygojsonName": "Yu-Gi-Oh! Advent Calendar"
+  },
+  {
+   "code": "AC19",
+   "id": "yu-gi-oh-advent-calendar-2019",
+   "name": "Yu-Gi-Oh! Advent Calendar (2019)",
+   "prefix": "AC19-EN",
    "rule": "yugipedia_name",
    "ygojsonName": "Yu-Gi-Oh! Advent Calendar"
   },
@@ -4636,11 +4631,6 @@
  ],
  "setsUnmatched": [
   {
-   "code": "MP20",
-   "id": "2020-tin-of-lost-memories-mega-pack",
-   "name": "2020 Tin of Lost Memories Mega Pack"
-  },
-  {
    "code": "BLGG",
    "id": "battles-of-legend-glorious-gallery",
    "name": "Battles of Legend: Glorious Gallery"
@@ -4889,21 +4879,6 @@
    "code": "JMPS",
    "id": "wsj-jump-pack-spring-2019-promotional-card",
    "name": "WSJ Jump Pack Spring 2019 promotional card"
-  },
-  {
-   "code": "WC09",
-   "id": "yu-gi-oh-5d-s-stardust-accelerator-promotional-cards",
-   "name": "Yu-Gi-Oh! 5D's Stardust Accelerator promotional cards"
-  },
-  {
-   "code": "TF05",
-   "id": "yu-gi-oh-5d-s-tag-force-5-promotional-cards",
-   "name": "Yu-Gi-Oh! 5D's Tag Force 5 Promotional Cards"
-  },
-  {
-   "code": "AC19",
-   "id": "yu-gi-oh-advent-calendar-2019",
-   "name": "Yu-Gi-Oh! Advent Calendar (2019)"
   }
  ],
  "ygojsonSetsUnclaimed": [
@@ -5419,6 +5394,11 @@
   },
   {
    "id": "69d6ebed-a50c-4dd4-ac98-431d7ec05532",
+   "name": "The Lost Art Promotion",
+   "prefix": "LART-EN"
+  },
+  {
+   "id": "732543b0-9790-4b36-b7d9-418aaff2c9b2",
    "name": "The Lost Art Promotion",
    "prefix": "LART-EN"
   },

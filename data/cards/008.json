@@ -5226,6 +5226,11 @@
     {
      "artworkId": 8124921,
      "id": "the-lost-art-promotion-b:8124921:LART-EN002:ultra_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       158238
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -5289,78 +5294,11 @@
      "scans": {
       "limited": "https://ms.yugipedia.com//archive/3/30/20180430155834%21RightLegoftheForbiddenOne-LART-EN-UR-LE.png"
      },
-     "set": "the-lost-art-promotion-b"
-    },
-    {
-     "artworkId": 8124921,
-     "id": "the-lost-art-promotion-series:8124921:LART-EN002:common",
-     "identifiers": {
-      "cardmarketProductId": 320864
-     },
-     "languages": {
-      "de": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-DE002",
-       "scans": {
-        "limited": "https://ms.yugipedia.com//c/c3/RightLegoftheForbiddenOne-LART-DE-UR-LE.png"
-       },
-       "source": "ygojson",
-       "ygojsonId": "b148dc2a-807d-4f4a-aea5-4f088ffca196"
-      },
-      "es": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-SP002",
-       "scans": {
-        "limited": "https://ms.yugipedia.com//archive/5/5f/20190130213705%21RightLegoftheForbiddenOne-LART-SP-UR-LE.png"
-       },
-       "source": "ygojson",
-       "ygojsonId": "b148dc2a-807d-4f4a-aea5-4f088ffca196"
-      },
-      "fr": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-FR002",
-       "scans": {
-        "limited": "https://ms.yugipedia.com//e/e9/RightLegoftheForbiddenOne-LART-FR-UR-LE.png"
-       },
-       "source": "ygojson",
-       "ygojsonId": "b148dc2a-807d-4f4a-aea5-4f088ffca196"
-      },
-      "it": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-IT002",
-       "scans": {
-        "limited": "https://ms.yugipedia.com//archive/9/96/20191118222117%21RightLegoftheForbiddenOne-LART-IT-UR-LE.png"
-       },
-       "source": "ygojson",
-       "ygojsonId": "b148dc2a-807d-4f4a-aea5-4f088ffca196"
-      },
-      "pt": {
-       "editions": [
-        "limited"
-       ],
-       "number": "LART-PT002",
-       "scans": {
-        "limited": "https://ms.yugipedia.com//c/c7/RightLegoftheForbiddenOne-LART-PT-UR-LE.png"
-       },
-       "source": "ygojson",
-       "ygojsonId": "b148dc2a-807d-4f4a-aea5-4f088ffca196"
-      }
-     },
-     "number": "LART-EN002",
-     "rarity": "common",
-     "region": "EN",
-     "scans": {
-      "limited": "https://ms.yugipedia.com//archive/3/30/20180430155834%21RightLegoftheForbiddenOne-LART-EN-UR-LE.png"
-     },
-     "set": "the-lost-art-promotion-series"
+     "set": "the-lost-art-promotion-b",
+     "tcgplayer": {
+      "match": "number-other-set",
+      "name": "Right Leg of the Forbidden One"
+     }
     },
     {
      "artworkId": 8124921,
@@ -5454,9 +5392,6 @@
      "number": "UBP1-EN001",
      "rarity": "secret_rare",
      "region": "EN",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//0/0f/RightLegoftheForbiddenOne-UBP1-EN-ScR-UE.jpg"
-     },
      "set": "yu-gi-oh-gx-ultimate-beginner-s-pack",
      "tcgplayer": {
       "match": "number+rarity",
@@ -6553,9 +6488,6 @@
      },
      "number": "SDD-002",
      "rarity": "prismatic_secret",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//f/fc/SinisterSerpent-SDD-NA-PScR-UE.jpg"
-     },
      "set": "yu-gi-oh-worldwide-edition-stairway-to-the-destined-duel-promotional-cards",
      "tcgplayer": {
       "match": "number+rarity",
@@ -12853,9 +12785,6 @@
         "unlimited"
        ],
        "number": "IOC-DE034",
-       "scans": {
-        "unlimited": "https://ms.yugipedia.com//9/9f/OjamaDeltaHurricane-IOC-DE-SP-UE.jpg"
-       },
        "source": "ygojson",
        "ygojsonId": "00edc697-9f12-4640-b44e-f4105f4e0713"
       },
@@ -13126,6 +13055,64 @@
      "tcgplayer": {
       "match": "number+rarity-from-tcgplayer",
       "name": "X-Saber Gottoms (Secret Rare)"
+     }
+    },
+    {
+     "artworkId": 8252010,
+     "id": "legendary-modern-decks-2026:8252010:L26D-ENX43:starlight_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       683027
+      ]
+     },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "L26D-DEX43",
+       "source": "yugipedia"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "L26D-SPX43",
+       "source": "yugipedia"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "L26D-FRX43",
+       "source": "yugipedia"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "L26D-ITX43",
+       "source": "yugipedia"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "L26D-PTX43",
+       "source": "yugipedia"
+      }
+     },
+     "number": "L26D-ENX43",
+     "rarity": "starlight_rare",
+     "region": "EN",
+     "scans": {
+      "first": "https://img.yugipedia.com/c/c9/XSaberGottoms-L26D-EN-StR-1E.png"
+     },
+     "set": "legendary-modern-decks-2026",
+     "source": "tcgplayer",
+     "tcgplayer": {
+      "match": "minted",
+      "name": "X-Saber Gottoms (Starlight Rare)"
      }
     },
     {
@@ -49521,19 +49508,64 @@
    "prints": [
     {
      "artworkId": 8972398,
-     "id": "2020-tin-of-lost-memories-mega-pack:8972398:MP20-EN059:ultra_rare",
+     "id": "2020-tin-of-lost-memories:8972398:MP20-EN059:ultra_rare",
      "identifiers": {
       "cardmarketProductId": 489564,
       "tcgplayerProductIds": [
        220735
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE059",
+       "source": "ygojson",
+       "ygojsonId": "b697c1ef-b300-44bf-9fa1-e9b9e89ca48e"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP059",
+       "source": "ygojson",
+       "ygojsonId": "b697c1ef-b300-44bf-9fa1-e9b9e89ca48e"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR059",
+       "source": "ygojson",
+       "ygojsonId": "b697c1ef-b300-44bf-9fa1-e9b9e89ca48e"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT059",
+       "source": "ygojson",
+       "ygojsonId": "b697c1ef-b300-44bf-9fa1-e9b9e89ca48e"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT059",
+       "source": "ygojson",
+       "ygojsonId": "b697c1ef-b300-44bf-9fa1-e9b9e89ca48e"
+      }
+     },
      "number": "MP20-EN059",
      "rarity": "ultra_rare",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//0/05/OmniDragonBrotaur-MP20-EN-UR-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Omni Dragon Brotaur"
      }
     },

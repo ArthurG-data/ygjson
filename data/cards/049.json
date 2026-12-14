@@ -4437,9 +4437,6 @@
      },
      "number": "DL2-001",
      "rarity": "super_rare",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//0/01/TheMaskedBeast-DL2-NA-SR-UE.png"
-     },
      "set": "duelist-league-series-2-participation-cards",
      "tcgplayer": {
       "match": "number-other-set",
@@ -4512,9 +4509,6 @@
      "number": "DL2-EN001",
      "rarity": "super_rare",
      "region": "EN",
-     "scans": {
-      "unlimited": "https://ms.yugipedia.com//6/63/TheMaskedBeast-DL2-EN-SR-UE.jpg"
-     },
      "set": "duelist-league-series-2-participation-cards"
     },
     {
@@ -5927,19 +5921,64 @@
    "prints": [
     {
      "artworkId": 49094491,
-     "id": "2020-tin-of-lost-memories-mega-pack:49094491:MP20-EN051:common",
+     "id": "2020-tin-of-lost-memories:49094491:MP20-EN051:common",
      "identifiers": {
       "cardmarketProductId": 489524,
       "tcgplayerProductIds": [
        220727
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE051",
+       "source": "ygojson",
+       "ygojsonId": "276b6539-ce2c-449e-8fb8-109720df49bb"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP051",
+       "source": "ygojson",
+       "ygojsonId": "276b6539-ce2c-449e-8fb8-109720df49bb"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR051",
+       "source": "ygojson",
+       "ygojsonId": "276b6539-ce2c-449e-8fb8-109720df49bb"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT051",
+       "source": "ygojson",
+       "ygojsonId": "276b6539-ce2c-449e-8fb8-109720df49bb"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT051",
+       "source": "ygojson",
+       "ygojsonId": "276b6539-ce2c-449e-8fb8-109720df49bb"
+      }
+     },
      "number": "MP20-EN051",
      "rarity": "common",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//b/bc/SalamangreatFennec-MP20-EN-C-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Salamangreat Fennec"
      }
     },
@@ -6160,19 +6199,64 @@
    "prints": [
     {
      "artworkId": 49105782,
-     "id": "2020-tin-of-lost-memories-mega-pack:49105782:MP20-EN141:common",
+     "id": "2020-tin-of-lost-memories:49105782:MP20-EN141:common",
      "identifiers": {
       "cardmarketProductId": 489974,
       "tcgplayerProductIds": [
        220866
       ]
      },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE141",
+       "source": "ygojson",
+       "ygojsonId": "e41a0ae7-2a55-4f41-a040-fd25c8b81261"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP141",
+       "source": "ygojson",
+       "ygojsonId": "e41a0ae7-2a55-4f41-a040-fd25c8b81261"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR141",
+       "source": "ygojson",
+       "ygojsonId": "e41a0ae7-2a55-4f41-a040-fd25c8b81261"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT141",
+       "source": "ygojson",
+       "ygojsonId": "e41a0ae7-2a55-4f41-a040-fd25c8b81261"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT141",
+       "source": "ygojson",
+       "ygojsonId": "e41a0ae7-2a55-4f41-a040-fd25c8b81261"
+      }
+     },
      "number": "MP20-EN141",
      "rarity": "common",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//5/56/HraesvelgrtheDesperateDoomEagle-MP20-EN-C-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Hraesvelgr, the Desperate Doom Eagle"
      }
     },
@@ -10289,6 +10373,24 @@
     },
     {
      "artworkId": 49202162,
+     "id": "magnificent-mavens:49202162:MAMA-EN073:secret_pharaohs_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       453036
+      ]
+     },
+     "number": "MAMA-EN073",
+     "rarity": "secret_pharaohs_rare",
+     "region": "EN",
+     "set": "magnificent-mavens",
+     "source": "tcgplayer",
+     "tcgplayer": {
+      "match": "minted",
+      "name": "Black Luster Soldier - Soldier of Chaos (Secret Pharaoh's Rare)"
+     }
+    },
+    {
+     "artworkId": 49202162,
      "id": "magnificent-mavens:49202162:MAMA-EN073:ultra_rare",
      "identifiers": {
       "tcgplayerProductIds": [
@@ -12490,7 +12592,7 @@
    "prints": [
     {
      "artworkId": 49238328,
-     "id": "2020-tin-of-lost-memories-mega-pack:49238328:MP20-EN030:prismatic_secret",
+     "id": "2020-tin-of-lost-memories:49238328:MP20-EN030:prismatic_secret",
      "identifiers": {
       "cardmarketProductId": 489419,
       "tcgplayerProductIds": [
@@ -12498,12 +12600,57 @@
       ]
      },
      "konamiIllustrationId": 1,
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-DE030",
+       "source": "ygojson",
+       "ygojsonId": "cf999575-7639-483f-9122-eea34a565577"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-SP030",
+       "source": "ygojson",
+       "ygojsonId": "cf999575-7639-483f-9122-eea34a565577"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-FR030",
+       "source": "ygojson",
+       "ygojsonId": "cf999575-7639-483f-9122-eea34a565577"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-IT030",
+       "source": "ygojson",
+       "ygojsonId": "cf999575-7639-483f-9122-eea34a565577"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MP20-PT030",
+       "source": "ygojson",
+       "ygojsonId": "cf999575-7639-483f-9122-eea34a565577"
+      }
+     },
      "number": "MP20-EN030",
      "rarity": "prismatic_secret",
      "region": "EN",
-     "set": "2020-tin-of-lost-memories-mega-pack",
+     "scans": {
+      "first": "https://ms.yugipedia.com//3/31/PotofExtravagance-MP20-EN-PScR-1E.png"
+     },
+     "set": "2020-tin-of-lost-memories",
      "tcgplayer": {
-      "match": "number-other-set",
+      "match": "number+rarity",
       "name": "Pot of Extravagance"
      }
     },
@@ -20438,6 +20585,43 @@
       "tcgplayerProductIds": [
        714718
       ]
+     },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "MAMO-DE009",
+       "source": "yugipedia"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "MAMO-SP009",
+       "source": "yugipedia"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "MAMO-FR009",
+       "source": "yugipedia"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "MAMO-IT009",
+       "source": "yugipedia"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "MAMO-PT009",
+       "source": "yugipedia"
+      }
      },
      "number": "MAMO-EN009",
      "rarity": "ultra_rare",
@@ -37614,7 +37798,7 @@
   },
   {
    "archetypes": [
-    "assault-mode-2"
+    "assault-mode"
    ],
    "atk": 1300,
    "attribute": "wind",

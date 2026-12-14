@@ -259,6 +259,8 @@ def mint_reprint_set(group: dict, parent: dict, taken: set[str], old: dict | Non
     release: dict = {"language": "en", "name": name}
     if group.get("publishedOn"):
         release["releaseDate"] = group["publishedOn"][:10]
+    if parent_art := (parent.get("releases") or [{}])[0].get("keyArt"):
+        release["keyArt"] = dict(parent_art)
     s = {"id": set_id, "code": parent["code"], "name": name, "market": "tcg", "type": parent["type"],
          "editions": list(parent["editions"]), "parent": parent["id"], "source": SOURCE,
          "tcgplayerGroupIds": [group["groupId"]], "releases": [release]}
@@ -907,6 +909,37 @@ class Importer:
         return self._land(card, p, prod,
                           label or ("number" if hit.how is How.NUMBER and not same_rarity else "number+rarity"))
 
+    def _mint_sibling(self, set_id: str, prod: tcgcsv.Product, rarity: str) -> bool:
+        """Mint a sibling print at `rarity` when `set_id` holds multiple prints of one card at `prod.number`, none at
+        `rarity`, and a parenthetical tag in the product's name explicitly canonicalizes to `rarity` (e.g.
+        `(Secret Pharaoh's Rare)` or `(Starlight Rare)`). Requiring `rarities.canonical(tag) == rarity` rejects
+        TCGplayer rarity-field typos such as a `(Starlight Rare)` product filed under `Starfoil Rare`."""
+        if rarity == rarities.UNKNOWN:
+            return False
+        base, tags = prod.base_name_and_tags()
+        if not any(rarities.canonical(tag) == rarity for tag in tags):
+            return False
+        here = self.catalog.find(set_id, prod.number)
+        if not here:
+            return False
+        cards_here = {c["id"]: c for c, _ in here}
+        if len(cards_here) != 1:
+            return False
+        card = next(iter(cards_here.values()))
+        norm_base = normalise(base)
+        known_names = {normalise(card["name"]), *(normalise(a) for a in card.get("aliases", ())),
+                       *(normalise(a) for a in self.sold_as.get(card["id"], ()))}
+        if norm_base not in known_names:
+            return False
+        sample = here[0][1]
+        sibling_id = ygjson.print_id(set_id, card["id"], sample.get("number"), rarity)
+        sibling = {k: sample[k] for k in ("number", "region", "set") if k in sample}
+        before = len(card["prints"])
+        p = self.catalog.attach(card, {"id": sibling_id, **sibling, "rarity": rarity, "source": SOURCE})
+        self.minted_prints += len(card["prints"]) - before
+        self._land(card, p, prod, MINTED)
+        return True
+
     def match_singles(self) -> None:
         singles = sorted((p for ps in self.products.values() for p in ps if p.is_single), key=lambda p: p.product_id)
         pending: list[tcgcsv.Product] = []
@@ -931,7 +964,8 @@ class Importer:
             if res is None or not set_id:
                 pending3.append(prod)
             elif isinstance(res, Ambiguous):
-                self._review(prod, f"ambiguous: {res.count} prints of {prod.number} in the set, none at {rarity}")
+                if not self._mint_sibling(set_id, prod, rarity):
+                    self._review(prod, f"ambiguous: {res.count} prints of {prod.number} in the set, none at {rarity}")
             else:
                 self._apply(res, set_id, prod, rarity, None)
         for prod in pending3:

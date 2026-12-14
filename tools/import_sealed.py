@@ -58,10 +58,12 @@ CATEGORY_RULES: tuple[tuple[str, str], ...] = (
     ("mega_tin", r"mega.?tin"),
     ("tin", r"\btins?\b"),
     ("special_edition",
-     r"special edition|deluxe edition|advanced edition|secret edition|gold edition|super edition|\bse\b"),
+     r"special edition|deluxe edition|advanced? edition|secret edition|gold edition|super edition|\bse\b"),
     ("collectors_set", r"collector|collection|legendary|box set|mega pack|set$"),
     ("promo_pack", r"promo|participation|tournament pack|\bots\b"),
     ("bundle", r"bundle|value box|advent|\bkit\b"),
+    ("collectors_set", r"briefcase|\bbox\b"),
+    ("booster_pack", r"\bpack\b"),
 )
 _RULES = tuple((category, re.compile(rx)) for category, rx in CATEGORY_RULES)
 

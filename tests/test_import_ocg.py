@@ -484,3 +484,18 @@ def test_build_end_to_end_validates_is_idempotent_and_integrates_with_ids_packag
     assert counts["sets.tcg"] == 1 and counts["sets.ocg"] == 4
     assert counts["prints.ocg"] == 5 and counts["printings.ja"] == 4 and counts["printings.ko"] == 1
     assert counts["printings"] == 0 and counts["prints_no_product"] == 0 and counts["prints_no_english"] == 0
+
+
+def test_era_from_year_resolves_unambiguous_years_only():
+    eras = [
+        {"code": "zexal", "from": "2011-08-12", "to": "2014-07-10"},
+        {"code": "arc_v", "from": "2014-07-11", "to": "2017-07-20"},
+        {"code": "vrains", "from": "2017-07-21"},
+    ]
+    assert imp._era_from_year({"tc_release_date": "2015"}, ("tc",), eras) == "arc_v"
+    assert imp._era_from_year({"tc_release_date": "2014"}, ("tc",), eras) is None  # spans two eras
+    assert imp._era_from_year({"tc_release_date": "2015-03-01"}, ("tc",), eras) is None
+    assert imp._era_from_year({}, ("tc",), eras) is None
+
+
+
