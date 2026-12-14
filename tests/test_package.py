@@ -35,8 +35,8 @@ def test_the_database_holds_each_record_as_columns_and_the_rest_as_json(tmp_path
     assert "legalities" not in q("SELECT data FROM cards")[0][0]
     assert q("SELECT card, format, status FROM card_legalities") == [("46986414", "tcg", "limited")]
     assert q("SELECT language, name FROM card_names") == [("en", "Dark Magician")]
-    assert q("SELECT card, language, effect, pendulum_effect FROM card_texts") == [
-        ("46986414", "en", "The ultimate wizard.", None)]
+    assert q("SELECT card, language, effect, flavor_text, pendulum_effect FROM card_texts") == [
+        ("46986414", "en", None, "The ultimate wizard.", None)]
     first = q("""SELECT number, edition, tcgplayer_product_id, tcgplayer_subtype, json_extract(data, '$.identifiers')
                  FROM printings WHERE key = ?""", f"{PRINT_A}:en:first")
     assert first == [("LOB-EN005", "first", 10, "1st Edition", '{"tcgplayerProductIds":[10]}')]
@@ -138,3 +138,60 @@ def test_package_writes_the_gzips_the_database_and_checksums_of_every_asset(tmp_
     sums = dict(reversed(line.split("  ")) for line in (tmp_path / "SHA256SUMS").read_text().splitlines())
     assert sorted(sums) == sorted(names[:-1])
     assert all(hashlib.sha256((tmp_path / n).read_bytes()).hexdigest() == h for n, h in sums.items())
+
+
+def test_package_writes_schema_hygiene_columns_and_indexes(tmp_path):
+    import copy
+    cards = copy.deepcopy(CARDS)
+    cards["046"]["cards"].extend([
+        {
+            "id": "295517", "passcode": 295517, "name": "A Legendary Ocean", "names": {"en": "A Legendary Ocean"},
+            "kind": "spell", "frame": "spell", "spellTrapSubtype": "Field", "hasEffect": True, "isTuner": False,
+            "treatedAsName": "Umi", "isTournamentLegal": True, "isMatchWinner": False, "isPhysical": True,
+            "games": ["paper"], "identifiers": {"ygoprodeckId": 295517},
+            "text": {"en": {"effect": '(This card\'s name is always treated as "Umi".)'}},
+            "prints": [],
+        },
+        {
+            "id": "300101001", "name": "Test Skill", "names": {"en": "Test Skill"},
+            "kind": "skill", "frame": "skill", "skillCharacter": "Syrus Truesdale",
+            "hasEffect": True, "isTuner": False, "isTournamentLegal": False, "isMatchWinner": False,
+            "isPhysical": True, "games": ["paper"], "identifiers": {"ygoprodeckId": 300101001},
+            "text": {"en": {"effect": "Flip this card over."}}, "prints": [],
+        },
+        {
+            "id": "10000020", "passcode": 10000020, "name": "Slifer the Sky Dragon",
+            "names": {"en": "Slifer the Sky Dragon"}, "kind": "monster", "frame": "effect",
+            "attribute": "divine", "monsterType": "Divine-Beast", "level": 10,
+            "atkUnknown": True, "defUnknown": True, "hasEffect": True, "isTuner": False,
+            "typeline": ["Divine-Beast", "Effect"], "subtypes": ["Effect"],
+            "isTournamentLegal": True, "isMatchWinner": False, "isPhysical": True, "games": ["paper"],
+            "identifiers": {"ygoprodeckId": 10000020}, "prints": [],
+        },
+    ])
+    ledger = ids.run({k: {} for k in ids.KINDS}, SETS, cards, ARCHETYPES, SEALED, ({}, {}), {})[0]
+    flat = ygjson.flatten(SETS, cards, ARCHETYPES, SEALED, ledger, legality=LEGALITY, as_of="2026-11-27")
+    meta = {"version": "1.2.3", "date": "2026-11-27"}
+    d = {name: {"meta": meta, "data": body} for name, body in {
+        "AllSets": flat["sets"], "AllCards": flat["cards"], "AllPrintings": flat["printings"],
+        "AllArchetypes": flat["archetypes"], "AllProducts": flat["products"], "Legality": LEGALITY, "Ids": ledger,
+    }.items()}
+    path = tmp_path / "hygiene.sqlite"
+    package.load(d, path)
+    db = sqlite3.connect(path)
+
+    assert db.execute(
+        "SELECT spell_trap_subtype, treated_as_name FROM cards WHERE id = '295517'"
+    ).fetchall() == [("Field", "Umi")]
+    assert db.execute(
+        "SELECT skill_character FROM cards WHERE id = '300101001'"
+    ).fetchall() == [("Syrus Truesdale",)]
+    assert db.execute(
+        "SELECT atk, def, atk_unknown, def_unknown FROM cards WHERE id = '10000020'"
+    ).fetchall() == [(None, None, 1, 1)]
+    indexes = {row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type = 'index'")}
+    assert {
+        "cards_kind_frame", "cards_treated_as_name", "card_legalities_format_status",
+        "printings_language", "printings_market", "printings_region",
+    } <= indexes
+

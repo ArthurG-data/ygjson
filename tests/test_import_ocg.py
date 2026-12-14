@@ -57,6 +57,10 @@ def _card(card_id: str, name: str, kind: str = "monster", **extra) -> dict:
         "identifiers": {"ygoprodeckId": int(card_id)},
         "prints": [],
     }
+    if kind == "monster":
+        c.update(monsterType="Dragon", atk=3000, **{"def": 2500}, typeline=["Dragon", "Normal"], subtypes=["Normal"])
+    elif kind in ("spell", "trap"):
+        c["spellTrapSubtype"] = "Normal"
     c.update(extra)
     return c
 

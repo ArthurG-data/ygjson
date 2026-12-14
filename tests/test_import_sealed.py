@@ -16,7 +16,9 @@ def mkset(set_id, name, kind="booster", groups=(), **over):
 
 
 def mkcard(card_id, name, prints, **identifiers):
-    return {"id": card_id, "name": name, "names": {"en": name}, "kind": "monster", "frame": "normal", "hasEffect": False,
+    return {"id": card_id, "name": name, "names": {"en": name}, "kind": "monster", "frame": "normal",
+            "monsterType": "Spellcaster", "atk": 2500, "def": 2100, "typeline": ["Spellcaster", "Normal"],
+            "subtypes": ["Normal"], "hasEffect": False,
             "isTuner": False, "isTournamentLegal": True, "isMatchWinner": False, "isPhysical": True, "games": ["paper"],
             "identifiers": {"ygoprodeckId": int(card_id), **identifiers}, "prints": prints}
 

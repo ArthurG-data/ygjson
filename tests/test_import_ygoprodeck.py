@@ -72,16 +72,18 @@ def test_card_kind_level_and_rank():
     link = imp.card_entry(raw_card(type="Link Monster", frameType="link", level=None, linkval=2, linkmarkers=["Top"], **{"def": None}))
     assert link["linkRating"] == 2 and link["linkArrows"] == ["Top"] and "level" not in link and "def" not in link
 
-    assert imp.card_entry(raw_card(type="Spell Card", frameType="spell"))["kind"] == "spell"
-    assert imp.card_entry(raw_card(type="Trap Card", frameType="trap"))["kind"] == "trap"
+    assert imp.card_entry(raw_card(type="Spell Card", frameType="spell", race="Normal"))["kind"] == "spell"
+    assert imp.card_entry(raw_card(type="Trap Card", frameType="trap", race="Normal"))["kind"] == "trap"
     assert imp.card_entry(raw_card(type="Token", frameType="token"))["kind"] == "token"
-    assert imp.card_entry(raw_card(type="Skill Card", frameType="skill"))["kind"] == "skill"
-    assert imp.card_entry(raw_card(type="Tuner Monster"))["isTuner"] is True
+    assert imp.card_entry(raw_card(type="Skill Card", frameType="skill", race="Yami Yugi"))["kind"] == "skill"
+    assert imp.card_entry(raw_card(type="Tuner Monster", frameType="effect",
+                                   typeline=["Spellcaster", "Tuner", "Effect"]))["isTuner"] is True
 
 
 def test_no_passcode_above_100_million_and_unknown_atk_is_absent():
     card = imp.card_entry(raw_card(id=149694341, atk=-1, **{"def": -1}))
     assert "passcode" not in card and "atk" not in card and "def" not in card
+    assert card["atkUnknown"] is True and card["defUnknown"] is True
     assert imp.card_entry(raw_card(atk=0))["atk"] == 0
 
 
@@ -329,7 +331,9 @@ def test_a_beta_name_is_kept_as_betaName_and_as_an_alias():
 
 
 def test_card_entry_takes_english_text_from_desc():
-    assert imp.card_entry(raw_card(desc="The ultimate wizard."))["text"] == {"en": {"effect": "The ultimate wizard."}}
+    assert imp.card_entry(raw_card(desc="The ultimate wizard."))["text"] == {"en": {"flavorText": "The ultimate wizard."}}
+    assert imp.card_entry(raw_card(frameType="effect", typeline=["Spellcaster", "Effect"],
+                                   desc="Draw 1 card."))["text"] == {"en": {"effect": "Draw 1 card."}}
 
 
 def test_card_entry_splits_a_pendulum_monsters_text():
@@ -349,3 +353,43 @@ def test_card_entry_takes_a_pendulum_monsters_desc_when_it_has_no_split_text():
     assert imp.card_entry(raw)["text"] == {"en": {"effect": "Whole text."}}
     empty = raw_card(type="Pendulum Effect Monster", frameType="effect_pendulum", desc="", pend_desc="", monster_desc="")
     assert "text" not in imp.card_entry(empty)
+
+
+def test_card_entry_hygiene_wikitext_flavor_type_separation_and_fusion_tuner():
+    # Normal Monster with ''...'' italic wrapper and bogus has_effect=1
+    norm = imp.card_entry(raw_card(desc="''The ultimate wizard.''", misc_info=[{"konami_id": 4041, "has_effect": 1}]))
+    assert norm["text"] == {"en": {"flavorText": "The ultimate wizard."}}
+    assert norm["hasEffect"] is False
+    assert norm["subtypes"] == ["Normal"] and "abilities" not in norm
+    assert norm["rulings"] == ygjson.rulings_for(4041)
+
+    # Normal Pendulum Monster -> flavorText + pendulumEffect, hasEffect=False
+    npend = imp.card_entry(raw_card(
+        type="Pendulum Normal Monster", frameType="normal_pendulum",
+        typeline=["Dragon", "Pendulum", "Normal"],
+        pend_desc="Once per turn: draw 1 card.", monster_desc="''Ancient lore.''",
+        misc_info=[{"has_effect": 1}],
+    ))
+    assert npend["text"] == {"en": {"flavorText": "Ancient lore.", "pendulumEffect": "Once per turn: draw 1 card."}}
+    assert npend["hasEffect"] is False and npend["subtypes"] == ["Pendulum", "Normal"]
+
+    # Token stray }} cleanup (Fox Token & Mini Mare Mare Token)
+    fox = imp.card_entry(raw_card(type="Token", frameType="token", race="Beast", typeline=[],
+                                  desc='This card can be used as a "Fox Token".}}'))
+    assert fox["text"] == {"en": {"effect": 'This card can be used as a "Fox Token".'}}
+    mini = imp.card_entry(raw_card(type="Token", frameType="token", race="Wyrm", typeline=[], desc="}}"))
+    assert "text" not in mini
+
+    # Spell / Trap / Skill race routing
+    spell = imp.card_entry(raw_card(type="Spell Card", frameType="spell", race="Quick-Play", typeline=[]))
+    assert spell["spellTrapSubtype"] == "Quick-Play" and "monsterType" not in spell and "skillCharacter" not in spell
+    skill = imp.card_entry(raw_card(type="Skill Card", frameType="skill", race="Yami Yugi", typeline=[]))
+    assert skill["skillCharacter"] == "Yami Yugi" and "monsterType" not in skill and "spellTrapSubtype" not in skill
+
+    # Fusion Tuner missing "Tuner" in raw["type"] still gets isTuner=True from typeline
+    theseus = imp.card_entry(raw_card(
+        id=96334243, name="Sea Monster of Theseus", type="Fusion Monster", frameType="fusion",
+        race="Zombie", typeline=["Zombie", "Fusion", "Tuner"], misc_info=[{"has_effect": 0}],
+    ))
+    assert theseus["isTuner"] is True and theseus["abilities"] == ["Tuner"] and theseus["subtypes"] == ["Fusion"]
+

@@ -13,7 +13,7 @@ What it adds/updates (idempotently on every run):
          authoritative names.<lang> and text.<lang> (marked source konami) for de, fr, it, es, pt, ja, ko, zh-CN
          from Konami's ope=1 card search pages (superseding stalled YGOJSON and wiki fallbacks, skipping English
          fallback stubs served under CJK locales);
-         missing Spell/Trap monsterType from Konami's spell/trap icon or BabelCDB's type bitmask;
+         missing Spell/Trap spellTrapSubtype and missing monster stats/monsterType/typeline from Konami DB or BabelCDB;
          missing tcgDate on monster/spell/trap cards from the earliest non-OCG print's set releaseDate;
          missing ocgDate for Konami JA cards via their JA card detail page.
 """
@@ -53,14 +53,77 @@ _CDB_SPELL_TRAP_BITS: tuple[tuple[int, str], ...] = (
     (0x80, "Ritual"),
     (0x100000, "Counter"),
 )
+# BabelCDB `datas.race` bitmask -> official Monster Type.
+_CDB_MONSTER_RACES: dict[int, str] = {
+    0x1: "Warrior",
+    0x2: "Spellcaster",
+    0x4: "Fairy",
+    0x8: "Fiend",
+    0x10: "Zombie",
+    0x20: "Machine",
+    0x40: "Aqua",
+    0x80: "Pyro",
+    0x100: "Rock",
+    0x200: "Winged Beast",
+    0x400: "Plant",
+    0x800: "Insect",
+    0x1000: "Thunder",
+    0x2000: "Dragon",
+    0x4000: "Beast",
+    0x8000: "Beast-Warrior",
+    0x10000: "Dinosaur",
+    0x20000: "Fish",
+    0x40000: "Sea Serpent",
+    0x80000: "Reptile",
+    0x100000: "Psychic",
+    0x200000: "Divine-Beast",
+    0x400000: "Creator God",
+    0x800000: "Wyrm",
+    0x1000000: "Cyberse",
+    0x2000000: "Illusion",
+}
+_CDB_ATTRIBUTES: dict[int, str] = {
+    0x1: "earth",
+    0x2: "water",
+    0x4: "fire",
+    0x8: "wind",
+    0x10: "light",
+    0x20: "dark",
+    0x40: "divine",
+}
+# BabelCDB `datas.type` bitmask -> typeline tokens in canonical printed order.
+_CDB_TYPELINE_BITS: tuple[tuple[int, str], ...] = (
+    (0x40, "Fusion"),
+    (0x80, "Ritual"),
+    (0x2000, "Synchro"),
+    (0x800000, "Xyz"),
+    (0x1000000, "Pendulum"),
+    (0x4000000, "Link"),
+    (0x200000, "Flip"),
+    (0x400000, "Toon"),
+    (0x200, "Spirit"),
+    (0x400, "Union"),
+    (0x800, "Gemini"),
+    (0x1000, "Tuner"),
+    (0x10, "Normal"),
+    (0x20, "Effect"),
+)
 
 
 def cdb_spell_trap_property(card_type: int) -> str:
-    """Decode a BabelCDB Spell/Trap `type` bitmask into its ygjson monsterType ('Normal', 'Field', ...)."""
+    """Decode a BabelCDB Spell/Trap `type` bitmask into its ygjson spellTrapSubtype ('Normal', 'Field', ...)."""
     for bit, name in _CDB_SPELL_TRAP_BITS:
         if card_type & bit:
             return name
     return "Normal"
+
+
+def cdb_monster_typeline(race: int, card_type: int) -> list[str]:
+    """Decode BabelCDB `race` and `type` bitmasks into a monster's typeline (e.g. ['Dragon', 'Effect'])."""
+    mtype = _CDB_MONSTER_RACES.get(race)
+    if not mtype:
+        return []
+    return [mtype, *(label for bit, label in _CDB_TYPELINE_BITS if card_type & bit)]
 
 
 def match_en_packs(
@@ -164,12 +227,15 @@ def backfill_konami_ids(cards: list[dict], by_locale: Mapping[str, Mapping[int, 
     return added
 
 
-def _konami_text_entry(row: konami_db.CardRow) -> dict[str, str] | None:
+def _konami_text_entry(row: konami_db.CardRow, frame: str = "") -> dict[str, str] | None:
     entry: dict[str, str] = {}
+    main_field = ygjson.text_field_for(frame)
     if row.effect and not row.effect.lstrip().lower().startswith("<hr"):
-        entry["effect"] = row.effect
+        if cleaned := ygjson.clean_card_text(row.effect):
+            entry[main_field] = cleaned
     if row.pendulum_effect:
-        entry["pendulumEffect"] = row.pendulum_effect
+        if cleaned := ygjson.clean_card_text(row.pendulum_effect):
+            entry["pendulumEffect"] = cleaned
     if not entry:
         return None
     entry["source"] = SOURCE
@@ -186,6 +252,69 @@ def _is_english_fallback(loc: str, row: konami_db.CardRow, en_name: str | None) 
     return not _CJK_RE.search(blob)
 
 
+def _backfill_monster_fields(
+    card: dict,
+    cdb_row: babelcdb.CdbCard | None,
+    konami_row: konami_db.CardRow | None,
+) -> bool:
+    """Fill missing monsterType, attribute, level/rank, atk/def, or typeline from BabelCDB / Konami DB."""
+    changed = False
+    frame = card["frame"]
+    if cdb_row is not None:
+        if not card.get("monsterType") and (mtype := _CDB_MONSTER_RACES.get(cdb_row.race)):
+            card["monsterType"] = mtype
+            changed = True
+        if not card.get("typeline") and (tl := cdb_monster_typeline(cdb_row.race, cdb_row.card_type)):
+            card["typeline"] = tl
+            changed = True
+        if not card.get("attribute") and (attr := _CDB_ATTRIBUTES.get(cdb_row.attribute)):
+            card["attribute"] = attr
+            changed = True
+        if frame != "link" and "level" not in card and "rank" not in card and (lvl := cdb_row.level & 0xFF):
+            card["rank" if frame in ("xyz", "xyz_pendulum") else "level"] = lvl
+            changed = True
+        if "atk" not in card and not card.get("atkUnknown"):
+            if cdb_row.atk == -2:
+                card["atkUnknown"] = True
+                changed = True
+            elif cdb_row.atk >= 0:
+                card["atk"] = cdb_row.atk
+                changed = True
+        if frame != "link" and "def" not in card and not card.get("defUnknown"):
+            if cdb_row.def_ == -2:
+                card["defUnknown"] = True
+                changed = True
+            elif cdb_row.def_ >= 0:
+                card["def"] = cdb_row.def_
+                changed = True
+    if konami_row is not None and konami_row.kind == "monster":
+        if not card.get("attribute") and konami_row.attribute:
+            card["attribute"] = konami_row.attribute
+            changed = True
+        if frame != "link" and "level" not in card and "rank" not in card:
+            if frame in ("xyz", "xyz_pendulum") and konami_row.rank is not None:
+                card["rank"] = konami_row.rank
+                changed = True
+            elif konami_row.level is not None:
+                card["level"] = konami_row.level
+                changed = True
+        if "atk" not in card and not card.get("atkUnknown"):
+            if konami_row.atk_unknown:
+                card["atkUnknown"] = True
+                changed = True
+            elif konami_row.atk is not None:
+                card["atk"] = konami_row.atk
+                changed = True
+        if frame != "link" and "def" not in card and not card.get("defUnknown"):
+            if konami_row.def_unknown:
+                card["defUnknown"] = True
+                changed = True
+            elif konami_row.def_ is not None:
+                card["def"] = konami_row.def_
+                changed = True
+    return changed
+
+
 def enrich_cards(
     cards: list[dict],
     sets: list[dict],
@@ -195,7 +324,7 @@ def enrich_cards(
     *,
     backfill_ids: bool = True,
 ) -> dict[str, int]:
-    """Enrich `cards` in place with official Konami names/text, missing monsterType, and missing tcgDate/ocgDate."""
+    """Enrich `cards` in place with official Konami names/text, missing subtypes/monster stats, and tcgDate/ocgDate."""
     set_dates = {s["id"]: s["releases"][0].get("releaseDate") for s in sets if not ygjson.is_ocg_set(s)}
     loaded_non_en = [loc for loc in NON_EN_LOCALES if loc in by_locale]
     loaded_langs = {konami_db.LOCALE_TO_LANG[loc] for loc in loaded_non_en}
@@ -204,7 +333,8 @@ def enrich_cards(
         "konamiIdsAdded": backfill_konami_ids(cards, by_locale) if backfill_ids else 0,
         "namesUpdated": 0,
         "textsUpdated": 0,
-        "monsterTypesAdded": 0,
+        "spellTrapSubtypesAdded": 0,
+        "monsterFieldsBackfilled": 0,
         "tcgDatesAdded": 0,
         "ocgDatesAdded": 0,
     }
@@ -234,12 +364,12 @@ def enrich_cards(
                     if card["names"].get(lang) != row.name:
                         stats["namesUpdated"] += 1
                     card["names"][lang] = row.name
-                if entry := _konami_text_entry(row):
+                if entry := _konami_text_entry(row, card.get("frame", "")):
                     card.setdefault("text", {})[lang] = entry
                     stats["textsUpdated"] += 1
 
-        # Backfill missing Spell/Trap monsterType from Konami icon or BabelCDB type bitmask.
-        if card["kind"] in ("spell", "trap") and not card.get("monsterType"):
+        # Backfill missing Spell/Trap spellTrapSubtype from Konami icon or BabelCDB type bitmask.
+        if card["kind"] in ("spell", "trap") and not card.get("spellTrapSubtype"):
             prop: str | None = None
             if kid is not None:
                 for loc in ("en", "ja", *NON_EN_LOCALES):
@@ -250,8 +380,19 @@ def enrich_cards(
             if prop is None and isinstance(passcode := card.get("passcode"), int) and passcode in cdb_cards:
                 prop = cdb_spell_trap_property(cdb_cards[passcode].card_type)
             if prop is not None:
-                card["monsterType"] = prop
-                stats["monsterTypesAdded"] += 1
+                card["spellTrapSubtype"] = prop
+                stats["spellTrapSubtypesAdded"] += 1
+
+        # Backfill missing monsterType/typeline/stats on incomplete YGOPRODeck monsters from BabelCDB / Konami DB.
+        if card["kind"] == "monster":
+            passcode = card.get("passcode")
+            cdb_row = cdb_cards.get(passcode) if isinstance(passcode, int) else None
+            konami_row = next(
+                (r for loc in ("en", "ja") if kid is not None and (r := (by_locale.get(loc) or {}).get(kid))),
+                None,
+            )
+            if _backfill_monster_fields(card, cdb_row, konami_row):
+                stats["monsterFieldsBackfilled"] += 1
 
         # Backfill missing tcgDate on playable cards from earliest non-OCG print whose set has a release date.
         if card["kind"] in ("monster", "spell", "trap") and not card.get("tcgDate") and card.get("prints"):
@@ -270,7 +411,8 @@ def enrich_cards(
                 card["ocgDate"] = min(ja_dates)
                 stats["ocgDatesAdded"] += 1
 
-        # Refresh playability flags with Konami's non-official-duel biko remarks and backfilled dates.
+        # Sync structured mechanics (subtypes, abilities, treatedAs, rulings) and playability flags.
+        ygjson.sync_card_mechanics(card)
         has_official_locales = "en" in by_locale or "ja" in by_locale
         cannot_use = kid is not None and any(
             row.cannot_use_in_official_duels
@@ -444,7 +586,9 @@ def main(argv: Sequence[str] | None = None) -> None:
     )
     print(
         f"cards: +{card_stats['konamiIdsAdded']} konamiIds, {card_stats['namesUpdated']:,} names updated, "
-        f"{card_stats['textsUpdated']:,} Konami texts written, +{card_stats['monsterTypesAdded']} monsterTypes, "
+        f"{card_stats['textsUpdated']:,} Konami texts written, "
+        f"+{card_stats['spellTrapSubtypesAdded']} spell/trap subtypes, "
+        f"+{card_stats['monsterFieldsBackfilled']} monster backfills, "
         f"+{card_stats['tcgDatesAdded']} tcgDates, +{card_stats['ocgDatesAdded']} ocgDates "
         f"(BabelCDB: {len(cdb_cards):,} cards, {len(cdb_skills):,} skills)"
     )

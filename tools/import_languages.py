@@ -63,13 +63,13 @@ YUGIPEDIA = "yugipedia"
 # Our language -> the region Yugipedia's set card lists are named by: TCG-SP is the Spanish list.
 REGIONS = {"fr": "FR", "de": "DE", "it": "IT", "es": "SP", "pt": "PT"}
 # Our language -> its region in the set infobox's release dates (sp_release_date, fr/de/it/sp_release_date).
-_DATE_REGIONS = {"fr": "fr", "de": "de", "it": "it", "es": "sp", "pt": "pt"}
+_DATE_REGIONS = {lang: region.lower() for lang, region in REGIONS.items()}
 _EUROPEAN = ("fr", "de", "it", "es")  # the languages eu_release_date stands for
 RECENT_DAYS = 90
 _SET_LIST = re.compile(r"\{\{\s*Set list\b", re.IGNORECASE)
 _NAMED = re.compile(r"^\s*\$?\w+\s*=")  # a template parameter (region=FR, $columns=...), not a row
 _CARD_TABLE = re.compile(r"\{\{\s*CardTable2\b", re.IGNORECASE)
-_BR = re.compile(r"<br\s*/?>", re.IGNORECASE)
+_LINE_BREAK = re.compile(r"<br\s*/?>|\r?\n", re.IGNORECASE)
 # Yugipedia's language code -> ours, for the fields <code>_name, <code>_text and <code>_pendulum_effect.
 CARD_CODES = {"fr": "fr", "de": "de", "it": "it", "pt": "pt", "es": "es", "ja": "ja", "ko": "ko", "sc": "zh-CN",
               "tc": "zh-TW"}
@@ -445,17 +445,23 @@ def card_fields(text: str) -> dict[str, str]:
 
 
 def _text(value: str) -> str:
-    """A card text without its markup, a line break (<br />) being a newline."""
-    return "\n".join(line for part in _BR.split(value) if (line := yugipedia.clean(part)))
+    """A card text without its markup, preserving both <br /> and plain line breaks as newlines."""
+    stripped = yugipedia.strip_comments_and_refs(value)
+    return "\n".join(
+        cleaned for part in _LINE_BREAK.split(stripped)
+        if (cleaned := ygjson.clean_card_text(yugipedia.clean(part)))
+    )
 
 
-def card_texts(text: str) -> dict[str, dict]:
-    """{language: {effect?, pendulumEffect?}} from the card page's `<code>_text` and `<code>_pendulum_effect`, an empty
-    one left out. English (`text`) and translated_text, an unofficial translation, are not read."""
+def card_texts(text: str, frame: str = "") -> dict[str, dict]:
+    """{language: {effect?, flavorText?, pendulumEffect?}} from the card page's `<code>_text` and
+    `<code>_pendulum_effect`, an empty one left out. English (`text`) and translated_text, an unofficial translation,
+    are not read. Normal / Normal Pendulum lore goes into `flavorText`."""
     fields = card_fields(text)
+    main_field = ygjson.text_field_for(frame)
     out: dict[str, dict] = {}
     for code, lang in CARD_CODES.items():
-        found = {key: cleaned for key, suffix in (("effect", "text"), ("pendulumEffect", "pendulum_effect"))
+        found = {key: cleaned for key, suffix in ((main_field, "text"), ("pendulumEffect", "pendulum_effect"))
                  if (cleaned := _text(fields.get(f"{code}_{suffix}", "")))}
         if found:
             out[lang] = found
@@ -480,7 +486,7 @@ def cards_to_read(cards: list[dict], ygo_cards: list[dict]) -> list[dict]:
     for c in cards:
         konami_langs = {lang for lang, t in (c.get("text") or {}).items() if t.get("source") == "konami"}
         g = by_id.get((c.get("identifiers") or {}).get("ygojsonId"))
-        ygo_langs = set(imp.ygojson_text(g)) if g is not None else set()
+        ygo_langs = set(imp.ygojson_text(g, c.get("frame", ""))) if g is not None else set()
         ygo_names = set(imp.ygojson_names(g)) if g is not None else set()
         has_ja = "ja" in konami_langs or "ja" in ygo_names
         if not set(READ_TEXT) <= (konami_langs | ygo_langs) or (c.get("kind") != "skill" and not has_ja):
@@ -488,27 +494,94 @@ def cards_to_read(cards: list[dict], ygo_cards: list[dict]) -> list[dict]:
     return out
 
 
+def _card_page_key(c: dict) -> tuple[int | None, str]:
+    """(yugipediaIds[0] or None, card name): single decision shared by page_path and card_pages."""
+    ids = (c.get("identifiers") or {}).get("yugipediaIds")
+    return (ids[0], c["name"]) if ids else (None, c["name"])
+
+
 def page_path(c: dict, cache: Path) -> Path:
     """The cache file of the card's Yugipedia page: by its first yugipediaId, else by its English name."""
-    ids = (c.get("identifiers") or {}).get("yugipediaIds")
-    return cache / f"page_{ids[0]}.json" if ids else yugipedia.title_path(c["name"], cache)
+    pid, title = _card_page_key(c)
+    return cache / f"page_{pid}.json" if pid is not None else yugipedia.title_path(title, cache)
+
+
+def disambiguation_title(c: dict) -> str | None:
+    """The Yugipedia disambiguation title to retry when `<name>` is not a CardTable2 page."""
+    name = c["name"]
+    if name.endswith((" (card)", " (Skill Card)")):
+        return None
+    return f"{name} (Skill Card)" if c.get("kind") == "skill" else f"{name} (card)"
+
+
+def _parse_int(raw: str | None) -> int | None:
+    digits = re.sub(r"[^0-9]", "", yugipedia.clean(raw or ""))
+    return int(digits) if digits else None
+
+
+def card_page_matches(c: dict, fields: Mapping[str, str]) -> bool:
+    """True when a disambiguated CardTable2 page positively matches `c` by passcode or konamiId (with no conflict),
+    or for Skill Cards (which have neither) by declaring a Skill card."""
+    if not fields:
+        return False
+    card_pc = c.get("passcode")
+    card_kid = (c.get("identifiers") or {}).get("konamiId")
+    page_pc = _parse_int(fields.get("password"))
+    page_kid = _parse_int(fields.get("database_id"))
+    matched_any = False
+    if isinstance(card_pc, int) and page_pc is not None:
+        if card_pc != page_pc:
+            return False
+        matched_any = True
+    if isinstance(card_kid, int) and page_kid is not None:
+        if card_kid != page_kid:
+            return False
+        matched_any = True
+    if not matched_any and c.get("kind") == "skill":
+        return "skill" in fields.get("types", "").lower() or bool(fields.get("skill_activation"))
+    return matched_any
 
 
 def card_pages(cards: list[dict], today: datetime.date, cache: Path = yugipedia.DEFAULT_CACHE,
                offline: bool = False) -> dict[str, dict | None]:
     """{card id: its Yugipedia page, or None when it does not exist} for `cards`: by identifiers.yugipediaIds[0], else
-    by the English name, 50 per request. From the cache, but the page of a card first released (tcgDate) in the last
-    RECENT_DAYS days is fetched again, unless `offline`."""
-    page_ids = {c["id"]: c["identifiers"]["yugipediaIds"][0] for c in cards
-                if (c.get("identifiers") or {}).get("yugipediaIds")}
-    titled = {c["id"]: c["name"] for c in cards if c["id"] not in page_ids}
+    by the English name, 50 per request. When a title lookup lands on a non-card page (missing CardTable2), retries
+    `<name> (card)` (or `<name> (Skill Card)` for skills) and adopts it only when its passcode or Konami ID matches."""
+    page_ids: dict[str, int] = {}
+    titled: dict[str, str] = {}
+    for c in cards:
+        pid, title = _card_page_key(c)
+        if pid is not None:
+            page_ids[c["id"]] = pid
+        else:
+            titled[c["id"]] = title
     recent = {c["id"] for c in cards if recent_date(c.get("tcgDate"), today)} if not offline else set()
     cached = {i for i in page_ids.values() if (cache / f"page_{i}.json").exists()}
     by_id = yugipedia.pages_by_id(page_ids.values(), cache)
     again = [page_ids[cid] for cid in recent if cid in page_ids and page_ids[cid] in cached]
     by_id.update(yugipedia.pages_by_id(again, cache, refresh=True))
     by_title = yugipedia.pages_by_title(titled.values(), cache, {titled[cid] for cid in recent if cid in titled})
-    return {**{cid: by_id[pid] for cid, pid in page_ids.items()}, **{cid: by_title[t] for cid, t in titled.items()}}
+    found = {**{cid: by_id[pid] for cid, pid in page_ids.items()}, **{cid: by_title[t] for cid, t in titled.items()}}
+
+    # Retry `<name> (card)` only when a title lookup landed on an existing non-card page (lacking CardTable2).
+    by_cid = {c["id"]: c for c in cards}
+    fallbacks: dict[str, str] = {}
+    for cid in titled:
+        page = found.get(cid)
+        if page is None or card_fields(yugipedia.wikitext(page)):
+            continue
+        alt = disambiguation_title(by_cid[cid])
+        if alt and (not offline or yugipedia.title_path(alt, cache).exists()):
+            fallbacks[cid] = alt
+    if fallbacks:
+        alt_pages = yugipedia.pages_by_title(
+            fallbacks.values(), cache, {fallbacks[cid] for cid in recent if cid in fallbacks}
+        )
+        for cid, alt in fallbacks.items():
+            alt_page = alt_pages.get(alt)
+            if alt_page is not None and card_page_matches(by_cid[cid], card_fields(yugipedia.wikitext(alt_page))):
+                found[cid] = alt_page
+    return found
 
 
 def yugipedia_cards(cards: list[dict], ygo_cards: list[dict], pages: Mapping[str, dict | None]) -> dict[str, dict]:
@@ -535,7 +608,7 @@ def yugipedia_cards(cards: list[dict], ygo_cards: list[dict], pages: Mapping[str
             continue
         page = pages[c["id"]]
         wikitext = yugipedia.wikitext(page) if page else ""
-        for lang, t in card_texts(wikitext).items():
+        for lang, t in card_texts(wikitext, c.get("frame", "")).items():
             if lang not in kept:
                 c.setdefault("text", {})[lang] = {**t, "source": YUGIPEDIA}
                 given["texts"][lang] += 1

@@ -194,7 +194,8 @@ def card_entry(raw: dict) -> dict:
     misc = (raw.get("misc_info") or [{}])[0]
     kind = _KINDS.get(raw["type"], "monster")
     card: dict = {"id": card_id, "name": raw["name"], "names": {"en": raw["name"]}, "kind": kind, "frame": frame,
-                  "hasEffect": bool(misc.get("has_effect")), "isTuner": "Tuner" in raw["type"],
+                  "hasEffect": False if frame in ygjson.NORMAL_FRAMES else bool(misc.get("has_effect")),
+                  "isTuner": "Tuner" in raw["type"],
                   "identifiers": {"ygoprodeckId": raw["id"]}}
     if raw["id"] < 100_000_000:
         card["passcode"] = raw["id"]
@@ -206,10 +207,15 @@ def card_entry(raw: dict) -> dict:
     if raw.get("attribute"):
         card["attribute"] = raw["attribute"].lower()
     if raw.get("race"):
-        race = _SKILL_CHARACTER_FIXES.get(raw["race"], raw["race"]) if kind == "skill" else raw["race"]
-        card["monsterType"] = race
+        race = raw["race"]
+        if kind in ("monster", "token"):
+            card["monsterType"] = race
+        elif kind in ("spell", "trap"):
+            card["spellTrapSubtype"] = race
+        elif kind == "skill":
+            card["skillCharacter"] = _SKILL_CHARACTER_FIXES.get(race, race)
     elif kind == "skill" and card_id in _SKILL_CHARACTER_BY_ID:
-        card["monsterType"] = _SKILL_CHARACTER_BY_ID[card_id]
+        card["skillCharacter"] = _SKILL_CHARACTER_BY_ID[card_id]
     if _present(raw.get("level")):
         card["rank" if frame in _RANK_FRAMES else "level"] = raw["level"]
     if _present(raw.get("linkval")):
@@ -218,9 +224,15 @@ def card_entry(raw: dict) -> dict:
         card["linkArrows"] = raw["linkmarkers"]
     if _present(raw.get("scale")):
         card["scale"] = raw["scale"]
-    for src, dst in (("atk", "atk"), ("def", "def")):
-        if raw.get(src) not in (None, -1):
-            card[dst] = raw[src]
+    if raw.get("atk") == -1:
+        card["atkUnknown"] = True
+    elif raw.get("atk") is not None:
+        card["atk"] = raw["atk"]
+    if frame != "link":
+        if raw.get("def") == -1:
+            card["defUnknown"] = True
+        elif raw.get("def") is not None:
+            card["def"] = raw["def"]
     if typeline := [t for t in raw.get("typeline") or [] if t]:  # one card has [""]
         card["typeline"] = typeline
     if raw.get("archetype"):
@@ -228,11 +240,12 @@ def card_entry(raw: dict) -> dict:
     for src, dst in (("tcg_date", "tcgDate"), ("ocg_date", "ocgDate")):
         if misc.get(src):
             card[dst] = misc[src]
+    main_field = ygjson.text_field_for(frame)
     if frame.endswith("_pendulum") and (raw.get("monster_desc") or raw.get("pend_desc")):
-        text = {"effect": raw.get("monster_desc"), "pendulumEffect": raw.get("pend_desc")}
+        raw_text = {main_field: raw.get("monster_desc"), "pendulumEffect": raw.get("pend_desc")}
     else:
-        text = {"effect": raw.get("desc")}
-    if text := {k: v for k, v in text.items() if v and v.strip()}:
+        raw_text = {main_field: raw.get("desc")}
+    if text := {k: cleaned for k, v in raw_text.items() if v and (cleaned := ygjson.clean_card_text(v))}:
         card["text"] = {"en": text}
     images = []
     for img in raw.get("card_images", []):
@@ -244,6 +257,7 @@ def card_entry(raw: dict) -> dict:
         images.append(image)
     if images:
         card["images"] = images
+    ygjson.sync_card_mechanics(card)
     digital_games = [_DIGITAL_GAMES[f] for f in misc.get("formats") or [] if f in _DIGITAL_GAMES]
     ygjson.sync_playability(card, digital_games=digital_games)
     return card
@@ -333,6 +347,7 @@ def build_cards(card_list: list[dict], set_ids: dict[str, str], archetype_slugs:
         duplicates += dup
         unknown.update(unk)
         merged = merge_card(card, old.get(card["id"]), tcgplayer_sets, foreign_slugs, set_editions)
+        ygjson.sync_card_mechanics(merged)
         ygjson.sync_playability(merged)
         files[ygjson.card_bucket(card["id"])].append(merged)
     # A card YGOPRODeck no longer lists is gone (it was a placeholder id, replaced by a passcode), unless a print

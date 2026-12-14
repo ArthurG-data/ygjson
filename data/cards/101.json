@@ -27,13 +27,13 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "trap",
-   "monsterType": "Normal",
    "name": "Fireworks Celebration",
    "names": {
     "en": "Fireworks Celebration"
    },
    "ocgDate": "2024-07-27",
    "prints": [],
+   "spellTrapSubtype": "Normal",
    "text": {
     "en": {
      "effect": "Activate this card by placing 5 Celebration Counters on it. If a monster(s) is Special Summoned from the Extra Deck, and/or a card(s) is sent from the Deck to the GY, by a Spell/Trap effect: Remove 1 Celebration Counter from this card, then, if there are no Celebration Counters on it, destroy it, and if you do, gain 4000 LP, then Set 1 \"Celebration\" Trap from your Deck or GY, then, if you have 1 or less cards in your Deck, you win the Duel."
@@ -71,7 +71,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "trap",
-   "monsterType": "Continuous",
    "name": "Elvennotes ~Oracle Alicetea~",
    "names": {
     "de": "Elfnoten: Aristie des Vertrauens",
@@ -86,6 +85,11 @@
    },
    "ocgDate": "2025-10-25",
    "prints": [],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=22174&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#22174"
+   },
+   "spellTrapSubtype": "Continuous",
    "text": {
     "de": {
      "effect": "Einmal pro Spielzug: Du kannst 1 offenes Monster wählen, das du kontrollierst; bewege jenes Monster, das du kontrollierst, in eine andere deiner Main-Monsterzonen. Wenn dein Gegner eine Zauber-/Fallenkarte aktiviert, solange du 3 oder mehr „Elfnote“-Monster kontrollierst: Du kannst jenen Effekt annullieren, dann, falls du ein Synchromonster kontrollierst, kannst du jene Karte zerstören. Du kannst diesen Effekt von „Elfnoten: Aristie des Vertrauens“ nur einmal pro Spielzug verwenden. Du kannst diese Effekte von „Elfnoten: Aristie des Vertrauens“ nicht in derselben Kette aktivieren.",
@@ -374,6 +378,14 @@
     }
    ],
    "rank": 10,
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=22330&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#22330"
+   },
+   "subtypes": [
+    "Xyz",
+    "Effect"
+   ],
    "tcgDate": "2026-02-05",
    "text": {
     "de": {
@@ -381,7 +393,7 @@
      "source": "konami"
     },
     "en": {
-     "effect": "2+ Level 10 monsters\r\nIf this card is Xyz Summoned: You can attach 1 monster from your Deck to this card as material. You can only use this effect of \"Mercurium the Living Quicksilver\" once per turn. While this card has material, your opponent cannot activate the effects of monsters in their GY with the same Attribute as a monster in your GY. Once per turn, during the End Phase: Detach 1 material from this card or take 3000 damage."
+     "effect": "2+ Level 10 monsters\nIf this card is Xyz Summoned: You can attach 1 monster from your Deck to this card as material. You can only use this effect of \"Mercurium the Living Quicksilver\" once per turn. While this card has material, your opponent cannot activate the effects of monsters in their GY with the same Attribute as a monster in your GY. Once per turn, during the End Phase: Detach 1 material from this card or take 3000 damage."
     },
     "es": {
      "effect": "2+ monstruos de Nivel 10\nSi esta carta es Invocada Xyz: puedes acoplar a esta carta 1 monstruo en tu Deck como material. Sólo puedes usar este efecto de \"Mercurium el Mercurio Viviente\" una vez por turno. Mientras esta carta tenga material, tu adversario no puede activar los efectos de los monstruos en su Cementerio con el mismo Atributo que el de un monstruo en tu Cementerio. Una vez por turno, durante la End Phase: desacopla 1 material de esta carta o recibes 3000 puntos de daño.",
@@ -463,6 +475,9 @@
    },
    "ocgDate": "2026-01-24",
    "prints": [],
+   "subtypes": [
+    "Effect"
+   ],
    "text": {
     "de": {
      "effect": "Falls sich diese Karte in deiner Hand befindet (Schnelleffekt): Du kannst 1 andere „Elfnote“-Karte von deiner Hand oder offen von deiner Spielfeldseite auf den Friedhof legen; beschwöre diese Karte als Spezialbeschwörung. Falls diese Karte als Normal- oder Spezialbeschwörung in die mittlere Main-Monsterzone beschworen wird: Du kannst 1 „Elfnote“-Monster als Spezialbeschwörung von deinem Deck beschwören, außer „Elfnote Regina“. Falls diese Karte als Synchromaterial auf den Friedhof gelegt wird: Du kannst diese Karte deiner Hand hinzufügen. Du kannst jeden Effekt von „Elfnote Regina“ nur einmal pro Spielzug verwenden.",
@@ -512,8 +527,10 @@
    "archetypes": [
     "ra"
    ],
+   "atkUnknown": true,
    "attribute": "divine",
    "betaName": "The Sun God of Darkness - The Winged Dragon of Ra",
+   "defUnknown": true,
    "frame": "fusion",
    "games": [
     "paper"
@@ -655,10 +672,18 @@
      "set": "immortal-phoenix"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=23841&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#23841"
+   },
+   "subtypes": [
+    "Fusion",
+    "Effect"
+   ],
    "tcgDate": "2027-01-28",
    "text": {
     "en": {
-     "effect": "\"The Winged Dragon of Ra\" + 3 \"Sun God\" monsters\r\nUnaffected by other cards' effects. Once per turn, during the Main Phase (Quick Effect): You can discard any number of \"Sun God\" cards, then choose that number of your opponent's used Main Monster Zones; your opponent must send monsters in those zones to the GY. When an attack is declared involving this card: You can pay LP so that you only have 1 left; this card gains ATK/DEF equal to the LP paid and the total ATK of \"Sun God\" monsters in your GY."
+     "effect": "\"The Winged Dragon of Ra\" + 3 \"Sun God\" monsters\nUnaffected by other cards' effects. Once per turn, during the Main Phase (Quick Effect): You can discard any number of \"Sun God\" cards, then choose that number of your opponent's used Main Monster Zones; your opponent must send monsters in those zones to the GY. When an attack is declared involving this card: You can pay LP so that you only have 1 left; this card gains ATK/DEF equal to the LP paid and the total ATK of \"Sun God\" monsters in your GY."
     },
     "ja": {
      "effect": "「ラーの翼神竜」＋「太陽神」モンスター×３\n①：フィールドのこのカードは他のカードの効果を受けない。\n②：１ターンに１度、自分・相手のメインフェイズに、手札から「太陽神」カードを任意の数だけ捨て、その数だけ使用している相手のメインモンスターゾーンを指定して発動できる。相手はそのゾーンのモンスターを墓地へ送らなければならない。\n③：このカードが戦闘を行う攻撃宣言時、１LPになるようにLPを払って発動できる。このカードの攻撃力・守備力は、払った数値及び自分の墓地の「太陽神」モンスターの攻撃力の合計分アップする。",
@@ -714,9 +739,13 @@
    "ocgDate": "2026-10-31",
    "prints": [],
    "rank": 10,
+   "subtypes": [
+    "Xyz",
+    "Effect"
+   ],
    "text": {
     "en": {
-     "effect": "2 Level 10 Plant monsters\r\nYou can also Xyz Summon this card by using \"Teardrop the Rikka Queen\" you control (transfer its materials). (Quick Effect): You can detach up to 6 materials from this card; send that many Spells/Traps from the field to the GY, then you can Tribute 1 monster on either field. You can only use this effect of \"Teardrop the Rikka Sacred Queen\" once per turn. Each time a monster(s) is Tributed: Attach 1 card from your opponent's GY to 1 Plant Xyz Monster you control."
+     "effect": "2 Level 10 Plant monsters\nYou can also Xyz Summon this card by using \"Teardrop the Rikka Queen\" you control (transfer its materials). (Quick Effect): You can detach up to 6 materials from this card; send that many Spells/Traps from the field to the GY, then you can Tribute 1 monster on either field. You can only use this effect of \"Teardrop the Rikka Sacred Queen\" once per turn. Each time a monster(s) is Tributed: Attach 1 card from your opponent's GY to 1 Plant Xyz Monster you control."
     },
     "ja": {
      "effect": "植物族レベル１０モンスター×２\nこのカードは自分フィールドの「六花聖ティアドロップ」の上に重ねてＸ召喚する事もできる。このカード名の①の効果は１ターンに１度しか使用できない。①：自分・相手ターンに、このカードのＸ素材を６つまで取り除いて発動できる。その数だけフィールドの魔法・罠カードを墓地へ送る。その後、自分か相手のフィールドのモンスター１体をリリースできる。②：モンスターがリリースされる度に発動する。相手の墓地のカード１枚を自分フィールドの植物族Ｘモンスター１体のＸ素材にする。",
@@ -782,6 +811,9 @@
      "region": "EN",
      "set": "immortal-phoenix"
     }
+   ],
+   "subtypes": [
+    "Effect"
    ],
    "tcgDate": "2027-01-28",
    "text": {
@@ -860,6 +892,9 @@
      "source": "yugipedia"
     }
    ],
+   "subtypes": [
+    "Effect"
+   ],
    "text": {
     "en": {
      "effect": "If this card is in your hand: You can banish 1 \"Blue-Eyes White Dragon\" from your hand or Deck; Special Summon this card, then you can place 1 \"Endless Darkness\" from your hand, Deck, or GY, face-up in your Field Zone. If you have a banished \"Blue-Eyes\" monster: You can target 1 card your opponent controls; banish it, also this card cannot attack this turn. You can only use each effect of \"Blue-Eyes Alternative White Dragon, the Guided Phantom Beast\" once per turn."
@@ -918,6 +953,9 @@
      "source": "yugipedia"
     }
    ],
+   "subtypes": [
+    "Effect"
+   ],
    "text": {
     "en": {
      "effect": "If you control no monsters, or all monsters you control mention \"Endless Darkness\": You can Special Summon this card from your hand. If this card is Normal or Special Summoned: You can add 1 monster that mentions \"Endless Darkness\" from your Deck to your hand, except a Level 6 monster, or if you have a banished \"Blue-Eyes\" monster, you can add 2 such monsters with different Attributes from each other instead. You can only use each effect of \"Krystal Cloud Dragon\" once per turn."
@@ -966,6 +1004,9 @@
    },
    "ocgDate": "2027-01-23",
    "prints": [],
+   "subtypes": [
+    "Effect"
+   ],
    "text": {
     "en": {
      "effect": "If this card is Normal or Special Summoned: You can send to the GY, or banish, 1 \"Blue-Eyes\" monster from your Deck. If you have a banished \"Blue-Eyes\" monster: You can Tribute this card; Special Summon 1 \"Blue-Eyes White Dragon\" or 1 monster that mentions \"Endless Darkness\", except \"Assault Slash Wyvern\", from your Deck or GY. You can only use each effect of \"Assault Slash Wyvern\" once per turn."
@@ -1014,6 +1055,9 @@
    },
    "ocgDate": "2027-01-23",
    "prints": [],
+   "subtypes": [
+    "Effect"
+   ],
    "text": {
     "en": {
      "effect": "If this card is Normal or Special Summoned: You can add 1 Spell/Trap that mentions \"Endless Darkness\" or 1 \"Dark Sacrifice\" from your Deck to your hand. During your opponent's turn, if you have a banished \"Blue-Eyes\" monster (Quick Effect): You can Tribute this card, then target 1 monster on the field; destroy it. If a Dragon monster(s) you control would be destroyed by card effect, you can banish this card from your hand or field instead. You can only use each effect of \"Saggi the Dark Sacrifice Clown\" once per turn."
@@ -1086,6 +1130,9 @@
      "set": "pride-and-soul-jp",
      "source": "yugipedia"
     }
+   ],
+   "subtypes": [
+    "Effect"
    ],
    "text": {
     "en": {
@@ -1162,6 +1209,10 @@
      "set": "pride-and-soul-jp",
      "source": "yugipedia"
     }
+   ],
+   "subtypes": [
+    "Ritual",
+    "Effect"
    ],
    "text": {
     "en": {
@@ -1240,9 +1291,13 @@
      "source": "yugipedia"
     }
    ],
+   "subtypes": [
+    "Fusion",
+    "Effect"
+   ],
    "text": {
     "en": {
-     "effect": "\"Blue-Eyes White Dragon\" + 2 monsters that are \"Blue-Eyes White Dragon\" and/or mention \"Endless Darkness\"\r\nCan make up to 3 attacks on monsters during each Battle Phase. You can only use each of the following effects of \"Neo Blue-Eyes Hyper Ultimate Dragon\" once per turn. During your Main Phase: You can Set 1 Spell/Trap that mentions \"Endless Darkness\" from your Deck or GY. When your opponent activates a monster effect on the field (Quick Effect): You can banish that monster."
+     "effect": "\"Blue-Eyes White Dragon\" + 2 monsters that are \"Blue-Eyes White Dragon\" and/or mention \"Endless Darkness\"\nCan make up to 3 attacks on monsters during each Battle Phase. You can only use each of the following effects of \"Neo Blue-Eyes Hyper Ultimate Dragon\" once per turn. During your Main Phase: You can Set 1 Spell/Trap that mentions \"Endless Darkness\" from your Deck or GY. When your opponent activates a monster effect on the field (Quick Effect): You can banish that monster."
     }
    },
    "typeline": [
@@ -1277,7 +1332,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "spell",
-   "monsterType": "Field",
    "name": "Endless Darkness",
    "names": {
     "en": "Endless Darkness",
@@ -1285,6 +1339,7 @@
    },
    "ocgDate": "2027-01-23",
    "prints": [],
+   "spellTrapSubtype": "Field",
    "text": {
     "en": {
      "effect": "Monsters you control with 4000 or more original ATK cannot be destroyed by card effects, also your opponent cannot target them with card effects. You can only use each of the following effects of \"Endless Darkness\" once per turn. During your Main Phase: You can add 1 card that mentions \"Endless Darkness\" from your Deck to your hand, except \"Endless Darkness\", then banish 1 card from your hand. If this card in its owner's possession is destroyed by an opponent's card: You can add 1 Level 10 monster with 0 or 4000 ATK from your Deck to your hand."
@@ -1317,7 +1372,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "spell",
-   "monsterType": "Normal",
    "name": "Neo Chaos Form",
    "names": {
     "en": "Neo Chaos Form",
@@ -1325,9 +1379,10 @@
    },
    "ocgDate": "2027-01-23",
    "prints": [],
+   "spellTrapSubtype": "Normal",
    "text": {
     "en": {
-     "effect": "Activate 1 of these effects (but you can only use each effect of \"Neo Chaos Form\" once per turn);\r\n● Fusion Summon 1 \"Blue-Eyes\" Fusion Monster from your Extra Deck, by shuffling its materials from your hand, GY, and/or banishment into the Deck.\r\n● Ritual Summon 1 \"Chaos\" or \"Black Luster Soldier\" Ritual Monster from your hand or banishment, by banishing monsters that are \"Blue-Eyes White Dragon\" and/or mention \"Endless Darkness\" from your hand, field, and/or GY whose total Levels equal or exceed its Level."
+     "effect": "Activate 1 of these effects (but you can only use each effect of \"Neo Chaos Form\" once per turn);\n● Fusion Summon 1 \"Blue-Eyes\" Fusion Monster from your Extra Deck, by shuffling its materials from your hand, GY, and/or banishment into the Deck.\n● Ritual Summon 1 \"Chaos\" or \"Black Luster Soldier\" Ritual Monster from your hand or banishment, by banishing monsters that are \"Blue-Eyes White Dragon\" and/or mention \"Endless Darkness\" from your hand, field, and/or GY whose total Levels equal or exceed its Level."
     }
    }
   },
@@ -1357,7 +1412,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "spell",
-   "monsterType": "Normal",
    "name": "Dimensional Ascension",
    "names": {
     "en": "Dimensional Ascension",
@@ -1365,6 +1419,7 @@
    },
    "ocgDate": "2027-01-23",
    "prints": [],
+   "spellTrapSubtype": "Normal",
    "text": {
     "en": {
      "effect": "Special Summon 1 monster that mentions \"Endless Darkness\" from your GY or banishment, or if you activated this card the turn your opponent activated a card or effect, you can Special Summon from your Deck instead. At the start of the Battle Phase: You can banish this card from your GY; Special Summon 1 of your banished \"Blue-Eyes White Dragon\", but banish it at the end of the Battle Phase. You can only use each effect of \"Dimensional Ascension\" once per turn."
@@ -1397,7 +1452,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "trap",
-   "monsterType": "Normal",
    "name": "Pandemic Infection",
    "names": {
     "en": "Pandemic Infection",
@@ -1405,6 +1459,7 @@
    },
    "ocgDate": "2027-01-23",
    "prints": [],
+   "spellTrapSubtype": "Normal",
    "text": {
     "en": {
      "effect": "Target 1 monster in your field or GY that mentions \"Endless Darkness\"; you lose LP equal to its ATK, and if you do, monsters your opponent controls lose an equal amount of ATK this turn. You can banish this card from your GY, then target 1 monster your opponent controls with 0 ATK; banish it. You can only use each effect of \"Pandemic Infection\" once per turn."

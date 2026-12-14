@@ -22,9 +22,10 @@ ERAS = [{"code": "dm", "name": "Duel Monsters", "mechanic": "Fusion", "from": "2
 CARD = {"id": "46986414", "passcode": 46986414, "name": "Dark Magician", "names": {"en": "Dark Magician"},
         "kind": "monster", "frame": "normal", "attribute": "dark", "monsterType": "Spellcaster", "level": 7,
         "atk": 2500, "def": 2100, "hasEffect": False, "isTuner": False, "typeline": ["Spellcaster", "Normal"],
+        "subtypes": ["Normal"],
         "isTournamentLegal": True, "isMatchWinner": False, "isPhysical": True, "games": ["paper"],
         "archetypes": ["dark-magician"], "tcgDate": "2002-03-08", "identifiers": {"ygoprodeckId": 46986414},
-        "text": {"en": {"effect": "The ultimate wizard."}},
+        "text": {"en": {"flavorText": "The ultimate wizard."}},
         "prints": [{"id": PRINT_A, "set": SET, "number": "LOB-EN005", "region": "EN", "rarity": "ultra_rare",
                     "identifiers": {"tcgplayerProductIds": [10]}},
                    {"id": PRINT_B, "set": SET, "number": "LOB-EN005", "region": "EN", "rarity": "common",
@@ -640,9 +641,10 @@ def test_fold_name_folds_case_apostrophes_and_spaces_but_keeps_punctuation():
 
 def test_card_text_needs_an_effect_or_a_pendulum_effect_and_allows_a_yugipedia_source():
     ok = edit(cards=lambda c: c["046"]["cards"][0].update(text={
-        "en": {"effect": "a"}, "fr": {"pendulumEffect": "b", "source": "yugipedia"}}))
+        "en": {"flavorText": "a"}, "fr": {"pendulumEffect": "b", "source": "yugipedia"}}))
     assert errors(**ok) == []
-    for bad in ({"en": {}}, {"en": {"effect": ""}}, {"xx": {"effect": "a"}}, {"en": {"effect": "a", "source": "x"}}):
+    for bad in ({"en": {}}, {"en": {"flavorText": ""}}, {"xx": {"flavorText": "a"}},
+                {"en": {"flavorText": "a", "source": "x"}}):
         assert errors(**edit(cards=lambda c, bad=bad: c["046"]["cards"][0].update(text=bad)))
 
 
@@ -827,4 +829,119 @@ def test_artwork_and_cardmarket_validation():
         c["046"]["cards"].append(second)
 
     assert any("Cardmarket metacard 1234" in e for e in errors(**edit(cards=dup_meta)))
+
+
+def test_card_hygiene_flavor_text_wikitext_and_maliss():
+    # Normal monster with effect instead of flavorText fails
+    bad_norm = edit(cards=lambda c: c["046"]["cards"][0].update(text={"en": {"effect": "Lore."}}))
+    assert any("Normal monster must store lore in flavorText" in e for e in errors(**bad_norm))
+
+    # Normal monster with hasEffect=True fails
+    bad_has_eff = edit(cards=lambda c: c["046"]["cards"][0].update(hasEffect=True))
+    assert any("Normal monster cannot have hasEffect=True" in e for e in errors(**bad_has_eff))
+
+    # Wikitext leaks are rejected
+    for leaked in ("''Italic lore.''", "See [[Dark Magician]]", "{{Card}}", "Trailing }}", "Line<br />break",
+                   "Note<ref>1</ref>", "Hidden<!-- c -->"):
+        bad = edit(cards=lambda c, t=leaked: c["046"]["cards"][0].update(text={"en": {"flavorText": t}}))
+        assert any("wikitext markup" in e for e in errors(**bad)), leaked
+
+    # Maliss angle-bracket names (<C>, <P>, <Q>) are NOT flagged as wikitext
+    maliss = edit(cards=lambda c: c["046"]["cards"][0].update(
+        frame="effect", monsterType="Cyberse", hasEffect=True, typeline=["Cyberse", "Effect"], subtypes=["Effect"],
+        text={"en": {"effect": 'You can banish 1 "Maliss <C> GWC-06" or "Maliss <P> White Rabbit" from your GY.'}},
+    ))
+    assert errors(**maliss) == []
+
+
+def test_card_hygiene_type_separation_unknown_stats_typeline_and_rulings():
+    # Spell with monsterType instead of spellTrapSubtype fails
+    def as_spell(c, **over):
+        card = c["046"]["cards"][0]
+        for k in ("attribute", "monsterType", "level", "atk", "def", "typeline", "subtypes", "abilities"):
+            card.pop(k, None)
+        card.update(kind="spell", frame="spell", hasEffect=True, text={"en": {"effect": "Draw 2 cards."}}, **over)
+
+    assert errors(**edit(cards=lambda c: as_spell(c, spellTrapSubtype="Normal"))) == []
+    assert errors(**edit(cards=lambda c: as_spell(c, monsterType="Normal")))
+    assert any("spell must have spellTrapSubtype" in e for e in errors(**edit(cards=lambda c: as_spell(c))))
+
+    # Skill with skillCharacter passes; Skill with monsterType fails
+    def as_skill(c, **over):
+        card = c["046"]["cards"][0]
+        for k in ("attribute", "monsterType", "level", "atk", "def", "typeline", "subtypes", "abilities", "passcode"):
+            card.pop(k, None)
+        card.update(kind="skill", frame="skill", hasEffect=True, isTournamentLegal=False,
+                    text={"en": {"effect": "Flip this card over."}}, **over)
+
+    assert errors(**edit(cards=lambda c: as_skill(c, skillCharacter="Yami Yugi"))) == []
+    assert any("skill must declare skillCharacter" in e for e in errors(**edit(cards=lambda c: as_skill(c))))
+
+    # Unknown ATK/DEF mutual exclusion & Link defUnknown refusal
+    def unknown_atk_def(c):
+        card = c["046"]["cards"][0]
+        card.pop("atk")
+        card.pop("def")
+        card.update(atkUnknown=True, defUnknown=True)
+
+    assert errors(**edit(cards=unknown_atk_def)) == []
+    assert any("both atk and atkUnknown" in e for e in errors(**edit(
+        cards=lambda c: c["046"]["cards"][0].update(atkUnknown=True))))
+
+    # Typeline / subtypes / abilities / isTuner consistency
+    bad_tuner = edit(cards=lambda c: c["046"]["cards"][0].update(
+        frame="fusion", typeline=["Zombie", "Fusion", "Tuner"], subtypes=["Fusion"], abilities=["Tuner"], isTuner=False,
+    ))
+    assert any("isTuner=False disagrees with typeline" in e for e in errors(**bad_tuner))
+
+    # Rulings must match identifiers.konamiId
+    with_kid = edit(cards=lambda c: c["046"]["cards"][0]["identifiers"].update(konamiId=4041))
+    assert any("rulings" in e for e in errors(**with_kid))
+    with_rulings = edit(cards=lambda c: (
+        c["046"]["cards"][0]["identifiers"].update(konamiId=4041),
+        c["046"]["cards"][0].update(rulings=ygjson.rulings_for(4041)),
+    ))
+    assert errors(**with_rulings) == []
+
+
+def test_parse_always_treated_as_and_sync_card_mechanics():
+    assert ygjson.parse_always_treated_as('(This card\'s name is always treated as "Umi".)') == ("Umi", [])
+    assert ygjson.parse_always_treated_as(
+        '(This card is also always treated as "Legendary Dragon Timaeus".)'
+    ) == ("Legendary Dragon Timaeus", [])
+    assert ygjson.parse_always_treated_as(
+        '(This card is always treated as an "Archfiend" card.)'
+    ) == (None, ["Archfiend"])
+    assert ygjson.parse_always_treated_as(
+        '(This card is always treated as an "X-Saber" and "Umi" card.)'
+    ) == (None, ["X-Saber", "Umi"])
+    assert ygjson.parse_always_treated_as(
+        '(This card is always treated as a card "Fur Hire".)'
+    ) == (None, ["Fur Hire"])
+    assert ygjson.parse_always_treated_as(
+        "(This card's original Level is always treated as 12.)"
+    ) == (None, [])
+
+    # Normal Monster archetype condition in flavorText (Summoned Skull)
+    skull = {
+        "kind": "monster", "frame": "normal", "monsterType": "Fiend", "typeline": ["Fiend", "Normal"],
+        "hasEffect": True, "isTuner": False, "identifiers": {"ygoprodeckId": 70781052, "konamiId": 4027},
+        "text": {"en": {"flavorText": 'A fiend.\n\n(This card is always treated as an "Archfiend" card.)'}},
+    }
+    ygjson.sync_card_mechanics(skull)
+    assert skull["subtypes"] == ["Normal"] and "abilities" not in skull
+    assert skull["hasEffect"] is False and skull["isTuner"] is False
+    assert skull["treatedAsArchetypes"] == ["Archfiend"]
+    assert skull["rulings"] == ygjson.rulings_for(4027)
+
+    # Fusion Tuner (Sea Monster of Theseus)
+    theseus = {
+        "kind": "monster", "frame": "fusion", "monsterType": "Zombie",
+        "typeline": ["Zombie", "Fusion", "Tuner"], "hasEffect": False, "isTuner": False,
+        "identifiers": {"ygoprodeckId": 96334243},
+    }
+    ygjson.sync_card_mechanics(theseus)
+    assert theseus["subtypes"] == ["Fusion"] and theseus["abilities"] == ["Tuner"]
+    assert theseus["isTuner"] is True and theseus["hasEffect"] is False
+
 

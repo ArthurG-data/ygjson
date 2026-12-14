@@ -36,7 +36,10 @@ CREATE TABLE sets (id TEXT PRIMARY KEY, uuid TEXT, code TEXT, name TEXT NOT NULL
                    parent TEXT, counterpart TEXT, era TEXT, release_date TEXT, data TEXT NOT NULL);
 CREATE TABLE cards (id TEXT PRIMARY KEY, uuid TEXT, oracle_id TEXT,
                     passcode INTEGER, name TEXT NOT NULL, kind TEXT, frame TEXT, attribute TEXT,
-                    monster_type TEXT, level INTEGER, rank INTEGER, link_rating INTEGER, atk INTEGER, def INTEGER,
+                    monster_type TEXT, spell_trap_subtype TEXT, skill_character TEXT,
+                    level INTEGER, rank INTEGER, link_rating INTEGER,
+                    atk INTEGER, atk_unknown INTEGER, def INTEGER, def_unknown INTEGER,
+                    treated_as_name TEXT,
                     is_tournament_legal INTEGER, is_match_winner INTEGER, is_physical INTEGER,
                     data TEXT NOT NULL);
 -- An oracle groups a card and its reprints: one row per card it holds.
@@ -44,7 +47,7 @@ CREATE TABLE oracles (id TEXT NOT NULL, card TEXT NOT NULL REFERENCES cards(id),
 CREATE TABLE card_names (card TEXT NOT NULL REFERENCES cards(id), language TEXT NOT NULL, name TEXT NOT NULL,
                          PRIMARY KEY (card, language)) WITHOUT ROWID;
 CREATE TABLE card_texts (card TEXT NOT NULL REFERENCES cards(id), language TEXT NOT NULL, effect TEXT,
-                         pendulum_effect TEXT, PRIMARY KEY (card, language)) WITHOUT ROWID;
+                         flavor_text TEXT, pendulum_effect TEXT, PRIMARY KEY (card, language)) WITHOUT ROWID;
 CREATE TABLE card_legalities (card TEXT NOT NULL REFERENCES cards(id), format TEXT NOT NULL REFERENCES formats(id),
                               status TEXT NOT NULL, PRIMARY KEY (card, format)) WITHOUT ROWID;
 CREATE TABLE printings (id TEXT PRIMARY KEY, uuid TEXT, oracle_id TEXT,
@@ -71,10 +74,13 @@ CREATE TABLE ids (kind TEXT NOT NULL, id TEXT NOT NULL, key TEXT, status TEXT NO
 -- The keys a print, printing, or illustration id had before its current one (formerKeys, formerIds).
 CREATE TABLE former_keys (kind TEXT NOT NULL, key TEXT NOT NULL, id TEXT NOT NULL);
 CREATE INDEX sets_market ON sets(market);
+CREATE INDEX cards_kind_frame ON cards(kind, frame);
+CREATE INDEX cards_treated_as_name ON cards(treated_as_name);
 CREATE INDEX printings_card ON printings(card);
 CREATE INDEX printings_set ON printings("set");
 CREATE INDEX printings_market ON printings(market);
 CREATE INDEX printings_language ON printings(language);
+CREATE INDEX printings_region ON printings(region);
 CREATE INDEX printings_print ON printings(print);
 CREATE INDEX printings_number ON printings(number);
 CREATE INDEX printings_illustration ON printings(illustration_id);
@@ -103,8 +109,11 @@ COLUMNS: dict[str, list[tuple[str, str]]] = {
              ("era", "era")],
     "cards": [("id", "id"), ("uuid", "uuid"), ("oracle_id", "oracleId"),
               ("passcode", "passcode"), ("name", "name"), ("kind", "kind"), ("frame", "frame"),
-              ("attribute", "attribute"), ("monster_type", "monsterType"), ("level", "level"), ("rank", "rank"),
-              ("link_rating", "linkRating"), ("atk", "atk"), ("def", "def"),
+              ("attribute", "attribute"), ("monster_type", "monsterType"),
+              ("spell_trap_subtype", "spellTrapSubtype"), ("skill_character", "skillCharacter"),
+              ("level", "level"), ("rank", "rank"), ("link_rating", "linkRating"),
+              ("atk", "atk"), ("atk_unknown", "atkUnknown"), ("def", "def"), ("def_unknown", "defUnknown"),
+              ("treated_as_name", "treatedAsName"),
               ("is_tournament_legal", "isTournamentLegal"), ("is_match_winner", "isMatchWinner"),
               ("is_physical", "isPhysical")],
     "printings": [("id", "id"), ("uuid", "uuid"), ("oracle_id", "oracleId"),
@@ -158,8 +167,8 @@ def load(docs: dict[str, dict], path: Path) -> None:
                 "cardmarket_product_id": (p.get("identifiers") or {}).get("cardmarketProductId"),
             }
 
-        _rows(db, "card_texts", ((c["id"], lang, t.get("effect"), t.get("pendulumEffect")) for c in cards
-                                 for lang, t in sorted(c.get("text", {}).items())))
+        _rows(db, "card_texts", ((c["id"], lang, t.get("effect"), t.get("flavorText"), t.get("pendulumEffect"))
+                                 for c in cards for lang, t in sorted(c.get("text", {}).items())))
         _rows(db, "printings", (_row("printings", p, printing_extra(p), drop=["tcgplayerPrice"])
                                 for p in docs["AllPrintings"]["data"].values()))
         archetypes = docs["AllArchetypes"]["data"].values()

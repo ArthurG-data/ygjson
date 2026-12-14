@@ -220,3 +220,65 @@ def test_refusals_reports_konami_db_cache_dir(tmp_path):
     found = pipeline.refusals("import_languages", [], {"completed": "import_konami", "outputs": "h"},
                               "h", manifest, tmp_path)
     assert len(found) == 1 and ".cache/konami_db holds" in found[0]
+
+
+def test_yugipedia_card_text_step_runs_end_to_end_and_legality_source_keeps_from_valid(repo):
+    # Remove FR from Konami DB cache and YGOJSON card cache for Blue-Eyes White Dragon (89631139) so
+    # import_languages reads its cached Yugipedia card page end-to-end and populates flavorText + zh-TW name.
+    ygo_path = repo / ".cache" / "ygojson" / "cards.json"
+    ygo_cards = json.loads(ygo_path.read_text(encoding="utf-8"))
+    for g in ygo_cards:
+        if (g.get("text") or {}).get("en", {}).get("name") == "Blue-Eyes White Dragon":
+            g["text"].pop("fr", None)
+            g["text"].pop("zh-TW", None)
+    ygo_path.write_text(json.dumps(ygo_cards), encoding="utf-8")
+    for fr_konami in (repo / ".cache" / "konami_db").glob("search_fr_*.html"):
+        fr_konami.write_text(fr_konami.read_text(encoding="utf-8").replace("4007", "999999"), encoding="utf-8")
+
+    # Populate Blue-Eyes's cached Yugipedia page (page_30.json / title_blue-eyes-white-dragon-*.json) with CardTable2.
+    be_wt = (
+        "{{CardTable2\n"
+        "| fr_name = Dragon Blanc aux Yeux Bleus\n"
+        "| tc_name = 青眼白龍\n"
+        "| fr_text = Ce dragon légendaire.\nDeuxième ligne.\n"
+        "}}\n"
+    )
+    be_page = {"pageid": 30, "title": "Blue-Eyes White Dragon", "revisions": [{"slots": {"main": {"content": be_wt}}}]}
+    for p in (repo / ".cache" / "yugipedia").glob("*"):
+        if p.name == "page_30.json" or p.name.startswith("title_blue-eyes-white-dragon-"):
+            p.write_text(json.dumps(be_page), encoding="utf-8")
+
+    done = run(repo, "--offline")
+    assert done.returncode == 0, done.stdout + done.stderr
+    assert "text from Yugipedia (fr 1" in done.stdout, done.stdout
+
+    cards = {c["name"]: c for body in (repo / "data" / "cards").glob("*.json")
+             for c in json.loads(body.read_text())["cards"]}
+    be = cards["Blue-Eyes White Dragon"]
+    assert be["text"]["fr"] == {"flavorText": "Ce dragon légendaire.\nDeuxième ligne.", "source": "yugipedia"}
+    assert be["names"]["zh-TW"] == "青眼白龍"
+    assert run(repo, tool="validate.py").returncode == 0
+
+    # Simulating legality.py caching a new Yugipedia page and updating sources.json keeps a clean --from state valid...
+    import legality
+    import sources as src_mod
+    yugi_cache = repo / ".cache" / "yugipedia"
+    (yugi_cache / "title_banlist-test-0000000000.json").write_text("{}", encoding="utf-8")
+    snap = src_mod.yugipedia(yugi_cache)
+    assert snap is not None
+    legality.record_yugipedia_source(snap, root=repo)
+    assert read(repo, "sources.json")["yugipedia"] == snap
+    from_ok = run(repo, "--offline", "--from", "ids")
+    assert from_ok.returncode == 0, from_ok.stdout + from_ok.stderr
+
+    # ...while an out-of-band edit to data/sets still causes --from to be refused even if record_yugipedia_source runs.
+    sets = read(repo, "sets/sets.json")
+    sets[0]["name"] += " (dirty)"
+    (repo / "sets" / "sets.json").write_text(json.dumps(sets), encoding="utf-8")
+    (yugi_cache / "title_banlist-test-2-0000000000.json").write_text("{}", encoding="utf-8")
+    snap2 = src_mod.yugipedia(yugi_cache)
+    assert snap2 is not None
+    legality.record_yugipedia_source(snap2, root=repo)
+    refused = run(repo, "--offline", "--from", "ids")
+    assert refused.returncode == 1 and "the data changed since the pipeline last ran" in refused.stderr
+

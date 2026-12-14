@@ -752,6 +752,13 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=5284&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#5284"
+   },
+   "subtypes": [
+    "Effect"
+   ],
    "tcgDate": "2003-10-10",
    "text": {
     "de": {
@@ -1111,6 +1118,14 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=23173&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#23173"
+   },
+   "subtypes": [
+    "Link",
+    "Effect"
+   ],
    "tcgDate": "2026-11-12",
    "text": {
     "de": {
@@ -1118,7 +1133,7 @@
      "source": "konami"
     },
     "en": {
-     "effect": "2+ monsters, including an \"Unchained Soul\" monster\r\nDuring your End Phase: You can target up to 2 Fiend monsters in your GY that were destroyed this turn; Special Summon them, but for each one, as long as it remains face-up in your Monster Zone, you cannot Special Summon, except Fiend monsters. If this card on the field would be destroyed by battle or card effect, you can destroy 1 other face-up card on either field instead. You can only use each effect of \"Unchained Firelord of Yama\" once per turn."
+     "effect": "2+ monsters, including an \"Unchained Soul\" monster\nDuring your End Phase: You can target up to 2 Fiend monsters in your GY that were destroyed this turn; Special Summon them, but for each one, as long as it remains face-up in your Monster Zone, you cannot Special Summon, except Fiend monsters. If this card on the field would be destroyed by battle or card effect, you can destroy 1 other face-up card on either field instead. You can only use each effect of \"Unchained Firelord of Yama\" once per turn."
     },
     "es": {
      "effect": "2+ monstruos, incluyendo un monstruo \"Alma Desencadenada\"\nDurante tu End Phase: puedes seleccionar hasta 2 monstruos Demonio en tu Cementerio que fueran destruidos este turno; Invócalos de Modo Especial, pero por cada uno, mientras permanezca boca arriba en tu Zona de Monstruos, no puedes Invocar de Modo Especial, excepto monstruos Demonio. Si esta carta en el Campo fuera a ser destruida en batalla o por el efecto de una carta, puedes destruir otra carta boca arriba en cualquier Campo en su lugar. Sólo puedes usar cada efecto de \"Señor del Fuego Desencadenado de Yama\" una vez por turno.",
@@ -1193,7 +1208,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "spell",
-   "monsterType": "Normal",
    "name": "Herald of the Abyss",
    "names": {
     "de": "Herold des Abgrunds",
@@ -1572,6 +1586,11 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=13950&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#13950"
+   },
+   "spellTrapSubtype": "Normal",
    "tcgDate": "2018-10-18",
    "text": {
     "de": {
@@ -1823,37 +1842,44 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=4556&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#4556"
+   },
+   "subtypes": [
+    "Normal"
+   ],
    "tcgDate": "2006-04-28",
    "text": {
     "de": {
-     "effect": "Mit einem enormen Magen und massiven Zähnen ist diese Monstrosität eine gefährliche und seltsame Seeschlange aus der Tiefe.",
+     "flavorText": "Mit einem enormen Magen und massiven Zähnen ist diese Monstrosität eine gefährliche und seltsame Seeschlange aus der Tiefe.",
      "source": "konami"
     },
     "en": {
-     "effect": "With an enormous maw and massive teeth, this monstrosity is one dangerous and strange serpent from the deep."
+     "flavorText": "With an enormous maw and massive teeth, this monstrosity is one dangerous and strange serpent from the deep."
     },
     "es": {
-     "effect": "Con su enorme mandíbula y sus dientes gigantescos, esta monstruosidad es una extraña y peligrosa serpiente de las profundidades.",
+     "flavorText": "Con su enorme mandíbula y sus dientes gigantescos, esta monstruosidad es una extraña y peligrosa serpiente de las profundidades.",
      "source": "konami"
     },
     "fr": {
-     "effect": "Avec son énorme gueule et ses dents massives, cette monstruosité est un étrange et dangereux serpent des profondeurs.",
+     "flavorText": "Avec son énorme gueule et ses dents massives, cette monstruosité est un étrange et dangereux serpent des profondeurs.",
      "source": "konami"
     },
     "it": {
-     "effect": "Con delle fauci enormi e dei denti mastodontici, questa mostruosità è uno strano e pericoloso serpente degli abissi.",
+     "flavorText": "Con delle fauci enormi e dei denti mastodontici, questa mostruosità è uno strano e pericoloso serpente degli abissi.",
      "source": "konami"
     },
     "ja": {
-     "effect": "かなり変わった海ヘビ。大きな口と大きなキバが特徴。",
+     "flavorText": "かなり変わった海ヘビ。大きな口と大きなキバが特徴。",
      "source": "konami"
     },
     "pt": {
-     "effect": "Esta monstruosidade com uma mandíbula enorme e dentes massivos, é uma serpente perigosa e estranha das profundezas.",
+     "flavorText": "Esta monstruosidade com uma mandíbula enorme e dentes massivos, é uma serpente perigosa e estranha das profundezas.",
      "source": "konami"
     },
     "zh-CN": {
-     "effect": "非常特别的海蛇。巨大的嘴和牙为其特征。",
+     "flavorText": "非常特别的海蛇。巨大的嘴和牙为其特征。",
      "source": "konami"
     }
    },
@@ -1980,29 +2006,36 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=4605&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#4605"
+   },
+   "subtypes": [
+    "Normal"
+   ],
    "tcgDate": "2006-04-28",
    "text": {
     "de": {
-     "effect": "Dieses Monster kann plötzliche Sturmfluten von brechendem Regen hervorrufen.",
+     "flavorText": "Dieses Monster kann plötzliche Sturmfluten von brechendem Regen hervorrufen.",
      "source": "konami"
     },
     "en": {
-     "effect": "This monster can call forth sudden torrents of battering rain."
+     "flavorText": "This monster can call forth sudden torrents of battering rain."
     },
     "es": {
-     "effect": "Este monstruo puede crear sorpresivos torrentes de fuerte lluvia.",
+     "flavorText": "Este monstruo puede crear sorpresivos torrentes de fuerte lluvia.",
      "source": "konami"
     },
     "fr": {
-     "effect": "Ce monstre peut provoquer de violents torrents de pluie battante.",
+     "flavorText": "Ce monstre peut provoquer de violents torrents de pluie battante.",
      "source": "konami"
     },
     "it": {
-     "effect": "Questo mostro è in grado di evocare massicci torrenti di pioggia battente.",
+     "flavorText": "Questo mostro è in grado di evocare massicci torrenti di pioggia battente.",
      "source": "konami"
     },
     "ja": {
-     "effect": "バケツをひっくり返したような大雨を、突然降らすモンスター。",
+     "flavorText": "バケツをひっくり返したような大雨を、突然降らすモンスター。",
      "source": "konami"
     }
    },
@@ -2012,6 +2045,9 @@
    ]
   },
   {
+   "abilities": [
+    "Tuner"
+   ],
    "aliases": [
     "Orphegel Canon Cannon"
    ],
@@ -2337,6 +2373,13 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=13901&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#13901"
+   },
+   "subtypes": [
+    "Effect"
+   ],
    "tcgDate": "2018-10-18",
    "text": {
     "de": {
@@ -2415,7 +2458,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "spell",
-   "monsterType": "Quick-Play",
    "name": "Time Passage",
    "names": {
     "de": "Zeitkanal",
@@ -2561,6 +2603,11 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=8487&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#8487"
+   },
+   "spellTrapSubtype": "Quick-Play",
    "tcgDate": "2009-11-17",
    "text": {
     "de": {
@@ -2889,6 +2936,13 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=13655&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#13655"
+   },
+   "subtypes": [
+    "Effect"
+   ],
    "tcgDate": "2018-05-24",
    "text": {
     "de": {
@@ -3168,6 +3222,13 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=17438&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#17438"
+   },
+   "subtypes": [
+    "Effect"
+   ],
    "tcgDate": "2022-08-04",
    "text": {
     "de": {
@@ -3318,9 +3379,17 @@
     }
    ],
    "rank": 10,
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=23852&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#23852"
+   },
+   "subtypes": [
+    "Xyz",
+    "Effect"
+   ],
    "text": {
     "en": {
-     "effect": "2 Level 10 Plant monsters\r\nYou can also Xyz Summon this card by using \"Teardrop the Rikka Queen\" you control (transfer its materials). (Quick Effect): You can detach up to 6 materials from this card; send that many Spells/Traps from the field to the GY, then you can Tribute 1 monster on either field. You can only use this effect of \"Teardrop the Rikka Sacred Queen\" once per turn. Each time a monster(s) is Tributed: Attach 1 card from your opponent's GY to 1 Plant Xyz Monster you control."
+     "effect": "2 Level 10 Plant monsters\nYou can also Xyz Summon this card by using \"Teardrop the Rikka Queen\" you control (transfer its materials). (Quick Effect): You can detach up to 6 materials from this card; send that many Spells/Traps from the field to the GY, then you can Tribute 1 monster on either field. You can only use this effect of \"Teardrop the Rikka Sacred Queen\" once per turn. Each time a monster(s) is Tributed: Attach 1 card from your opponent's GY to 1 Plant Xyz Monster you control."
     },
     "ja": {
      "effect": "植物族レベル１０モンスター×２\nこのカードは自分フィールドの「六花聖ティアドロップ」の上に重ねてX召喚する事もできる。\nこのカード名の①の効果は１ターンに１度しか使用できない。\n①：自分・相手ターンに、このカードのX素材を６つまで取り除いて発動できる。その数だけフィールドの魔法・罠カードを墓地へ送る。その後、自分か相手のフィールドのモンスター１体をリリースできる。\n②：モンスターがリリースされる度に発動する。相手の墓地のカード１枚を自分フィールドの植物族Xモンスター１体のX素材にする。",
@@ -3502,6 +3571,13 @@
       "name": "Mine Mole"
      }
     }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=8945&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#8945"
+   },
+   "subtypes": [
+    "Effect"
    ],
    "tcgDate": "2010-08-07",
    "text": {
@@ -3953,6 +4029,13 @@
      "variant": "red"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=8315&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#8315"
+   },
+   "subtypes": [
+    "Effect"
+   ],
    "tcgDate": "2009-09-01",
    "text": {
     "de": {
@@ -4185,6 +4268,13 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=9388&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#9388"
+   },
+   "subtypes": [
+    "Effect"
+   ],
    "tcgDate": "2012-02-03",
    "text": {
     "de": {
@@ -4390,6 +4480,13 @@
      "set": "world-premiere-pack-2024-sc",
      "source": "yugipedia"
     }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=12877&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#12877"
+   },
+   "subtypes": [
+    "Effect"
    ],
    "tcgDate": "2017-02-09",
    "text": {
@@ -4666,6 +4763,13 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=10624&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#10624"
+   },
+   "subtypes": [
+    "Effect"
+   ],
    "tcgDate": "2013-08-08",
    "text": {
     "de": {
@@ -4742,7 +4846,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "spell",
-   "monsterType": "Quick-Play",
    "name": "Radiant Typhoon Manifestation",
    "names": {
     "de": "Glanztaifun-Manifestation",
@@ -4925,6 +5028,11 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=21828&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#21828"
+   },
+   "spellTrapSubtype": "Quick-Play",
    "tcgDate": "2025-09-25",
    "text": {
     "de": {
@@ -4932,7 +5040,7 @@
      "source": "konami"
     },
     "en": {
-     "effect": "If this card is destroyed by the effect of \"Mystical Space Typhoon\": You can Set this card. Activate 1 of these effects (but you can only use each of these effects of \"Radiant Typhoon Manifestation\" once per turn);\r\n● Send 1 \"Radiant Typhoon\" monster from your Deck to the GY.\r\n● Add 1 \"Mystical Space Typhoon\" from your Deck or GY to your hand."
+     "effect": "If this card is destroyed by the effect of \"Mystical Space Typhoon\": You can Set this card. Activate 1 of these effects (but you can only use each of these effects of \"Radiant Typhoon Manifestation\" once per turn);\n● Send 1 \"Radiant Typhoon\" monster from your Deck to the GY.\n● Add 1 \"Mystical Space Typhoon\" from your Deck or GY to your hand."
     },
     "es": {
      "effect": "Si esta carta es destruida por el efecto de \"Tifón del Espacio Místico\": puedes Colocar esta carta. Activa 1 de estos efectos (pero sólo puedes usar cada uno de estos efectos de \"Manifestación Tifón Radiante\" una vez por turno);\n●Manda al Cementerio 1 monstruo \"Tifón Radiante\" en tu Deck.\n●Añade a tu mano 1 \"Tifón del Espacio Místico\" en tu Deck o Cementerio.",
@@ -4997,7 +5105,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "trap",
-   "monsterType": "Normal",
    "name": "Doodlebook - Uh uh uh!",
    "names": {
     "de": "Kritzelheft - Oh oh oh!",
@@ -5131,6 +5238,11 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=17650&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#17650"
+   },
+   "spellTrapSubtype": "Normal",
    "tcgDate": "2022-11-17",
    "text": {
     "de": {
@@ -5612,6 +5724,14 @@
     }
    ],
    "rank": 5,
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=9846&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#9846"
+   },
+   "subtypes": [
+    "Xyz",
+    "Effect"
+   ],
    "tcgDate": "2011-08-06",
    "text": {
     "de": {
@@ -6312,41 +6432,48 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=4038&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#4038"
+   },
+   "subtypes": [
+    "Normal"
+   ],
    "tcgDate": "2002-10-01",
    "text": {
     "de": {
-     "effect": "Ein mächtiges Monster, dessen beide Köpfe gemeinsam angreifen.",
+     "flavorText": "Ein mächtiges Monster, dessen beide Köpfe gemeinsam angreifen.",
      "source": "konami"
     },
     "en": {
-     "effect": "A powerful monster whose two heads attack as one."
+     "flavorText": "A powerful monster whose two heads attack as one."
     },
     "es": {
-     "effect": "Un monstruo poderoso cuyas dos cabezas atacan como una.",
+     "flavorText": "Un monstruo poderoso cuyas dos cabezas atacan como una.",
      "source": "konami"
     },
     "fr": {
-     "effect": "Monstre puissant dont les deux têtes attaquent simultanément.",
+     "flavorText": "Monstre puissant dont les deux têtes attaquent simultanément.",
      "source": "konami"
     },
     "it": {
-     "effect": "Un potente mostro le cui due teste attaccano come fossero una.",
+     "flavorText": "Un potente mostro le cui due teste attaccano come fossero una.",
      "source": "konami"
     },
     "ja": {
-     "effect": "恐竜族の中では強力なカード。２つの頭で同時攻撃。",
+     "flavorText": "恐竜族の中では強力なカード。２つの頭で同時攻撃。",
      "source": "konami"
     },
     "ko": {
-     "effect": "공룡족 중에서는 강력한 카드. 두 개의 머리로 동시 공격.",
+     "flavorText": "공룡족 중에서는 강력한 카드. 두 개의 머리로 동시 공격.",
      "source": "konami"
     },
     "pt": {
-     "effect": "Um monstro poderoso cujas duas cabeças atacam como uma só.",
+     "flavorText": "Um monstro poderoso cujas duas cabeças atacam como uma só.",
      "source": "konami"
     },
     "zh-CN": {
-     "effect": "恐龙族中属於强力的卡。以２个头同时攻击。",
+     "flavorText": "恐龙族中属於强力的卡。以２个头同时攻击。",
      "source": "konami"
     }
    },
@@ -6600,6 +6727,14 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=18723&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#18723"
+   },
+   "subtypes": [
+    "Synchro",
+    "Effect"
+   ],
    "tcgDate": "2023-06-01",
    "text": {
     "de": {
@@ -6607,7 +6742,7 @@
      "source": "konami"
     },
     "en": {
-     "effect": "1 Tuner + 1+ non-Tuner monsters\r\nCannot be destroyed by battle. Dinosaur monsters you control that were Special Summoned from the GY cannot be destroyed by your opponent's card effects, also your opponent cannot target them with card effects. If this card is destroyed: You can shuffle 1 Normal Monster from your GY into the Deck, then you can Special Summon this card. You can only use this effect of \"Transcendosaurus Glaciasaurus\" once per turn."
+     "effect": "1 Tuner + 1+ non-Tuner monsters\nCannot be destroyed by battle. Dinosaur monsters you control that were Special Summoned from the GY cannot be destroyed by your opponent's card effects, also your opponent cannot target them with card effects. If this card is destroyed: You can shuffle 1 Normal Monster from your GY into the Deck, then you can Special Summon this card. You can only use this effect of \"Transcendosaurus Glaciasaurus\" once per turn."
     },
     "es": {
      "effect": "1 Cantante + 1+ monstruos que no sean Cantantes\nNo puede ser destruido en batalla. Los monstruos Dinosaurio que tú controles que fueron Invocados de Modo Especial desde el Cementerio no pueden ser destruidos por efectos de cartas de tu adversario, y además tu adversario no puede seleccionarlos con efectos de cartas. Si esta carta es destruida: puedes barajar al Deck 1 Monstruo Normal en tu Cementerio, y después puedes Invocar esta carta de Modo Especial. Sólo puedes usar este efecto de \"Glaciasaurus Trascendosaurio\" una vez por turno.",
@@ -6789,6 +6924,13 @@
       "name": "Checksum Dragon"
      }
     }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=14619&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#14619"
+   },
+   "subtypes": [
+    "Effect"
    ],
    "tcgDate": "2019-08-15",
    "text": {
@@ -7124,6 +7266,13 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=15693&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#15693"
+   },
+   "subtypes": [
+    "Effect"
+   ],
    "tcgDate": "2021-02-04",
    "text": {
     "de": {
@@ -7168,6 +7317,9 @@
    ]
   },
   {
+   "abilities": [
+    "Flip"
+   ],
    "archetypes": [
     "tindangle"
    ],
@@ -7317,6 +7469,13 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=13383&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#13383"
+   },
+   "subtypes": [
+    "Effect"
+   ],
    "tcgDate": "2018-02-01",
    "text": {
     "de": {
@@ -7324,7 +7483,7 @@
      "source": "konami"
     },
     "en": {
-     "effect": "FLIP: You can add 1 \"Tindangle\" card from your Deck to your hand.\r\nWhen this card is Normal Summoned: You can send 1 \"Tindangle\" card from your Deck to the GY. If a monster(s) is Special Summoned to your field in face-down Defense Position while this card is in your GY: Special Summon this card in face-down Defense Position (this is not optional). You can only use each effect of \"Tindangle Intruder\" once per turn."
+     "effect": "FLIP: You can add 1 \"Tindangle\" card from your Deck to your hand.\nWhen this card is Normal Summoned: You can send 1 \"Tindangle\" card from your Deck to the GY. If a monster(s) is Special Summoned to your field in face-down Defense Position while this card is in your GY: Special Summon this card in face-down Defense Position (this is not optional). You can only use each effect of \"Tindangle Intruder\" once per turn."
     },
     "es": {
      "effect": "VOLTEO: Puedes añadir a tu mano 1 carta \"Tindángulo\" en tu Deck.\nCuando esta carta es Invocada de Modo Normal: puedes mandar al Cementerio 1 carta \"Tindángulo\" desde tu Deck. Si uno o más monstruos son Invocados de Modo Especial a tu Campo en Posición de Defensa boca abajo mientras esta carta está en tu Cementerio: Invoca esta carta de Modo Especial en Posición de Defensa boca abajo (esto no es opcional). Sólo puedes usar cada efecto de \"Intruso Tindángulo\" una vez por turno.",
@@ -9014,6 +9173,13 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=9279&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#9279"
+   },
+   "subtypes": [
+    "Effect"
+   ],
    "tcgDate": "2010-11-06",
    "text": {
     "de": {
@@ -9088,7 +9254,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "spell",
-   "monsterType": "Quick-Play",
    "name": "Swallow's Nest",
    "names": {
     "de": "Schwalbennest",
@@ -9464,6 +9629,11 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=8378&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#8378"
+   },
+   "spellTrapSubtype": "Quick-Play",
    "tcgDate": "2009-05-02",
    "text": {
     "de": {
@@ -9713,6 +9883,14 @@
     }
    ],
    "rank": 3,
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=19181&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#19181"
+   },
+   "subtypes": [
+    "Xyz",
+    "Effect"
+   ],
    "tcgDate": "2023-10-19",
    "text": {
     "de": {
@@ -9720,7 +9898,7 @@
      "source": "konami"
     },
     "en": {
-     "effect": "2 Level 3 monsters\r\nCannot attack unless it has material. You can detach 2 materials from this card; draw 1 card. You can only use this effect of \"Xyz Armor Torpedo\" once per turn. Apply these effects while this card is equipped to a monster.\r\n● If the equipped monster battles, until the end of the Damage Step, your opponent cannot activate cards or effects, also negate the effects of all face-up monsters they control.\r\n● If the equipped monster is an Xyz Monster, your opponent cannot target it with card effects."
+     "effect": "2 Level 3 monsters\nCannot attack unless it has material. You can detach 2 materials from this card; draw 1 card. You can only use this effect of \"Xyz Armor Torpedo\" once per turn. Apply these effects while this card is equipped to a monster.\n● If the equipped monster battles, until the end of the Damage Step, your opponent cannot activate cards or effects, also negate the effects of all face-up monsters they control.\n● If the equipped monster is an Xyz Monster, your opponent cannot target it with card effects."
     },
     "es": {
      "effect": "2 monstruos de Nivel 3\nNo puede atacar a menos que tenga material. Puedes desacoplar 2 materiales de esta carta; roba 1 carta. Sólo puedes usar este efecto de \"Torpedo Armadura Xyz\" una vez por turno. Aplica estos efectos mientras esta carta esté equipada a un monstruo.\n●Si el monstruo equipado batalla, hasta el final del Damage Step tu adversario no puede activar cartas o efectos, y además niega los efectos de todos los monstruos boca arriba que controle.\n●Si el monstruo equipado es un Monstruo Xyz, tu adversario no puede seleccionarlo con efectos de cartas.",
@@ -9788,7 +9966,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "trap",
-   "monsterType": "Normal",
    "name": "Reverse Glasses",
    "names": {
     "de": "Umkehrbrille",
@@ -9992,6 +10169,11 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=10673&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#10673"
+   },
+   "spellTrapSubtype": "Normal",
    "tcgDate": "2013-08-08",
    "text": {
     "de": {
@@ -10349,6 +10531,13 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=12940&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#12940"
+   },
+   "subtypes": [
+    "Effect"
+   ],
    "tcgDate": "2017-05-04",
    "text": {
     "de": {
@@ -10423,7 +10612,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "spell",
-   "monsterType": "Continuous",
    "name": "Infinite Cards",
    "names": {
     "de": "Unbegrenzte Karten",
@@ -10878,6 +11066,11 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=5121&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#5121"
+   },
+   "spellTrapSubtype": "Continuous",
    "tcgDate": "2003-03-01",
    "text": {
     "de": {
@@ -11486,6 +11679,13 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=15014&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#15014"
+   },
+   "subtypes": [
+    "Effect"
+   ],
    "tcgDate": "2020-04-30",
    "text": {
     "de": {
@@ -11562,7 +11762,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "spell",
-   "monsterType": "Normal",
    "name": "Sacrifice Level-Up",
    "names": {
     "de": "Stufenaufstiegs-Opferung",
@@ -11742,6 +11941,11 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=19748&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#19748"
+   },
+   "spellTrapSubtype": "Normal",
    "tcgDate": "2024-06-20",
    "text": {
     "de": {
@@ -11814,7 +12018,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "spell",
-   "monsterType": "Normal",
    "name": "Drytron Nova",
    "names": {
     "de": "Drytron-Nova",
@@ -12454,6 +12657,11 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=15644&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#15644"
+   },
+   "spellTrapSubtype": "Normal",
    "tcgDate": "2020-12-03",
    "text": {
     "de": {
@@ -12524,7 +12732,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "trap",
-   "monsterType": "Normal",
    "name": "Compulsory Evacuation Device",
    "names": {
     "de": "Zwangsevakuierungsgerät",
@@ -15895,6 +16102,11 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=5914&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#5914"
+   },
+   "spellTrapSubtype": "Normal",
    "tcgDate": "2004-03-01",
    "text": {
     "de": {
@@ -16111,6 +16323,13 @@
       "name": "Gagaga Child"
      }
     }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=10564&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#10564"
+   },
+   "subtypes": [
+    "Effect"
    ],
    "tcgDate": "2013-06-14",
    "text": {
@@ -16550,6 +16769,14 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=14668&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#14668"
+   },
+   "subtypes": [
+    "Link",
+    "Effect"
+   ],
    "tcgDate": "2019-09-12",
    "text": {
     "de": {
@@ -16557,7 +16784,7 @@
      "source": "konami"
     },
     "en": {
-     "effect": "2+ WATER monsters\r\nOnce per battle, during damage calculation, if this card battles a monster (Quick Effect): You can Special Summon 1 of your \"Marincess\" Monster Cards equipped to this card, also this card cannot be destroyed by that battle, and you take no battle damage from that battle. Equip that Special Summoned monster to this card during the End Phase. If this card in its owner's possession is destroyed by an opponent's card: You can Special Summon 1 Link-3 or lower \"Marincess\" monster from your GY."
+     "effect": "2+ WATER monsters\nOnce per battle, during damage calculation, if this card battles a monster (Quick Effect): You can Special Summon 1 of your \"Marincess\" Monster Cards equipped to this card, also this card cannot be destroyed by that battle, and you take no battle damage from that battle. Equip that Special Summoned monster to this card during the End Phase. If this card in its owner's possession is destroyed by an opponent's card: You can Special Summon 1 Link-3 or lower \"Marincess\" monster from your GY."
     },
     "es": {
      "effect": "2+ monstruos de AGUA\nUna vez por batalla, durante el cálculo de daño, si esta carta batalla con un monstruo (Efecto Rápido): puedes Invocar de Modo Especial 1 de tus Cartas de Monstruo \"Marincesa\" equipadas a esta carta, y además esta carta no puede ser destruida en esa batalla, y no recibes daño de batalla de esa batalla. Durante la End Phase, equipa ese monstruo Invocado de Modo Especial a esta carta. Si esta carta en posesión de su dueño es destruida por una carta del adversario: puedes Invocar de Modo Especial 1 monstruo \"Marincesa\" de Link-3 o menor desde tu Cementerio.",
@@ -16628,7 +16855,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "trap",
-   "monsterType": "Continuous",
    "name": "Destiny Board",
    "names": {
     "de": "Schicksalstafel",
@@ -17238,6 +17464,11 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=5224&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#5224"
+   },
+   "spellTrapSubtype": "Continuous",
    "tcgDate": "2003-03-01",
    "text": {
     "de": {
@@ -17274,6 +17505,9 @@
    }
   },
   {
+   "abilities": [
+    "Spirit"
+   ],
    "atk": 1900,
    "attribute": "water",
    "def": 1500,
@@ -17554,6 +17788,13 @@
      "set": "storm-of-ragnarok"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=9328&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#9328"
+   },
+   "subtypes": [
+    "Effect"
+   ],
    "tcgDate": "2011-02-08",
    "text": {
     "de": {
@@ -17624,7 +17865,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "spell",
-   "monsterType": "Normal",
    "name": "Rank-Up-Magic Argent Chaos Force",
    "names": {
     "de": "Rangsteigerungszauber Silberchaoskraft",
@@ -17959,6 +18199,11 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=11022&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#11022"
+   },
+   "spellTrapSubtype": "Normal",
    "tcgDate": "2014-03-28",
    "text": {
     "de": {
@@ -18035,7 +18280,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "spell",
-   "monsterType": "Quick-Play",
    "name": "Eldlixir of White Destiny",
    "names": {
     "de": "Eldlixir des weißen Schicksals",
@@ -18268,6 +18512,11 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=15126&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#15126"
+   },
+   "spellTrapSubtype": "Quick-Play",
    "tcgDate": "2020-04-03",
    "text": {
     "de": {
@@ -18308,6 +18557,9 @@
    }
   },
   {
+   "abilities": [
+    "Flip"
+   ],
    "atk": 750,
    "attribute": "dark",
    "def": 700,
@@ -18474,6 +18726,13 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=4496&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#4496"
+   },
+   "subtypes": [
+    "Effect"
+   ],
    "tcgDate": "2011-02-08",
    "text": {
     "de": {
@@ -18540,7 +18799,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "spell",
-   "monsterType": "Field",
    "name": "Chaos Zone",
    "names": {
     "de": "Chaoszone",
@@ -18739,6 +18997,11 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=9958&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#9958"
+   },
+   "spellTrapSubtype": "Field",
    "tcgDate": "2012-02-03",
    "text": {
     "de": {
@@ -18808,7 +19071,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "trap",
-   "monsterType": "Continuous",
    "name": "Elemental Absorber",
    "names": {
     "de": "Elementar-Absorber",
@@ -19044,6 +19306,11 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=6681&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#6681"
+   },
+   "spellTrapSubtype": "Continuous",
    "tcgDate": "2006-05-17",
    "text": {
     "de": {
@@ -19284,6 +19551,14 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=15077&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#15077"
+   },
+   "subtypes": [
+    "Synchro",
+    "Effect"
+   ],
    "tcgDate": "2020-01-30",
    "text": {
     "de": {
@@ -19291,7 +19566,7 @@
      "source": "konami"
     },
     "en": {
-     "effect": "1 Tuner + 1+ non-Tuner monsters\r\nAll other Fiend monsters you control gain 500 ATK. You can discard 1 \"Plunder Patroll\" card, then target 1 Spell/Trap your opponent controls; banish it, then you can add 1 \"Plunder Patroll\" monster from your Deck to your hand. This is a Quick Effect if this card is equipped with a \"Plunder Patroll\" card. You can only use this effect of \"Plunder Patrollship Brann\" once per turn."
+     "effect": "1 Tuner + 1+ non-Tuner monsters\nAll other Fiend monsters you control gain 500 ATK. You can discard 1 \"Plunder Patroll\" card, then target 1 Spell/Trap your opponent controls; banish it, then you can add 1 \"Plunder Patroll\" monster from your Deck to your hand. This is a Quick Effect if this card is equipped with a \"Plunder Patroll\" card. You can only use this effect of \"Plunder Patrollship Brann\" once per turn."
     },
     "es": {
      "effect": "1 Cantante + 1+ monstruos que no sean Cantantes\nTodos los demás monstruos Demonio que controlas ganan 500 ATK. Puedes descartar 1 carta \"Patrulla Saqueo\", y después seleccionar 1 Mágica/Trampa que controle tu adversario; destiérrala, y después puedes añadir a tu mano 1 monstruo \"Patrulla Saqueo\" en tu Deck. Esto es un Efecto Rápido si esta carta está equipada a una carta \"Patrulla Saqueo\". Sólo puedes usar este efecto de \"Barco Patrulla Saqueo Brann\" una vez por turno.",
@@ -19355,7 +19630,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "trap",
-   "monsterType": "Continuous",
    "name": "Tower of Babel",
    "names": {
     "de": "Turm von Babel",
@@ -19708,6 +19982,11 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=5854&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#5854"
+   },
+   "spellTrapSubtype": "Continuous",
    "tcgDate": "2004-03-01",
    "text": {
     "de": {
@@ -20130,6 +20409,14 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=13841&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#13841"
+   },
+   "subtypes": [
+    "Link",
+    "Effect"
+   ],
    "tcgDate": "2020-03-19",
    "text": {
     "de": {
@@ -20137,7 +20424,7 @@
      "source": "konami"
     },
     "en": {
-     "effect": "1 Level 1 monster, except a Token\r\nYou can target 1 face-up monster this card points to; equip that face-up monster to this card (max. 1). You can only use this effect of \"Relinquished Anima\" once per turn. This card gains ATK equal to that equipped monster's."
+     "effect": "1 Level 1 monster, except a Token\nYou can target 1 face-up monster this card points to; equip that face-up monster to this card (max. 1). You can only use this effect of \"Relinquished Anima\" once per turn. This card gains ATK equal to that equipped monster's."
     },
     "es": {
      "effect": "1 monstruo de Nivel 1, excepto una Ficha\nPuedes seleccionar 1 monstruo boca arriba al que apunte esta carta; equipa ese monstruo boca arriba a esta carta (máx. 1). Sólo puedes usar este efecto de \"Ánima Renunciada\" una vez por turno. Esta carta gana ATK igual al de ese monstruo equipado.",
@@ -20470,6 +20757,13 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=9909&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#9909"
+   },
+   "subtypes": [
+    "Effect"
+   ],
    "tcgDate": "2012-01-14",
    "text": {
     "de": {
@@ -20517,6 +20811,9 @@
    ]
   },
   {
+   "abilities": [
+    "Tuner"
+   ],
    "aliases": [
     "Fabled Gamygyn"
    ],
@@ -20728,6 +21025,14 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=20924&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#20924"
+   },
+   "subtypes": [
+    "Synchro",
+    "Effect"
+   ],
    "tcgDate": "2025-06-13",
    "text": {
     "de": {
@@ -20735,7 +21040,7 @@
      "source": "konami"
     },
     "en": {
-     "effect": "1 \"Fabled\" Tuner + 1+ non-Tuner monsters\r\nYour opponent cannot target other \"Fabled\" Synchro Monsters you control with card effects. You can only use each of the following effects of \"Fabled Gammajin\" once per turn. If this card is Synchro Summoned: You can Special Summon 1 \"Fabled\" monster from your hand or Deck. If this card is sent to the GY: You can draw cards equal to the number of \"Fabled\" Synchro Monsters you control, then discard 1 card."
+     "effect": "1 \"Fabled\" Tuner + 1+ non-Tuner monsters\nYour opponent cannot target other \"Fabled\" Synchro Monsters you control with card effects. You can only use each of the following effects of \"Fabled Gammajin\" once per turn. If this card is Synchro Summoned: You can Special Summon 1 \"Fabled\" monster from your hand or Deck. If this card is sent to the GY: You can draw cards equal to the number of \"Fabled\" Synchro Monsters you control, then discard 1 card."
     },
     "es": {
      "effect": "1 Cantante \"Fabuloso/a\" + 1+ monstruos que no sean Cantantes\nTu adversario no puede seleccionar otros Monstruos de Sincronía \"Fabuloso/a\" que controles con efectos de cartas. Sólo puedes usar cada uno de los siguientes efectos de \"Fabuloso Gammajin\" una vez por turno. Si esta carta es Invocada por Sincronía: puedes Invocar de Modo Especial, desde tu mano o Deck, 1 monstruo \"Fabuloso/a\". Si esta carta es mandada al Cementerio: puedes robar cartas igual al número de Monstruos de Sincronía \"Fabuloso/a\" que controles, y después descarta 1 carta.",
@@ -20804,7 +21109,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "spell",
-   "monsterType": "Equip",
    "name": "Prevention Star",
    "names": {
     "de": "Verhinderungsstern",
@@ -21009,6 +21313,11 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=8040&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#8040"
+   },
+   "spellTrapSubtype": "Equip",
    "tcgDate": "2009-02-28",
    "text": {
     "de": {
@@ -21077,7 +21386,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "spell",
-   "monsterType": "Field",
    "name": "Hidden Springs of the Far East",
    "names": {
     "de": "Geheime Quellen des Fernen Ostens",
@@ -21243,6 +21551,11 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=16027&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#16027"
+   },
+   "spellTrapSubtype": "Field",
    "tcgDate": "2021-06-03",
    "text": {
     "de": {
@@ -21250,7 +21563,7 @@
      "source": "konami"
     },
     "en": {
-     "effect": "Once per turn, during the Main Phase 2: The turn player can activate this effect; they gain 500 LP, and until the end of this turn apply these effects.\r\n● The Normal and Special Summons of their monsters cannot be negated.\r\n● If they activate a Spell/Trap Card, or monster effect, that includes an effect that Special Summons a monster, that activation cannot be negated.\r\n● Their opponent cannot target Set Spells/Traps they control with card effects, also they cannot be destroyed by their opponent's card effects.\r\nYou can only activate 1 \"Hidden Springs of the Far East\" per turn."
+     "effect": "Once per turn, during the Main Phase 2: The turn player can activate this effect; they gain 500 LP, and until the end of this turn apply these effects.\n● The Normal and Special Summons of their monsters cannot be negated.\n● If they activate a Spell/Trap Card, or monster effect, that includes an effect that Special Summons a monster, that activation cannot be negated.\n● Their opponent cannot target Set Spells/Traps they control with card effects, also they cannot be destroyed by their opponent's card effects.\nYou can only activate 1 \"Hidden Springs of the Far East\" per turn."
     },
     "es": {
      "effect": "Una vez por turno, durante la Main Phase 2: el jugador en turno puede activar este efecto; él gana 500 LP, y hasta el final de este turno aplica estos efectos.\n●Las Invocaciones Normales y Especiales de sus monstruos no pueden ser negadas.\n●Si él activa una Carta Mágica/de Trampa, o efecto de monstruo, que incluya un efecto que Invoca de Modo Especial un monstruo, esa activación no puede ser negada.\n●Su adversario no puede seleccionar Mágicas/Trampas Colocadas que controle con efectos de cartas, y además no pueden ser destruidas por efectos de cartas de su adversario.\nSólo puedes activar 1 \"Manantiales Ocultos del Lejano Oriente\" por turno.",
@@ -21311,7 +21624,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "spell",
-   "monsterType": "Quick-Play",
    "name": "Theorealize Overdrive",
    "names": {
     "de": "Theorealisier-Übersteuerung",
@@ -21503,6 +21815,11 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=21825&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#21825"
+   },
+   "spellTrapSubtype": "Quick-Play",
    "tcgDate": "2025-09-25",
    "text": {
     "de": {
@@ -21543,6 +21860,9 @@
    }
   },
   {
+   "abilities": [
+    "Tuner"
+   ],
    "archetypes": [
     "symphonic-warrior"
    ],
@@ -21720,6 +22040,13 @@
      "set": "theme-pack-war-of-infinite-machine-sc",
      "source": "yugipedia"
     }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=9325&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#9325"
+   },
+   "subtypes": [
+    "Effect"
    ],
    "tcgDate": "2011-02-08",
    "text": {
@@ -21987,6 +22314,13 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=12307&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#12307"
+   },
+   "subtypes": [
+    "Effect"
+   ],
    "tcgDate": "2016-05-05",
    "text": {
     "de": {
@@ -22027,6 +22361,9 @@
    ]
   },
   {
+   "abilities": [
+    "Tuner"
+   ],
    "archetypes": [
     "t-g"
    ],
@@ -22344,6 +22681,13 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=14559&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#14559"
+   },
+   "subtypes": [
+    "Effect"
+   ],
    "tcgDate": "2019-07-11",
    "text": {
     "de": {
@@ -22537,6 +22881,13 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=13380&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#13380"
+   },
+   "subtypes": [
+    "Effect"
+   ],
    "tcgDate": "2018-02-01",
    "text": {
     "de": {
@@ -22607,7 +22958,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "trap",
-   "monsterType": "Continuous",
    "name": "Hard-sellin' Zombie",
    "names": {
     "de": "Hart feilschender Zombie",
@@ -22756,6 +23106,11 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=7139&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#7139"
+   },
+   "spellTrapSubtype": "Continuous",
    "tcgDate": "2007-05-16",
    "text": {
     "de": {
@@ -22821,7 +23176,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "spell",
-   "monsterType": "Ritual",
    "name": "Curse of the Masked Beast",
    "names": {
     "de": "Fluch der Maskierten Bestie",
@@ -23313,6 +23667,11 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=5103&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#5103"
+   },
+   "spellTrapSubtype": "Ritual",
    "tcgDate": "2003-03-01",
    "text": {
     "de": {
@@ -23824,6 +24183,14 @@
     }
    ],
    "rank": 4,
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=11071&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#11071"
+   },
+   "subtypes": [
+    "Xyz",
+    "Effect"
+   ],
    "tcgDate": "2014-05-16",
    "text": {
     "de": {
@@ -24585,6 +24952,13 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=7597&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#7597"
+   },
+   "subtypes": [
+    "Effect"
+   ],
    "tcgDate": "2008-05-03",
    "text": {
     "de": {
@@ -24653,7 +25027,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "trap",
-   "monsterType": "Continuous",
    "name": "Ebisu Shinsen Matsuri",
    "names": {
     "de": "Ebisu Shinsen Matsuri",
@@ -24742,6 +25115,11 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=22504&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#22504"
+   },
+   "spellTrapSubtype": "Continuous",
    "tcgDate": "2026-06-04",
    "text": {
     "de": {
@@ -24928,6 +25306,13 @@
       "name": "Flower Cardian Clover with Boar"
      }
     }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=12602&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#12602"
+   },
+   "subtypes": [
+    "Effect"
    ],
    "tcgDate": "2016-11-03",
    "text": {
@@ -25197,6 +25582,13 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=17770&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#17770"
+   },
+   "subtypes": [
+    "Effect"
+   ],
    "tcgDate": "2022-10-20",
    "text": {
     "de": {
@@ -25407,6 +25799,13 @@
      "set": "v-jump-september-2020-promotional-card-jp",
      "source": "yugipedia"
     }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=15584&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#15584"
+   },
+   "subtypes": [
+    "Effect"
    ],
    "tcgDate": "2022-05-05",
    "text": {
@@ -25646,6 +26045,14 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=21937&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#21937"
+   },
+   "subtypes": [
+    "Fusion",
+    "Effect"
+   ],
    "tcgDate": "2025-12-04",
    "text": {
     "de": {
@@ -25653,7 +26060,7 @@
      "source": "konami"
     },
     "en": {
-     "effect": "3 \"Hecahands\" monsters\r\nIf this card battles a monster, neither can be destroyed by that battle. You can only use each of the following effects of \"Hecahands Xeno\" once per turn. During the Main Phase (Quick Effect): You can look at 2 random face-down cards in your opponent's Extra Deck, then you can Special Summon 1 of them to your field. If this Fusion Summoned card you own and control is destroyed by your opponent's card effect: You can take control of any number of monsters your opponent controls."
+     "effect": "3 \"Hecahands\" monsters\nIf this card battles a monster, neither can be destroyed by that battle. You can only use each of the following effects of \"Hecahands Xeno\" once per turn. During the Main Phase (Quick Effect): You can look at 2 random face-down cards in your opponent's Extra Deck, then you can Special Summon 1 of them to your field. If this Fusion Summoned card you own and control is destroyed by your opponent's card effect: You can take control of any number of monsters your opponent controls."
     },
     "es": {
      "effect": "3 monstruos \"Hecamanos\"\nSi esta carta batalla con un monstruo, ninguno puede ser destruido en esa batalla. Sólo puedes usar cada uno de los siguientes efectos de \"Hecamanos Xeno\" una vez por turno. Durante la Main Phase (Efecto Rápido): puedes mirar 2 cartas al azar boca abajo en el Deck Extra de tu adversario, y después puedes Invocar 1 de ellas de Modo Especial a tu Campo. Si esta carta Invocada por Fusión que es de tu propiedad y controlas es destruida por el efecto de una carta de tu adversario: puedes tomar el control de cualquier número de monstruos que controle tu adversario.",
@@ -25747,12 +26154,19 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=4542&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#4542"
+   },
+   "subtypes": [
+    "Normal"
+   ],
    "text": {
     "en": {
-     "effect": "''This monster can hide just about anywhere by adopting the colors of its surroundings.''"
+     "flavorText": "This monster can hide just about anywhere by adopting the colors of its surroundings."
     },
     "ja": {
-     "effect": "身体の色を変化させ、どんな場所にでも隠れることができる。",
+     "flavorText": "身体の色を変化させ、どんな場所にでも隠れることができる。",
      "source": "konami"
     }
    },
@@ -26384,7 +26798,15 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=11134&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#11134"
+   },
    "scale": 1,
+   "subtypes": [
+    "Pendulum",
+    "Effect"
+   ],
    "tcgDate": "2014-07-10",
    "text": {
     "de": {
@@ -26625,6 +27047,13 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=13320&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#13320"
+   },
+   "subtypes": [
+    "Effect"
+   ],
    "tcgDate": "2017-11-16",
    "text": {
     "de": {
@@ -26705,7 +27134,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "trap",
-   "monsterType": "Normal",
    "name": "Simul Archfiends",
    "names": {
     "de": "Simul-Erzunterweltler",
@@ -26884,6 +27312,11 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=17833&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#17833"
+   },
+   "spellTrapSubtype": "Normal",
    "tcgDate": "2022-10-20",
    "text": {
     "de": {
@@ -26954,7 +27387,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "spell",
-   "monsterType": "Continuous",
    "name": "Spring of Rebirth",
    "names": {
     "de": "Quell der Wiedergeburt",
@@ -27154,6 +27586,11 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=5164&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#5164"
+   },
+   "spellTrapSubtype": "Continuous",
    "tcgDate": "2003-06-06",
    "text": {
     "de": {
@@ -27215,7 +27652,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "trap",
-   "monsterType": "Normal",
    "name": "Pinpoint Dash",
    "names": {
     "de": "Präziser Sprint",
@@ -27326,6 +27762,11 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=15066&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#15066"
+   },
+   "spellTrapSubtype": "Normal",
    "tcgDate": "2020-04-30",
    "text": {
     "de": {
@@ -27394,7 +27835,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "trap",
-   "monsterType": "Continuous",
    "name": "Void Launch",
    "names": {
     "de": "Start aus der Leere",
@@ -27701,6 +28141,11 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=11592&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#11592"
+   },
+   "spellTrapSubtype": "Continuous",
    "tcgDate": "2015-01-15",
    "text": {
     "de": {
@@ -27777,7 +28222,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "spell",
-   "monsterType": "Quick-Play",
    "name": "Runick Destruction",
    "names": {
     "de": "Runische Zerstörung",
@@ -27989,6 +28433,11 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=17375&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#17375"
+   },
+   "spellTrapSubtype": "Quick-Play",
    "tcgDate": "2022-08-25",
    "text": {
     "de": {
@@ -27996,7 +28445,7 @@
      "source": "konami"
     },
     "en": {
-     "effect": "Activate 1 of these effects, but skip your next Battle Phase after activation;\r\n● Target 1 Spell/Trap your opponent controls; destroy it, then banish the top 4 cards of your opponent's Deck.\r\n● Special Summon 1 \"Runick\" monster from your Extra Deck to the Extra Monster Zone.\r\nYou can only activate 1 \"Runick Destruction\" per turn."
+     "effect": "Activate 1 of these effects, but skip your next Battle Phase after activation;\n● Target 1 Spell/Trap your opponent controls; destroy it, then banish the top 4 cards of your opponent's Deck.\n● Special Summon 1 \"Runick\" monster from your Extra Deck to the Extra Monster Zone.\nYou can only activate 1 \"Runick Destruction\" per turn."
     },
     "es": {
      "effect": "Activa 1 de estos efectos, pero sáltate tu próxima Battle Phase después de la activación;\n●Selecciona 1 Mágica/Trampa que controle tu adversario; destrúyela, y después destierra las 4 cartas de la parte superior del Deck de tu adversario.\n●Invoca de Modo Especial, desde tu Deck Extra, 1 monstruo \"Rúnico/a\" a la Zona de Monstruos Extra.\nSólo puedes activar 1 \"Destrucción Rúnica\" por turno.",
@@ -28062,7 +28511,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "trap",
-   "monsterType": "Normal",
    "name": "Matching Outfits",
    "names": {
     "de": "Partner-Look",
@@ -28204,6 +28652,11 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=13887&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#13887"
+   },
+   "spellTrapSubtype": "Normal",
    "tcgDate": "2020-01-30",
    "text": {
     "de": {
@@ -28463,6 +28916,13 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=12035&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#12035"
+   },
+   "subtypes": [
+    "Effect"
+   ],
    "tcgDate": "2015-08-06",
    "text": {
     "de": {
@@ -28535,7 +28995,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "trap",
-   "monsterType": "Continuous",
    "name": "Battle-Scarred",
    "names": {
     "de": "Narben des Kampfes",
@@ -28879,6 +29338,11 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=5794&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#5794"
+   },
+   "spellTrapSubtype": "Continuous",
    "tcgDate": "2003-12-01",
    "text": {
     "de": {
@@ -28943,7 +29407,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "trap",
-   "monsterType": "Normal",
    "name": "Rain of Frogs",
    "names": {
     "de": "Froschregen",
@@ -29063,6 +29526,11 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=22332&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#22332"
+   },
+   "spellTrapSubtype": "Normal",
    "tcgDate": "2026-02-05",
    "text": {
     "de": {
@@ -29133,7 +29601,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "trap",
-   "monsterType": "Normal",
    "name": "Slip Summon",
    "names": {
     "de": "Rutschbeschwörung",
@@ -29331,6 +29798,11 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=8498&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#8498"
+   },
+   "spellTrapSubtype": "Normal",
    "tcgDate": "2009-11-17",
    "text": {
     "de": {
@@ -29534,6 +30006,14 @@
     }
    ],
    "rank": 7,
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=21814&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#21814"
+   },
+   "subtypes": [
+    "Xyz",
+    "Effect"
+   ],
    "tcgDate": "2025-09-25",
    "text": {
     "de": {
@@ -29541,7 +30021,7 @@
      "source": "konami"
     },
     "en": {
-     "effect": "2+ Level 7 monsters\r\nGains 700 ATK for each material attached to it. Once per Chain, when a Normal or Quick-Play Spell Card is activated (Quick Effect): You can attach that card on the field to this face-up card, and if you do, this card is unaffected by that activated card. During the End Phase: You can Set 1 Spell Card that is attached to this card. You can only use this effect of \"Kerzebs, the Gaoled Glutton\" once per turn."
+     "effect": "2+ Level 7 monsters\nGains 700 ATK for each material attached to it. Once per Chain, when a Normal or Quick-Play Spell Card is activated (Quick Effect): You can attach that card on the field to this face-up card, and if you do, this card is unaffected by that activated card. During the End Phase: You can Set 1 Spell Card that is attached to this card. You can only use this effect of \"Kerzebs, the Gaoled Glutton\" once per turn."
     },
     "es": {
      "effect": "2+ monstruos de Nivel 7\nGana 700 ATK por cada material acoplado a él. Una vez por Cadena, cuando es activada una Carta Mágica Normal o de Juego Rápido (Efecto Rápido): puedes acoplar esa carta en el Campo a esta carta boca arriba y, si lo haces, esta carta no es afectada por esa carta activada. Durante la End Phase: puedes Colocar 1 Carta Mágica que esté acoplada a esta carta. Sólo puedes usar este efecto de \"Cerbelbú, el Glotón Grilletado\" una vez por turno.",
@@ -29727,6 +30207,14 @@
      "set": "tournament-pack-2026-vol-1-sc",
      "source": "yugipedia"
     }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=9216&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#9216"
+   },
+   "subtypes": [
+    "Synchro",
+    "Effect"
    ],
    "tcgDate": "2011-03-31",
    "text": {
@@ -29984,6 +30472,13 @@
       "name": "Hand-Holding Genie"
      }
     }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=12542&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#12542"
+   },
+   "subtypes": [
+    "Effect"
    ],
    "tcgDate": "2016-08-18",
    "text": {
@@ -30261,6 +30756,13 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=8438&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#8438"
+   },
+   "subtypes": [
+    "Effect"
+   ],
    "tcgDate": "2009-11-17",
    "text": {
     "de": {
@@ -30333,7 +30835,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "trap",
-   "monsterType": "Continuous",
    "name": "Witchcrafter Patronus",
    "names": {
     "de": "Hexwerker-Patronin",
@@ -30547,6 +31048,11 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=15063&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#15063"
+   },
+   "spellTrapSubtype": "Continuous",
    "tcgDate": "2020-04-30",
    "text": {
     "de": {
@@ -30617,7 +31123,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "trap",
-   "monsterType": "Normal",
    "name": "Counter Gate",
    "names": {
     "de": "Kontertor",
@@ -30898,6 +31403,11 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=12493&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#12493"
+   },
+   "spellTrapSubtype": "Normal",
    "tcgDate": "2016-07-21",
    "text": {
     "de": {
@@ -31047,6 +31557,13 @@
       "name": "Kaiser Dragon"
      }
     }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=4433&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#4433"
+   },
+   "subtypes": [
+    "Fusion"
    ],
    "tcgDate": "2006-12-22",
    "text": {
@@ -31735,6 +32252,13 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=5333&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#5333"
+   },
+   "subtypes": [
+    "Effect"
+   ],
    "tcgDate": "2003-06-06",
    "text": {
     "de": {
@@ -32091,6 +32615,13 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=9895&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#9895"
+   },
+   "subtypes": [
+    "Effect"
+   ],
    "tcgDate": "2012-01-14",
    "text": {
     "de": {
@@ -32164,7 +32695,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "spell",
-   "monsterType": "Field",
    "name": "Pandemonium",
    "names": {
     "de": "Pandämonium",
@@ -32577,6 +33107,11 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=5791&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#5791"
+   },
+   "spellTrapSubtype": "Field",
    "tcgDate": "2003-12-01",
    "text": {
     "de": {
@@ -32646,7 +33181,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "spell",
-   "monsterType": "Continuous",
    "name": "Mythical Institution",
    "names": {
     "de": "Mythische Institution",
@@ -32851,6 +33385,11 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=13778&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#13778"
+   },
+   "spellTrapSubtype": "Continuous",
    "tcgDate": "2018-07-26",
    "text": {
     "de": {
@@ -33298,6 +33837,13 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=13890&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#13890"
+   },
+   "subtypes": [
+    "Effect"
+   ],
    "tcgDate": "2018-10-18",
    "text": {
     "de": {
@@ -33576,6 +34122,13 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=8550&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#8550"
+   },
+   "subtypes": [
+    "Effect"
+   ],
    "tcgDate": "2011-01-25",
    "text": {
     "de": {
@@ -33646,7 +34199,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "trap",
-   "monsterType": "Normal",
    "name": "Fish Rain",
    "names": {
     "de": "Es regnet Fische",
@@ -33753,6 +34305,11 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=9786&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#9786"
+   },
+   "spellTrapSubtype": "Normal",
    "tcgDate": "2011-11-10",
    "text": {
     "de": {
@@ -34060,6 +34617,14 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=13260&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#13260"
+   },
+   "subtypes": [
+    "Link",
+    "Effect"
+   ],
    "tcgDate": "2017-10-19",
    "text": {
     "de": {
@@ -34067,7 +34632,7 @@
      "source": "konami"
     },
     "en": {
-     "effect": "2 \"Trickstar\" monsters\r\nEach time a monster(s) this card points to is destroyed by battle or card effect and sent to the GY, inflict 200 damage to your opponent. Each time your opponent takes damage by a \"Trickstar\" monster's effect: Face-up monsters they control lose 200 ATK for each monster this card points to, until the end of this turn."
+     "effect": "2 \"Trickstar\" monsters\nEach time a monster(s) this card points to is destroyed by battle or card effect and sent to the GY, inflict 200 damage to your opponent. Each time your opponent takes damage by a \"Trickstar\" monster's effect: Face-up monsters they control lose 200 ATK for each monster this card points to, until the end of this turn."
     },
     "es": {
      "effect": "2 monstruos \"Bromiestrella\"\nCada vez que uno o más monstruos a los que apunte esta carta sean destruidos en batalla o por efecto de una carta y mandados el Cementerio, inflige 200 puntos de daño a tu adversario. Cada vez que tu adversario recibe daño de un efecto de monstruo \"Bromiestrella\": hasta el final de este turno, los monstruos boca arriba que controle tu adversario pierden 200 ATK por cada monstruo al que esta carta apunte.",
@@ -34135,7 +34700,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "trap",
-   "monsterType": "Normal",
    "name": "Urgent Tuning",
    "names": {
     "de": "Dringender Empfang",
@@ -34604,6 +35168,11 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=7920&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#7920"
+   },
+   "spellTrapSubtype": "Normal",
    "tcgDate": "2008-11-01",
    "text": {
     "de": {
@@ -34825,6 +35394,14 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=22335&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#22335"
+   },
+   "subtypes": [
+    "Synchro",
+    "Effect"
+   ],
    "tcgDate": "2026-02-05",
    "text": {
     "de": {
@@ -34832,7 +35409,7 @@
      "source": "konami"
     },
     "en": {
-     "effect": "1 Tuner + 1+ non-Tuners\r\nYour opponent cannot target this card with card effects. You can only use each of the following effects of \"Storm-Bane Dragon Destorbim\" once per turn. You can banish any number of DARK monsters from your GY that cannot be Normal Summoned/Set; banish that many cards your opponent controls. This is a Quick Effect if your opponent controls more cards than you do. If this card is sent to the GY: You can Special Summon 1 of your banished Dragon monsters."
+     "effect": "1 Tuner + 1+ non-Tuners\nYour opponent cannot target this card with card effects. You can only use each of the following effects of \"Storm-Bane Dragon Destorbim\" once per turn. You can banish any number of DARK monsters from your GY that cannot be Normal Summoned/Set; banish that many cards your opponent controls. This is a Quick Effect if your opponent controls more cards than you do. If this card is sent to the GY: You can Special Summon 1 of your banished Dragon monsters."
     },
     "es": {
      "effect": "1 Cantante + 1+ no Cantantes\nTu adversario no puede seleccionar esta carta con efectos de cartas. Sólo puedes usar cada uno de los siguientes efectos de \"Dragón Azote de la Tormenta Destorbim\" una vez por turno. Puedes desterrar cualquier número de monstruos de OSCURIDAD en tu Cementerio que no puedan ser Invocados de Modo Normal/Colocados; destierra ese número de cartas que controle tu adversario. Esto es un Efecto Rápido si tu adversario controla más cartas que tú. Si esta carta es mandada al Cementerio: puedes Invocar de Modo Especial 1 de tus monstruos Dragón desterrados.",
@@ -35101,6 +35678,13 @@
       "name": "Nebulus, Dragon Ruler of Mishaps"
      }
     }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=21156&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#21156"
+   },
+   "subtypes": [
+    "Effect"
    ],
    "tcgDate": "2025-05-01",
    "text": {
@@ -35824,6 +36408,13 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=9723&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#9723"
+   },
+   "subtypes": [
+    "Effect"
+   ],
    "tcgDate": "2011-11-10",
    "text": {
     "de": {
@@ -35904,7 +36495,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "spell",
-   "monsterType": "Normal",
    "name": "Incoming Machine!",
    "names": {
     "de": "Maschine nähert sich!",
@@ -36095,6 +36685,11 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=20526&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#20526"
+   },
+   "spellTrapSubtype": "Normal",
    "tcgDate": "2024-07-27",
    "text": {
     "de": {
@@ -36168,7 +36763,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "trap",
-   "monsterType": "Counter",
    "name": "Bending Destiny",
    "names": {
     "de": "Schicksal beeinflussen",
@@ -36332,6 +36926,11 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=8501&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#8501"
+   },
+   "spellTrapSubtype": "Counter",
    "tcgDate": "2009-11-17",
    "text": {
     "de": {
@@ -36662,6 +37261,13 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=7871&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#7871"
+   },
+   "subtypes": [
+    "Effect"
+   ],
    "tcgDate": "2008-11-01",
    "text": {
     "de": {
@@ -36735,7 +37341,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "spell",
-   "monsterType": "Ritual",
    "name": "Revendread Origin",
    "names": {
     "de": "Herkunft der Revenschrecken",
@@ -36887,6 +37492,11 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=13211&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#13211"
+   },
+   "spellTrapSubtype": "Ritual",
    "tcgDate": "2017-08-03",
    "text": {
     "de": {
@@ -37191,6 +37801,13 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=6249&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#6249"
+   },
+   "subtypes": [
+    "Effect"
+   ],
    "tcgDate": "2005-02-26",
    "text": {
     "de": {
@@ -37439,6 +38056,13 @@
       "name": "Baku the Beast Ninja"
      }
     }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=17773&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#17773"
+   },
+   "subtypes": [
+    "Effect"
    ],
    "tcgDate": "2022-10-20",
    "text": {
@@ -37729,37 +38353,44 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=4161&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#4161"
+   },
+   "subtypes": [
+    "Normal"
+   ],
    "tcgDate": "2002-03-08",
    "text": {
     "de": {
-     "effect": "Eine flinke, vogelähnliche Kreatur, die gegnerische Monster mit ihren dünnen, langen Armen erwürgt.",
+     "flavorText": "Eine flinke, vogelähnliche Kreatur, die gegnerische Monster mit ihren dünnen, langen Armen erwürgt.",
      "source": "konami"
     },
     "en": {
-     "effect": "A fast-moving, bird-like creature that strangles opposing monsters with its long, thin arms."
+     "flavorText": "A fast-moving, bird-like creature that strangles opposing monsters with its long, thin arms."
     },
     "es": {
-     "effect": "Una criatura parecida a un pájaro, de movimientos rápidos, que estrangula con sus brazos largos y delgados a los monstruos que se le oponen.",
+     "flavorText": "Una criatura parecida a un pájaro, de movimientos rápidos, que estrangula con sus brazos largos y delgados a los monstruos que se le oponen.",
      "source": "konami"
     },
     "fr": {
-     "effect": "Créature ressemblant à un oiseau très rapide. Elle étrangle les monstres adverses avec ses longs bras fins.",
+     "flavorText": "Créature ressemblant à un oiseau très rapide. Elle étrangle les monstres adverses avec ses longs bras fins.",
      "source": "konami"
     },
     "it": {
-     "effect": "Un velocissimo, mostruoso uccello che strangola i suoi avversari con le sue braccia lunghe e sottili.",
+     "flavorText": "Un velocissimo, mostruoso uccello che strangola i suoi avversari con le sue braccia lunghe e sottili.",
      "source": "konami"
     },
     "ja": {
-     "effect": "素早く動く鳥のばけもの。細く長い腕をからませ絞めあげる。",
+     "flavorText": "素早く動く鳥のばけもの。細く長い腕をからませ絞めあげる。",
      "source": "konami"
     },
     "ko": {
-     "effect": "움직임이 재빠른 새 몬스터. 가늘고 긴 팔로 휘감아 공격한다.",
+     "flavorText": "움직임이 재빠른 새 몬스터. 가늘고 긴 팔로 휘감아 공격한다.",
      "source": "konami"
     },
     "pt": {
-     "effect": "Uma criatura rápida parecida com um pássaro, que estrangula os monstros oponentes com seus braços finos e compridos.",
+     "flavorText": "Uma criatura rápida parecida com um pássaro, que estrangula os monstros oponentes com seus braços finos e compridos.",
      "source": "konami"
     }
    },
@@ -37769,6 +38400,9 @@
    ]
   },
   {
+   "abilities": [
+    "Tuner"
+   ],
    "aliases": [
     "Ib the World Chalice Miko"
    ],
@@ -38588,6 +39222,14 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=14285&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#14285"
+   },
+   "subtypes": [
+    "Synchro",
+    "Effect"
+   ],
    "tcgDate": "2019-05-02",
    "text": {
     "de": {
@@ -38595,7 +39237,7 @@
      "source": "konami"
     },
     "en": {
-     "effect": "1 Tuner + 1+ non-Tuner monsters\r\nFor this card's Synchro Summon, you can treat 1 \"World Chalice\" Normal Monster you control as a Tuner. You can only use each of the following effects of \"Ib the World Chalice Justiciar\" once per turn.\r\n● If this card is Synchro Summoned: You can add 1 \"World Legacy\" card from your Deck to your hand.\r\n● If this Synchro Summoned card is sent from the field to the GY: You can Special Summon 1 \"World Chalice\" monster from your Deck or GY, except \"Ib the World Chalice Justiciar\"."
+     "effect": "1 Tuner + 1+ non-Tuner monsters\nFor this card's Synchro Summon, you can treat 1 \"World Chalice\" Normal Monster you control as a Tuner. You can only use each of the following effects of \"Ib the World Chalice Justiciar\" once per turn.\n● If this card is Synchro Summoned: You can add 1 \"World Legacy\" card from your Deck to your hand.\n● If this Synchro Summoned card is sent from the field to the GY: You can Special Summon 1 \"World Chalice\" monster from your Deck or GY, except \"Ib the World Chalice Justiciar\"."
     },
     "es": {
      "effect": "1 Cantante + 1+ no Cantantes\nPara la Invocación por Sincronía de esta carta, puedes tratar 1 Monstruo Normal \"Cáliz Mundial\" que controles como un Cantante. Sólo puedes usar cada uno de los siguientes efectos de \"Ib Justiciar del Cáliz Mundial\" una vez por turno.\n●Si esta carta es Invocada por Sincronía: puedes añadir a tu mano 1 carta \"Legado Mundial\" en tu Deck.\n●Si esta carta Invocada por Sincronía es mandada del Campo al Cementerio: puedes Invocar de Modo Especial, desde tu Deck o Cementerio, 1 monstruo \"Cáliz Mundial\", excepto \"Ib Justiciar del Cáliz Mundial\".",
@@ -38667,7 +39309,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "spell",
-   "monsterType": "Normal",
    "name": "Raptor Wing Strike",
    "names": {
     "de": "Raptorflügelschlag",
@@ -38939,6 +39580,11 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=8043&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#8043"
+   },
+   "spellTrapSubtype": "Normal",
    "tcgDate": "2009-02-28",
    "text": {
     "de": {
@@ -39536,6 +40182,13 @@
      "set": "winner-s-pack-2025-vol-3-jp",
      "source": "yugipedia"
     }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=12433&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#12433"
+   },
+   "subtypes": [
+    "Effect"
    ],
    "tcgDate": "2016-08-04",
    "text": {
@@ -40232,6 +40885,13 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=6692&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#6692"
+   },
+   "subtypes": [
+    "Effect"
+   ],
    "tcgDate": "2006-05-17",
    "text": {
     "de": {
@@ -40276,6 +40936,9 @@
    ]
   },
   {
+   "abilities": [
+    "Tuner"
+   ],
    "archetypes": [
     "deskbot"
    ],
@@ -40688,6 +41351,13 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=11254&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#11254"
+   },
+   "subtypes": [
+    "Effect"
+   ],
    "tcgDate": "2014-08-14",
    "text": {
     "de": {
@@ -40946,6 +41616,13 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=13718&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#13718"
+   },
+   "subtypes": [
+    "Effect"
+   ],
    "tcgDate": "2018-07-26",
    "text": {
     "de": {
@@ -41016,7 +41693,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "spell",
-   "monsterType": "Normal",
    "name": "Eradicating Aerosol",
    "names": {
     "de": "Insektenvertilgungsspray",
@@ -41232,6 +41908,11 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=4668&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#4668"
+   },
+   "spellTrapSubtype": "Normal",
    "tcgDate": "2011-06-24",
    "text": {
     "de": {
@@ -41297,7 +41978,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "trap",
-   "monsterType": "Normal",
    "name": "Maliss <C> MTP-07",
    "names": {
     "de": "Maliss <C> MTP-07",
@@ -41623,6 +42303,11 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=20589&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#20589"
+   },
+   "spellTrapSubtype": "Normal",
    "tcgDate": "2024-12-05",
    "text": {
     "de": {
@@ -41885,6 +42570,13 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=15249&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#15249"
+   },
+   "subtypes": [
+    "Effect"
+   ],
    "tcgDate": "2020-08-06",
    "text": {
     "de": {
@@ -41959,7 +42651,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "trap",
-   "monsterType": "Continuous",
    "name": "Remove Brainwashing",
    "names": {
     "de": "Gehirnwäsche aufheben",
@@ -42198,6 +42889,11 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=5682&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#5682"
+   },
+   "spellTrapSubtype": "Continuous",
    "tcgDate": "2003-10-10",
    "text": {
     "de": {
@@ -42263,7 +42959,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "spell",
-   "monsterType": "Normal",
    "name": "Curse of the Ancient Turtle",
    "names": {
     "de": "Fluch der uralten Schildkröte",
@@ -42388,6 +43083,11 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=21047&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#21047"
+   },
+   "spellTrapSubtype": "Normal",
    "tcgDate": "2025-01-23",
    "text": {
     "de": {
@@ -42582,6 +43282,13 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=10687&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#10687"
+   },
+   "subtypes": [
+    "Effect"
+   ],
    "tcgDate": "2013-07-12",
    "text": {
     "de": {
@@ -42652,7 +43359,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "spell",
-   "monsterType": "Quick-Play",
    "name": "Double or Nothing!",
    "names": {
     "de": "Doppelt oder nichts!",
@@ -43216,6 +43922,11 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=9663&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#9663"
+   },
+   "spellTrapSubtype": "Quick-Play",
    "tcgDate": "2011-08-06",
    "text": {
     "de": {
@@ -43288,7 +43999,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "spell",
-   "monsterType": "Continuous",
    "name": "Spirit Message \"A\"",
    "names": {
     "de": "Geisternachricht „A“",
@@ -43824,6 +44534,11 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=5273&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#5273"
+   },
+   "spellTrapSubtype": "Continuous",
    "tcgDate": "2003-03-01",
    "text": {
     "de": {
@@ -44459,6 +45174,13 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=4373&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#4373"
+   },
+   "subtypes": [
+    "Effect"
+   ],
    "tcgDate": "2002-06-26",
    "text": {
     "de": {
@@ -44739,7 +45461,15 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=11972&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#11972"
+   },
    "scale": 2,
+   "subtypes": [
+    "Pendulum",
+    "Effect"
+   ],
    "tcgDate": "2015-11-05",
    "text": {
     "de": {
@@ -44815,7 +45545,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "spell",
-   "monsterType": "Equip",
    "name": "Rod of the Mind's Eye",
    "names": {
     "de": "Zepter des Inneren Auges",
@@ -45105,6 +45834,11 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=5731&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#5731"
+   },
+   "spellTrapSubtype": "Equip",
    "tcgDate": "2003-12-01",
    "text": {
     "de": {
@@ -45441,6 +46175,14 @@
     }
    ],
    "rank": 5,
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=16534&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#16534"
+   },
+   "subtypes": [
+    "Xyz",
+    "Effect"
+   ],
    "tcgDate": "2021-11-04",
    "text": {
     "de": {
@@ -45448,7 +46190,7 @@
      "source": "konami"
     },
     "en": {
-     "effect": "2 Level 5 monsters\r\nIf this card is Xyz Summoned: You can apply these effects, in sequence, based on the materials used. You can only use this effect of \"Gunkan Suship Uni-class Super-Dreadnought\" once per turn.\r\n● \"Gunkan Suship Shari\": Draw 1 card. ● \"Gunkan Suship Uni\": This card gains the ability to attack directly.\r\nOnce per turn, during your Main Phase or your opponent's Battle Phase (Quick Effect): You can target face-up cards your opponent controls, up to the number of \"Gunkan\" monsters you control Special Summoned from the Extra Deck; negate their effects."
+     "effect": "2 Level 5 monsters\nIf this card is Xyz Summoned: You can apply these effects, in sequence, based on the materials used. You can only use this effect of \"Gunkan Suship Uni-class Super-Dreadnought\" once per turn.\n● \"Gunkan Suship Shari\": Draw 1 card. ● \"Gunkan Suship Uni\": This card gains the ability to attack directly.\nOnce per turn, during your Main Phase or your opponent's Battle Phase (Quick Effect): You can target face-up cards your opponent controls, up to the number of \"Gunkan\" monsters you control Special Summoned from the Extra Deck; negate their effects."
     },
     "es": {
      "effect": "2 monstruos de Nivel 5\nSi esta carta es Invocada Xyz: puedes aplicar estos efectos, en secuencia, basados en los materiales usados. Sólo puedes usar este efecto de \"Susharco Gunkan Clase Uni Súper-Acorazado\" una vez por turno.\n●\"Shari Susharco Gunkan\": Roba 1 carta.\n●\"Uni Susharco Gunkan\": Esta carta gana la habilidad de atacar directamente.\nUna vez por turno, durante tu Main Phase o la Battle Phase de tu adversario (Efecto Rápido): puedes seleccionar cartas boca arriba que controle tu adversario, hasta el número de monstruos \"Gunkan\" Invocados de Modo Especial desde el Deck Extra que controlas; niega sus efectos.",
@@ -45918,6 +46660,13 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=12430&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#12430"
+   },
+   "subtypes": [
+    "Effect"
+   ],
    "tcgDate": "2016-08-04",
    "text": {
     "de": {
@@ -45991,7 +46740,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "trap",
-   "monsterType": "Continuous",
    "name": "Firewall",
    "names": {
     "de": "Feuerwand",
@@ -46228,6 +46976,11 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=7090&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#7090"
+   },
+   "spellTrapSubtype": "Continuous",
    "tcgDate": "2007-05-16",
    "text": {
     "de": {
@@ -46297,7 +47050,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "spell",
-   "monsterType": "Equip",
    "name": "Rising Sun Slash",
    "names": {
     "de": "Morgensonnen-Hieb",
@@ -46518,6 +47270,11 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=11194&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#11194"
+   },
+   "spellTrapSubtype": "Equip",
    "tcgDate": "2014-04-25",
    "text": {
     "de": {
@@ -46584,7 +47341,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "spell",
-   "monsterType": "Normal",
    "name": "Dark Fusion",
    "names": {
     "de": "Finstere Fusion",
@@ -47309,6 +48065,11 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=7262&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#7262"
+   },
+   "spellTrapSubtype": "Normal",
    "tcgDate": "2007-11-14",
    "text": {
     "de": {
@@ -47594,6 +48355,13 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=15967&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#15967"
+   },
+   "subtypes": [
+    "Effect"
+   ],
    "tcgDate": "2021-06-03",
    "text": {
     "de": {
@@ -47634,6 +48402,9 @@
    ]
   },
   {
+   "abilities": [
+    "Tuner"
+   ],
    "archetypes": [
     "fabled"
    ],
@@ -47791,6 +48562,13 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=8547&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#8547"
+   },
+   "subtypes": [
+    "Effect"
+   ],
    "tcgDate": "2010-11-06",
    "text": {
     "de": {
@@ -47868,7 +48646,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "spell",
-   "monsterType": "Normal",
    "name": "The Hallowed Azamina",
    "names": {
     "de": "Die geheiligte Azamina",
@@ -48158,6 +48935,11 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=20529&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#20529"
+   },
+   "spellTrapSubtype": "Normal",
    "tcgDate": "2024-07-27",
    "text": {
     "de": {
@@ -48821,6 +49603,13 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=6695&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#6695"
+   },
+   "subtypes": [
+    "Effect"
+   ],
    "tcgDate": "2006-05-17",
    "text": {
     "de": {
@@ -48890,7 +49679,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "trap",
-   "monsterType": "Normal",
    "name": "The Forceful Checkpoint",
    "names": {
     "de": "Starker Kontrollpunkt",
@@ -49251,6 +50039,11 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=12479&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#12479"
+   },
+   "spellTrapSubtype": "Normal",
    "tcgDate": "2016-08-04",
    "text": {
     "de": {
@@ -49488,6 +50281,13 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=8375&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#8375"
+   },
+   "subtypes": [
+    "Effect"
+   ],
    "tcgDate": "2009-03-10",
    "text": {
     "de": {
@@ -49557,7 +50357,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "spell",
-   "monsterType": "Normal",
    "name": "Charge of the Light Brigade",
    "names": {
     "de": "Angriff der Lichtbrigade",
@@ -50652,6 +51451,11 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=7868&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#7868"
+   },
+   "spellTrapSubtype": "Normal",
    "tcgDate": "2008-08-09",
    "text": {
     "de": {
@@ -51168,6 +51972,13 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=4098&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#4098"
+   },
+   "subtypes": [
+    "Fusion"
+   ],
    "tcgDate": "2002-06-26",
    "text": {
     "de": {
@@ -51526,6 +52337,13 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=12370&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#12370"
+   },
+   "subtypes": [
+    "Effect"
+   ],
    "tcgDate": "2017-10-19",
    "text": {
     "de": {
@@ -51599,7 +52417,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "trap",
-   "monsterType": "Continuous",
    "name": "Vain Betrayer",
    "names": {
     "de": "Eitler Betrüger",
@@ -51742,6 +52559,11 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=10676&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#10676"
+   },
+   "spellTrapSubtype": "Continuous",
    "tcgDate": "2013-08-08",
    "text": {
     "de": {
@@ -51811,7 +52633,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "trap",
-   "monsterType": "Continuous",
    "name": "Extra Buck",
    "names": {
     "de": "Nebenverdienst",
@@ -52121,6 +52942,11 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=11863&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#11863"
+   },
+   "spellTrapSubtype": "Continuous",
    "tcgDate": "2015-08-06",
    "text": {
     "de": {
@@ -52190,7 +53016,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "spell",
-   "monsterType": "Normal",
    "name": "Magnet Circle LV2",
    "names": {
     "de": "Magnetzirkel LV2",
@@ -52416,6 +53241,11 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=6572&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#6572"
+   },
+   "spellTrapSubtype": "Normal",
    "tcgDate": "2006-02-18",
    "text": {
     "de": {
@@ -52635,6 +53465,14 @@
     }
    ],
    "rank": 4,
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=16425&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#16425"
+   },
+   "subtypes": [
+    "Xyz",
+    "Effect"
+   ],
    "tcgDate": "2021-12-02",
    "text": {
     "de": {
@@ -52642,7 +53480,7 @@
      "source": "konami"
     },
     "en": {
-     "effect": "2 Level 4 WATER monsters\r\nOnce per turn, during the Main Phase (Quick Effect): You can destroy 1 WATER monster your opponent controls. If this card, Special Summoned by the effect of a \"Number\" Xyz Monster, is destroyed: You can Special Summon other \"Stealth Kragen\" monsters from your GY, up to the number of materials this card had, then you can attach up to 1 WATER monster from your GY to each of those Special Summoned monsters as material."
+     "effect": "2 Level 4 WATER monsters\nOnce per turn, during the Main Phase (Quick Effect): You can destroy 1 WATER monster your opponent controls. If this card, Special Summoned by the effect of a \"Number\" Xyz Monster, is destroyed: You can Special Summon other \"Stealth Kragen\" monsters from your GY, up to the number of materials this card had, then you can attach up to 1 WATER monster from your GY to each of those Special Summoned monsters as material."
     },
     "es": {
      "effect": "2 monstruos de AGUA de Nivel 4\nUna vez por turno, durante la Main Phase (Efecto Rápido): puedes destruir 1 monstruo de AGUA que controle tu adversario. Si esta carta Invocada de Modo Especial por efecto de un Monstruo Xyz \"Número\" es destruida: puedes Invocar de Modo Especial, desde tu Cementerio, hasta tantos otros monstruos \"Kraken Sigiloso\" como el número de materiales que tenía esta carta, y después puedes acoplar hasta 1 monstruo de AGUA en tu Cementerio a cada uno de esos monstruos Invocados de Modo Especial como material.",
@@ -52680,6 +53518,9 @@
    ]
   },
   {
+   "abilities": [
+    "Gemini"
+   ],
    "atk": 2400,
    "attribute": "dark",
    "def": 2000,
@@ -53027,6 +53868,13 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=7202&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#7202"
+   },
+   "subtypes": [
+    "Effect"
+   ],
    "tcgDate": "2007-08-15",
    "text": {
     "de": {
@@ -53101,7 +53949,6 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "spell",
-   "monsterType": "Equip",
    "name": "Reverse Breaker",
    "names": {
     "de": "Umkehrbrecher",
@@ -53219,6 +54066,11 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=11085&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#11085"
+   },
+   "spellTrapSubtype": "Equip",
    "tcgDate": "2014-05-16",
    "text": {
     "de": {
@@ -53649,6 +54501,13 @@
      "set": "theme-pack-war-of-infinite-machine-sc",
      "source": "yugipedia"
     }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=10627&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#10627"
+   },
+   "subtypes": [
+    "Effect"
    ],
    "tcgDate": "2013-08-08",
    "text": {
@@ -54939,6 +55798,14 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=11257&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#11257"
+   },
+   "subtypes": [
+    "Fusion",
+    "Effect"
+   ],
    "tcgDate": "2014-08-14",
    "text": {
     "de": {
@@ -54946,7 +55813,7 @@
      "source": "konami"
     },
     "en": {
-     "effect": "1 \"Shaddoll\" monster + 1 DARK monster\r\nMust first be Fusion Summoned. Cannot be destroyed by an opponent's card effects. Each player can only Special Summon monster(s) once per turn while this card is face-up on the field. If this card is sent to the GY: You can target 1 \"Shaddoll\" Spell/Trap in your GY; add it to your hand."
+     "effect": "1 \"Shaddoll\" monster + 1 DARK monster\nMust first be Fusion Summoned. Cannot be destroyed by an opponent's card effects. Each player can only Special Summon monster(s) once per turn while this card is face-up on the field. If this card is sent to the GY: You can target 1 \"Shaddoll\" Spell/Trap in your GY; add it to your hand."
     },
     "es": {
      "effect": "1 monstruo \"Sombrañeca\" + 1 monstruo de OSCURIDAD\nDebe ser primero Invocado por Fusión. No puede ser destruido por efectos de cartas del adversario. Mientras esta carta esté boca arriba en el Campo, cada jugador sólo puede Invocar uno o más monstruos de Modo Especial una vez por turno. Si esta carta es mandada al Cementerio: puedes seleccionar 1 Mágica/Trampa \"Sombrañeca\" en tu Cementerio; añádela a tu mano.",
@@ -55172,6 +56039,13 @@
      }
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=21430&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#21430"
+   },
+   "subtypes": [
+    "Effect"
+   ],
    "tcgDate": "2025-07-03",
    "text": {
     "de": {
@@ -55389,6 +56263,13 @@
       "name": "Dreiath III, the True Dracocavalry General"
      }
     }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=12937&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#12937"
+   },
+   "subtypes": [
+    "Effect"
    ],
    "tcgDate": "2017-05-04",
    "text": {
@@ -55779,6 +56660,14 @@
      "set": "tournament-pack-2022-vol-3-jp",
      "source": "yugipedia"
     }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=11912&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#11912"
+   },
+   "subtypes": [
+    "Ritual",
+    "Effect"
    ],
    "tcgDate": "2015-07-16",
    "text": {

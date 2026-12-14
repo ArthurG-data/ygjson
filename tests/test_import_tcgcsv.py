@@ -27,7 +27,9 @@ def mkprint(set_id, card_id, number, rarity, **over):
 
 
 def mkcard(card_id, name, prints, **over):
-    c = {"id": card_id, "name": name, "names": {"en": name}, "kind": "monster", "frame": "normal", "hasEffect": False,
+    c = {"id": card_id, "name": name, "names": {"en": name}, "kind": "monster", "frame": "normal",
+         "monsterType": "Spellcaster", "atk": 2500, "def": 2100, "typeline": ["Spellcaster", "Normal"],
+         "subtypes": ["Normal"], "hasEffect": False,
          "isTuner": False, "isTournamentLegal": True, "isMatchWinner": False, "isPhysical": True, "games": ["paper"],
          "identifiers": {"ygoprodeckId": int(card_id)}, "prints": prints}
     c.update(over)
