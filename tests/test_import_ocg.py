@@ -502,4 +502,178 @@ def test_era_from_year_resolves_unambiguous_years_only():
     assert imp._era_from_year({}, ("tc",), eras) is None
 
 
+# --- OCG parent resolution ----------------------------------------------------------------------------------------
 
+
+def _ocg_set_stub(set_id: str, code: str, name: str, kind: str = "booster") -> dict:
+    return {
+        "id": set_id,
+        "code": code,
+        "name": name,
+        "market": "ocg",
+        "type": kind,
+        "editions": ["standard"],
+        "source": "yugipedia",
+        "releases": [{"language": "ja", "name": name}],
+    }
+
+
+def test_find_ocg_parents_resolves_infobox_links_strictly_within_same_region():
+    sets = [
+        _ocg_set_stub("phantom-nightmare-jp", "PHNI", "Phantom Nightmare (OCG-JP)"),
+        _ocg_set_stub("phantom-nightmare-1-bonus-pack-jp", "PHNI", "Phantom Nightmare +1 Bonus Pack (OCG-JP)"),
+        _ocg_set_stub("phantom-nightmare-1-bonus-pack-kr", "PHNI", "Phantom Nightmare +1 Bonus Pack (OCG-KR)"),
+        _ocg_set_stub("the-infinite-forbidden-jp", "INFO", "The Infinite Forbidden (OCG-JP)"),
+        _ocg_set_stub("infinite-forbidden-1-bonus-pack-jp", "INFO", "Infinite Forbidden +1 Bonus Pack (OCG-JP)"),
+        _ocg_set_stub("starter-deck-2013-jp", "ST13", "Starter Deck 2013 (OCG-JP)", kind="starter_deck"),
+        _ocg_set_stub("starter-deck-2013-enhancement-pack-jp", "ST13", "Starter Deck 2013 Enhancement Pack (OCG-JP)"),
+        _ocg_set_stub("sd-dinosaur-kr", "SD09", "Structure Deck: Dinosaur's Rage (OCG-KR)", kind="structure_deck"),
+        _ocg_set_stub("sd-dinosaur-se-kr", "SD09", "Structure Deck: Dinosaur's Rage Special Edition (OCG-KR)",
+                      kind="special_edition"),
+    ]
+    meta = {
+        "phantom-nightmare-jp": {"region": "OCG-JP", "base_title": "Phantom Nightmare", "ib": {}, "ib_raw": {}},
+        "phantom-nightmare-1-bonus-pack-jp": {
+            "region": "OCG-JP", "base_title": "Phantom Nightmare +1 Bonus Pack", "ib": {},
+            "ib_raw": {"main_set": "Phantom Nightmare"},
+        },
+        # OCG-KR has no Phantom Nightmare main set here: must NOT cross-link to phantom-nightmare-jp!
+        "phantom-nightmare-1-bonus-pack-kr": {
+            "region": "OCG-KR", "base_title": "Phantom Nightmare +1 Bonus Pack", "ib": {},
+            "ib_raw": {"main_set": "Phantom Nightmare"},
+        },
+        "the-infinite-forbidden-jp": {
+            "region": "OCG-JP", "base_title": "The Infinite Forbidden", "ib": {}, "ib_raw": {},
+        },
+        # Leading "The " dropped in Yugipedia main_set still resolves cleanly.
+        "infinite-forbidden-1-bonus-pack-jp": {
+            "region": "OCG-JP", "base_title": "Infinite Forbidden +1 Bonus Pack", "ib": {},
+            "ib_raw": {"main_set": "Infinite Forbidden"},
+        },
+        "starter-deck-2013-jp": {
+            "region": "OCG-JP", "base_title": "Starter Deck 2013", "ib": {},
+            "ib_raw": {"other_sets": "''Starter Deck 2013 Enhancement Pack''"},
+        },
+        "starter-deck-2013-enhancement-pack-jp": {
+            "region": "OCG-JP", "base_title": "Starter Deck 2013 Enhancement Pack", "ib": {}, "ib_raw": {},
+        },
+        "sd-dinosaur-kr": {
+            "region": "OCG-KR", "base_title": "Structure Deck: Dinosaur's Rage", "ib": {},
+            "ib_raw": {"special_edition": "Structure Deck: Dinosaur's Rage Special Edition"},
+        },
+        "sd-dinosaur-se-kr": {
+            "region": "OCG-KR", "base_title": "Structure Deck: Dinosaur's Rage Special Edition",
+            "ib": {}, "ib_raw": {},
+        },
+    }
+    found, ambiguous = imp.find_ocg_parents(sets, meta)
+    assert ambiguous == {}
+    assert found == {
+        "phantom-nightmare-1-bonus-pack-jp": ("phantom-nightmare-jp", "main_set"),
+        "infinite-forbidden-1-bonus-pack-jp": ("the-infinite-forbidden-jp", "main_set"),
+        "starter-deck-2013-enhancement-pack-jp": ("starter-deck-2013-jp", "other_sets"),
+        "sd-dinosaur-se-kr": ("sd-dinosaur-kr", "special_edition"),
+    }
+    assert "phantom-nightmare-1-bonus-pack-kr" not in found
+
+
+def test_find_ocg_parents_prefix_fallback_links_subsets_and_skips_sequels():
+    sets = [
+        _ocg_set_stub("cyberdark-impact-jp", "CDIP", "Cyberdark Impact (OCG-JP)"),
+        _ocg_set_stub("cyberdark-impact-vendor-edition-jp", "CDIP", "Cyberdark Impact: Vendor Edition (OCG-JP)"),
+        _ocg_set_stub("sd-fire-kings-jp", "SR14", "Structure Deck R: Onslaught of the Fire Kings (OCG-JP)",
+                      kind="structure_deck"),
+        _ocg_set_stub("sd-fire-kings-pack-jp", "UNKNOWN",
+                      "Structure Deck R: Onslaught of the Fire Kings Ruler Pack (OCG-JP)"),
+        _ocg_set_stub("age-of-overlord-jp", "AGOV", "Age of Overlord (OCG-JP)"),
+        _ocg_set_stub("age-of-overlord-1-bonus-pack-jp", "UNKNOWN", "Age of Overlord +1 Bonus Pack (OCG-JP)"),
+        _ocg_set_stub("movie-pack-kr", "MOV", "Movie Pack (OCG-KR)"),
+        _ocg_set_stub("movie-pack-vol-2-kr", "MOV", "Movie Pack Vol.2 (OCG-KR)"),
+        _ocg_set_stub("structure-deck-deluxe-set-jp", "SDX", "Structure Deck: Deluxe Set (OCG-JP)",
+                      kind="special_edition"),
+        _ocg_set_stub("structure-deck-deluxe-set-volume-2-jp", "SDX",
+                      "Structure Deck: Deluxe Set Volume 2 (OCG-JP)", kind="special_edition"),
+        _ocg_set_stub("terminal-world-jp", "TW01", "Terminal World (OCG-JP)"),
+        _ocg_set_stub("terminal-world-2-jp", "TW02", "Terminal World 2 (OCG-JP)"),
+    ]
+    meta = {
+        "cyberdark-impact-jp": {"region": "OCG-JP", "base_title": "Cyberdark Impact", "ib": {},
+                                "ib_raw": {"vendor_edition": "yes"}},
+        "cyberdark-impact-vendor-edition-jp": {"region": "OCG-JP", "base_title": "Cyberdark Impact: Vendor Edition",
+                                               "ib": {}, "ib_raw": {"main_set": "yes"}},
+        "sd-fire-kings-jp": {"region": "OCG-JP", "base_title": "Structure Deck R: Onslaught of the Fire Kings",
+                             "ib": {}, "ib_raw": {}},
+        "sd-fire-kings-pack-jp": {
+            "region": "OCG-JP", "base_title": "Structure Deck R: Onslaught of the Fire Kings Ruler Pack",
+            "ib": {}, "ib_raw": {},
+        },
+        "age-of-overlord-jp": {"region": "OCG-JP", "base_title": "Age of Overlord", "ib": {}, "ib_raw": {}},
+        "age-of-overlord-1-bonus-pack-jp": {
+            "region": "OCG-JP", "base_title": "Age of Overlord +1 Bonus Pack", "ib": {}, "ib_raw": {},
+        },
+        "movie-pack-kr": {"region": "OCG-KR", "base_title": "Movie Pack", "ib": {}, "ib_raw": {}},
+        "movie-pack-vol-2-kr": {"region": "OCG-KR", "base_title": "Movie Pack Vol.2", "ib": {}, "ib_raw": {}},
+        "structure-deck-deluxe-set-jp": {"region": "OCG-JP", "base_title": "Structure Deck: Deluxe Set",
+                                         "ib": {}, "ib_raw": {}},
+        "structure-deck-deluxe-set-volume-2-jp": {
+            "region": "OCG-JP", "base_title": "Structure Deck: Deluxe Set Volume 2", "ib": {}, "ib_raw": {},
+        },
+        "terminal-world-jp": {"region": "OCG-JP", "base_title": "Terminal World", "ib": {}, "ib_raw": {}},
+        "terminal-world-2-jp": {"region": "OCG-JP", "base_title": "Terminal World 2", "ib": {}, "ib_raw": {}},
+    }
+    found, ambiguous = imp.find_ocg_parents(sets, meta)
+    assert ambiguous == {}
+    assert found == {
+        "cyberdark-impact-vendor-edition-jp": ("cyberdark-impact-jp", "name_prefix"),
+        "sd-fire-kings-pack-jp": ("sd-fire-kings-jp", "name_prefix"),
+        "age-of-overlord-1-bonus-pack-jp": ("age-of-overlord-jp", "name_prefix"),
+    }
+
+
+def test_find_ocg_parents_drops_cycles_and_records_ambiguity():
+    sets = [
+        _ocg_set_stub("a-jp", "AAA", "Alpha Set (OCG-JP)"),
+        _ocg_set_stub("b-jp", "BBB", "Beta Set (OCG-JP)"),
+        _ocg_set_stub("c-jp", "CCC", "Gamma Pack (OCG-JP)"),
+    ]
+    meta = {
+        "a-jp": {"region": "OCG-JP", "base_title": "Alpha Set", "ib": {}, "ib_raw": {"main_set": "Beta Set"}},
+        "b-jp": {"region": "OCG-JP", "base_title": "Beta Set", "ib": {}, "ib_raw": {"main_set": "Alpha Set"}},
+        "c-jp": {"region": "OCG-JP", "base_title": "Gamma Pack", "ib": {},
+                 "ib_raw": {"main_set": "Alpha Set", "parent_set": "Beta Set"}},
+    }
+    found, ambiguous = imp.find_ocg_parents(sets, meta)
+    assert found == {}
+    assert ambiguous == {"c-jp": ["a-jp", "b-jp"]}
+
+
+def test_build_links_ocg_parents_and_inherits_era_on_undated_child():
+    cards = [_card("46986414", "Dark Magician")]
+    list_pages = {
+        "Set Card Lists:Phantom Nightmare (OCG-JP)": _wiki(
+            101, "Set Card Lists:Phantom Nightmare (OCG-JP)",
+            "{{Set list|region=JP|\nPHNI-JP001; Dark Magician; Ultra Rare\n}}",
+        ),
+        "Set Card Lists:Phantom Nightmare +1 Bonus Pack (OCG-JP)": _wiki(
+            102, "Set Card Lists:Phantom Nightmare +1 Bonus Pack (OCG-JP)",
+            "{{Set list|region=JP|\nPHNI-JPS01; Dark Magician; Quarter Century Secret Rare\n}}",
+        ),
+    }
+    base_pages = {
+        "Phantom Nightmare": _wiki(
+            201, "Phantom Nightmare",
+            "{{Infobox set|type=Booster Pack|series=Core Booster|jp_release_date=October 28, 2023}}",
+        ),
+        # Undated bonus pack: must inherit era="sevens" from parent Phantom Nightmare!
+        "Phantom Nightmare +1 Bonus Pack": _wiki(
+            202, "Phantom Nightmare +1 Bonus Pack",
+            "{{Infobox set|type=Booster Pack|main_set=Phantom Nightmare}}",
+        ),
+    }
+    sets, review, run_stats = imp.build([], cards, list_pages, base_pages, {}, ERAS, MAPPING)
+    by_id = {s["id"]: s for s in sets}
+    assert by_id["phantom-nightmare-1-bonus-pack-jp"]["parent"] == "phantom-nightmare-jp"
+    assert by_id["phantom-nightmare-1-bonus-pack-jp"]["era"] == "sevens"
+    assert run_stats["parentsLinked"] == 1
+    assert review["parentCandidates"] == []
+    assert ygjson.validate(sets, ERAS, {"046": {"cards": cards}}, {"archetypes": []}) == []

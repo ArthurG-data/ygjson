@@ -314,16 +314,21 @@ To settle a review row:
 The schema also allows `other` for a set no rule places. No set has it today. `series` is Yugipedia's series for the
 set (`Core Booster`, `Duelist Pack`, `Battles of Legend`), and <!--n:sets_with_series-->1,519<!--/n--> sets have one.
 
-**Parents.** A sneak peek, a special edition or a promo that reprints a booster names it in `parent`. The Yugipedia
-importer picks the one booster that shares the child's code, whose name the child's name starts with, or that the
-two infoboxes' `other_sets` name. If two or more boosters qualify, nothing is set and the set goes to review.
-<!--n:sets_with_parent-->138<!--/n--> sets have a parent: <!--n:type.sneak_peek.with_parent-->61<!--/n--> of the <!--n:type.sneak_peek-->61<!--/n--> sneak peeks, <!--n:type.special_edition.with_parent-->59<!--/n--> of the <!--n:type.special_edition-->119<!--/n--> special editions,
-and a few others.
+**Parents.** A TCG sneak peek, special edition or promo that accompanies a booster names it in `parent` (`import_yugipedia.py`
+picks the one booster that shares the child's code, whose name the child's name starts with, or that the two infoboxes'
+`other_sets` name), and an OCG sub-set (`+1 Bonus Pack`, `+1 Assist Pack`, `+1 Expansion Pack`, `Complement Pack`,
+`Vendor Edition`, Structure/Starter Deck bonus pack, or regional special edition) names its same-region parent OCG set
+(`import_ocg.py` resolves `main_set`, `parent_set`, `other_sets`, `special_edition`, `deluxe_edition`, and clean
+name/prefix rules strictly within the same OCG region). If two or more parents qualify, nothing is set and the set goes
+to review. <!--n:sets_with_parent-->411<!--/n--> sets have a parent: <!--n:type.sneak_peek.with_parent-->61<!--/n--> of the <!--n:type.sneak_peek-->61<!--/n--> sneak peeks, <!--n:type.special_edition.with_parent-->90<!--/n--> of the <!--n:type.special_edition-->119<!--/n--> special editions,
+and other TCG/OCG sub-sets.
 
 - `absolute-powerforce-sneak-peek-participation-card` has parent `absolute-powerforce`.
 - `absolute-powerforce-special-edition` has parent `absolute-powerforce`.
 - `rise-of-the-duelist-premiere-promotional-card` has parent `rise-of-the-duelist`.
 - `retro-pack-2020-reprint` has parent `retro-pack`.
+- `phantom-nightmare-1-bonus-pack-jp` has parent `phantom-nightmare-jp`.
+- `structure-deck-r-onslaught-of-the-fire-kings-second-coming-of-the-eternal-flames-ruler-pack-jp` has parent `structure-deck-r-onslaught-of-the-fire-kings-jp`.
 
 **Eras.** A set's `era` is the era whose window holds its release date (beginning `1999-02-04` for the OCG launch). A
 set with no date takes its parent's. <!--n:sets_no_era-->0<!--/n--> undated sets have no era.
