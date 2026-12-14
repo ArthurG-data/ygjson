@@ -206,6 +206,36 @@ def test_set_parent_must_exist_and_not_loop():
     assert any("parent nope, which is not a set" in e for e in errors(sets=sets))
 
 
+def test_set_parent_must_stay_within_same_market_and_ocg_language():
+    ocg_jp = {
+        "id": "phni-jp", "code": "PHNI", "name": "Phantom Nightmare (OCG-JP)", "market": "ocg",
+        "type": "booster", "era": "dm", "editions": ["standard"], "source": "yugipedia",
+        "releases": [{"language": "ja", "name": "PHANTOM NIGHTMARE", "releaseDate": "2002-03-08"}],
+    }
+    ocg_jp_child = {
+        **copy.deepcopy(ocg_jp),
+        "id": "phni-bonus-jp", "name": "Phantom Nightmare +1 Bonus Pack (OCG-JP)", "parent": "phni-jp",
+    }
+    ocg_kr = {
+        **copy.deepcopy(ocg_jp),
+        "id": "phni-kr", "name": "Phantom Nightmare (OCG-KR)",
+        "releases": [{"language": "ko", "name": "팬텀 나이트메어", "releaseDate": "2002-03-08"}],
+    }
+    assert errors(sets=copy.deepcopy(SETS) + [ocg_jp, ocg_jp_child]) == []
+
+    # OCG child pointing to TCG parent
+    cross_ocg_to_tcg = {**copy.deepcopy(ocg_jp_child), "parent": SET}
+    assert any("cross-market parent" in e for e in errors(sets=copy.deepcopy(SETS) + [cross_ocg_to_tcg]))
+
+    # TCG child pointing to OCG parent
+    tcg_child = {**copy.deepcopy(SETS[0]), "id": "tcg-child", "tcgplayerGroupIds": [2], "parent": "phni-jp"}
+    assert any("cross-market parent" in e for e in errors(sets=copy.deepcopy(SETS) + [ocg_jp, tcg_child]))
+
+    # OCG-KR child pointing to OCG-JP parent
+    cross_lang = {**copy.deepcopy(ocg_kr), "parent": "phni-jp"}
+    assert any("cross-language parent" in e for e in errors(sets=copy.deepcopy(SETS) + [ocg_jp, cross_lang]))
+
+
 def test_set_era_must_exist_and_a_group_belongs_to_one_set():
     docs = edit(sets=lambda s: s[0].update(era="vrains"))
     assert any("era vrains" in e for e in errors(**docs))

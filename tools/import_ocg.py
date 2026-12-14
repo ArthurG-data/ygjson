@@ -518,6 +518,163 @@ def build_ocg_prints(
     return by_card, unmatched, unknown_rarities
 
 
+_BOOL_INFOBOX_VALUES = frozenset({"yes", "no", "true", "false"})
+_CHILD_TO_PARENT_FIELDS = ("main_set", "parent_set", "parent")
+_PARENT_TO_CHILD_FIELDS = ("other_sets", "special_edition", "deluxe_edition")
+_PARENT_LOOKUP_NAME_KEYS = ("en_name", "na_name", "eu_name", "ja_romaji_name")
+_SEQUEL_SUFFIX = re.compile(r"^(?:[:\-–—]\s*)?(?:vol(?:ume)?\.?\s*)?\d+\b", re.I)
+_EXPLICIT_SUBSET_SUFFIX = re.compile(
+    r"^(?:[:\-–—]\s*)?(?:"
+    r"\+1\s+(?:bonus|assist|expansion)\s+pack"
+    r"|complement\s+pack"
+    r"|vendor\s+edition"
+    r"|2-pack\s+set"
+    r"|(?:deck\s+)?enhancement\s+pack"
+    r"|(?:transcend\s+)?power-up\s+pack"
+    r")$",
+    re.I,
+)
+_DECK_BONUS_PACK_PREFIX = re.compile(r"^(?:structure|starter|hundred battles)\s+deck\b", re.I)
+_UNKNOWN_CODE_SUBSET_SUFFIX = re.compile(r"^:\s+\w+\s+pack$|^set\s+[ab]$", re.I)
+
+
+def _infobox_set_names(raw: str, *, split_semicolons: bool = False) -> list[str]:
+    """Extract candidate set names from a raw Yugipedia infobox field value."""
+    text = raw.strip()
+    if not text or text.lower() in _BOOL_INFOBOX_VALUES:
+        return []
+    names: list[str] = list(yugipedia.named_in(text))
+    cleaned = yugipedia.clean(text)
+    if split_semicolons:
+        for part in cleaned.split(";"):
+            p = part.strip()
+            if p and p not in names:
+                names.append(p)
+    elif cleaned and cleaned not in names:
+        names.append(cleaned)
+    return names
+
+
+def find_ocg_parents(
+    ocg_sets: Sequence[dict],
+    meta_by_id: Mapping[str, Mapping],
+) -> tuple[dict[str, tuple[str, str]], dict[str, list[str]]]:
+    """Resolve same-region OCG `parent` links from Yugipedia infoboxes and clean name/prefix rules.
+
+    Returns `({child_id: (parent_id, evidence)}, {child_id: [candidate_parent_ids]})`.
+    Links are strictly scoped within the same OCG region tag (`OCG-JP`, `OCG-JA`, `OCG-KR`,
+    `OCG-AE`, `OCG-SC`, `OCG-TC`) and guaranteed to be acyclic and non-ambiguous.
+    """
+    by_region_fold: dict[str, dict[str, list[str]]] = collections.defaultdict(lambda: collections.defaultdict(list))
+    by_region_items: dict[str, list[tuple[str, str, dict]]] = collections.defaultdict(list)
+    for s in sorted(ocg_sets, key=lambda x: x["id"]):
+        sid = s["id"]
+        meta = meta_by_id.get(sid)
+        if not meta:
+            continue
+        region = meta["region"]
+        base_title = meta["base_title"]
+        fold = import_yugipedia.fold_name(base_title)
+        by_region_items[region].append((sid, fold, s))
+        names: set[str] = {fold}
+        if page_title := meta.get("page_title"):
+            names.add(import_yugipedia.fold_name(page_title))
+        ib = meta.get("ib") or {}
+        for k in _PARENT_LOOKUP_NAME_KEYS:
+            if val := ib.get(k):
+                names.add(import_yugipedia.fold_name(val))
+        for n in list(names):
+            if n.startswith("the "):
+                names.add(n[4:])
+        for n in names:
+            if n and sid not in by_region_fold[region][n]:
+                by_region_fold[region][n].append(sid)
+
+    evidence: dict[str, dict[str, set[str]]] = collections.defaultdict(lambda: collections.defaultdict(set))
+
+    # 1. Explicit infobox relationships within the same OCG region.
+    for s in sorted(ocg_sets, key=lambda x: x["id"]):
+        sid = s["id"]
+        meta = meta_by_id.get(sid)
+        if not meta:
+            continue
+        region = meta["region"]
+        ib_raw = meta.get("ib_raw") or {}
+        lookup = by_region_fold[region]
+        for field in _CHILD_TO_PARENT_FIELDS:
+            for name in _infobox_set_names(ib_raw.get(field, "")):
+                for pid in lookup.get(import_yugipedia.fold_name(name), ()):
+                    if pid != sid:
+                        evidence[sid][pid].add(field)
+        for field in _PARENT_TO_CHILD_FIELDS:
+            for name in _infobox_set_names(ib_raw.get(field, ""), split_semicolons=True):
+                for cid in lookup.get(import_yugipedia.fold_name(name), ()):
+                    if cid != sid:
+                        evidence[cid][sid].add(field)
+
+    # 2. Clean name/prefix fallback for sub-sets whose infobox omits or mistypes the parent set.
+    for items in by_region_items.values():
+        for sid, fold, s in items:
+            if sid in evidence:
+                continue
+            code = s["code"]
+            matches: list[tuple[str, str]] = []
+            for pid, pfold, ps in items:
+                if pid == sid or len(pfold) < 6 or len(fold) <= len(pfold):
+                    continue
+                if not (fold.startswith(pfold) and not fold[len(pfold)].isalnum()):
+                    continue
+                suffix = fold[len(pfold):].strip()
+                if not suffix or _SEQUEL_SUFFIX.match(suffix):
+                    continue
+                same_code = code != "UNKNOWN" and ps["code"] == code
+                if not same_code:
+                    is_deck_pack = bool(_DECK_BONUS_PACK_PREFIX.match(pfold)) and suffix.endswith(" pack")
+                    is_unknown_sub = (
+                        code == "UNKNOWN"
+                        and ps["code"] == "UNKNOWN"
+                        and bool(_UNKNOWN_CODE_SUBSET_SUFFIX.match(suffix))
+                    )
+                    if not (_EXPLICIT_SUBSET_SUFFIX.match(suffix) or is_deck_pack or is_unknown_sub):
+                        continue
+                matches.append((pid, pfold))
+            # Keep only the longest matching prefix(es).
+            matches = [
+                m for m in matches
+                if not any(
+                    o[0] != m[0] and o[1].startswith(m[1]) and not o[1][len(m[1])].isalnum()
+                    for o in matches
+                )
+            ]
+            for pid, _ in matches:
+                evidence[sid][pid].add("name_prefix")
+
+    found: dict[str, tuple[str, str]] = {}
+    ambiguous: dict[str, list[str]] = {}
+    for sid, cands in sorted(evidence.items()):
+        if len(cands) == 1:
+            (pid, kinds), = cands.items()
+            found[sid] = (pid, "+".join(sorted(kinds)))
+        elif cands:
+            ambiguous[sid] = sorted(cands)
+
+    # 3. Drop any cycle nodes so the resulting parent graph is guaranteed acyclic.
+    cyclic: set[str] = set()
+    for sid in list(found):
+        seen: set[str] = set()
+        cur: str | None = sid
+        while cur and cur in found:
+            if cur in seen:
+                cyclic.add(sid)
+                break
+            seen.add(cur)
+            cur = found[cur][0]
+    for sid in cyclic:
+        found.pop(sid, None)
+
+    return found, ambiguous
+
+
 def build(
     sets: list[dict],
     cards: list[dict],
@@ -577,7 +734,9 @@ def build(
         list_wikitext = yugipedia.wikitext(list_page)
         page_title = set_page_target(list_wikitext, base_title)
         base_page = base_pages.get(page_title) or base_pages.get(base_title)
-        ib = (yugipedia.infobox(yugipedia.wikitext(base_page)) if base_page else None) or {}
+        base_wikitext = yugipedia.wikitext(base_page) if base_page else ""
+        ib_raw = (yugipedia.infobox_raw(base_wikitext) if base_wikitext else None) or {}
+        ib = {k: yugipedia.clean(v) for k, v in ib_raw.items()}
         if is_rush_duel_set(base_title, ib):
             rush_skipped += 1
             continue
@@ -607,10 +766,12 @@ def build(
             "id": set_id,
             "name": set_name,
             "base_title": base_title,
+            "page_title": page_title,
             "region": region_tag,
             "spec": spec,
             "base_page": base_page,
             "ib": ib,
+            "ib_raw": ib_raw,
             "prints_by_card": prints_by_card,
             "unmatched": unmatched,
             "unknown_rarities": unk_r,
@@ -775,6 +936,23 @@ def build(
             cards_by_id[cid]["prints"].extend(ps)
             prints_added += len(ps)
 
+    # Resolve same-region OCG parent links and inherit parent eras on undated OCG sub-sets.
+    meta_by_id = {item["id"]: item for item in kept_staged}
+    found_parents, ambiguous_parents = find_ocg_parents(ocg_sets, meta_by_id)
+    ocg_by_id = {s["id"]: s for s in ocg_sets}
+    for child_id, (parent_id, _) in found_parents.items():
+        ocg_by_id[child_id]["parent"] = parent_id
+    changed = True
+    while changed:
+        changed = False
+        for s in ocg_sets:
+            if (s.get("releases") or [{}])[0].get("releaseDate"):
+                continue
+            parent = ocg_by_id.get(s.get("parent") or "")
+            if parent and "era" in parent and s.get("era") != parent["era"]:
+                s["era"] = parent["era"]
+                changed = True
+
     # Sort prints on every card, backfill missing ocgDate from earliest dated OCG print, and refresh playability.
     ocg_dates_added = 0
     for c in cards:
@@ -790,6 +968,10 @@ def build(
         "unmappedType": sorted(unmapped_types, key=lambda r: r["id"]),
         "unknownRarity": sorted(unknown_rarities, key=lambda r: (r["set"], r["card"], r["number"] or "", r["rarity"])),
         "emptySets": sorted(empty_sets, key=lambda r: r["title"]),
+        "parentCandidates": [
+            {"id": cid, "name": ocg_by_id[cid]["name"], "candidates": cands}
+            for cid, cands in sorted(ambiguous_parents.items())
+        ],
         "unmatchedCards": [
             {"name": cname, "rows": unmatched_row_counts[cname], "sets": sorted(sids)}
             for cname, sids in sorted(unmatched_cards.items(), key=lambda kv: (-unmatched_row_counts[kv[0]], kv[0]))
@@ -803,6 +985,7 @@ def build(
         "seriesSkipped": series_skipped,
         "konamiMatched": konami_matched_count,
         "counterparts": counterparts_linked,
+        "parentsLinked": len(found_parents),
         "ocgDatesAdded": ocg_dates_added,
     }
     return sorted([*tcg_sets, *ocg_sets], key=lambda s: s["id"]), review, stats
@@ -963,13 +1146,15 @@ def main(argv: Sequence[str] | None = None) -> None:
     print(
         f"OCG: {stats['ocgSets']:,} sets ({', '.join(f'{lang} {by_lang[lang]}' for lang in ygjson.OCG_LANGUAGES)}), "
         f"{stats['ocgPrints']:,} prints, {stats['konamiMatched']:,} matched to Konami packs, "
-        f"{stats['counterparts']:,} TCG counterparts linked, +{stats['ocgDatesAdded']:,} ocgDates, "
+        f"{stats['counterparts']:,} TCG counterparts linked, {stats['parentsLinked']:,} parents linked, "
+        f"+{stats['ocgDatesAdded']:,} ocgDates, "
         f"{stats['rushSkipped']:,} Rush Duel / {stats['seriesSkipped']:,} series / "
         f"{stats['emptyListsSkipped']:,} empty lists skipped"
     )
     print(
         f"review: {len(review['unmappedType'])} unmapped types, {len(review['unknownRarity'])} unknown rarities, "
-        f"{len(review['emptySets'])} empty sets, {len(review['unmatchedCards'])} unmatched card names"
+        f"{len(review['emptySets'])} empty sets, {len(review['parentCandidates'])} ambiguous parents, "
+        f"{len(review['unmatchedCards'])} unmatched card names"
     )
 
 

@@ -479,10 +479,22 @@ def _check_sets(sets: list[dict], eras: list[dict]) -> list[str]:
     parent_of = {s["id"]: s.get("parent") for s in sets}
     era_of_set = {s["id"]: s.get("era") for s in sets}
     market_of = {s["id"]: s.get("market") for s in sets}
+    lang_of = {s["id"]: primary_language(s) for s in sets if s.get("releases")}
     group_owner: dict[int, str] = {}
     for s in sets:
-        if "parent" in s and s["parent"] not in set_ids:
-            errors.append(f"sets.json: set {s['id']} has parent {s['parent']}, which is not a set")
+        if "parent" in s:
+            if s["parent"] not in set_ids:
+                errors.append(f"sets.json: set {s['id']} has parent {s['parent']}, which is not a set")
+            elif market_of.get(s["parent"]) != s.get("market"):
+                errors.append(
+                    f"sets.json: set {s['id']} ({s.get('market')}) has cross-market parent "
+                    f"{s['parent']} ({market_of.get(s['parent'])})"
+                )
+            elif is_ocg_set(s) and lang_of.get(s["parent"]) != lang_of.get(s["id"]):
+                errors.append(
+                    f"sets.json: OCG set {s['id']} ({lang_of.get(s['id'])}) has cross-language parent "
+                    f"{s['parent']} ({lang_of.get(s['parent'])})"
+                )
         if "counterpart" in s:
             if s["counterpart"] not in set_ids:
                 errors.append(f"sets.json: set {s['id']} has counterpart {s['counterpart']}, which is not a set")
