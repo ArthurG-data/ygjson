@@ -7663,6 +7663,15 @@
     },
     {
      "artworkId": 27157727,
+     "id": "duel-arrival-box-heroes-edition-ae:27157727:DA01-AE074:ultra_rare",
+     "number": "DA01-AE074",
+     "rarity": "ultra_rare",
+     "region": "AE",
+     "set": "duel-arrival-box-heroes-edition-ae",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 27157727,
      "id": "legacy-of-destruction-ae:27157727:LEDE-AE071:common",
      "number": "LEDE-AE071",
      "rarity": "common",
@@ -14587,6 +14596,13 @@
       "match": "number+rarity",
       "name": "Forbidden Lance"
      }
+    },
+    {
+     "artworkId": 27243130,
+     "id": "encounter-deck-jp:27243130::common",
+     "rarity": "common",
+     "set": "encounter-deck-jp",
+     "source": "yugipedia"
     },
     {
      "artworkId": 27243130,
@@ -46537,6 +46553,107 @@
    "treatedAsName": "Harpie Lady",
    "typeline": [
     "Winged Beast",
+    "Effect"
+   ]
+  },
+  {
+   "archetypes": [
+    "invoked"
+   ],
+   "atk": 2500,
+   "attribute": "light",
+   "def": 2100,
+   "frame": "fusion",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "27937428",
+   "identifiers": {
+    "cardmarketMetacardId": 474111,
+    "konamiId": 24076,
+    "ygoprodeckId": 27937428,
+    "yugipediaIds": [
+     1233930
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/27937428.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/27937428.jpg",
+     "id": 27937428,
+     "small": "https://images.ygoprodeck.com/images/cards_small/27937428.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "monster",
+   "level": 9,
+   "monsterType": "Spellcaster",
+   "name": "Invoked Magistus Heruvim",
+   "names": {
+    "en": "Invoked Magistus Heruvim",
+    "ja": "召喚獣マギストス・ヘルヴィム"
+   },
+   "ocgDate": "2026-12-05",
+   "passcode": 27937428,
+   "prints": [
+    {
+     "artworkId": 27937428,
+     "id": "the-chronicles-deck-dx-magistus-jp:27937428:CH03-JPP02:prismatic_secret",
+     "number": "CH03-JPP02",
+     "rarity": "prismatic_secret",
+     "region": "JP",
+     "set": "the-chronicles-deck-dx-magistus-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 27937428,
+     "id": "the-chronicles-deck-dx-magistus-jp:27937428:CH03-JPP02:secret_rare",
+     "number": "CH03-JPP02",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "scans": {
+      "standard": "https://img.yugipedia.com/2/25/InvokedMagistusHeruvim-CH03-JP-ScR.png"
+     },
+     "set": "the-chronicles-deck-dx-magistus-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 27937428,
+     "id": "the-chronicles-deck-dx-magistus-jp:27937428:CH03-JPP02:super_rare",
+     "number": "CH03-JPP02",
+     "rarity": "super_rare",
+     "region": "JP",
+     "scans": {
+      "standard": "https://img.yugipedia.com/9/9e/InvokedMagistusHeruvim-CH03-JP-SR.png"
+     },
+     "set": "the-chronicles-deck-dx-magistus-jp",
+     "source": "yugipedia"
+    }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24076&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#24076"
+   },
+   "subtypes": [
+    "Fusion",
+    "Effect"
+   ],
+   "text": {
+    "en": {
+     "effect": "1 \"Magistus\" monster + 1 Spellcaster monster\nIf this card is Special Summoned from the Extra Deck: You can target 1 card your opponent controls; destroy it. When your opponent activates a monster effect, or their monster declares an attack, except during the turn this card was Special Summoned (Quick Effect): You can banish this card; Special Summon 1 \"Magistus\" or \"Invoked\" monster from your Extra Deck, except \"Invoked Magistus Heruvim\". You can only use each effect of \"Invoked Magistus Heruvim\" once per turn."
+    },
+    "ja": {
+     "effect": "「マギストス」モンスター＋魔法使い族モンスター\nこのカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。\n①：このカードがEXデッキから特殊召喚した場合、相手フィールドのカード１枚を対象として発動できる。そのカードを破壊する。\n②：相手がモンスターの効果を発動した時、または相手モンスターの攻撃宣言時、このターンに特殊召喚されていないこのカードを除外して発動できる。「召喚獣マギストス・ヘルヴィム」を除く、「マギストス」モンスターか「召喚獣」モンスター１体をEXデッキから特殊召喚する。",
+     "source": "konami"
+    }
+   },
+   "typeline": [
+    "Spellcaster",
+    "Fusion",
     "Effect"
    ]
   },

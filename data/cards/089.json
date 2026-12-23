@@ -4459,6 +4459,13 @@
     },
     {
      "artworkId": 89111398,
+     "id": "encounter-deck-jp:89111398::common",
+     "rarity": "common",
+     "set": "encounter-deck-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 89111398,
      "id": "hobby-league-7-participation-card-c:89111398:HL07-EN003:ultra_parallel_rare",
      "identifiers": {
       "tcgplayerProductIds": [
@@ -20165,6 +20172,15 @@
     },
     {
      "artworkId": 89448140,
+     "id": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp:89448140:MVB1-JP053:secret_rare",
+     "number": "MVB1-JP053",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 89448140,
      "id": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp:89448140:MVB1-JP053:ultra_rare",
      "number": "MVB1-JP053",
      "rarity": "ultra_rare",
@@ -20444,7 +20460,7 @@
      "source": "konami"
     },
     "ja": {
-     "effect": "①：自分フィールドに魔法使い族モンスターが存在する限り、自分が受ける全てのダメージは半分になる。②：このカードがフィールドから墓地へ送られた場合、自分の墓地の魔法使い族モンスター１体を対象として発動できる。そのモンスターを特殊召喚する。",
+     "effect": "①：自分フィールドに魔法使い族モンスターが存在する限り、自分が受ける全てのダメージは半分になる。\n②：このカードがフィールドから墓地へ送られた場合、自分の墓地の魔法使い族モンスター１体を対象として発動できる。そのモンスターを特殊召喚する。",
      "source": "konami"
     },
     "ko": {
@@ -25505,7 +25521,10 @@
      "artworkId": 89558743,
      "id": "glorious-victors:89558743:GLVI-EN045:rare",
      "identifiers": {
-      "cardmarketProductId": 926729
+      "cardmarketProductId": 926729,
+      "tcgplayerProductIds": [
+       735882
+      ]
      },
      "languages": {
       "de": {
@@ -25550,7 +25569,11 @@
      "scans": {
       "first": "https://img.yugipedia.com/a/ac/SmallWorld-GLVI-EN-R-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Small World"
+     }
     },
     {
      "artworkId": 89558743,
@@ -35116,6 +35139,14 @@
       "unlimited": "https://img.yugipedia.com/7/7b/BlueEyesWhiteDragon-PCK-EU-PScR-UE.jpg"
      },
      "set": "yu-gi-oh-power-of-chaos-kaiba-the-revenge-promotional-cards"
+    },
+    {
+     "id": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp:89631139:MVB1-JP010:secret_rare",
+     "number": "MVB1-JP010",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp",
+     "source": "yugipedia"
     },
     {
      "id": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp:89631139:MVB1-JP010:ultra_rare",

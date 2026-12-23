@@ -40,6 +40,79 @@
   },
   {
    "archetypes": [
+    "skyblaster"
+   ],
+   "atk": 1900,
+   "attribute": "light",
+   "def": 1000,
+   "frame": "effect",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "100200300",
+   "identifiers": {
+    "konamiId": 24189,
+    "ygoprodeckId": 100200300,
+    "yugipediaIds": [
+     1242546
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/100200300.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/100200300.jpg",
+     "id": 100200300,
+     "small": "https://images.ygoprodeck.com/images/cards_small/100200300.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "monster",
+   "level": 5,
+   "monsterType": "Warrior",
+   "name": "The Three Skyblaster Musketeers of Summoning God",
+   "names": {
+    "en": "The Three Skyblaster Musketeers of Summoning God",
+    "ja": "神を呼ぶ三銃士"
+   },
+   "ocgDate": "2026-12-21",
+   "prints": [
+    {
+     "artworkId": 100200300,
+     "id": "v-jump-february-2027-promotional-card-jp:100200300:VJMP-JP300:ultra_rare",
+     "number": "VJMP-JP300",
+     "rarity": "ultra_rare",
+     "region": "JP",
+     "set": "v-jump-february-2027-promotional-card-jp",
+     "source": "yugipedia"
+    }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24189&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#24189"
+   },
+   "subtypes": [
+    "Effect"
+   ],
+   "text": {
+    "en": {
+     "effect": "Can be treated as 1 or 3 Tributes for the Tribute Summon of \"Slifer the Sky Dragon\". You can only use each of the following effects of \"The Three Skyblaster Musketeers of Summoning God\" once per turn. You can discard this card; add 1 \"Slifer the Sky Dragon\" or 1 Spell/Trap that mentions it from your Deck to your hand. If this card is in your GY: You can reveal 1 \"Slifer the Sky Dragon\" in your hand; Special Summon this card, but banish it when it leaves the field."
+    },
+    "ja": {
+     "effect": "このカード名の①③の効果はそれぞれ１ターンに１度しか使用できない。\n①：このカードを手札から捨てて発動できる。「オシリスの天空竜」１体またはそのカード名が記された魔法・罠カード１枚をデッキから手札に加える。\n②：「オシリスの天空竜」をA召喚する場合、このカードは３体分のリリースにできる。\n③：このカードが墓地に存在する場合、手札の「オシリスの天空竜」１体を相手に見せて発動できる。このカードを特殊召喚する。この効果で特殊召喚したこのカードは、フィールドから離れた場合に除外される。",
+     "source": "konami"
+    }
+   },
+   "typeline": [
+    "Warrior",
+    "Effect"
+   ]
+  },
+  {
+   "archetypes": [
     "unchained"
    ],
    "frame": "spell",
@@ -157,6 +230,112 @@
   },
   {
    "archetypes": [
+    "slifer"
+   ],
+   "frame": "spell",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "100457005",
+   "identifiers": {
+    "ygoprodeckId": 100457005,
+    "yugipediaIds": [
+     1241963
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/100457005.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/100457005.jpg",
+     "id": 100457005,
+     "small": "https://images.ygoprodeck.com/images/cards_small/100457005.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "spell",
+   "name": "Counterattack Hand",
+   "names": {
+    "en": "Counterattack Hand",
+    "ja": "反撃の手札"
+   },
+   "ocgDate": "2026-12-28",
+   "prints": [
+    {
+     "artworkId": 100457005,
+     "id": "the-god-of-osiris-pack-jp:100457005:VP26-JP005:ultra_rare",
+     "number": "VP26-JP005",
+     "rarity": "ultra_rare",
+     "region": "JP",
+     "set": "the-god-of-osiris-pack-jp",
+     "source": "yugipedia"
+    }
+   ],
+   "spellTrapSubtype": "Quick-Play",
+   "text": {
+    "en": {
+     "effect": "If you control \"Slifer the Sky Dragon\": Draw 2 cards. During your Main Phase: You can banish this card from your GY; add 1 Spell/Trap that mentions \"Slifer the Sky Dragon\" from your Deck to your hand. You can only use 1 \"Counterattack Hand\" effect per turn, and only once that turn."
+    }
+   }
+  },
+  {
+   "archetypes": [
+    "signature-move"
+   ],
+   "frame": "trap",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "100457006",
+   "identifiers": {
+    "ygoprodeckId": 100457006,
+    "yugipediaIds": [
+     1241960
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/100457006.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/100457006.jpg",
+     "id": 100457006,
+     "small": "https://images.ygoprodeck.com/images/cards_small/100457006.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "trap",
+   "name": "Lightning Blast",
+   "names": {
+    "en": "Lightning Blast",
+    "ja": "召雷弾"
+   },
+   "ocgDate": "2026-12-28",
+   "prints": [
+    {
+     "artworkId": 100457006,
+     "id": "the-god-of-osiris-pack-jp:100457006:VP26-JP006:ultra_rare",
+     "number": "VP26-JP006",
+     "rarity": "ultra_rare",
+     "region": "JP",
+     "set": "the-god-of-osiris-pack-jp",
+     "source": "yugipedia"
+    }
+   ],
+   "spellTrapSubtype": "Continuous",
+   "text": {
+    "en": {
+     "effect": "You can only control 1 \"Lightning Blast\". When this card is activated: You can add 1 \"Slifer the Sky Dragon\" from your GY to your hand. Your opponent cannot activate monster effects in response to the activation of your \"Slifer the Sky Dragon\" effects. If your \"Slifer the Sky Dragon\" activates its effect while this card is already face-up in the Spell & Trap Zone: You can target 1 face-up monster your opponent controls; negate its effects, and if you do, destroy it."
+    }
+   }
+  },
+  {
+   "archetypes": [
     "diabell"
    ],
    "atk": 2500,
@@ -220,14 +399,20 @@
    ]
   },
   {
+   "aliases": [
+    "Buster Blader, the One Who Surpasses the Limits"
+   ],
    "archetypes": [
     "buster-blader"
    ],
    "atk": 2600,
    "attribute": "earth",
+   "betaName": "Buster Blader, the One Who Surpasses the Limits",
    "def": 2300,
    "frame": "effect",
-   "games": [],
+   "games": [
+    "paper"
+   ],
    "hasEffect": true,
    "id": "100461001",
    "identifiers": {
@@ -245,24 +430,35 @@
     }
    ],
    "isMatchWinner": false,
-   "isPhysical": false,
-   "isTournamentLegal": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
    "isTuner": false,
    "kind": "monster",
    "level": 8,
    "monsterType": "Warrior",
-   "name": "Buster Blader, the One Who Surpasses the Limits",
+   "name": "Buster Blader, the Breaker of Limits",
    "names": {
-    "en": "Buster Blader, the One Who Surpasses the Limits",
+    "en": "Buster Blader, the Breaker of Limits",
     "ja": "極限を超えし者－バスター・ブレイダー"
    },
-   "prints": [],
+   "ocgDate": "2027-03-01",
+   "prints": [
+    {
+     "artworkId": 100461001,
+     "id": "legendary-duel-selection-jp:100461001:SJRY-JP001:prismatic_secret",
+     "number": "SJRY-JP001",
+     "rarity": "prismatic_secret",
+     "region": "JP",
+     "set": "legendary-duel-selection-jp",
+     "source": "yugipedia"
+    }
+   ],
    "subtypes": [
     "Effect"
    ],
    "text": {
     "en": {
-     "effect": "If this card is in your hand or GY: You can discard 1 Spell; Special Summon this card, and if you do, its name becomes \"Buster Blader\", also banish it when it leaves the field. You can only use this effect of \"Buster Blader, the One Who Surpasses the Limits\" once per turn. Gains 500 ATK for each Attack Position monster your opponent controls. When this card destroys a monster by battle: You can discard 1 card; Special Summon that monster to your field."
+     "effect": "If this card is in your hand or GY: You can discard 1 Spell; Special Summon this card, and if you do, its name becomes \"Buster Blader\", also banish it when it leaves the field. You can only use this effect of \"Buster Blader, the Breaker of Limits\" once per turn. Gains 500 ATK for each Attack Position monster your opponent controls. When this card destroys a monster by battle: You can discard 1 card; Special Summon that monster to your field."
     }
    },
    "typeline": [
@@ -442,336 +638,29 @@
    "archetypes": [
     "magistus"
    ],
-   "atk": 2500,
-   "attribute": "light",
-   "frame": "link",
-   "games": [
-    "paper"
-   ],
-   "hasEffect": true,
-   "id": "100462001",
-   "identifiers": {
-    "cardmarketMetacardId": 474110,
-    "konamiId": 24075,
-    "ygoprodeckId": 100462001,
-    "yugipediaIds": [
-     1233931
-    ]
-   },
-   "images": [
-    {
-     "art": "https://images.ygoprodeck.com/images/cards_cropped/100462001.jpg",
-     "card": "https://images.ygoprodeck.com/images/cards/100462001.jpg",
-     "id": 100462001,
-     "small": "https://images.ygoprodeck.com/images/cards_small/100462001.jpg"
-    }
-   ],
-   "isMatchWinner": false,
-   "isPhysical": true,
-   "isTournamentLegal": true,
-   "isTuner": false,
-   "kind": "monster",
-   "linkArrows": [
-    "Top",
-    "Bottom-Left",
-    "Bottom-Right"
-   ],
-   "linkRating": 3,
-   "monsterType": "Spellcaster",
-   "name": "Trinitas Magistus",
-   "names": {
-    "en": "Trinitas Magistus",
-    "ja": "大いなる三賢者"
-   },
-   "ocgDate": "2026-12-05",
-   "prints": [
-    {
-     "artworkId": 100462001,
-     "id": "the-chronicles-deck-dx-magistus-jp:100462001:CH03-JPP01:prismatic_secret",
-     "number": "CH03-JPP01",
-     "rarity": "prismatic_secret",
-     "region": "JP",
-     "set": "the-chronicles-deck-dx-magistus-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100462001,
-     "id": "the-chronicles-deck-dx-magistus-jp:100462001:CH03-JPP01:secret_rare",
-     "number": "CH03-JPP01",
-     "rarity": "secret_rare",
-     "region": "JP",
-     "scans": {
-      "standard": "https://img.yugipedia.com/1/16/TrinitasMagistus-CH03-JP-ScR.png"
-     },
-     "set": "the-chronicles-deck-dx-magistus-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100462001,
-     "id": "the-chronicles-deck-dx-magistus-jp:100462001:CH03-JPP01:ultra_rare",
-     "number": "CH03-JPP01",
-     "rarity": "ultra_rare",
-     "region": "JP",
-     "scans": {
-      "standard": "https://img.yugipedia.com/2/23/TrinitasMagistus-CH03-JP-UR.png"
-     },
-     "set": "the-chronicles-deck-dx-magistus-jp",
-     "source": "yugipedia"
-    }
-   ],
-   "rulings": {
-    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24075&request_locale=ja",
-    "ygoresources": "https://db.ygoresources.com/card#24075"
-   },
-   "subtypes": [
-    "Link",
-    "Effect"
-   ],
-   "text": {
-    "en": {
-     "effect": "2+ Spellcaster monsters\nIf this card is Special Summoned from the Extra Deck: You can equip 1 \"Magistus\" or Spellcaster monster from your Extra Deck to this card as an Equip Spell. You can discard 1 card; return all Fusion, Synchro, Xyz, and Link Monsters from your opponent's field and GY to the Extra Deck. During your opponent's Main Phase (Quick Effect): You can add 1 \"Magistus\" card from your GY or banishment to your hand. You can only use 1 \"Trinitas Magistus\" effect per turn, and only once that turn."
-    },
-    "ja": {
-     "effect": "魔法使い族モンスター２体以上\nこのカード名の①②③の効果は１ターンに１度、いずれか１つしか使用できない。\n①：このカードがEXデッキから特殊召喚した場合に発動できる。EXデッキから「マギストス」モンスターか魔法使い族モンスター１体を装備魔法カード扱いでこのカードに装備する。\n②：手札を１枚捨てて発動できる。相手のフィールド・墓地の融合・S・X・Lモンスターを全てEXデッキに戻す。\n③：相手メインフェイズに発動できる。自分の墓地・除外状態の「マギストス」カード１枚を手札に加える。",
-     "source": "konami"
-    }
-   },
-   "typeline": [
-    "Spellcaster",
-    "Link",
-    "Effect"
-   ]
-  },
-  {
-   "archetypes": [
-    "invoked"
-   ],
-   "atk": 2500,
-   "attribute": "light",
-   "def": 2100,
-   "frame": "fusion",
-   "games": [
-    "paper"
-   ],
-   "hasEffect": true,
-   "id": "100462002",
-   "identifiers": {
-    "cardmarketMetacardId": 474111,
-    "konamiId": 24076,
-    "ygoprodeckId": 100462002,
-    "yugipediaIds": [
-     1233930
-    ]
-   },
-   "images": [
-    {
-     "art": "https://images.ygoprodeck.com/images/cards_cropped/100462002.jpg",
-     "card": "https://images.ygoprodeck.com/images/cards/100462002.jpg",
-     "id": 100462002,
-     "small": "https://images.ygoprodeck.com/images/cards_small/100462002.jpg"
-    }
-   ],
-   "isMatchWinner": false,
-   "isPhysical": true,
-   "isTournamentLegal": true,
-   "isTuner": false,
-   "kind": "monster",
-   "level": 9,
-   "monsterType": "Spellcaster",
-   "name": "Invoked Magistus Heruvim",
-   "names": {
-    "en": "Invoked Magistus Heruvim",
-    "ja": "召喚獣マギストス・ヘルヴィム"
-   },
-   "ocgDate": "2026-12-05",
-   "prints": [
-    {
-     "artworkId": 100462002,
-     "id": "the-chronicles-deck-dx-magistus-jp:100462002:CH03-JPP02:prismatic_secret",
-     "number": "CH03-JPP02",
-     "rarity": "prismatic_secret",
-     "region": "JP",
-     "set": "the-chronicles-deck-dx-magistus-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100462002,
-     "id": "the-chronicles-deck-dx-magistus-jp:100462002:CH03-JPP02:secret_rare",
-     "number": "CH03-JPP02",
-     "rarity": "secret_rare",
-     "region": "JP",
-     "scans": {
-      "standard": "https://img.yugipedia.com/2/25/InvokedMagistusHeruvim-CH03-JP-ScR.png"
-     },
-     "set": "the-chronicles-deck-dx-magistus-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100462002,
-     "id": "the-chronicles-deck-dx-magistus-jp:100462002:CH03-JPP02:super_rare",
-     "number": "CH03-JPP02",
-     "rarity": "super_rare",
-     "region": "JP",
-     "scans": {
-      "standard": "https://img.yugipedia.com/9/9e/InvokedMagistusHeruvim-CH03-JP-SR.png"
-     },
-     "set": "the-chronicles-deck-dx-magistus-jp",
-     "source": "yugipedia"
-    }
-   ],
-   "rulings": {
-    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24076&request_locale=ja",
-    "ygoresources": "https://db.ygoresources.com/card#24076"
-   },
-   "subtypes": [
-    "Fusion",
-    "Effect"
-   ],
-   "text": {
-    "en": {
-     "effect": "1 \"Magistus\" monster + 1 Spellcaster monster\nIf this card is Special Summoned from the Extra Deck: You can target 1 card your opponent controls; destroy it. When your opponent activates a monster effect, or their monster declares an attack, except during the turn this card was Special Summoned (Quick Effect): You can banish this card; Special Summon 1 \"Magistus\" or \"Invoked\" monster from your Extra Deck, except \"Invoked Magistus Heruvim\". You can only use each effect of \"Invoked Magistus Heruvim\" once per turn."
-    },
-    "ja": {
-     "effect": "「マギストス」モンスター＋魔法使い族モンスター\nこのカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。\n①：このカードがEXデッキから特殊召喚した場合、相手フィールドのカード１枚を対象として発動できる。そのカードを破壊する。\n②：相手がモンスターの効果を発動した時、または相手モンスターの攻撃宣言時、このターンに特殊召喚されていないこのカードを除外して発動できる。「召喚獣マギストス・ヘルヴィム」を除く、「マギストス」モンスターか「召喚獣」モンスター１体をEXデッキから特殊召喚する。",
-     "source": "konami"
-    }
-   },
-   "typeline": [
-    "Spellcaster",
-    "Fusion",
-    "Effect"
-   ]
-  },
-  {
-   "archetypes": [
-    "endymion"
-   ],
-   "atk": 2700,
-   "attribute": "dark",
-   "def": 1700,
-   "frame": "effect_pendulum",
-   "games": [
-    "paper"
-   ],
-   "hasEffect": true,
-   "id": "100462003",
-   "identifiers": {
-    "cardmarketMetacardId": 474112,
-    "konamiId": 24077,
-    "ygoprodeckId": 100462003,
-    "yugipediaIds": [
-     1239859
-    ]
-   },
-   "images": [
-    {
-     "art": "https://images.ygoprodeck.com/images/cards_cropped/100462003.jpg",
-     "card": "https://images.ygoprodeck.com/images/cards/100462003.jpg",
-     "id": 100462003,
-     "small": "https://images.ygoprodeck.com/images/cards_small/100462003.jpg"
-    }
-   ],
-   "isMatchWinner": false,
-   "isPhysical": true,
-   "isTournamentLegal": true,
-   "isTuner": false,
-   "kind": "monster",
-   "level": 7,
-   "monsterType": "Spellcaster",
-   "name": "Endymion, the Lord of Magistus",
-   "names": {
-    "en": "Endymion, the Lord of Magistus",
-    "ja": "聖魔の賢王エンディミオン"
-   },
-   "ocgDate": "2026-12-05",
-   "prints": [
-    {
-     "artworkId": 100462003,
-     "id": "the-chronicles-deck-dx-magistus-jp:100462003:CH03-JPP03:prismatic_secret",
-     "number": "CH03-JPP03",
-     "rarity": "prismatic_secret",
-     "region": "JP",
-     "set": "the-chronicles-deck-dx-magistus-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100462003,
-     "id": "the-chronicles-deck-dx-magistus-jp:100462003:CH03-JPP03:secret_rare",
-     "number": "CH03-JPP03",
-     "rarity": "secret_rare",
-     "region": "JP",
-     "scans": {
-      "standard": "https://img.yugipedia.com/6/6b/EndymiontheLordofMagistus-CH03-JP-ScR.png"
-     },
-     "set": "the-chronicles-deck-dx-magistus-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100462003,
-     "id": "the-chronicles-deck-dx-magistus-jp:100462003:CH03-JPP03:super_rare",
-     "number": "CH03-JPP03",
-     "rarity": "super_rare",
-     "region": "JP",
-     "scans": {
-      "standard": "https://img.yugipedia.com/1/1f/EndymiontheLordofMagistus-CH03-JP-SR.png"
-     },
-     "set": "the-chronicles-deck-dx-magistus-jp",
-     "source": "yugipedia"
-    }
-   ],
-   "rulings": {
-    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24077&request_locale=ja",
-    "ygoresources": "https://db.ygoresources.com/card#24077"
-   },
-   "scale": 9,
-   "subtypes": [
-    "Pendulum",
-    "Effect"
-   ],
-   "text": {
-    "en": {
-     "effect": "[ Pendulum Effect ] Each time a Spell Card is activated, place 1 Spell Counter on this card when it resolves. During your Main Phase: You can destroy this card, and if you do, add 1 \"Magistus\" or \"Endymion\" monster from your Deck to your hand, except a Level 7 monster. You can only use this effect of \"Endymion, the Lord of Magistus\" once per turn.\n[ Monster Effect ] Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand or Extra Deck) by banishing 1 face-up Spell you control. You can only Special Summon \"Endymion, the Lord of Magistus\" once per turn this way. Cannot be destroyed by battle or card effects while equipped with an Equip Card. At the end of the Damage Step, if this card attacked: You can banish 1 face-up Spell you control, or remove 3 Spell Counters from your field; this card gains 500 ATK, also it can attack again in a row.",
-     "pendulumEffect": "Each time a Spell Card is activated, place 1 Spell Counter on this card when it resolves. During your Main Phase: You can destroy this card, and if you do, add 1 \"Magistus\" or \"Endymion\" monster from your Deck to your hand, except a Level 7 monster. You can only use this effect of \"Endymion, the Lord of Magistus\" once per turn."
-    },
-    "ja": {
-     "effect": "このカードは通常召喚できない。\n「聖魔の賢王エンディミオン」は１ターンに１度、自分フィールドの表側表示の魔法カード１枚を除外した場合のみ手札・EXデッキから特殊召喚できる。\n①：装備カードを装備しているこのカードは戦闘・効果では破壊されない。\n②：このカードが攻撃したダメージステップ終了時、自分フィールドの表側表示の魔法カード１枚を除外するか、自分フィールドの魔力カウンターを３つ取り除いて発動できる。このカードの攻撃力は５００アップし、続けて攻撃できる。",
-     "pendulumEffect": "このカード名の②のP効果は１ターンに１度しか使用できない。\n①：自分か相手が魔法カードを発動する度に、このカードに魔力カウンターを１つ置く。\n②：自分メインフェイズに発動できる。このカードを破壊し、デッキからレベル７以外の、「マギストス」モンスターか「エンディミオン」モンスター１体を手札に加える。",
-     "source": "konami"
-    }
-   },
-   "typeline": [
-    "Spellcaster",
-    "Pendulum",
-    "Effect"
-   ]
-  },
-  {
-   "archetypes": [
-    "magistus"
-   ],
-   "atk": 2800,
-   "attribute": "light",
-   "def": 1000,
+   "atk": 200,
+   "attribute": "fire",
+   "def": 200,
    "frame": "effect",
    "games": [
     "paper"
    ],
    "hasEffect": true,
-   "id": "100462004",
+   "id": "100462101",
    "identifiers": {
-    "cardmarketMetacardId": 474113,
-    "konamiId": 24078,
-    "ygoprodeckId": 100462004,
+    "cardmarketMetacardId": 474107,
+    "konamiId": 24072,
+    "ygoprodeckId": 100462101,
     "yugipediaIds": [
-     1233929
+     1244469
     ]
    },
    "images": [
     {
-     "art": "https://images.ygoprodeck.com/images/cards_cropped/100462004.jpg",
-     "card": "https://images.ygoprodeck.com/images/cards/100462004.jpg",
-     "id": 100462004,
-     "small": "https://images.ygoprodeck.com/images/cards_small/100462004.jpg"
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/100462101.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/100462101.jpg",
+     "id": 100462101,
+     "small": "https://images.ygoprodeck.com/images/cards_small/100462101.jpg"
     }
    ],
    "isMatchWinner": false,
@@ -779,225 +668,54 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "monster",
-   "level": 8,
+   "level": 4,
    "monsterType": "Spellcaster",
-   "name": "Magistus Witchcrafter Aruru",
+   "name": "Apprentice Magician of the Lamp",
    "names": {
-    "en": "Magistus Witchcrafter Aruru",
-    "ja": "結晶の魔女神アルル"
+    "en": "Apprentice Magician of the Lamp",
+    "ja": "灯火の見習い魔導士"
    },
    "ocgDate": "2026-12-05",
    "prints": [
     {
-     "artworkId": 100462004,
-     "id": "the-chronicles-deck-dx-magistus-jp:100462004:CH03-JPP04:prismatic_secret",
-     "number": "CH03-JPP04",
-     "rarity": "prismatic_secret",
-     "region": "JP",
-     "set": "the-chronicles-deck-dx-magistus-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100462004,
-     "id": "the-chronicles-deck-dx-magistus-jp:100462004:CH03-JPP04:secret_rare",
-     "number": "CH03-JPP04",
-     "rarity": "secret_rare",
-     "region": "JP",
-     "scans": {
-      "standard": "https://img.yugipedia.com/6/69/MagistusWitchcrafterAruru-CH03-JP-ScR.png"
+     "artworkId": 100462101,
+     "id": "the-chronicles-deck-dx-magistus-jp:100462101:CH03-JP001:normal_parallel_rare",
+     "identifiers": {
+      "cardmarketProductId": 927965
      },
-     "set": "the-chronicles-deck-dx-magistus-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100462004,
-     "id": "the-chronicles-deck-dx-magistus-jp:100462004:CH03-JPP04:super_rare",
-     "number": "CH03-JPP04",
-     "rarity": "super_rare",
+     "number": "CH03-JP001",
+     "rarity": "normal_parallel_rare",
      "region": "JP",
      "scans": {
-      "standard": "https://img.yugipedia.com/0/06/MagistusWitchcrafterAruru-CH03-JP-SR.png"
+      "standard": "https://img.yugipedia.com/a/a4/ApprenticeMagicianoftheLamp-CH03-JP-NPR.png"
      },
      "set": "the-chronicles-deck-dx-magistus-jp",
      "source": "yugipedia"
     }
    ],
    "rulings": {
-    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24078&request_locale=ja",
-    "ygoresources": "https://db.ygoresources.com/card#24078"
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24072&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#24072"
    },
    "subtypes": [
     "Effect"
    ],
    "text": {
     "en": {
-     "effect": "If this card is in your hand and a \"Magistus\" monster is on the field: You can Special Summon this card. You can target 1 face-up monster your opponent controls; negate its effects until the end of this turn. If this card is sent to the GY: You can banish it, then target 1 \"Magistus\" or \"Witchcrafter\" monster in your GY; Special Summon it. You can only use each effect of \"Magistus Witchcrafter Aruru\" once per turn."
+     "effect": "(This card is always treated as a \"Magistus\" card.)\nIf you have a banished Spellcaster monster or Fusion Monster, you can Special Summon this card (from your hand). You can only Special Summon \"Apprentice Magician of the Lamp\" once per turn this way. If another Spellcaster monster(s) or Fusion Monster(s) you control would be destroyed by battle or card effect, you can send 1 Spell from your hand or face-up field to the GY instead. You can only use this effect of \"Apprentice Magician of the Lamp\" once per turn."
     },
     "ja": {
-     "effect": "このカード名の①②③の効果はそれぞれ１ターンに１度しか使用できない。\n①：このカードが手札に存在し、フィールドに「マギストス」モンスターが存在する場合に発動できる。このカードを特殊召喚する。\n②：相手フィールドの表側表示モンスター１体を対象として発動できる。そのモンスターの効果をターン終了時まで無効にする。\n③：このカードが墓地へ送られた場合、このカードを除外し、自分の墓地の「マギストス」モンスターか「ウィッチクラフト」モンスター１体を対象として発動できる。そのモンスターを特殊召喚する。",
+     "effect": "このカード名はルール上「マギストス」カードとしても扱う。\nこのカード名の、①の方法による特殊召喚は１ターンに１度しかできず、②の効果は１ターンに１度しか使用できない。\n①：自分の除外状態の魔法使い族モンスターか融合モンスターが存在する場合、このカードは手札から特殊召喚できる。\n②：自分フィールドの他の魔法使い族モンスターか融合モンスターが戦闘・効果で破壊される場合、代わりに自分の手札・フィールド（表側表示）の魔法カード１枚を墓地へ送る事ができる。",
      "source": "konami"
     }
    },
+   "treatedAsArchetypes": [
+    "Magistus"
+   ],
    "typeline": [
     "Spellcaster",
     "Effect"
    ]
-  },
-  {
-   "archetypes": [
-    "magistus"
-   ],
-   "frame": "spell",
-   "games": [
-    "paper"
-   ],
-   "hasEffect": true,
-   "id": "100462005",
-   "identifiers": {
-    "cardmarketMetacardId": 474114,
-    "konamiId": 24079,
-    "ygoprodeckId": 100462005,
-    "yugipediaIds": [
-     1239853
-    ]
-   },
-   "images": [
-    {
-     "art": "https://images.ygoprodeck.com/images/cards_cropped/100462005.jpg",
-     "card": "https://images.ygoprodeck.com/images/cards/100462005.jpg",
-     "id": 100462005,
-     "small": "https://images.ygoprodeck.com/images/cards_small/100462005.jpg"
-    }
-   ],
-   "isMatchWinner": false,
-   "isPhysical": true,
-   "isTournamentLegal": true,
-   "isTuner": false,
-   "kind": "spell",
-   "name": "Wisprath Magistus",
-   "names": {
-    "en": "Wisprath Magistus",
-    "ja": "絶火の祆威"
-   },
-   "ocgDate": "2026-12-05",
-   "prints": [
-    {
-     "artworkId": 100462005,
-     "id": "the-chronicles-deck-dx-magistus-jp:100462005:CH03-JPP05:prismatic_secret",
-     "number": "CH03-JPP05",
-     "rarity": "prismatic_secret",
-     "region": "JP",
-     "set": "the-chronicles-deck-dx-magistus-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100462005,
-     "id": "the-chronicles-deck-dx-magistus-jp:100462005:CH03-JPP05:secret_rare",
-     "number": "CH03-JPP05",
-     "rarity": "secret_rare",
-     "region": "JP",
-     "scans": {
-      "standard": "https://img.yugipedia.com/a/a1/WisprathMagistus-CH03-JP-ScR.png"
-     },
-     "set": "the-chronicles-deck-dx-magistus-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100462005,
-     "id": "the-chronicles-deck-dx-magistus-jp:100462005:CH03-JPP05:super_rare",
-     "number": "CH03-JPP05",
-     "rarity": "super_rare",
-     "region": "JP",
-     "scans": {
-      "standard": "https://img.yugipedia.com/6/65/WisprathMagistus-CH03-JP-SR.png"
-     },
-     "set": "the-chronicles-deck-dx-magistus-jp",
-     "source": "yugipedia"
-    }
-   ],
-   "rulings": {
-    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24079&request_locale=ja",
-    "ygoresources": "https://db.ygoresources.com/card#24079"
-   },
-   "spellTrapSubtype": "Quick-Play",
-   "text": {
-    "en": {
-     "effect": "Target 1 \"Magistus\" or Spellcaster monster you control and 1 face-up monster your opponent controls; equip that opponent's face-up monster to your monster as an Equip Spell that gives it 500 ATK. During your Main Phase, if this card is in your GY: You can target 1 Fusion, Synchro, Xyz, or Link Monster in your GY; shuffle both it and this card into the Deck. You can only use 1 \"Wisprath Magistus\" effect per turn, and only once that turn."
-    },
-    "ja": {
-     "effect": "このカード名の①②の効果は１ターンに１度、いずれか１つしか使用できない。\n①：自分フィールドの「マギストス」モンスターか魔法使い族モンスター１体と、相手フィールドの表側表示モンスター１体を対象として発動できる。その相手の表側表示モンスターを攻撃力５００アップの装備魔法カード扱いで対象の自分のモンスターに装備する。\n②：自分メインフェイズにこのカードが墓地に存在する場合、自分の墓地の融合・S・X・Lモンスター１体を対象として発動できる。そのモンスターとこのカードをデッキに戻す。",
-     "source": "konami"
-    }
-   }
-  },
-  {
-   "archetypes": [
-    "magistus"
-   ],
-   "frame": "spell",
-   "games": [
-    "paper"
-   ],
-   "hasEffect": true,
-   "id": "100462028",
-   "identifiers": {
-    "cardmarketMetacardId": 474109,
-    "konamiId": 24074,
-    "ygoprodeckId": 100462028,
-    "yugipediaIds": [
-     1239863
-    ]
-   },
-   "images": [
-    {
-     "art": "https://images.ygoprodeck.com/images/cards_cropped/100462028.jpg",
-     "card": "https://images.ygoprodeck.com/images/cards/100462028.jpg",
-     "id": 100462028,
-     "small": "https://images.ygoprodeck.com/images/cards_small/100462028.jpg"
-    }
-   ],
-   "isMatchWinner": false,
-   "isPhysical": true,
-   "isTournamentLegal": true,
-   "isTuner": false,
-   "kind": "spell",
-   "name": "Dunamis Magistus",
-   "names": {
-    "en": "Dunamis Magistus",
-    "ja": "神霊の来臨"
-   },
-   "ocgDate": "2026-12-05",
-   "prints": [
-    {
-     "artworkId": 100462028,
-     "id": "the-chronicles-deck-dx-magistus-jp:100462028:CH03-JP028:normal_parallel_rare",
-     "identifiers": {
-      "cardmarketProductId": 928022
-     },
-     "number": "CH03-JP028",
-     "rarity": "normal_parallel_rare",
-     "region": "JP",
-     "scans": {
-      "standard": "https://img.yugipedia.com/1/10/DunamisMagistus-CH03-JP-NPR.png"
-     },
-     "set": "the-chronicles-deck-dx-magistus-jp",
-     "source": "yugipedia"
-    }
-   ],
-   "rulings": {
-    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24074&request_locale=ja",
-    "ygoresources": "https://db.ygoresources.com/card#24074"
-   },
-   "spellTrapSubtype": "Quick-Play",
-   "text": {
-    "en": {
-     "effect": "Target 1 Fusion, Synchro, Xyz, or Link Monster Card you control; return it to the Extra Deck, then you can Special Summon 1 \"Magistus\" monster of the same type (Fusion, Synchro, Xyz, Link) from your Extra Deck. During your Main Phase: You can banish this card from your GY, then target 1 Xyz Monster you control; attach 1 \"Magistus\" monster from your Deck to it. You can only use each effect of \"Dunamis Magistus\" once per turn."
-    },
-    "ja": {
-     "effect": "このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。\n①：自分フィールドの融合・S・X・Lモンスターカード１枚を対象として発動できる。そのカードをEXデッキに戻す。その後、戻したカードと同じ種類（融合・S・X・L）の「マギストス」モンスター１体をEXデッキから特殊召喚できる。\n②：自分メインフェイズに墓地のこのカードを除外し、自分フィールドのXモンスター１体を対象として発動できる。デッキから「マギストス」モンスター１体を対象のモンスターのX素材にする。",
-     "source": "konami"
-    }
-   }
   },
   {
    "archetypes": [
@@ -1013,6 +731,7 @@
    "hasEffect": true,
    "id": "100463001",
    "identifiers": {
+    "konamiId": 24058,
     "ygoprodeckId": 100463001,
     "yugipediaIds": [
      1240061
@@ -1023,6 +742,7 @@
      "art": "https://images.ygoprodeck.com/images/cards_cropped/100463001.jpg",
      "card": "https://images.ygoprodeck.com/images/cards/100463001.jpg",
      "id": 100463001,
+     "konamiIllustrationId": 1,
      "small": "https://images.ygoprodeck.com/images/cards_small/100463001.jpg"
     }
    ],
@@ -1041,8 +761,8 @@
    "ocgDate": "2026-12-19",
    "prints": [
     {
-     "artworkId": 100463001,
      "id": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp:100463001:MVB1-JP001:prismatic_secret",
+     "konamiIllustrationId": 2,
      "number": "MVB1-JP001",
      "rarity": "prismatic_secret",
      "region": "JP",
@@ -1050,488 +770,43 @@
      "source": "yugipedia"
     },
     {
-     "artworkId": 100463001,
      "id": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp:100463001:MVB1-JP001:ultra_rare",
      "number": "MVB1-JP001",
      "rarity": "ultra_rare",
      "region": "JP",
      "set": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp",
      "source": "yugipedia"
+    },
+    {
+     "id": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp:100463001:MVB1-JP001:ultra_rare:extended-art",
+     "number": "MVB1-JP001",
+     "rarity": "ultra_rare",
+     "region": "JP",
+     "set": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp",
+     "source": "yugipedia",
+     "variant": "extended-art"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24058&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#24058"
+   },
    "subtypes": [
     "Effect"
    ],
    "text": {
     "en": {
      "effect": "Cannot be Normal Summoned/Set. Must be Special Summoned by its own effect. When you draw this card, or an opponent's monster declares a direct attack: You can reveal this card in your hand; Special Summon from your GY as many monsters destroyed this turn as possible, then Tribute as many monsters you control as possible, and if you do, Special Summon this card, then if you Tributed 3 or more monsters, destroy as many monsters your opponent controls as possible, and if you do, halve your opponent's LP. You can only use this effect of \"Obelisk the Tormentor, the Pharaoh's Memory\" once per Duel."
+    },
+    "ja": {
+     "effect": "このカードは通常召喚できず、このカードの効果でのみ特殊召喚できる。\nこのカード名の効果はデュエル中に１度しか使用できない。\n①：このカードをドローした時、または相手モンスターの直接攻撃宣言時、手札のこのカードを相手に見せて発動できる。このターンに破壊されたモンスターを自分の墓地から可能な限り特殊召喚する。その後、自分フィールドのモンスターを可能な限りリリースし、このカードを特殊召喚する。この効果で３体以上リリースした場合、さらに相手フィールドのモンスターを全て破壊し、相手のLPを半分にする。",
+     "source": "konami"
     }
    },
    "typeline": [
     "Divine-Beast",
     "Effect"
    ]
-  },
-  {
-   "archetypes": [
-    "gandora"
-   ],
-   "atk": 0,
-   "attribute": "dark",
-   "def": 0,
-   "frame": "effect",
-   "games": [
-    "paper"
-   ],
-   "hasEffect": true,
-   "id": "100463002",
-   "identifiers": {
-    "ygoprodeckId": 100463002,
-    "yugipediaIds": [
-     1234309
-    ]
-   },
-   "images": [
-    {
-     "art": "https://images.ygoprodeck.com/images/cards_cropped/100463002.jpg",
-     "card": "https://images.ygoprodeck.com/images/cards/100463002.jpg",
-     "id": 100463002,
-     "small": "https://images.ygoprodeck.com/images/cards_small/100463002.jpg"
-    }
-   ],
-   "isMatchWinner": false,
-   "isPhysical": true,
-   "isTournamentLegal": true,
-   "isTuner": false,
-   "kind": "monster",
-   "level": 8,
-   "monsterType": "Dragon",
-   "name": "Gandora-X the Blackmetal Rampaging Dragon",
-   "names": {
-    "en": "Gandora-X the Blackmetal Rampaging Dragon",
-    "ja": "黒金の暴竜ガンドラＸ"
-   },
-   "ocgDate": "2026-12-19",
-   "prints": [
-    {
-     "artworkId": 100463002,
-     "id": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp:100463002:MVB1-JP002:prismatic_secret",
-     "number": "MVB1-JP002",
-     "rarity": "prismatic_secret",
-     "region": "JP",
-     "set": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100463002,
-     "id": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp:100463002:MVB1-JP002:ultra_rare",
-     "number": "MVB1-JP002",
-     "rarity": "ultra_rare",
-     "region": "JP",
-     "set": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp",
-     "source": "yugipedia"
-    }
-   ],
-   "subtypes": [
-    "Effect"
-   ],
-   "text": {
-    "en": {
-     "effect": "If this card is added from the Deck to your hand, except by drawing it: You can Special Summon it. If this card is Special Summoned: You can pay half your LP; destroy as many other monsters on the field as possible, and if you do, inflict damage to your opponent equal to the highest ATK on the field among the destroyed face-up monsters they own, and if you do that, this card gains that much ATK. If this card is destroyed: You can add 1 \"Final Geas\" from your Deck to your hand. You can only use each effect of \"Gandora-X the Blackmetal Rampaging Dragon\" once per turn."
-    }
-   },
-   "typeline": [
-    "Dragon",
-    "Effect"
-   ]
-  },
-  {
-   "archetypes": [
-    "palladium"
-   ],
-   "atk": 2500,
-   "attribute": "light",
-   "def": 2100,
-   "frame": "effect",
-   "games": [
-    "paper"
-   ],
-   "hasEffect": true,
-   "id": "100463003",
-   "identifiers": {
-    "ygoprodeckId": 100463003,
-    "yugipediaIds": [
-     1242618
-    ]
-   },
-   "images": [
-    {
-     "art": "https://images.ygoprodeck.com/images/cards_cropped/100463003.jpg",
-     "card": "https://images.ygoprodeck.com/images/cards/100463003.jpg",
-     "id": 100463003,
-     "small": "https://images.ygoprodeck.com/images/cards_small/100463003.jpg"
-    }
-   ],
-   "isMatchWinner": false,
-   "isPhysical": true,
-   "isTournamentLegal": true,
-   "isTuner": false,
-   "kind": "monster",
-   "level": 7,
-   "monsterType": "Spellcaster",
-   "name": "Illusion Palladium Oracle Mahad",
-   "names": {
-    "en": "Illusion Palladium Oracle Mahad",
-    "ja": "幻想の守護神官マハード"
-   },
-   "ocgDate": "2026-12-19",
-   "prints": [
-    {
-     "artworkId": 100463003,
-     "id": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp:100463003:MVB1-JP003:prismatic_secret",
-     "number": "MVB1-JP003",
-     "rarity": "prismatic_secret",
-     "region": "JP",
-     "set": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100463003,
-     "id": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp:100463003:MVB1-JP003:ultra_rare",
-     "number": "MVB1-JP003",
-     "rarity": "ultra_rare",
-     "region": "JP",
-     "set": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp",
-     "source": "yugipedia"
-    }
-   ],
-   "subtypes": [
-    "Effect"
-   ],
-   "text": {
-    "en": {
-     "effect": "If you have a banished LIGHT or DARK monster, you can Special Summon this card (from your hand). You can only Special Summon \"Illusion Palladium Oracle Mahad\" once per turn this way. This card's original ATK is doubled while a DARK monster is on the field. If this card destroys a monster by battle and you have \"Dark Magician\" in your field or GY: Inflict damage to your opponent equal to the destroyed monster's original ATK."
-    }
-   },
-   "typeline": [
-    "Spellcaster",
-    "Effect"
-   ]
-  },
-  {
-   "archetypes": [
-    "cubic"
-   ],
-   "frame": "spell",
-   "games": [
-    "paper"
-   ],
-   "hasEffect": true,
-   "id": "100463004",
-   "identifiers": {
-    "ygoprodeckId": 100463004,
-    "yugipediaIds": [
-     1242827
-    ]
-   },
-   "images": [
-    {
-     "art": "https://images.ygoprodeck.com/images/cards_cropped/100463004.jpg",
-     "card": "https://images.ygoprodeck.com/images/cards/100463004.jpg",
-     "id": 100463004,
-     "small": "https://images.ygoprodeck.com/images/cards_small/100463004.jpg"
-    }
-   ],
-   "isMatchWinner": false,
-   "isPhysical": true,
-   "isTournamentLegal": true,
-   "isTuner": false,
-   "kind": "spell",
-   "name": "Cubic Vajra",
-   "names": {
-    "en": "Cubic Vajra",
-    "ja": "方界雷霆"
-   },
-   "ocgDate": "2026-12-19",
-   "prints": [
-    {
-     "artworkId": 100463004,
-     "id": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp:100463004:MVB1-JP004:prismatic_secret",
-     "number": "MVB1-JP004",
-     "rarity": "prismatic_secret",
-     "region": "JP",
-     "set": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100463004,
-     "id": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp:100463004:MVB1-JP004:ultra_rare",
-     "number": "MVB1-JP004",
-     "rarity": "ultra_rare",
-     "region": "JP",
-     "set": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp",
-     "source": "yugipedia"
-    }
-   ],
-   "spellTrapSubtype": "Normal",
-   "text": {
-    "en": {
-     "effect": "Add 1 card from your Deck to your hand that has an effect that places Cubic Counter(s), then if you added a monster, inflict 800 damage to your opponent. You can banish this card from your GY; Special Summon 1 \"Vijam the Cubic Seed\" from your GY, then you can Fusion Summon 1 \"Cubic\" Fusion Monster from your Extra Deck, using monsters from your hand or field. You can only use each effect of \"Cubic Vajra\" once per turn."
-    }
-   }
-  },
-  {
-   "frame": "trap",
-   "games": [
-    "paper"
-   ],
-   "hasEffect": true,
-   "id": "100463005",
-   "identifiers": {
-    "ygoprodeckId": 100463005,
-    "yugipediaIds": [
-     1234313
-    ]
-   },
-   "images": [
-    {
-     "art": "https://images.ygoprodeck.com/images/cards_cropped/100463005.jpg",
-     "card": "https://images.ygoprodeck.com/images/cards/100463005.jpg",
-     "id": 100463005,
-     "small": "https://images.ygoprodeck.com/images/cards_small/100463005.jpg"
-    }
-   ],
-   "isMatchWinner": false,
-   "isPhysical": true,
-   "isTournamentLegal": true,
-   "isTuner": false,
-   "kind": "trap",
-   "name": "Time Chain",
-   "names": {
-    "en": "Time Chain",
-    "ja": "時空鎖"
-   },
-   "ocgDate": "2026-12-19",
-   "prints": [
-    {
-     "artworkId": 100463005,
-     "id": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp:100463005:MVB1-JP005:ultra_rare",
-     "number": "MVB1-JP005",
-     "rarity": "ultra_rare",
-     "region": "JP",
-     "set": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp",
-     "source": "yugipedia"
-    }
-   ],
-   "spellTrapSubtype": "Continuous",
-   "text": {
-    "en": {
-     "effect": "Destroy this card during your opponent's 2nd Standby Phase after activation. Activate this card when your monster is targeted for an attack: Neither battling monster can be destroyed by that battle, also banish them after damage calculation until their controller's 2nd Standby Phase. Negate the activated effects of monsters with the same original name as monsters that are currently banished by this card's effect. During your Draw Phase, instead of conducting your normal draw: You can add 1 monster from your Deck to your hand."
-    }
-   }
-  },
-  {
-   "archetypes": [
-    "counter"
-   ],
-   "frame": "trap",
-   "games": [
-    "paper"
-   ],
-   "hasEffect": true,
-   "id": "100463006",
-   "identifiers": {
-    "ygoprodeckId": 100463006,
-    "yugipediaIds": [
-     1240063
-    ]
-   },
-   "images": [
-    {
-     "art": "https://images.ygoprodeck.com/images/cards_cropped/100463006.jpg",
-     "card": "https://images.ygoprodeck.com/images/cards/100463006.jpg",
-     "id": 100463006,
-     "small": "https://images.ygoprodeck.com/images/cards_small/100463006.jpg"
-    }
-   ],
-   "isMatchWinner": false,
-   "isPhysical": true,
-   "isTournamentLegal": true,
-   "isTuner": false,
-   "kind": "trap",
-   "name": "Enhanced Counter",
-   "names": {
-    "en": "Enhanced Counter",
-    "ja": "強化反撃"
-   },
-   "ocgDate": "2026-12-19",
-   "prints": [
-    {
-     "artworkId": 100463006,
-     "id": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp:100463006:MVB1-JP006:ultra_rare",
-     "number": "MVB1-JP006",
-     "rarity": "ultra_rare",
-     "region": "JP",
-     "set": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp",
-     "source": "yugipedia"
-    }
-   ],
-   "spellTrapSubtype": "Normal",
-   "text": {
-    "en": {
-     "effect": "Activate 1 of these effects;\n● When a card or effect is activated that would inflict damage to you: Make that effect damage to you 0. Immediately after that effect resolves, 1 face-up monster you control gains ATK equal to the damage you would have taken.\n● During damage calculation, if your monster battles an opponent's monster: Your battling monster gains ATK equal to that opponent's monster's ATK during damage calculation only.\n● When you take battle or effect damage: Inflict damage to your opponent equal to the damage you took."
-    }
-   }
-  },
-  {
-   "frame": "trap",
-   "games": [
-    "paper"
-   ],
-   "hasEffect": true,
-   "id": "100463007",
-   "identifiers": {
-    "ygoprodeckId": 100463007,
-    "yugipediaIds": [
-     1240065
-    ]
-   },
-   "images": [
-    {
-     "art": "https://images.ygoprodeck.com/images/cards_cropped/100463007.jpg",
-     "card": "https://images.ygoprodeck.com/images/cards/100463007.jpg",
-     "id": 100463007,
-     "small": "https://images.ygoprodeck.com/images/cards_small/100463007.jpg"
-    }
-   ],
-   "isMatchWinner": false,
-   "isPhysical": true,
-   "isTournamentLegal": true,
-   "isTuner": false,
-   "kind": "trap",
-   "name": "Dragon's Orb",
-   "names": {
-    "en": "Dragon's Orb",
-    "ja": "ドラゴンズ・オーブ"
-   },
-   "ocgDate": "2026-12-19",
-   "prints": [
-    {
-     "artworkId": 100463007,
-     "id": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp:100463007:MVB1-JP007:ultra_rare",
-     "number": "MVB1-JP007",
-     "rarity": "ultra_rare",
-     "region": "JP",
-     "set": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp",
-     "source": "yugipedia"
-    }
-   ],
-   "spellTrapSubtype": "Normal",
-   "text": {
-    "en": {
-     "effect": "The activation and effects of Dragon monster effects activated on your field cannot be negated this turn. If you control a Dragon monster that is a Normal Monster or whose effects are negated: You can banish this card from your GY; add 2 Dragon monsters from your Deck to your hand with the same ATK/DEF as each other, but different names. You can only use this effect of \"Dragon's Orb\" once per turn."
-    }
-   }
-  },
-  {
-   "frame": "trap",
-   "games": [
-    "paper"
-   ],
-   "hasEffect": true,
-   "id": "100463008",
-   "identifiers": {
-    "ygoprodeckId": 100463008,
-    "yugipediaIds": [
-     1234310
-    ]
-   },
-   "images": [
-    {
-     "art": "https://images.ygoprodeck.com/images/cards_cropped/100463008.jpg",
-     "card": "https://images.ygoprodeck.com/images/cards/100463008.jpg",
-     "id": 100463008,
-     "small": "https://images.ygoprodeck.com/images/cards_small/100463008.jpg"
-    }
-   ],
-   "isMatchWinner": false,
-   "isPhysical": true,
-   "isTournamentLegal": true,
-   "isTuner": false,
-   "kind": "trap",
-   "name": "Warrior's Devotion",
-   "names": {
-    "en": "Warrior's Devotion",
-    "ja": "戦士の献身"
-   },
-   "ocgDate": "2026-12-19",
-   "prints": [
-    {
-     "artworkId": 100463008,
-     "id": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp:100463008:MVB1-JP008:ultra_rare",
-     "number": "MVB1-JP008",
-     "rarity": "ultra_rare",
-     "region": "JP",
-     "set": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp",
-     "source": "yugipedia"
-    }
-   ],
-   "spellTrapSubtype": "Normal",
-   "text": {
-    "en": {
-     "effect": "Send 1 Warrior monster from your hand or Deck to the GY, then target 1 face-up monster your opponent controls; it loses ATK equal to the sent monster's ATK. If a Warrior monster(s) you control would be destroyed by battle or card effect, you can banish this card from your GY instead. You can only use each effect of \"Warrior's Devotion\" once per turn."
-    }
-   }
-  },
-  {
-   "frame": "trap",
-   "games": [
-    "paper"
-   ],
-   "hasEffect": true,
-   "id": "100463009",
-   "identifiers": {
-    "ygoprodeckId": 100463009,
-    "yugipediaIds": [
-     1242648
-    ]
-   },
-   "images": [
-    {
-     "art": "https://images.ygoprodeck.com/images/cards_cropped/100463009.jpg",
-     "card": "https://images.ygoprodeck.com/images/cards/100463009.jpg",
-     "id": 100463009,
-     "small": "https://images.ygoprodeck.com/images/cards_small/100463009.jpg"
-    }
-   ],
-   "isMatchWinner": false,
-   "isPhysical": true,
-   "isTournamentLegal": true,
-   "isTuner": false,
-   "kind": "trap",
-   "name": "High Speed Aria",
-   "names": {
-    "en": "High Speed Aria",
-    "ja": "高速詠唱"
-   },
-   "ocgDate": "2026-12-19",
-   "prints": [
-    {
-     "artworkId": 100463009,
-     "id": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp:100463009:MVB1-JP009:ultra_rare",
-     "number": "MVB1-JP009",
-     "rarity": "ultra_rare",
-     "region": "JP",
-     "set": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp",
-     "source": "yugipedia"
-    }
-   ],
-   "spellTrapSubtype": "Normal",
-   "text": {
-    "en": {
-     "effect": "Activate 1 of these effects, then send 1 card from your hand to the GY;\n● Target 1 monster in either GY; Special Summon it to your field.\n● Fusion Summon 1 Fusion Monster from your Extra Deck, using monsters from your hand or field.\n● Ritual Summon 1 Ritual Monster from your hand, by Tributing monsters from your hand or field whose total Levels equal or exceed its Level."
-    }
-   }
   },
   {
    "atk": 1900,
@@ -1544,6 +819,7 @@
    "hasEffect": false,
    "id": "100464001",
    "identifiers": {
+    "konamiId": 24321,
     "ygoprodeckId": 100464001,
     "yugipediaIds": [
      1239864
@@ -1581,12 +857,20 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24321&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#24321"
+   },
    "subtypes": [
     "Normal"
    ],
    "text": {
     "en": {
      "flavorText": "Records everything in this world and makes judgments on the souls that travel to the underworld. The voice that hands down the verdict has a \"Gwawwaa\" sound to it."
+    },
+    "ja": {
+     "flavorText": "現世の全てを記録し、冥界に訪れた魂に裁定を下す。判決を言い渡すその声は「グワッワッ」といったかんじ。",
+     "source": "konami"
     }
    },
    "typeline": [
@@ -1608,6 +892,7 @@
    "hasEffect": true,
    "id": "100464002",
    "identifiers": {
+    "konamiId": 24322,
     "ygoprodeckId": 100464002,
     "yugipediaIds": [
      1239865
@@ -1645,12 +930,20 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24322&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#24322"
+   },
    "subtypes": [
     "Effect"
    ],
    "text": {
     "en": {
      "effect": "If this card is in your hand and you control a Normal Monster or a Dinosaur monster: You can Special Summon this card. If this card is destroyed by battle or card effect and sent to the GY: You can equip this card to 1 face-up monster on the field as an Equip Spell with these effects.\n● The equipped monster loses 2400 ATK.\n● If the equipped monster has 2500 or more original ATK, neither player can activate its effects.\nYou can only use each effect of \"Black Shasta\" once per turn."
+    },
+    "ja": {
+     "effect": "このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。\n①：このカードが手札に存在し、自分フィールドに通常モンスターか恐竜族モンスターが存在する場合に発動できる。このカードを特殊召喚する。\n②：このカードが戦闘・効果で破壊され墓地へ送られた場合に発動できる。このカードを以下の効果を持つ装備魔法カード扱いでフィールドの表側表示モンスター１体に装備する。\n●装備モンスターの攻撃力は２４００ダウンする。\n●装備モンスターの元々の攻撃力が２５００以上である限り、装備モンスターの効果は発動できない。",
+     "source": "konami"
     }
    },
    "typeline": [
@@ -1669,6 +962,7 @@
    "hasEffect": true,
    "id": "100464003",
    "identifiers": {
+    "konamiId": 24323,
     "ygoprodeckId": 100464003,
     "yugipediaIds": [
      1239866
@@ -1706,6 +1000,10 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24323&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#24323"
+   },
    "subtypes": [
     "Synchro",
     "Effect"
@@ -1713,6 +1011,10 @@
    "text": {
     "en": {
      "effect": "1 Tuner + 1+ non-Tuners\nWhen the fourth attack of each turn is declared: You can make this card's ATK become 4000. You can banish up to 4 cards from your hand, then activate this effect based on the number banished (but you can only use each of these effects of \"Craydeath the Four Dimensional Dragon\" once per turn);\n● 1: Special Summon 1 Level 4 or lower monster from your hand.\n● 2: Banish 1 Level 4 or lower monster on the field.\n● 3: Send 1 DARK monster from your Deck to the GY.\n● 4: Draw 5 cards instead of 1 for your normal draw during your next Draw Phase."
+    },
+    "ja": {
+     "effect": "チューナー＋チューナー以外のモンスター１体以上\n①：手札を以下の数だけ除外し、その効果を発動できる（このカード名の以下の効果はそれぞれ１ターンに１度しか使用できない）。\n●１枚：手札からレベル４以下のモンスター１体を特殊召喚する。\n●２枚：フィールドのレベル４以下のモンスター１体を除外する。\n●３枚：デッキから闇属性モンスター１体を墓地へ送る。\n●４枚：次の自分ドローフェイズの通常のドローは５枚になる。\n②：このターンの４回目の攻撃宣言時に発動できる。このカードの攻撃力は４０００になる。",
+     "source": "konami"
     }
    },
    "typeline": [
@@ -1731,6 +1033,7 @@
    "hasEffect": true,
    "id": "100464004",
    "identifiers": {
+    "konamiId": 24324,
     "ygoprodeckId": 100464004,
     "yugipediaIds": [
      1239867
@@ -1772,13 +1075,21 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24324&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#24324"
+   },
    "subtypes": [
     "Link",
     "Effect"
    ],
    "text": {
     "en": {
-     "effect": "2 Effect Monsters\nIf this card is Special Summoned: You can discard 1 card; this card gains this effect based on the discarded card's type (Monster, Spell, Trap).\n● Monster: Gains 800 ATK.\n● Spell: If a monster(s) you control would be destroyed by card effect, you can destroy this card instead.\n● Trap: Once per turn, if a monster(s) is Special Summoned to a zone(s) this card points to: You can destroy all monsters this card points to.\nYou can only use this effect of \"Triad Proteus\" once per turn."
+     "effect": "2 Effect Monsters\nIf this card is Special Summoned: You can discard 1 card; this card gains this effect based on the discarded card's type (Monster, Spell, Trap).\n● Monster: Gains 800 ATK.\n● Spell: If a monster(s) you control would be destroyed by card effect, you can destroy this card instead.\n● Trap: Once per turn, if a monster(s) is Special Summoned to a zone(s) this card points to (except during the Damage Step): You can destroy all monsters this card points to.\nYou can only use this effect of \"Triad Proteus\" once per turn."
+    },
+    "ja": {
+     "effect": "効果モンスター２体\nこのカード名の①の効果は１ターンに１度しか使用できない。\n①：このカードが特殊召喚した場合、手札を１枚捨てて発動できる。捨てたカードの種類（モンスター・魔法・罠）によって、このカードは以下の効果を得る。\n●モンスター：このカードの攻撃力は８００アップする。\n●魔法：自分フィールドのモンスターが効果で破壊される場合、代わりにこのカードを破壊できる。\n●罠：１ターンに１度、このカードのリンク先にモンスターが特殊召喚された場合に発動できる。このカードのリンク先のモンスターを全て破壊する。",
+     "source": "konami"
     }
    },
    "typeline": [
@@ -1795,6 +1106,7 @@
    "hasEffect": true,
    "id": "100464005",
    "identifiers": {
+    "konamiId": 24325,
     "ygoprodeckId": 100464005,
     "yugipediaIds": [
      1239869
@@ -1830,925 +1142,43 @@
      "source": "yugipedia"
     }
    ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24325&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#24325"
+   },
    "spellTrapSubtype": "Normal",
    "text": {
     "en": {
      "effect": "Each player places 2 cards from their Deck on top of their Deck in any order, then they declare a number from 0 to 4, then they excavate the top 2 cards of their Deck. The player(s) whose declared number is the same as the number of monsters among all 4 excavated cards adds 1 of their excavated cards to their hand, also they place the other on the bottom of their Deck. The player(s) whose declared number is not the same places their excavated cards on the bottom of their Deck in any order. You can only activate 1 \"Finger Game\" per turn."
+    },
+    "ja": {
+     "effect": "このカード名のカードは１ターンに１枚しか発動できない。\n①：お互いはそれぞれ自身のデッキからカード２枚を選び、好きな順番でデッキの上に置く。その後、お互いはそれぞれ０・１・２・３・４のいずれかの数字を宣言する。さらにお互いにデッキの上からカードを２枚めくる。その４枚の中のモンスターの数と同じ数を宣言したプレイヤーは、自身がめくったカードの中から１枚を選んで手札に加える。もう１枚をデッキの一番下に戻す。それ以外のプレイヤーは、めくったカードを好きな順番でデッキの下に戻す。",
+     "source": "konami"
     }
    }
   },
   {
-   "archetypes": [
-    "emissary-of-darkness"
-   ],
-   "atk": 1800,
-   "attribute": "dark",
-   "def": 1200,
-   "frame": "effect",
-   "games": [
-    "paper"
-   ],
-   "hasEffect": true,
-   "id": "100465001",
-   "identifiers": {
-    "ygoprodeckId": 100465001,
-    "yugipediaIds": [
-     1235905
-    ]
-   },
-   "images": [
-    {
-     "art": "https://images.ygoprodeck.com/images/cards_cropped/100465001.jpg",
-     "card": "https://images.ygoprodeck.com/images/cards/100465001.jpg",
-     "id": 100465001,
-     "small": "https://images.ygoprodeck.com/images/cards_small/100465001.jpg"
-    }
-   ],
-   "isMatchWinner": false,
-   "isPhysical": true,
-   "isTournamentLegal": true,
-   "isTuner": false,
-   "kind": "monster",
-   "level": 4,
-   "monsterType": "Beast",
-   "name": "Bau the Black Dog Beast",
-   "names": {
-    "en": "Bau the Black Dog Beast",
-    "ja": "黒犬獣バウ"
-   },
-   "ocgDate": "2026-12-19",
-   "prints": [
-    {
-     "artworkId": 100465001,
-     "id": "premium-pack-2027-jp:100465001:27PP-JP001:common",
-     "number": "27PP-JP001",
-     "rarity": "common",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465001,
-     "id": "premium-pack-2027-jp:100465001:27PP-JP001:normal_parallel_rare",
-     "number": "27PP-JP001",
-     "rarity": "normal_parallel_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465001,
-     "id": "premium-pack-2027-jp:100465001:27PP-JP001:secret_rare",
-     "number": "27PP-JP001",
-     "rarity": "secret_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465001,
-     "id": "premium-pack-2027-jp:100465001:27PP-JP001:secret_rare:red",
-     "number": "27PP-JP001",
-     "rarity": "secret_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia",
-     "variant": "red"
-    },
-    {
-     "artworkId": 100465001,
-     "id": "premium-pack-2027-jp:100465001:27PP-JP001:super_rare",
-     "number": "27PP-JP001",
-     "rarity": "super_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    }
-   ],
-   "subtypes": [
-    "Effect"
-   ],
-   "text": {
-    "en": {
-     "effect": "If this card is Normal or Special Summoned: You can add 1 Level 7 or higher DARK monster with 2500 DEF, 1 \"Stairway to the Underworld\", or 1 \"Domain of the Dark Ruler\" from your Deck to your hand. If this card is Tributed or banished: You can target 1 Counter Trap in your GY; add it to your hand. You can only use each effect of \"Bau the Black Dog Beast\" once per turn."
-    }
-   },
-   "typeline": [
-    "Beast",
-    "Effect"
-   ]
-  },
-  {
-   "archetypes": [
-    "emissary-of-darkness"
-   ],
-   "frame": "trap",
-   "games": [
-    "paper"
-   ],
-   "hasEffect": true,
-   "id": "100465002",
-   "identifiers": {
-    "ygoprodeckId": 100465002,
-    "yugipediaIds": [
-     1242300
-    ]
-   },
-   "images": [
-    {
-     "art": "https://images.ygoprodeck.com/images/cards_cropped/100465002.jpg",
-     "card": "https://images.ygoprodeck.com/images/cards/100465002.jpg",
-     "id": 100465002,
-     "small": "https://images.ygoprodeck.com/images/cards_small/100465002.jpg"
-    }
-   ],
-   "isMatchWinner": false,
-   "isPhysical": true,
-   "isTournamentLegal": true,
-   "isTuner": false,
-   "kind": "trap",
-   "name": "Stairway to the Underworld",
-   "names": {
-    "en": "Stairway to the Underworld",
-    "ja": "冥府につづく階段"
-   },
-   "ocgDate": "2026-12-19",
-   "prints": [
-    {
-     "artworkId": 100465002,
-     "id": "premium-pack-2027-jp:100465002:27PP-JP002:common",
-     "number": "27PP-JP002",
-     "rarity": "common",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465002,
-     "id": "premium-pack-2027-jp:100465002:27PP-JP002:normal_parallel_rare",
-     "number": "27PP-JP002",
-     "rarity": "normal_parallel_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465002,
-     "id": "premium-pack-2027-jp:100465002:27PP-JP002:secret_rare",
-     "number": "27PP-JP002",
-     "rarity": "secret_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465002,
-     "id": "premium-pack-2027-jp:100465002:27PP-JP002:secret_rare:red",
-     "number": "27PP-JP002",
-     "rarity": "secret_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia",
-     "variant": "red"
-    },
-    {
-     "artworkId": 100465002,
-     "id": "premium-pack-2027-jp:100465002:27PP-JP002:super_rare",
-     "number": "27PP-JP002",
-     "rarity": "super_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    }
-   ],
-   "spellTrapSubtype": "Normal",
-   "text": {
-    "en": {
-     "effect": "When your opponent activates a monster effect, or their monster declares an attack: Add up to 2 Level 7 or higher DARK monsters with 2500 DEF from your Deck to your hand. If a face-up DARK monster(s) you control is destroyed by battle or card effect while this card is in your GY: You can banish this card, then target 1 face-up monster your opponent controls; negate its effects. You can only use each effect of \"Stairway to the Underworld\" once per turn."
-    }
-   }
-  },
-  {
-   "archetypes": [
-    "emissary-of-darkness"
-   ],
-   "frame": "trap",
-   "games": [
-    "paper"
-   ],
-   "hasEffect": true,
-   "id": "100465003",
-   "identifiers": {
-    "ygoprodeckId": 100465003,
-    "yugipediaIds": [
-     1242301
-    ]
-   },
-   "images": [
-    {
-     "art": "https://images.ygoprodeck.com/images/cards_cropped/100465003.jpg",
-     "card": "https://images.ygoprodeck.com/images/cards/100465003.jpg",
-     "id": 100465003,
-     "small": "https://images.ygoprodeck.com/images/cards_small/100465003.jpg"
-    }
-   ],
-   "isMatchWinner": false,
-   "isPhysical": true,
-   "isTournamentLegal": true,
-   "isTuner": false,
-   "kind": "trap",
-   "name": "Domain of the Dark Ruler",
-   "names": {
-    "en": "Domain of the Dark Ruler",
-    "ja": "冥王の間"
-   },
-   "ocgDate": "2026-12-19",
-   "prints": [
-    {
-     "artworkId": 100465003,
-     "id": "premium-pack-2027-jp:100465003:27PP-JP003:common",
-     "number": "27PP-JP003",
-     "rarity": "common",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465003,
-     "id": "premium-pack-2027-jp:100465003:27PP-JP003:normal_parallel_rare",
-     "number": "27PP-JP003",
-     "rarity": "normal_parallel_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465003,
-     "id": "premium-pack-2027-jp:100465003:27PP-JP003:secret_rare",
-     "number": "27PP-JP003",
-     "rarity": "secret_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465003,
-     "id": "premium-pack-2027-jp:100465003:27PP-JP003:secret_rare:red",
-     "number": "27PP-JP003",
-     "rarity": "secret_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia",
-     "variant": "red"
-    },
-    {
-     "artworkId": 100465003,
-     "id": "premium-pack-2027-jp:100465003:27PP-JP003:super_rare",
-     "number": "27PP-JP003",
-     "rarity": "super_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    }
-   ],
-   "spellTrapSubtype": "Counter",
-   "text": {
-    "en": {
-     "effect": "If you control no monsters, you can activate this card the turn it was Set. When your opponent activates a Spell/Trap Card and you have a Level 7 or higher DARK monster with 2500 DEF in your field or GY: Negate the activation, and if you do, destroy that card, then if this card was activated during your turn, you can apply this effect.\n● Neither player can activate Spell/Trap Cards for the rest of this turn.\nYou can only activate 1 \"Domain of the Dark Ruler\" per turn."
-    }
-   }
-  },
-  {
-   "archetypes": [
-    "cyber"
-   ],
-   "atk": 2400,
-   "attribute": "light",
-   "def": 2100,
-   "frame": "effect",
-   "games": [
-    "paper"
-   ],
-   "hasEffect": true,
-   "id": "100465004",
-   "identifiers": {
-    "ygoprodeckId": 100465004,
-    "yugipediaIds": [
-     1235906
-    ]
-   },
-   "images": [
-    {
-     "art": "https://images.ygoprodeck.com/images/cards_cropped/100465004.jpg",
-     "card": "https://images.ygoprodeck.com/images/cards/100465004.jpg",
-     "id": 100465004,
-     "small": "https://images.ygoprodeck.com/images/cards_small/100465004.jpg"
-    }
-   ],
-   "isMatchWinner": false,
-   "isPhysical": true,
-   "isTournamentLegal": true,
-   "isTuner": false,
-   "kind": "monster",
-   "level": 6,
-   "monsterType": "Machine",
-   "name": "Cyber Struve",
-   "names": {
-    "en": "Cyber Struve",
-    "ja": "サイバー・シュートルーフェ"
-   },
-   "ocgDate": "2026-12-19",
-   "prints": [
-    {
-     "artworkId": 100465004,
-     "id": "premium-pack-2027-jp:100465004:27PP-JP004:common",
-     "number": "27PP-JP004",
-     "rarity": "common",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465004,
-     "id": "premium-pack-2027-jp:100465004:27PP-JP004:normal_parallel_rare",
-     "number": "27PP-JP004",
-     "rarity": "normal_parallel_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465004,
-     "id": "premium-pack-2027-jp:100465004:27PP-JP004:secret_rare",
-     "number": "27PP-JP004",
-     "rarity": "secret_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465004,
-     "id": "premium-pack-2027-jp:100465004:27PP-JP004:secret_rare:red",
-     "number": "27PP-JP004",
-     "rarity": "secret_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia",
-     "variant": "red"
-    },
-    {
-     "artworkId": 100465004,
-     "id": "premium-pack-2027-jp:100465004:27PP-JP004:super_rare",
-     "number": "27PP-JP004",
-     "rarity": "super_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    }
-   ],
-   "subtypes": [
-    "Effect"
-   ],
-   "text": {
-    "en": {
-     "effect": "Cannot be Normal Summoned/Set. Must first be Special Summoned (from your hand) by banishing 1 \"Cyber\" Spell/Trap from your GY. If this card is Special Summoned: You can add 1 of these cards from your Deck to your hand.\n● Machine \"Cyber\" monster, except a Level 6 monster\n● Spell/Trap that mentions \"Cyber Dragon\"\nYou cannot activate monster effects the turn you activate this effect, except Machine \"Cyber\" monsters'. You can only use this effect of \"Cyber Struve\" once per turn."
-    }
-   },
-   "typeline": [
-    "Machine",
-    "Effect"
-   ]
-  },
-  {
-   "archetypes": [
-    "cyber"
-   ],
-   "atk": 2100,
-   "attribute": "light",
-   "def": 1000,
-   "frame": "effect",
-   "games": [
-    "paper"
-   ],
-   "hasEffect": true,
-   "id": "100465005",
-   "identifiers": {
-    "ygoprodeckId": 100465005,
-    "yugipediaIds": [
-     1235911
-    ]
-   },
-   "images": [
-    {
-     "art": "https://images.ygoprodeck.com/images/cards_cropped/100465005.jpg",
-     "card": "https://images.ygoprodeck.com/images/cards/100465005.jpg",
-     "id": 100465005,
-     "small": "https://images.ygoprodeck.com/images/cards_small/100465005.jpg"
-    }
-   ],
-   "isMatchWinner": false,
-   "isPhysical": true,
-   "isTournamentLegal": true,
-   "isTuner": false,
-   "kind": "monster",
-   "level": 5,
-   "monsterType": "Machine",
-   "name": "Cyber Thuban",
-   "names": {
-    "en": "Cyber Thuban",
-    "ja": "サイバー・ツバーン"
-   },
-   "ocgDate": "2026-12-19",
-   "prints": [
-    {
-     "artworkId": 100465005,
-     "id": "premium-pack-2027-jp:100465005:27PP-JP005:common",
-     "number": "27PP-JP005",
-     "rarity": "common",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465005,
-     "id": "premium-pack-2027-jp:100465005:27PP-JP005:normal_parallel_rare",
-     "number": "27PP-JP005",
-     "rarity": "normal_parallel_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465005,
-     "id": "premium-pack-2027-jp:100465005:27PP-JP005:secret_rare",
-     "number": "27PP-JP005",
-     "rarity": "secret_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465005,
-     "id": "premium-pack-2027-jp:100465005:27PP-JP005:secret_rare:red",
-     "number": "27PP-JP005",
-     "rarity": "secret_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia",
-     "variant": "red"
-    },
-    {
-     "artworkId": 100465005,
-     "id": "premium-pack-2027-jp:100465005:27PP-JP005:super_rare",
-     "number": "27PP-JP005",
-     "rarity": "super_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    }
-   ],
-   "subtypes": [
-    "Effect"
-   ],
-   "text": {
-    "en": {
-     "effect": "Cannot be Normal Summoned/Set. Must first be Special Summoned (from your hand) by banishing 1 \"Cyber\" Spell/Trap from your GY. If this card is Special Summoned: You can add 1 Machine \"Cyber\" monster from your Deck to your hand, except \"Cyber Thuban\". If this card is sent to the GY: You can activate this effect; your opponent cannot activate cards or effects when you Special Summon a Level 10 LIGHT Machine monster(s) this turn. You can only use each effect of \"Cyber Thuban\" once per turn."
-    }
-   },
-   "typeline": [
-    "Machine",
-    "Effect"
-   ]
-  },
-  {
-   "archetypes": [
-    "cyber"
-   ],
-   "atk": 1000,
-   "attribute": "light",
-   "def": 1600,
-   "frame": "effect",
-   "games": [
-    "paper"
-   ],
-   "hasEffect": true,
-   "id": "100465006",
-   "identifiers": {
-    "ygoprodeckId": 100465006,
-    "yugipediaIds": [
-     1242302
-    ]
-   },
-   "images": [
-    {
-     "art": "https://images.ygoprodeck.com/images/cards_cropped/100465006.jpg",
-     "card": "https://images.ygoprodeck.com/images/cards/100465006.jpg",
-     "id": 100465006,
-     "small": "https://images.ygoprodeck.com/images/cards_small/100465006.jpg"
-    }
-   ],
-   "isMatchWinner": false,
-   "isPhysical": true,
-   "isTournamentLegal": true,
-   "isTuner": false,
-   "kind": "monster",
-   "level": 4,
-   "monsterType": "Machine",
-   "name": "Cyber Alnair",
-   "names": {
-    "en": "Cyber Alnair",
-    "ja": "サイバー・アルナイル"
-   },
-   "ocgDate": "2026-12-19",
-   "prints": [
-    {
-     "artworkId": 100465006,
-     "id": "premium-pack-2027-jp:100465006:27PP-JP006:common",
-     "number": "27PP-JP006",
-     "rarity": "common",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465006,
-     "id": "premium-pack-2027-jp:100465006:27PP-JP006:normal_parallel_rare",
-     "number": "27PP-JP006",
-     "rarity": "normal_parallel_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465006,
-     "id": "premium-pack-2027-jp:100465006:27PP-JP006:secret_rare",
-     "number": "27PP-JP006",
-     "rarity": "secret_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465006,
-     "id": "premium-pack-2027-jp:100465006:27PP-JP006:secret_rare:red",
-     "number": "27PP-JP006",
-     "rarity": "secret_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia",
-     "variant": "red"
-    },
-    {
-     "artworkId": 100465006,
-     "id": "premium-pack-2027-jp:100465006:27PP-JP006:super_rare",
-     "number": "27PP-JP006",
-     "rarity": "super_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    }
-   ],
-   "subtypes": [
-    "Effect"
-   ],
-   "text": {
-    "en": {
-     "effect": "Cannot be Normal Summoned/Set. Must first be Special Summoned (from your hand) while you control a Machine \"Cyber\" monster. If this card is Special Summoned: You can add 1 \"Cyber Emergency\" from your Deck to your hand. If this card is banished: You can activate this effect; during the End Phase of this turn, shuffle up to 7 of your banished Machine \"Cyber\" monsters into the Deck. You can only use each effect of \"Cyber Alnair\" once per turn."
-    }
-   },
-   "typeline": [
-    "Machine",
-    "Effect"
-   ]
-  },
-  {
-   "archetypes": [
-    "cyber"
-   ],
-   "atk": 0,
-   "attribute": "light",
-   "def": 2000,
-   "frame": "effect",
-   "games": [
-    "paper"
-   ],
-   "hasEffect": true,
-   "id": "100465007",
-   "identifiers": {
-    "ygoprodeckId": 100465007,
-    "yugipediaIds": [
-     1242303
-    ]
-   },
-   "images": [
-    {
-     "art": "https://images.ygoprodeck.com/images/cards_cropped/100465007.jpg",
-     "card": "https://images.ygoprodeck.com/images/cards/100465007.jpg",
-     "id": 100465007,
-     "small": "https://images.ygoprodeck.com/images/cards_small/100465007.jpg"
-    }
-   ],
-   "isMatchWinner": false,
-   "isPhysical": true,
-   "isTournamentLegal": true,
-   "isTuner": false,
-   "kind": "monster",
-   "level": 4,
-   "monsterType": "Machine",
-   "name": "Cyber Alsafi",
-   "names": {
-    "en": "Cyber Alsafi",
-    "ja": "サイバー・アルサーフィ"
-   },
-   "ocgDate": "2026-12-19",
-   "prints": [
-    {
-     "artworkId": 100465007,
-     "id": "premium-pack-2027-jp:100465007:27PP-JP007:common",
-     "number": "27PP-JP007",
-     "rarity": "common",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465007,
-     "id": "premium-pack-2027-jp:100465007:27PP-JP007:normal_parallel_rare",
-     "number": "27PP-JP007",
-     "rarity": "normal_parallel_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465007,
-     "id": "premium-pack-2027-jp:100465007:27PP-JP007:secret_rare",
-     "number": "27PP-JP007",
-     "rarity": "secret_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465007,
-     "id": "premium-pack-2027-jp:100465007:27PP-JP007:secret_rare:red",
-     "number": "27PP-JP007",
-     "rarity": "secret_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia",
-     "variant": "red"
-    },
-    {
-     "artworkId": 100465007,
-     "id": "premium-pack-2027-jp:100465007:27PP-JP007:super_rare",
-     "number": "27PP-JP007",
-     "rarity": "super_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    }
-   ],
-   "subtypes": [
-    "Effect"
-   ],
-   "text": {
-    "en": {
-     "effect": "Cannot be Normal Summoned/Set. Must first be Special Summoned (from your hand) while you control a Machine \"Cyber\" monster. If this card is Special Summoned: You can add 1 \"Born from Draconis\" from your Deck to your hand. If this card is banished: You can activate this effect; until the end of your turn, the next battle damage your Level 10 LIGHT Machine monster inflicts to your opponent is doubled. You can only use each effect of \"Cyber Alsafi\" once per turn."
-    }
-   },
-   "typeline": [
-    "Machine",
-    "Effect"
-   ]
-  },
-  {
-   "archetypes": [
-    "infernity"
-   ],
-   "atk": 1100,
-   "attribute": "dark",
-   "def": 0,
-   "frame": "effect",
-   "games": [
-    "paper"
-   ],
-   "hasEffect": true,
-   "id": "100465008",
-   "identifiers": {
-    "ygoprodeckId": 100465008,
-    "yugipediaIds": [
-     1242304
-    ]
-   },
-   "images": [
-    {
-     "art": "https://images.ygoprodeck.com/images/cards_cropped/100465008.jpg",
-     "card": "https://images.ygoprodeck.com/images/cards/100465008.jpg",
-     "id": 100465008,
-     "small": "https://images.ygoprodeck.com/images/cards_small/100465008.jpg"
-    }
-   ],
-   "isMatchWinner": false,
-   "isPhysical": true,
-   "isTournamentLegal": true,
-   "isTuner": false,
-   "kind": "monster",
-   "level": 3,
-   "monsterType": "Fiend",
-   "name": "Infernity Spear Bearer",
-   "names": {
-    "en": "Infernity Spear Bearer",
-    "ja": "インフェルニティ・スピアベアラー"
-   },
-   "ocgDate": "2026-12-19",
-   "prints": [
-    {
-     "artworkId": 100465008,
-     "id": "premium-pack-2027-jp:100465008:27PP-JP008:common",
-     "number": "27PP-JP008",
-     "rarity": "common",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465008,
-     "id": "premium-pack-2027-jp:100465008:27PP-JP008:normal_parallel_rare",
-     "number": "27PP-JP008",
-     "rarity": "normal_parallel_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465008,
-     "id": "premium-pack-2027-jp:100465008:27PP-JP008:secret_rare",
-     "number": "27PP-JP008",
-     "rarity": "secret_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465008,
-     "id": "premium-pack-2027-jp:100465008:27PP-JP008:secret_rare:red",
-     "number": "27PP-JP008",
-     "rarity": "secret_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia",
-     "variant": "red"
-    },
-    {
-     "artworkId": 100465008,
-     "id": "premium-pack-2027-jp:100465008:27PP-JP008:super_rare",
-     "number": "27PP-JP008",
-     "rarity": "super_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    }
-   ],
-   "subtypes": [
-    "Effect"
-   ],
-   "text": {
-    "en": {
-     "effect": "Gains 800 ATK while you have no cards in your hand. You can only use each of the following effects of \"Infernity Spear Bearer\" once per turn. If this card is Normal Summoned: You can Special Summon 1 \"Infernity\" monster with 0 ATK from your Deck, also you cannot Special Summon from the Extra Deck for the rest of this turn, except Synchro Monsters. You can banish this card and 1 other \"Infernity\" card from your GY; send 1 \"Void\" Spell/Trap from your Deck to the GY."
-    }
-   },
-   "typeline": [
-    "Fiend",
-    "Effect"
-   ]
-  },
-  {
-   "archetypes": [
-    "infernity"
-   ],
-   "atk": 0,
-   "attribute": "dark",
-   "def": 1100,
-   "frame": "effect",
-   "games": [
-    "paper"
-   ],
-   "hasEffect": true,
-   "id": "100465009",
-   "identifiers": {
-    "ygoprodeckId": 100465009,
-    "yugipediaIds": [
-     1242305
-    ]
-   },
-   "images": [
-    {
-     "art": "https://images.ygoprodeck.com/images/cards_cropped/100465009.jpg",
-     "card": "https://images.ygoprodeck.com/images/cards/100465009.jpg",
-     "id": 100465009,
-     "small": "https://images.ygoprodeck.com/images/cards_small/100465009.jpg"
-    }
-   ],
-   "isMatchWinner": false,
-   "isPhysical": true,
-   "isTournamentLegal": true,
-   "isTuner": false,
-   "kind": "monster",
-   "level": 3,
-   "monsterType": "Fiend",
-   "name": "Infernity Shield Bearer",
-   "names": {
-    "en": "Infernity Shield Bearer",
-    "ja": "インフェルニティ・シールドベアラー"
-   },
-   "ocgDate": "2026-12-19",
-   "prints": [
-    {
-     "artworkId": 100465009,
-     "id": "premium-pack-2027-jp:100465009:27PP-JP009:common",
-     "number": "27PP-JP009",
-     "rarity": "common",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465009,
-     "id": "premium-pack-2027-jp:100465009:27PP-JP009:normal_parallel_rare",
-     "number": "27PP-JP009",
-     "rarity": "normal_parallel_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465009,
-     "id": "premium-pack-2027-jp:100465009:27PP-JP009:secret_rare",
-     "number": "27PP-JP009",
-     "rarity": "secret_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465009,
-     "id": "premium-pack-2027-jp:100465009:27PP-JP009:secret_rare:red",
-     "number": "27PP-JP009",
-     "rarity": "secret_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia",
-     "variant": "red"
-    },
-    {
-     "artworkId": 100465009,
-     "id": "premium-pack-2027-jp:100465009:27PP-JP009:super_rare",
-     "number": "27PP-JP009",
-     "rarity": "super_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    }
-   ],
-   "subtypes": [
-    "Effect"
-   ],
-   "text": {
-    "en": {
-     "effect": "Gains 800 DEF while you have no cards in your hand. You can only use each of the following effects of \"Infernity Shield Bearer\" once per turn. If this card is Normal Summoned: You can Special Summon 1 \"Infernity\" monster with 0 DEF from your hand or GY, also you cannot Special Summon from the Extra Deck for the rest of this turn, except Synchro Monsters. You can banish this card from your GY; add 1 Level 5 or higher \"Infernity\" monster from your Deck or GY to your hand."
-    }
-   },
-   "typeline": [
-    "Fiend",
-    "Effect"
-   ]
-  },
-  {
-   "archetypes": [
-    "duel-dragon"
-   ],
    "atk": 3000,
    "attribute": "dark",
-   "def": 3000,
-   "frame": "synchro",
+   "def": 2400,
+   "frame": "effect",
    "games": [
     "paper"
    ],
    "hasEffect": true,
-   "id": "100465010",
+   "id": "100466001",
    "identifiers": {
-    "ygoprodeckId": 100465010,
+    "ygoprodeckId": 100466001,
     "yugipediaIds": [
-     1242325
+     1250653
     ]
    },
    "images": [
     {
-     "art": "https://images.ygoprodeck.com/images/cards_cropped/100465010.jpg",
-     "card": "https://images.ygoprodeck.com/images/cards/100465010.jpg",
-     "id": 100465010,
-     "small": "https://images.ygoprodeck.com/images/cards_small/100465010.jpg"
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/100466001.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/100466001.jpg",
+     "id": 100466001,
+     "small": "https://images.ygoprodeck.com/images/cards_small/100466001.jpg"
     }
    ],
    "isMatchWinner": false,
@@ -2757,98 +1187,96 @@
    "isTuner": false,
    "kind": "monster",
    "level": 8,
-   "monsterType": "Dragon",
-   "name": "Void Ogre Dragon Zero",
+   "monsterType": "Fiend",
+   "name": "Ka Diabound",
    "names": {
-    "en": "Void Ogre Dragon Zero",
-    "ja": "煉獄龍 オーガ・ドラグーン・零式"
+    "en": "Ka Diabound",
+    "ja": "精霊獣ディアバウンド"
    },
-   "ocgDate": "2026-12-19",
+   "ocgDate": "2027-02-27",
    "prints": [
     {
-     "artworkId": 100465010,
-     "id": "premium-pack-2027-jp:100465010:27PP-JP010:common",
-     "number": "27PP-JP010",
-     "rarity": "common",
+     "artworkId": 100466001,
+     "id": "rarity-collection-climax-scene-edition-jp:100466001:RC05-JP001:grand_master_rare",
+     "number": "RC05-JP001",
+     "rarity": "grand_master_rare",
      "region": "JP",
-     "set": "premium-pack-2027-jp",
+     "set": "rarity-collection-climax-scene-edition-jp",
      "source": "yugipedia"
     },
     {
-     "artworkId": 100465010,
-     "id": "premium-pack-2027-jp:100465010:27PP-JP010:normal_parallel_rare",
-     "number": "27PP-JP010",
-     "rarity": "normal_parallel_rare",
+     "artworkId": 100466001,
+     "id": "rarity-collection-climax-scene-edition-jp:100466001:RC05-JP001:prismatic_secret",
+     "number": "RC05-JP001",
+     "rarity": "prismatic_secret",
      "region": "JP",
-     "set": "premium-pack-2027-jp",
+     "set": "rarity-collection-climax-scene-edition-jp",
      "source": "yugipedia"
     },
     {
-     "artworkId": 100465010,
-     "id": "premium-pack-2027-jp:100465010:27PP-JP010:secret_rare",
-     "number": "27PP-JP010",
+     "artworkId": 100466001,
+     "id": "rarity-collection-climax-scene-edition-jp:100466001:RC05-JP001:secret_rare",
+     "number": "RC05-JP001",
      "rarity": "secret_rare",
      "region": "JP",
-     "set": "premium-pack-2027-jp",
+     "set": "rarity-collection-climax-scene-edition-jp",
      "source": "yugipedia"
     },
     {
-     "artworkId": 100465010,
-     "id": "premium-pack-2027-jp:100465010:27PP-JP010:secret_rare:red",
-     "number": "27PP-JP010",
-     "rarity": "secret_rare",
+     "artworkId": 100466001,
+     "id": "rarity-collection-climax-scene-edition-jp:100466001:RC05-JP001:ultra_rare",
+     "number": "RC05-JP001",
+     "rarity": "ultra_rare",
      "region": "JP",
-     "set": "premium-pack-2027-jp",
+     "set": "rarity-collection-climax-scene-edition-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 100466001,
+     "id": "rarity-collection-climax-scene-edition-jp:100466001:RC05-JP001:ultra_rare:extended-art",
+     "number": "RC05-JP001",
+     "rarity": "ultra_rare",
+     "region": "JP",
+     "set": "rarity-collection-climax-scene-edition-jp",
      "source": "yugipedia",
-     "variant": "red"
-    },
-    {
-     "artworkId": 100465010,
-     "id": "premium-pack-2027-jp:100465010:27PP-JP010:super_rare",
-     "number": "27PP-JP010",
-     "rarity": "super_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
+     "variant": "extended-art"
     }
    ],
    "subtypes": [
-    "Synchro",
     "Effect"
    ],
    "text": {
     "en": {
-     "effect": "1 DARK Tuner + 2+ non-Tuners\nCannot be destroyed by card effects while you have a DARK monster with 0 ATK or DEF in your GY. You can only use each of the following effects of \"Void Ogre Dragon Zero\" once per turn. If this card is Synchro Summoned: You can send 1 \"Infernity\" monster from your Deck to the GY. When your opponent activates a card or effect and you have no cards in your hand (Quick Effect): You can negate the activation, and if you do, destroy that card, and if you do that, this card gains 500 ATK."
+     "effect": "This card that was Special Summoned from the GY gains 100 ATK for each monster in the GYs. You can only use each of the following effects of \"Ka Diabound\" once per turn. If this card is in your hand: You can target 1 monster on the field; destroy it, and if you do, Special Summon this card, also you cannot Special Summon for the rest of this turn, except Fiend or Zombie monsters. If this card is Special Summoned: You can add 1 \"Spiral Wave\" or \"Shadow Camouflage\" from your Deck to your hand."
     }
    },
    "typeline": [
-    "Dragon",
-    "Synchro",
+    "Fiend",
     "Effect"
    ]
   },
   {
    "archetypes": [
-    "void"
+    "signature-move"
    ],
    "frame": "trap",
    "games": [
     "paper"
    ],
    "hasEffect": true,
-   "id": "100465011",
+   "id": "100466007",
    "identifiers": {
-    "ygoprodeckId": 100465011,
+    "ygoprodeckId": 100466007,
     "yugipediaIds": [
-     1242306
+     1250654
     ]
    },
    "images": [
     {
-     "art": "https://images.ygoprodeck.com/images/cards_cropped/100465011.jpg",
-     "card": "https://images.ygoprodeck.com/images/cards/100465011.jpg",
-     "id": 100465011,
-     "small": "https://images.ygoprodeck.com/images/cards_small/100465011.jpg"
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/100466007.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/100466007.jpg",
+     "id": 100466007,
+     "small": "https://images.ygoprodeck.com/images/cards_small/100466007.jpg"
     }
    ],
    "isMatchWinner": false,
@@ -2856,933 +1284,143 @@
    "isTournamentLegal": true,
    "isTuner": false,
    "kind": "trap",
-   "name": "Zero Gate of the Void",
+   "name": "Spiral Wave",
    "names": {
-    "en": "Zero Gate of the Void",
-    "ja": "煉獄の零門"
+    "en": "Spiral Wave",
+    "ja": "螺旋波動"
    },
-   "ocgDate": "2026-12-19",
+   "ocgDate": "2027-02-27",
    "prints": [
     {
-     "artworkId": 100465011,
-     "id": "premium-pack-2027-jp:100465011:27PP-JP011:common",
-     "number": "27PP-JP011",
-     "rarity": "common",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465011,
-     "id": "premium-pack-2027-jp:100465011:27PP-JP011:normal_parallel_rare",
-     "number": "27PP-JP011",
-     "rarity": "normal_parallel_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465011,
-     "id": "premium-pack-2027-jp:100465011:27PP-JP011:secret_rare",
-     "number": "27PP-JP011",
+     "artworkId": 100466007,
+     "id": "rarity-collection-climax-scene-edition-jp:100466007:RC05-JP007:secret_rare",
+     "number": "RC05-JP007",
      "rarity": "secret_rare",
      "region": "JP",
-     "set": "premium-pack-2027-jp",
+     "set": "rarity-collection-climax-scene-edition-jp",
      "source": "yugipedia"
     },
     {
-     "artworkId": 100465011,
-     "id": "premium-pack-2027-jp:100465011:27PP-JP011:secret_rare:red",
-     "number": "27PP-JP011",
-     "rarity": "secret_rare",
+     "artworkId": 100466007,
+     "id": "rarity-collection-climax-scene-edition-jp:100466007:RC05-JP007:ultra_rare",
+     "number": "RC05-JP007",
+     "rarity": "ultra_rare",
      "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia",
-     "variant": "red"
-    },
-    {
-     "artworkId": 100465011,
-     "id": "premium-pack-2027-jp:100465011:27PP-JP011:super_rare",
-     "number": "27PP-JP011",
-     "rarity": "super_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
+     "set": "rarity-collection-climax-scene-edition-jp",
      "source": "yugipedia"
     }
    ],
    "spellTrapSubtype": "Normal",
    "text": {
     "en": {
-     "effect": "Skip your next Draw Phase. When an opponent's monster with ATK greater than or equal to your LP declares a direct attack and you have no cards in your hand: You can banish this card from your GY; negate the attack, and if you do, Special Summon 1 \"Void Ogre Dragon\" monster from your Extra Deck (this is treated as a Synchro Summon). While it is face-up in the Monster Zone, you take no damage. When it leaves the field, take 4000 damage."
+     "effect": "If you control a Level 8 Fiend monster: Destroy all face-up cards your opponent controls. You can banish this card from your GY, then target 1 Level 8 Fiend monster in your GY; Special Summon it, then you can discard 1 card, and if you do, destroy 1 card your opponent controls. You can only use 1 \"Spiral Wave\" effect per turn, and only once that turn."
     }
    }
   },
   {
-   "archetypes": [
-    "spider"
-   ],
-   "atk": 1700,
-   "attribute": "light",
-   "def": 0,
-   "frame": "effect",
+   "frame": "trap",
    "games": [
     "paper"
    ],
    "hasEffect": true,
-   "id": "100465012",
+   "id": "100466008",
    "identifiers": {
-    "ygoprodeckId": 100465012,
+    "ygoprodeckId": 100466008,
     "yugipediaIds": [
-     1242307
+     1250655
     ]
    },
    "images": [
     {
-     "art": "https://images.ygoprodeck.com/images/cards_cropped/100465012.jpg",
-     "card": "https://images.ygoprodeck.com/images/cards/100465012.jpg",
-     "id": 100465012,
-     "small": "https://images.ygoprodeck.com/images/cards_small/100465012.jpg"
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/100466008.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/100466008.jpg",
+     "id": 100466008,
+     "small": "https://images.ygoprodeck.com/images/cards_small/100466008.jpg"
     }
    ],
    "isMatchWinner": false,
    "isPhysical": true,
    "isTournamentLegal": true,
    "isTuner": false,
-   "kind": "monster",
-   "level": 4,
-   "monsterType": "Insect",
-   "name": "Rainbow Spider",
+   "kind": "trap",
+   "name": "Shadow Camouflage",
    "names": {
-    "en": "Rainbow Spider",
-    "ja": "レインボー・スパイダー"
+    "en": "Shadow Camouflage",
+    "ja": "闇迷彩"
    },
-   "ocgDate": "2026-12-19",
+   "ocgDate": "2027-02-27",
    "prints": [
     {
-     "artworkId": 100465012,
-     "id": "premium-pack-2027-jp:100465012:27PP-JP012:common",
-     "number": "27PP-JP012",
-     "rarity": "common",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465012,
-     "id": "premium-pack-2027-jp:100465012:27PP-JP012:normal_parallel_rare",
-     "number": "27PP-JP012",
-     "rarity": "normal_parallel_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465012,
-     "id": "premium-pack-2027-jp:100465012:27PP-JP012:secret_rare",
-     "number": "27PP-JP012",
+     "artworkId": 100466008,
+     "id": "rarity-collection-climax-scene-edition-jp:100466008:RC05-JP008:secret_rare",
+     "number": "RC05-JP008",
      "rarity": "secret_rare",
      "region": "JP",
-     "set": "premium-pack-2027-jp",
+     "set": "rarity-collection-climax-scene-edition-jp",
      "source": "yugipedia"
     },
     {
-     "artworkId": 100465012,
-     "id": "premium-pack-2027-jp:100465012:27PP-JP012:secret_rare:red",
-     "number": "27PP-JP012",
-     "rarity": "secret_rare",
+     "artworkId": 100466008,
+     "id": "rarity-collection-climax-scene-edition-jp:100466008:RC05-JP008:ultra_rare",
+     "number": "RC05-JP008",
+     "rarity": "ultra_rare",
      "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia",
-     "variant": "red"
-    },
-    {
-     "artworkId": 100465012,
-     "id": "premium-pack-2027-jp:100465012:27PP-JP012:super_rare",
-     "number": "27PP-JP012",
-     "rarity": "super_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    }
-   ],
-   "subtypes": [
-    "Effect"
-   ],
-   "text": {
-    "en": {
-     "effect": "If this card is Normal Summoned: You can Special Summon 1 Level 4 Insect monster from your hand or GY. You can banish this card from your GY, then target 1 Insect Xyz Monster you control; detach 1 material from that monster you control, and if you do, Special Summon from your Extra Deck, 1 \"Number\" monster that is 1 Rank higher than that monster, by using it as material (this is treated as an Xyz Summon, transfer its materials), also you cannot Special Summon for the rest of this turn. You can only use each effect of \"Rainbow Spider\" once per turn."
-    }
-   },
-   "typeline": [
-    "Insect",
-    "Effect"
-   ]
-  },
-  {
-   "atk": 0,
-   "attribute": "earth",
-   "def": 2000,
-   "frame": "effect",
-   "games": [
-    "paper"
-   ],
-   "hasEffect": true,
-   "id": "100465013",
-   "identifiers": {
-    "ygoprodeckId": 100465013,
-    "yugipediaIds": [
-     1242308
-    ]
-   },
-   "images": [
-    {
-     "art": "https://images.ygoprodeck.com/images/cards_cropped/100465013.jpg",
-     "card": "https://images.ygoprodeck.com/images/cards/100465013.jpg",
-     "id": 100465013,
-     "small": "https://images.ygoprodeck.com/images/cards_small/100465013.jpg"
-    }
-   ],
-   "isMatchWinner": false,
-   "isPhysical": true,
-   "isTournamentLegal": true,
-   "isTuner": false,
-   "kind": "monster",
-   "level": 4,
-   "monsterType": "Insect",
-   "name": "Beetle Gardna",
-   "names": {
-    "en": "Beetle Gardna",
-    "ja": "ビートル・ガードナー"
-   },
-   "ocgDate": "2026-12-19",
-   "prints": [
-    {
-     "artworkId": 100465013,
-     "id": "premium-pack-2027-jp:100465013:27PP-JP013:common",
-     "number": "27PP-JP013",
-     "rarity": "common",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465013,
-     "id": "premium-pack-2027-jp:100465013:27PP-JP013:normal_parallel_rare",
-     "number": "27PP-JP013",
-     "rarity": "normal_parallel_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465013,
-     "id": "premium-pack-2027-jp:100465013:27PP-JP013:secret_rare",
-     "number": "27PP-JP013",
-     "rarity": "secret_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465013,
-     "id": "premium-pack-2027-jp:100465013:27PP-JP013:secret_rare:red",
-     "number": "27PP-JP013",
-     "rarity": "secret_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia",
-     "variant": "red"
-    },
-    {
-     "artworkId": 100465013,
-     "id": "premium-pack-2027-jp:100465013:27PP-JP013:super_rare",
-     "number": "27PP-JP013",
-     "rarity": "super_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    }
-   ],
-   "subtypes": [
-    "Effect"
-   ],
-   "text": {
-    "en": {
-     "effect": "If this card is Normal Summoned or flipped face-up: You can target 1 monster in your opponent's GY; Special Summon it to your field in Defense Position, but its effects are negated, also it becomes an Insect monster. If this card is sent to the GY and you control a face-up non-Insect monster: You can banish 1 face-up monster on the field until the End Phase. You can only use each effect of \"Beetle Gardna\" once per turn."
-    }
-   },
-   "typeline": [
-    "Insect",
-    "Effect"
-   ]
-  },
-  {
-   "archetypes": [
-    "spider"
-   ],
-   "frame": "spell",
-   "games": [
-    "paper"
-   ],
-   "hasEffect": true,
-   "id": "100465014",
-   "identifiers": {
-    "ygoprodeckId": 100465014,
-    "yugipediaIds": [
-     1242309
-    ]
-   },
-   "images": [
-    {
-     "art": "https://images.ygoprodeck.com/images/cards_cropped/100465014.jpg",
-     "card": "https://images.ygoprodeck.com/images/cards/100465014.jpg",
-     "id": 100465014,
-     "small": "https://images.ygoprodeck.com/images/cards_small/100465014.jpg"
-    }
-   ],
-   "isMatchWinner": false,
-   "isPhysical": true,
-   "isTournamentLegal": true,
-   "isTuner": false,
-   "kind": "spell",
-   "name": "Arachno-Cannibalism",
-   "names": {
-    "en": "Arachno-Cannibalism",
-    "ja": "スパイダー・イート・スパイダー"
-   },
-   "ocgDate": "2026-12-19",
-   "prints": [
-    {
-     "artworkId": 100465014,
-     "id": "premium-pack-2027-jp:100465014:27PP-JP014:common",
-     "number": "27PP-JP014",
-     "rarity": "common",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465014,
-     "id": "premium-pack-2027-jp:100465014:27PP-JP014:normal_parallel_rare",
-     "number": "27PP-JP014",
-     "rarity": "normal_parallel_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465014,
-     "id": "premium-pack-2027-jp:100465014:27PP-JP014:secret_rare",
-     "number": "27PP-JP014",
-     "rarity": "secret_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465014,
-     "id": "premium-pack-2027-jp:100465014:27PP-JP014:secret_rare:red",
-     "number": "27PP-JP014",
-     "rarity": "secret_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia",
-     "variant": "red"
-    },
-    {
-     "artworkId": 100465014,
-     "id": "premium-pack-2027-jp:100465014:27PP-JP014:super_rare",
-     "number": "27PP-JP014",
-     "rarity": "super_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    }
-   ],
-   "spellTrapSubtype": "Normal",
-   "text": {
-    "en": {
-     "effect": "Tribute 1 Insect monster from your hand or field; increase the Levels of all Insect monsters you currently control by the Level the Tributed monster had, then you can add 1 Insect monster from your Deck to your hand with the same Level as an Insect monster you control. You can banish this card from your GY and Tribute 1 Insect monster; draw 1 card. You can only use each effect of \"Arachno-Cannibalism\" once per turn."
-    }
-   }
-  },
-  {
-   "archetypes": [
-    "white"
-   ],
-   "frame": "spell",
-   "games": [
-    "paper"
-   ],
-   "hasEffect": true,
-   "id": "100465015",
-   "identifiers": {
-    "ygoprodeckId": 100465015,
-    "yugipediaIds": [
-     1242310
-    ]
-   },
-   "images": [
-    {
-     "art": "https://images.ygoprodeck.com/images/cards_cropped/100465015.jpg",
-     "card": "https://images.ygoprodeck.com/images/cards/100465015.jpg",
-     "id": 100465015,
-     "small": "https://images.ygoprodeck.com/images/cards_small/100465015.jpg"
-    }
-   ],
-   "isMatchWinner": false,
-   "isPhysical": true,
-   "isTournamentLegal": true,
-   "isTuner": false,
-   "kind": "spell",
-   "name": "White Prosperity",
-   "names": {
-    "en": "White Prosperity",
-    "ja": "白の繁栄"
-   },
-   "ocgDate": "2026-12-19",
-   "prints": [
-    {
-     "artworkId": 100465015,
-     "id": "premium-pack-2027-jp:100465015:27PP-JP015:common",
-     "number": "27PP-JP015",
-     "rarity": "common",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465015,
-     "id": "premium-pack-2027-jp:100465015:27PP-JP015:normal_parallel_rare",
-     "number": "27PP-JP015",
-     "rarity": "normal_parallel_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465015,
-     "id": "premium-pack-2027-jp:100465015:27PP-JP015:secret_rare",
-     "number": "27PP-JP015",
-     "rarity": "secret_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465015,
-     "id": "premium-pack-2027-jp:100465015:27PP-JP015:secret_rare:red",
-     "number": "27PP-JP015",
-     "rarity": "secret_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia",
-     "variant": "red"
-    },
-    {
-     "artworkId": 100465015,
-     "id": "premium-pack-2027-jp:100465015:27PP-JP015:super_rare",
-     "number": "27PP-JP015",
-     "rarity": "super_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    }
-   ],
-   "spellTrapSubtype": "Normal",
-   "text": {
-    "en": {
-     "effect": "Special Summon up to 2 Level 4 or lower WATER monsters from your hand, then if you control 2 or more monsters with the same name, you can treat 1 of them as a Tuner. If a WATER monster(s) is Special Summoned from your GY while this card is in your GY, and you have another monster in your field or GY with the same name as 1 of them: You can banish this card from your GY; draw 2 cards. You can only use each effect of \"White Prosperity\" once per turn."
-    }
-   }
-  },
-  {
-   "archetypes": [
-    "white"
-   ],
-   "frame": "spell",
-   "games": [
-    "paper"
-   ],
-   "hasEffect": true,
-   "id": "100465016",
-   "identifiers": {
-    "ygoprodeckId": 100465016,
-    "yugipediaIds": [
-     1242311
-    ]
-   },
-   "images": [
-    {
-     "art": "https://images.ygoprodeck.com/images/cards_cropped/100465016.jpg",
-     "card": "https://images.ygoprodeck.com/images/cards/100465016.jpg",
-     "id": 100465016,
-     "small": "https://images.ygoprodeck.com/images/cards_small/100465016.jpg"
-    }
-   ],
-   "isMatchWinner": false,
-   "isPhysical": true,
-   "isTournamentLegal": true,
-   "isTuner": false,
-   "kind": "spell",
-   "name": "White Nightmare",
-   "names": {
-    "en": "White Nightmare",
-    "ja": "白の悪夢"
-   },
-   "ocgDate": "2026-12-19",
-   "prints": [
-    {
-     "artworkId": 100465016,
-     "id": "premium-pack-2027-jp:100465016:27PP-JP016:common",
-     "number": "27PP-JP016",
-     "rarity": "common",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465016,
-     "id": "premium-pack-2027-jp:100465016:27PP-JP016:normal_parallel_rare",
-     "number": "27PP-JP016",
-     "rarity": "normal_parallel_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465016,
-     "id": "premium-pack-2027-jp:100465016:27PP-JP016:secret_rare",
-     "number": "27PP-JP016",
-     "rarity": "secret_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465016,
-     "id": "premium-pack-2027-jp:100465016:27PP-JP016:secret_rare:red",
-     "number": "27PP-JP016",
-     "rarity": "secret_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia",
-     "variant": "red"
-    },
-    {
-     "artworkId": 100465016,
-     "id": "premium-pack-2027-jp:100465016:27PP-JP016:super_rare",
-     "number": "27PP-JP016",
-     "rarity": "super_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
+     "set": "rarity-collection-climax-scene-edition-jp",
      "source": "yugipedia"
     }
    ],
    "spellTrapSubtype": "Continuous",
    "text": {
     "en": {
-     "effect": "Your WATER monsters with 3000 or more ATK can make up to 2 attacks on monsters during each Battle Phase. You can only use each of the following effects of \"White Nightmare\" once per turn. You can send any number of WATER monsters from your hand to the GY; WATER monsters you control gain 500 ATK for each monster sent to the GY this way for the rest of this turn. If this card is sent to the GY: You can Special Summon 1 WATER monster from your GY in Defense Position, and if you do, it is treated as a Tuner."
+     "effect": "Once per turn: You can target 1 Level 8 Fiend monster you control; send it to the GY, then you can Special Summon it. If a Fiend monster(s) you control would be destroyed by an opponent's card effect, you can send this card to the GY instead. If this card is in your GY: You can place 1 of your banished Traps on the bottom of the Deck; Set this card. You can only use this effect of \"Shadow Camouflage\" once per turn."
     }
    }
   },
   {
-   "archetypes": [
-    "white"
-   ],
-   "frame": "trap",
-   "games": [
-    "paper"
-   ],
-   "hasEffect": true,
-   "id": "100465017",
-   "identifiers": {
-    "ygoprodeckId": 100465017,
-    "yugipediaIds": [
-     1242313
-    ]
-   },
-   "images": [
-    {
-     "art": "https://images.ygoprodeck.com/images/cards_cropped/100465017.jpg",
-     "card": "https://images.ygoprodeck.com/images/cards/100465017.jpg",
-     "id": 100465017,
-     "small": "https://images.ygoprodeck.com/images/cards_small/100465017.jpg"
-    }
-   ],
-   "isMatchWinner": false,
-   "isPhysical": true,
-   "isTournamentLegal": true,
-   "isTuner": false,
-   "kind": "trap",
-   "name": "White Line",
-   "names": {
-    "en": "White Line",
-    "ja": "白の防衛線"
-   },
-   "ocgDate": "2026-12-19",
-   "prints": [
-    {
-     "artworkId": 100465017,
-     "id": "premium-pack-2027-jp:100465017:27PP-JP017:common",
-     "number": "27PP-JP017",
-     "rarity": "common",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465017,
-     "id": "premium-pack-2027-jp:100465017:27PP-JP017:normal_parallel_rare",
-     "number": "27PP-JP017",
-     "rarity": "normal_parallel_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465017,
-     "id": "premium-pack-2027-jp:100465017:27PP-JP017:secret_rare",
-     "number": "27PP-JP017",
-     "rarity": "secret_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465017,
-     "id": "premium-pack-2027-jp:100465017:27PP-JP017:secret_rare:red",
-     "number": "27PP-JP017",
-     "rarity": "secret_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia",
-     "variant": "red"
-    },
-    {
-     "artworkId": 100465017,
-     "id": "premium-pack-2027-jp:100465017:27PP-JP017:super_rare",
-     "number": "27PP-JP017",
-     "rarity": "super_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    }
-   ],
-   "spellTrapSubtype": "Normal",
-   "text": {
-    "en": {
-     "effect": "If you control a WATER monster: Target 1 Attack Position monster your opponent controls; you take no effect damage for the rest of this turn, also change that monster to Defense Position, and if you do, negate its effects. If you control 2 or more monsters with the same name and this card is in your GY: You can Set this card, but banish it when it leaves the field. You can only use each effect of \"White Line\" once per turn."
-    }
-   }
-  },
-  {
-   "abilities": [
-    "Tuner"
-   ],
-   "archetypes": [
-    "invoked"
-   ],
-   "atk": 2800,
-   "attribute": "light",
-   "def": 2800,
-   "frame": "fusion",
-   "games": [
-    "paper"
-   ],
-   "hasEffect": true,
-   "id": "100465018",
-   "identifiers": {
-    "ygoprodeckId": 100465018,
-    "yugipediaIds": [
-     1242334
-    ]
-   },
-   "images": [
-    {
-     "art": "https://images.ygoprodeck.com/images/cards_cropped/100465018.jpg",
-     "card": "https://images.ygoprodeck.com/images/cards/100465018.jpg",
-     "id": 100465018,
-     "small": "https://images.ygoprodeck.com/images/cards_small/100465018.jpg"
-    }
-   ],
-   "isMatchWinner": false,
-   "isPhysical": true,
-   "isTournamentLegal": true,
-   "isTuner": true,
-   "kind": "monster",
-   "level": 8,
-   "monsterType": "Spellcaster",
-   "name": "Ancient Dragon Priestess",
-   "names": {
-    "en": "Ancient Dragon Priestess",
-    "ja": "古の竜の巫女"
-   },
-   "ocgDate": "2026-12-19",
-   "prints": [
-    {
-     "artworkId": 100465018,
-     "id": "premium-pack-2027-jp:100465018:27PP-JP018:common",
-     "number": "27PP-JP018",
-     "rarity": "common",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465018,
-     "id": "premium-pack-2027-jp:100465018:27PP-JP018:normal_parallel_rare",
-     "number": "27PP-JP018",
-     "rarity": "normal_parallel_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465018,
-     "id": "premium-pack-2027-jp:100465018:27PP-JP018:secret_rare",
-     "number": "27PP-JP018",
-     "rarity": "secret_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465018,
-     "id": "premium-pack-2027-jp:100465018:27PP-JP018:secret_rare:red",
-     "number": "27PP-JP018",
-     "rarity": "secret_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia",
-     "variant": "red"
-    },
-    {
-     "artworkId": 100465018,
-     "id": "premium-pack-2027-jp:100465018:27PP-JP018:super_rare",
-     "number": "27PP-JP018",
-     "rarity": "super_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    }
-   ],
-   "subtypes": [
-    "Fusion",
-    "Effect"
-   ],
-   "text": {
-    "en": {
-     "effect": "1 Fusion, Synchro, Xyz, or Link Monster + 1 Spellcaster monster\n(This card is always treated as an \"Invoked\" and \"Magistus\" card.)\nIf this card is Fusion Summoned: You can activate this effect; until the end of this turn, all face-up monsters your opponent currently controls lose 1800 ATK, also negate their effects. You can banish this card from your GY, then target 1 \"Magistus\" or \"Aleister\" monster in your GY; Special Summon it. You can only use each effect of \"Ancient Dragon Priestess\" once per turn."
-    }
-   },
-   "treatedAsArchetypes": [
-    "Invoked",
-    "Magistus"
-   ],
-   "typeline": [
-    "Spellcaster",
-    "Fusion",
-    "Tuner",
-    "Effect"
-   ]
-  },
-  {
-   "archetypes": [
-    "endymion"
-   ],
-   "atk": 1500,
-   "attribute": "fire",
+   "atk": 200,
+   "attribute": "earth",
    "def": 200,
    "frame": "effect",
-   "games": [
-    "paper"
-   ],
+   "games": [],
    "hasEffect": true,
-   "id": "100465019",
+   "id": "100468001",
    "identifiers": {
-    "ygoprodeckId": 100465019,
+    "ygoprodeckId": 100468001,
     "yugipediaIds": [
-     1242338
+     1250831
     ]
    },
    "images": [
     {
-     "art": "https://images.ygoprodeck.com/images/cards_cropped/100465019.jpg",
-     "card": "https://images.ygoprodeck.com/images/cards/100465019.jpg",
-     "id": 100465019,
-     "small": "https://images.ygoprodeck.com/images/cards_small/100465019.jpg"
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/100468001.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/100468001.jpg",
+     "id": 100468001,
+     "small": "https://images.ygoprodeck.com/images/cards_small/100468001.jpg"
     }
    ],
    "isMatchWinner": false,
-   "isPhysical": true,
-   "isTournamentLegal": true,
+   "isPhysical": false,
+   "isTournamentLegal": false,
    "isTuner": false,
    "kind": "monster",
-   "level": 3,
-   "monsterType": "Spellcaster",
-   "name": "Rogue, the Dagger of Endymion",
+   "level": 2,
+   "monsterType": "Plant",
+   "name": "Potato & Chips ~Norishio~",
    "names": {
-    "en": "Rogue, the Dagger of Endymion",
-    "ja": "エンディミオンの懐剣ローグ"
+    "en": "Potato & Chips ~Norishio~",
+    "ja": "ポテト＆チップス～のりしお～"
    },
-   "ocgDate": "2026-12-19",
-   "prints": [
-    {
-     "artworkId": 100465019,
-     "id": "premium-pack-2027-jp:100465019:27PP-JP019:common",
-     "number": "27PP-JP019",
-     "rarity": "common",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465019,
-     "id": "premium-pack-2027-jp:100465019:27PP-JP019:normal_parallel_rare",
-     "number": "27PP-JP019",
-     "rarity": "normal_parallel_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465019,
-     "id": "premium-pack-2027-jp:100465019:27PP-JP019:secret_rare",
-     "number": "27PP-JP019",
-     "rarity": "secret_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465019,
-     "id": "premium-pack-2027-jp:100465019:27PP-JP019:secret_rare:red",
-     "number": "27PP-JP019",
-     "rarity": "secret_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia",
-     "variant": "red"
-    },
-    {
-     "artworkId": 100465019,
-     "id": "premium-pack-2027-jp:100465019:27PP-JP019:super_rare",
-     "number": "27PP-JP019",
-     "rarity": "super_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    }
-   ],
+   "prints": [],
    "subtypes": [
     "Effect"
    ],
    "text": {
     "en": {
-     "effect": "If this card is Normal or Special Summoned: You can add 1 card that mentions \"Spell Counter\" in its effect  or 1 \"Endymion\" card from your Deck to your hand, except \"Rogue, the Dagger of Endymion\". During the Main Phase, if you have \"Regulus, the Prince of Endymion\" in your field or GY (Quick Effect): You can target 1 card your opponent controls; give control of this card to your opponent, and if you do, destroy that card. You can only use each effect of \"Rogue, the Dagger of Endymion\" once per turn."
+     "effect": "If this card is Normal or Special Summoned: You can pay 200 LP, then target 1 card in your GY; place it on the bottom of the Deck, then you can add 1 \"Soul Unseal\" or \"Farm Delivery\" from your Deck to your hand. During your Main Phase: You can Special Summon 1 \"Potato & Chips\" from your hand or Deck. You can only use each effect of \"Potato & Chips ~Norishio~\" once per turn."
     }
    },
    "typeline": [
-    "Spellcaster",
-    "Effect"
-   ]
-  },
-  {
-   "atk": 2500,
-   "attribute": "light",
-   "def": 2100,
-   "frame": "effect",
-   "games": [
-    "paper"
-   ],
-   "hasEffect": true,
-   "id": "100465020",
-   "identifiers": {
-    "ygoprodeckId": 100465020,
-    "yugipediaIds": [
-     1242340
-    ]
-   },
-   "images": [
-    {
-     "art": "https://images.ygoprodeck.com/images/cards_cropped/100465020.jpg",
-     "card": "https://images.ygoprodeck.com/images/cards/100465020.jpg",
-     "id": 100465020,
-     "small": "https://images.ygoprodeck.com/images/cards_small/100465020.jpg"
-    }
-   ],
-   "isMatchWinner": false,
-   "isPhysical": true,
-   "isTournamentLegal": true,
-   "isTuner": false,
-   "kind": "monster",
-   "level": 7,
-   "monsterType": "Spellcaster",
-   "name": "Protector of the Grand Tower",
-   "names": {
-    "en": "Protector of the Grand Tower",
-    "ja": "ラメイソンの守り手ジュノン"
-   },
-   "ocgDate": "2026-12-19",
-   "prints": [
-    {
-     "artworkId": 100465020,
-     "id": "premium-pack-2027-jp:100465020:27PP-JP020:common",
-     "number": "27PP-JP020",
-     "rarity": "common",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465020,
-     "id": "premium-pack-2027-jp:100465020:27PP-JP020:normal_parallel_rare",
-     "number": "27PP-JP020",
-     "rarity": "normal_parallel_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465020,
-     "id": "premium-pack-2027-jp:100465020:27PP-JP020:secret_rare",
-     "number": "27PP-JP020",
-     "rarity": "secret_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    },
-    {
-     "artworkId": 100465020,
-     "id": "premium-pack-2027-jp:100465020:27PP-JP020:secret_rare:red",
-     "number": "27PP-JP020",
-     "rarity": "secret_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia",
-     "variant": "red"
-    },
-    {
-     "artworkId": 100465020,
-     "id": "premium-pack-2027-jp:100465020:27PP-JP020:super_rare",
-     "number": "27PP-JP020",
-     "rarity": "super_rare",
-     "region": "JP",
-     "set": "premium-pack-2027-jp",
-     "source": "yugipedia"
-    }
-   ],
-   "subtypes": [
-    "Effect"
-   ],
-   "text": {
-    "en": {
-     "effect": "If this card is in your hand and you have 3 or more Spells with different names in your GY: You can Special Summon this card. You can target 1 \"Spellbook\" card and 1 Spell in your GY; banish 1 of them, and if you do, add the other to your hand, then if it is a \"Spellbook\" card, you can destroy 1 card on the field. You can only use each effect of \"Protector of the Grand Tower\" once per turn."
-    }
-   },
-   "typeline": [
-    "Spellcaster",
+    "Plant",
     "Effect"
    ]
   }

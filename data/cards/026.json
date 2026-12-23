@@ -7105,13 +7105,102 @@
    }
   },
   {
+   "archetypes": [
+    "magistus"
+   ],
+   "frame": "spell",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "26114830",
+   "identifiers": {
+    "cardmarketMetacardId": 474114,
+    "konamiId": 24079,
+    "ygoprodeckId": 26114830,
+    "yugipediaIds": [
+     1239853
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/26114830.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/26114830.jpg",
+     "id": 26114830,
+     "small": "https://images.ygoprodeck.com/images/cards_small/26114830.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "spell",
+   "name": "Wisprath Magistus",
+   "names": {
+    "en": "Wisprath Magistus",
+    "ja": "絶火の祆威"
+   },
+   "ocgDate": "2026-12-05",
+   "passcode": 26114830,
+   "prints": [
+    {
+     "artworkId": 26114830,
+     "id": "the-chronicles-deck-dx-magistus-jp:26114830:CH03-JPP05:prismatic_secret",
+     "number": "CH03-JPP05",
+     "rarity": "prismatic_secret",
+     "region": "JP",
+     "set": "the-chronicles-deck-dx-magistus-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 26114830,
+     "id": "the-chronicles-deck-dx-magistus-jp:26114830:CH03-JPP05:secret_rare",
+     "number": "CH03-JPP05",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "scans": {
+      "standard": "https://img.yugipedia.com/a/a1/WisprathMagistus-CH03-JP-ScR.png"
+     },
+     "set": "the-chronicles-deck-dx-magistus-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 26114830,
+     "id": "the-chronicles-deck-dx-magistus-jp:26114830:CH03-JPP05:super_rare",
+     "number": "CH03-JPP05",
+     "rarity": "super_rare",
+     "region": "JP",
+     "scans": {
+      "standard": "https://img.yugipedia.com/6/65/WisprathMagistus-CH03-JP-SR.png"
+     },
+     "set": "the-chronicles-deck-dx-magistus-jp",
+     "source": "yugipedia"
+    }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24079&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#24079"
+   },
+   "spellTrapSubtype": "Quick-Play",
+   "text": {
+    "en": {
+     "effect": "Target 1 \"Magistus\" or Spellcaster monster you control and 1 face-up monster your opponent controls; equip that opponent's face-up monster to your monster as an Equip Spell that gives it 500 ATK. During your Main Phase, if this card is in your GY: You can target 1 Fusion, Synchro, Xyz, or Link Monster in your GY; shuffle both it and this card into the Deck. You can only use 1 \"Wisprath Magistus\" effect per turn, and only once that turn."
+    },
+    "ja": {
+     "effect": "このカード名の①②の効果は１ターンに１度、いずれか１つしか使用できない。\n①：自分フィールドの「マギストス」モンスターか魔法使い族モンスター１体と、相手フィールドの表側表示モンスター１体を対象として発動できる。その相手の表側表示モンスターを攻撃力５００アップの装備魔法カード扱いで対象の自分のモンスターに装備する。\n②：自分メインフェイズにこのカードが墓地に存在する場合、自分の墓地の融合・S・X・Lモンスター１体を対象として発動できる。そのモンスターとこのカードをデッキに戻す。",
+     "source": "konami"
+    }
+   }
+  },
+  {
    "aliases": [
     "Cursed Paper Retribution"
    ],
    "betaName": "Cursed Paper Retribution",
    "frame": "trap",
    "games": [
-    "paper"
+    "paper",
+    "master_duel"
    ],
    "hasEffect": true,
    "id": "26116996",
@@ -9596,6 +9685,13 @@
      "rarity": "common",
      "region": "KR",
      "set": "duelist-set-version-dark-returner-kr",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 26202165,
+     "id": "encounter-deck-jp:26202165::common",
+     "rarity": "common",
+     "set": "encounter-deck-jp",
      "source": "yugipedia"
     },
     {
@@ -19341,7 +19437,8 @@
    "def": 2000,
    "frame": "effect",
    "games": [
-    "paper"
+    "paper",
+    "master_duel"
    ],
    "hasEffect": true,
    "id": "26364381",

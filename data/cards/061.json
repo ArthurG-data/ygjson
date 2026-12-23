@@ -1198,6 +1198,15 @@
    "prints": [
     {
      "artworkId": 61033809,
+     "id": "creation-pack-14-ae:61033809:CR14-AE080:super_rare",
+     "number": "CR14-AE080",
+     "rarity": "super_rare",
+     "region": "AE",
+     "set": "creation-pack-14-ae",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 61033809,
      "id": "deck-build-pack-glorious-victors-jp:61033809:DBGV-JP035:super_rare",
      "number": "DBGV-JP035",
      "rarity": "super_rare",
@@ -1228,7 +1237,66 @@
     },
     {
      "artworkId": 61033809,
+     "id": "glorious-victors:61033809:GLVI-EN035:collectors_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735866
+      ]
+     },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-DE035",
+       "source": "yugipedia"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-SP035",
+       "source": "yugipedia"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-FR035",
+       "source": "yugipedia"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-IT035",
+       "source": "yugipedia"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-PT035",
+       "source": "yugipedia"
+      }
+     },
+     "number": "GLVI-EN035",
+     "rarity": "collectors_rare",
+     "region": "EN",
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Trirealm Rift Havocs (Collector's Rare)"
+     }
+    },
+    {
+     "artworkId": 61033809,
      "id": "glorious-victors:61033809:GLVI-EN035:super_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735865
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -1272,7 +1340,11 @@
      "scans": {
       "first": "https://img.yugipedia.com/5/5f/TrirealmRiftHavocs-GLVI-EN-SR-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Trirealm Rift Havocs"
+     }
     }
    ],
    "rulings": {
@@ -10256,6 +10328,66 @@
    ]
   },
   {
+   "frame": "trap",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "61237030",
+   "identifiers": {
+    "konamiId": 24062,
+    "ygoprodeckId": 61237030,
+    "yugipediaIds": [
+     1234313
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/61237030.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/61237030.jpg",
+     "id": 61237030,
+     "small": "https://images.ygoprodeck.com/images/cards_small/61237030.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "trap",
+   "name": "Time Chain",
+   "names": {
+    "en": "Time Chain",
+    "ja": "時空鎖"
+   },
+   "ocgDate": "2026-12-19",
+   "passcode": 61237030,
+   "prints": [
+    {
+     "artworkId": 61237030,
+     "id": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp:61237030:MVB1-JP005:ultra_rare",
+     "number": "MVB1-JP005",
+     "rarity": "ultra_rare",
+     "region": "JP",
+     "set": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp",
+     "source": "yugipedia"
+    }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24062&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#24062"
+   },
+   "spellTrapSubtype": "Continuous",
+   "text": {
+    "en": {
+     "effect": "Destroy this card during your opponent's 2nd Standby Phase after activation. Activate this card when your monster is targeted for an attack: Neither battling monster can be destroyed by that battle, also banish them after damage calculation until their controller's 2nd Standby Phase. Negate the activated effects of monsters with the same original name as monsters that are currently banished by this card's effect. During your Draw Phase, instead of conducting your normal draw: You can add 1 monster from your Deck to your hand."
+    },
+    "ja": {
+     "effect": "このカードは発動後、２回目の相手スタンバイフェイズに破壊される。\n①：自分のモンスターが攻撃対象に選択された時にこのカードを発動できる。お互いのモンスターはその戦闘では破壊されず、ダメージ計算後にそれぞれ自身の２回目のスタンバイフェイズまで除外される。\n②：このカードの①の効果で除外されているモンスター及びそのモンスターと元々のカード名が同じモンスターが発動した効果は無効化される。\n③：自分ドローフェイズに通常のドローを行う代わりに発動できる。デッキからモンスター１体を手札に加える。",
+     "source": "konami"
+    }
+   }
+  },
+  {
    "atk": 1500,
    "attribute": "earth",
    "def": 500,
@@ -15140,6 +15272,13 @@
      "rarity": "common",
      "region": "SC",
      "set": "classic-times-deck-sc",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 61318483,
+     "id": "encounter-deck-jp:61318483::common",
+     "rarity": "common",
+     "set": "encounter-deck-jp",
      "source": "yugipedia"
     },
     {
@@ -38912,6 +39051,9 @@
     },
     {
      "artworkId": 61844784,
+     "editions": [
+      "unlimited"
+     ],
      "id": "legacy-of-darkness:61844784:LOD-EN087:rare",
      "identifiers": {
       "tcgplayerProductIds": [

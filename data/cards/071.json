@@ -9352,6 +9352,15 @@
    "prints": [
     {
      "artworkId": 71155456,
+     "id": "creation-pack-14-ae:71155456:CR14-AE077:super_rare",
+     "number": "CR14-AE077",
+     "rarity": "super_rare",
+     "region": "AE",
+     "set": "creation-pack-14-ae",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 71155456,
      "id": "deck-build-pack-glorious-victors-jp:71155456:DBGV-JP032:super_rare",
      "number": "DBGV-JP032",
      "rarity": "super_rare",
@@ -9384,7 +9393,10 @@
      "artworkId": 71155456,
      "id": "glorious-victors:71155456:GLVI-EN032:super_rare",
      "identifiers": {
-      "cardmarketProductId": 926714
+      "cardmarketProductId": 926714,
+      "tcgplayerProductIds": [
+       735861
+      ]
      },
      "languages": {
       "de": {
@@ -9429,7 +9441,11 @@
      "scans": {
       "first": "https://img.yugipedia.com/b/bf/TrirealmRiftHeavens-GLVI-EN-SR-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Trirealm Rift Heavens"
+     }
     }
    ],
    "rulings": {
@@ -12136,7 +12152,10 @@
      "artworkId": 71197066,
      "id": "glorious-victors:71197066:GLVI-EN042:rare",
      "identifiers": {
-      "cardmarketProductId": 926726
+      "cardmarketProductId": 926726,
+      "tcgplayerProductIds": [
+       735879
+      ]
      },
      "languages": {
       "de": {
@@ -12181,7 +12200,11 @@
      "scans": {
       "first": "https://img.yugipedia.com/6/68/GizmekOrochitheSerpentronSkySlasher-GLVI-EN-R-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Gizmek Orochi, the Serpentron Sky Slasher"
+     }
     },
     {
      "artworkId": 71197066,
@@ -23905,6 +23928,12 @@
      }
     },
     {
+     "id": "encounter-deck-jp:71413901::common",
+     "rarity": "common",
+     "set": "encounter-deck-jp",
+     "source": "yugipedia"
+    },
+    {
      "id": "expansion-pack-vol-2-kr:71413901:ESP2-KR024:gold_rare",
      "number": "ESP2-KR024",
      "rarity": "gold_rare",
@@ -29883,6 +29912,15 @@
     },
     {
      "artworkId": 71525232,
+     "id": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp:71525232:MVB1-JP031:secret_rare",
+     "number": "MVB1-JP031",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 71525232,
      "id": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp:71525232:MVB1-JP031:ultra_rare",
      "number": "MVB1-JP031",
      "rarity": "ultra_rare",
@@ -34244,6 +34282,13 @@
       "standard": "https://img.yugipedia.com/8/83/GemKnightPearl-DT12-JP-DSPR-DT.jpg"
      },
      "set": "duel-terminal-xyz-startup-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 71594310,
+     "id": "encounter-deck-jp:71594310::common",
+     "rarity": "common",
+     "set": "encounter-deck-jp",
      "source": "yugipedia"
     },
     {
@@ -40514,6 +40559,13 @@
     },
     {
      "artworkId": 71696014,
+     "id": "encounter-deck-jp:71696014::common",
+     "rarity": "common",
+     "set": "encounter-deck-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 71696014,
      "id": "legendary-dragon-decks-2020-reprint:71696014:LEDD-ENA04:common",
      "identifiers": {
       "tcgplayerProductIds": [
@@ -41451,6 +41503,15 @@
     },
     {
      "artworkId": 71703785,
+     "id": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp:71703785:MVB1-JP034:secret_rare",
+     "number": "MVB1-JP034",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 71703785,
      "id": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp:71703785:MVB1-JP034:ultra_rare",
      "number": "MVB1-JP034",
      "rarity": "ultra_rare",
@@ -41750,7 +41811,7 @@
      "source": "konami"
     },
     "ja": {
-     "effect": "①：このカードをドローした時、このカードを相手に見せて発動できる。このカードを手札から特殊召喚する。\n②：このカードが闇属性モンスターと戦闘を行うダメージステップの間、このカードの攻撃力は倍になる。\n③：このカードが戦闘・効果で破壊された場合に発動できる。自分の手札・デッキ・墓地から「ブラック・マジシャン」１体を特殊召喚する。",
+     "effect": "①：このカードをドローした時、このカードを相手に見せて発動できる。このカードを特殊召喚する。\n②：このカードが闇属性モンスターと戦闘を行うダメージステップの間、このカードの攻撃力は倍になる。\n③：このカードが戦闘・効果で破壊された場合に発動できる。自分の手札・デッキ・墓地から「ブラック・マジシャン」１体を特殊召喚する。",
      "source": "konami"
     },
     "ko": {

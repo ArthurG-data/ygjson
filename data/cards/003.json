@@ -1836,6 +1836,24 @@
     },
     {
      "artworkId": 3040496,
+     "id": "rarity-collection-climax-scene-edition-jp:3040496:RC05-JP066:secret_rare",
+     "number": "RC05-JP066",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "rarity-collection-climax-scene-edition-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 3040496,
+     "id": "rarity-collection-climax-scene-edition-jp:3040496:RC05-JP066:super_rare",
+     "number": "RC05-JP066",
+     "rarity": "super_rare",
+     "region": "JP",
+     "set": "rarity-collection-climax-scene-edition-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 3040496,
      "id": "rise-of-the-duelist-1-bonus-pack-jp:3040496:ROTD-JP043:prismatic_secret",
      "number": "ROTD-JP043",
      "rarity": "prismatic_secret",
@@ -8329,7 +8347,10 @@
      "artworkId": 3129133,
      "id": "glorious-victors:3129133:GLVI-EN052:rare",
      "identifiers": {
-      "cardmarketProductId": 926738
+      "cardmarketProductId": 926738,
+      "tcgplayerProductIds": [
+       735893
+      ]
      },
      "languages": {
       "de": {
@@ -8374,7 +8395,11 @@
      "scans": {
       "first": "https://img.yugipedia.com/3/3a/DeltaofInvitation-GLVI-EN-R-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Delta of Invitation"
+     }
     },
     {
      "artworkId": 3129133,
@@ -8478,6 +8503,15 @@
       "match": "number+rarity",
       "name": "Delta of Invitation"
      }
+    },
+    {
+     "artworkId": 3129133,
+     "id": "winner-s-pack-2026-vol-4-jp:3129133:26WP-JP405:ultra_parallel_rare",
+     "number": "26WP-JP405",
+     "rarity": "ultra_parallel_rare",
+     "region": "JP",
+     "set": "winner-s-pack-2026-vol-4-jp",
+     "source": "yugipedia"
     }
    ],
    "rulings": {
@@ -23956,7 +23990,8 @@
    "def": 2100,
    "frame": "effect",
    "games": [
-    "paper"
+    "paper",
+    "master_duel"
    ],
    "hasEffect": true,
    "id": "3434362",
@@ -34333,6 +34368,9 @@
     },
     {
      "artworkId": 3643300,
+     "editions": [
+      "unlimited"
+     ],
      "id": "pharaoh-s-servant:3643300:PSV-EN076:ultra_rare",
      "identifiers": {
       "tcgplayerProductIds": [

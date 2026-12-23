@@ -21540,6 +21540,24 @@
     },
     {
      "artworkId": 93369354,
+     "id": "rarity-collection-climax-scene-edition-jp:93369354:RC05-JP052:secret_rare",
+     "number": "RC05-JP052",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "rarity-collection-climax-scene-edition-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 93369354,
+     "id": "rarity-collection-climax-scene-edition-jp:93369354:RC05-JP052:super_rare",
+     "number": "RC05-JP052",
+     "rarity": "super_rare",
+     "region": "JP",
+     "set": "rarity-collection-climax-scene-edition-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 93369354,
      "id": "turbo-pack-booster-six:93369354:TU06-EN004:super_rare",
      "identifiers": {
       "cardmarketProductId": 248731,
@@ -29337,6 +29355,66 @@
     "Dinosaur",
     "Effect"
    ]
+  },
+  {
+   "frame": "trap",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "93509597",
+   "identifiers": {
+    "konamiId": 24066,
+    "ygoprodeckId": 93509597,
+    "yugipediaIds": [
+     1242648
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/93509597.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/93509597.jpg",
+     "id": 93509597,
+     "small": "https://images.ygoprodeck.com/images/cards_small/93509597.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "trap",
+   "name": "High Speed Aria",
+   "names": {
+    "en": "High Speed Aria",
+    "ja": "高速詠唱"
+   },
+   "ocgDate": "2026-12-19",
+   "passcode": 93509597,
+   "prints": [
+    {
+     "artworkId": 93509597,
+     "id": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp:93509597:MVB1-JP009:ultra_rare",
+     "number": "MVB1-JP009",
+     "rarity": "ultra_rare",
+     "region": "JP",
+     "set": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp",
+     "source": "yugipedia"
+    }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24066&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#24066"
+   },
+   "spellTrapSubtype": "Normal",
+   "text": {
+    "en": {
+     "effect": "Activate 1 of these effects, then send 1 card from your hand to the GY;\n● Target 1 monster in either GY; Special Summon it to your field.\n● Fusion Summon 1 Fusion Monster from your Extra Deck, using monsters from your hand or field.\n● Ritual Summon 1 Ritual Monster from your hand, by Tributing monsters from your hand or field whose total Levels equal or exceed its Level."
+    },
+    "ja": {
+     "effect": "①：以下の効果から１つを選択し、手札を１枚墓地へ送って発動できる。\n●自分か相手の墓地のモンスター１体を対象として発動できる。そのモンスターを自分フィールドに特殊召喚する。\n●自分の手札・フィールドのモンスターを融合素材とし、融合モンスター１体を融合召喚する。\n●レベルの合計が儀式召喚するモンスターのレベル以上になるように、自分の手札・フィールドのモンスターをリリースし、手札から儀式モンスター１体を儀式召喚する。",
+     "source": "konami"
+    }
+   }
   },
   {
    "aliases": [
@@ -41700,7 +41778,7 @@
      "source": "konami"
     },
     "ja": {
-     "effect": "このカード名の効果は１ターンに１度しか使用できない。①：このカードが戦闘・効果で破壊された場合に発動できる。自分の手札・デッキ・墓地からこのカード以外の「マシュマカロン」を２体まで選んで特殊召喚する。",
+     "effect": "このカード名の効果は１ターンに１度しか使用できない。\n①：このカードが戦闘・効果で破壊された場合に発動できる。自分の手札・デッキ・墓地からこのカード以外の「マシュマカロン」を２体まで特殊召喚する。",
      "source": "konami"
     },
     "ko": {
@@ -48552,7 +48630,8 @@
    "betaName": "Unchained Syncretism",
    "frame": "trap",
    "games": [
-    "paper"
+    "paper",
+    "master_duel"
    ],
    "hasEffect": true,
    "id": "93898740",
@@ -48589,6 +48668,15 @@
    "ocgDate": "2026-05-30",
    "passcode": 93898740,
    "prints": [
+    {
+     "artworkId": 93898740,
+     "id": "creation-pack-14-ae:93898740:CR14-AE075:common",
+     "number": "CR14-AE075",
+     "rarity": "common",
+     "region": "AE",
+     "set": "creation-pack-14-ae",
+     "source": "yugipedia"
+    },
     {
      "artworkId": 93898740,
      "id": "magnificent-maestros:93898740:MAMS-EN059:secret_rare",
@@ -51675,7 +51763,7 @@
      "source": "konami"
     },
     "ja": {
-     "effect": "①：自分フィールドにモンスターが存在しない場合、このカードは手札から特殊召喚できる。②：このカードが戦闘で相手モンスターを破壊した場合に発動する。このカードの攻撃力は５００アップする。③：このカードが戦闘で破壊された場合に発動する。このカードを破壊したモンスターの攻撃力は５００ダウンする。",
+     "effect": "①：自分フィールドにモンスターが存在しない場合、このカードは手札から特殊召喚できる。\n②：このカードが戦闘で相手モンスターを破壊した場合に発動する。このカードの攻撃力は５００アップする。\n③：このカードが戦闘で破壊された場合に発動する。このカードを破壊したモンスターの攻撃力は５００ダウンする。",
      "source": "konami"
     },
     "ko": {

@@ -13362,6 +13362,13 @@
     },
     {
      "artworkId": 46239604,
+     "id": "encounter-deck-jp:46239604::common",
+     "rarity": "common",
+     "set": "encounter-deck-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 46239604,
      "id": "ots-tournament-pack-3:46239604:OP03-EN005:super_rare",
      "identifiers": {
       "cardmarketProductId": 294213,
@@ -16304,6 +16311,11 @@
     {
      "artworkId": 46273941,
      "id": "glorious-victors:46273941:GLVI-EN006:rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735815
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -16347,7 +16359,65 @@
      "scans": {
       "first": "https://img.yugipedia.com/b/b0/PereZenetEmHeru-GLVI-EN-R-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Pere-Zenet Em Heru"
+     }
+    },
+    {
+     "artworkId": 46273941,
+     "id": "glorious-victors:46273941:GLVI-EN006:super_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735816
+      ]
+     },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-DE006",
+       "source": "yugipedia"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-SP006",
+       "source": "yugipedia"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-FR006",
+       "source": "yugipedia"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-IT006",
+       "source": "yugipedia"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-PT006",
+       "source": "yugipedia"
+      }
+     },
+     "number": "GLVI-EN006",
+     "rarity": "super_rare",
+     "region": "EN",
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Pere-Zenet Em Heru (Super Rare)"
+     }
     }
    ],
    "rulings": {
@@ -28586,6 +28656,11 @@
     {
      "artworkId": 46533533,
      "id": "glorious-victors:46533533:GLVI-EN048:rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735887
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -28629,7 +28704,65 @@
      "scans": {
       "first": "https://img.yugipedia.com/1/1e/Dipity-GLVI-EN-R-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Dipity"
+     }
+    },
+    {
+     "artworkId": 46533533,
+     "id": "glorious-victors:46533533:GLVI-EN048:super_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735888
+      ]
+     },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-DE048",
+       "source": "yugipedia"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-SP048",
+       "source": "yugipedia"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-FR048",
+       "source": "yugipedia"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-IT048",
+       "source": "yugipedia"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-PT048",
+       "source": "yugipedia"
+      }
+     },
+     "number": "GLVI-EN048",
+     "rarity": "super_rare",
+     "region": "EN",
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Dipity (Super Rare)"
+     }
     },
     {
      "artworkId": 46533533,
@@ -32304,6 +32437,15 @@
     },
     {
      "artworkId": 46613515,
+     "id": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp:46613515:MVB1-JP036:secret_rare",
+     "number": "MVB1-JP036",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 46613515,
      "id": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp:46613515:MVB1-JP036:ultra_rare",
      "number": "MVB1-JP036",
      "rarity": "ultra_rare",
@@ -32563,7 +32705,7 @@
      "source": "konami"
     },
     "ja": {
-     "effect": "このカード名の②の効果は１ターンに１度しか使用できない。①：ダメージを与えるモンスターの効果を相手が発動した時、このカードを手札から捨てて発動できる。その発動を無効にする。②：相手モンスターの直接攻撃宣言時、墓地のこのカードを除外して発動できる。自分はデッキから１枚ドローする。そのドローしたカードがモンスターだった場合、さらにそのモンスターを特殊召喚できる。その後、攻撃対象をそのモンスターに移し替える。",
+     "effect": "このカード名の②の効果は１ターンに１度しか使用できない。\n①：ダメージを与えるモンスターの効果を相手が発動した時、このカードを手札から捨てて発動できる。その発動を無効にする。\n②：相手モンスターの直接攻撃宣言時、墓地のこのカードを除外して発動できる。自分は１枚ドローする。そのドローしたカードがモンスターだった場合、さらにそのモンスターを特殊召喚できる。その場合、さらに攻撃対象をそのモンスターに移し替える。",
      "source": "konami"
     },
     "ko": {
@@ -36693,6 +36835,117 @@
     "zh-TW": {
      "effect": "以表侧表示存在于我方场上的兽族怪兽因卡牌效果被破坏并送入墓地时，支付1000生命点数可发动。从手牌或墓地特殊召唤此卡。",
      "source": "yugipedia"
+    }
+   },
+   "typeline": [
+    "Beast",
+    "Effect"
+   ]
+  },
+  {
+   "archetypes": [
+    "emissary-of-darkness"
+   ],
+   "atk": 1800,
+   "attribute": "dark",
+   "def": 1200,
+   "frame": "effect",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "46685227",
+   "identifiers": {
+    "konamiId": 6552,
+    "ygoprodeckId": 46685227,
+    "yugipediaIds": [
+     1235905
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/46685227.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/46685227.jpg",
+     "id": 46685227,
+     "small": "https://images.ygoprodeck.com/images/cards_small/46685227.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "monster",
+   "level": 4,
+   "monsterType": "Beast",
+   "name": "Bau the Black Dog Beast",
+   "names": {
+    "en": "Bau the Black Dog Beast",
+    "ja": "黒犬獣バウ"
+   },
+   "ocgDate": "2026-12-19",
+   "passcode": 46685227,
+   "prints": [
+    {
+     "artworkId": 46685227,
+     "id": "premium-pack-2027-jp:46685227:27PP-JP001:common",
+     "number": "27PP-JP001",
+     "rarity": "common",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 46685227,
+     "id": "premium-pack-2027-jp:46685227:27PP-JP001:normal_parallel_rare",
+     "number": "27PP-JP001",
+     "rarity": "normal_parallel_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 46685227,
+     "id": "premium-pack-2027-jp:46685227:27PP-JP001:secret_rare",
+     "number": "27PP-JP001",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 46685227,
+     "id": "premium-pack-2027-jp:46685227:27PP-JP001:secret_rare:red",
+     "number": "27PP-JP001",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia",
+     "variant": "red"
+    },
+    {
+     "artworkId": 46685227,
+     "id": "premium-pack-2027-jp:46685227:27PP-JP001:super_rare",
+     "number": "27PP-JP001",
+     "rarity": "super_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=6552&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#6552"
+   },
+   "subtypes": [
+    "Effect"
+   ],
+   "text": {
+    "en": {
+     "effect": "If this card is Normal or Special Summoned: You can add 1 Level 7 or higher DARK monster with 2500 DEF, 1 \"Stairway to the Underworld\", or 1 \"Domain of the Dark Ruler\" from your Deck to your hand. If this card is Tributed or banished: You can target 1 Counter Trap in your GY; add it to your hand. You can only use each effect of \"Bau the Black Dog Beast\" once per turn."
+    },
+    "ja": {
+     "effect": "このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。\n①：このカードが召喚・特殊召喚した場合に発動できる。レベル７以上で守備力２５００の闇属性モンスター、「冥府につづく階段」、「冥王の間」のいずれか１枚をデッキから手札に加える。\n②：このカードがリリースされた場合または除外された場合、自分の墓地のカウンター罠カード１枚を対象として発動できる。そのカードを手札に加える。",
+     "source": "konami"
     }
    },
    "typeline": [
@@ -44268,6 +44521,13 @@
     },
     {
      "artworkId": 46895036,
+     "id": "encounter-deck-jp:46895036::common",
+     "rarity": "common",
+     "set": "encounter-deck-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 46895036,
      "id": "essential-selection-02-ae:46895036:ES02-AE061:prismatic_secret",
      "number": "ES02-AE061",
      "rarity": "prismatic_secret",
@@ -47541,7 +47801,8 @@
    "def": 100,
    "frame": "effect",
    "games": [
-    "paper"
+    "paper",
+    "master_duel"
    ],
    "hasEffect": true,
    "id": "46955132",
@@ -48901,7 +49162,66 @@
     },
     {
      "artworkId": 46983930,
+     "id": "glorious-victors:46983930:GLVI-EN024:starlight_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735850
+      ]
+     },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-DE024",
+       "source": "yugipedia"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-SP024",
+       "source": "yugipedia"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-FR024",
+       "source": "yugipedia"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-IT024",
+       "source": "yugipedia"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-PT024",
+       "source": "yugipedia"
+      }
+     },
+     "number": "GLVI-EN024",
+     "rarity": "starlight_rare",
+     "region": "EN",
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Stars of Raise Moon (Starlight Rare)"
+     }
+    },
+    {
+     "artworkId": 46983930,
      "id": "glorious-victors:46983930:GLVI-EN024:ultra_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735849
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -48945,7 +49265,11 @@
      "scans": {
       "first": "https://img.yugipedia.com/e/e4/StarsofRaiseMoon-GLVI-EN-UR-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Stars of Raise Moon"
+     }
     }
    ],
    "rulings": {
@@ -50733,6 +51057,12 @@
       "match": "number+rarity",
       "name": "Dark Magician"
      }
+    },
+    {
+     "id": "encounter-deck-jp:46986420::common",
+     "rarity": "common",
+     "set": "encounter-deck-jp",
+     "source": "yugipedia"
     },
     {
      "id": "ex-r-starter-box-jp:46986420:EX-06:ultra_rare",
@@ -54454,6 +54784,14 @@
      "rarity": "prismatic_secret",
      "region": "E",
      "set": "yu-gi-oh-power-of-chaos-yugi-the-destiny-limited-collector-s-edition"
+    },
+    {
+     "id": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp:46986420:MVB1-JP027:secret_rare",
+     "number": "MVB1-JP027",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp",
+     "source": "yugipedia"
     },
     {
      "id": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp:46986420:MVB1-JP027:ultra_rare",

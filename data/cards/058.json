@@ -2207,7 +2207,8 @@
    "betaName": "Exciting Melffy Time",
    "frame": "trap",
    "games": [
-    "paper"
+    "paper",
+    "master_duel"
    ],
    "hasEffect": true,
    "id": "58036097",
@@ -39707,6 +39708,106 @@
     "Link",
     "Effect"
    ]
+  },
+  {
+   "archetypes": [
+    "white"
+   ],
+   "frame": "spell",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "58704817",
+   "identifiers": {
+    "konamiId": 24309,
+    "ygoprodeckId": 58704817,
+    "yugipediaIds": [
+     1242310
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/58704817.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/58704817.jpg",
+     "id": 58704817,
+     "small": "https://images.ygoprodeck.com/images/cards_small/58704817.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "spell",
+   "name": "White Prosperity",
+   "names": {
+    "en": "White Prosperity",
+    "ja": "白の繁栄"
+   },
+   "ocgDate": "2026-12-19",
+   "passcode": 58704817,
+   "prints": [
+    {
+     "artworkId": 58704817,
+     "id": "premium-pack-2027-jp:58704817:27PP-JP015:common",
+     "number": "27PP-JP015",
+     "rarity": "common",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 58704817,
+     "id": "premium-pack-2027-jp:58704817:27PP-JP015:normal_parallel_rare",
+     "number": "27PP-JP015",
+     "rarity": "normal_parallel_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 58704817,
+     "id": "premium-pack-2027-jp:58704817:27PP-JP015:secret_rare",
+     "number": "27PP-JP015",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 58704817,
+     "id": "premium-pack-2027-jp:58704817:27PP-JP015:secret_rare:red",
+     "number": "27PP-JP015",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia",
+     "variant": "red"
+    },
+    {
+     "artworkId": 58704817,
+     "id": "premium-pack-2027-jp:58704817:27PP-JP015:super_rare",
+     "number": "27PP-JP015",
+     "rarity": "super_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24309&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#24309"
+   },
+   "spellTrapSubtype": "Normal",
+   "text": {
+    "en": {
+     "effect": "Special Summon up to 2 Level 4 or lower WATER monsters from your hand, then if you control 2 or more monsters with the same name, you can treat 1 of them as a Tuner. If a WATER monster(s) is Special Summoned from your GY while this card is in your GY, and you have another monster in your field or GY with the same name as 1 of them (except during the Damage Step): You can banish this card from your GY; draw 2 cards. You can only use each effect of \"White Prosperity\" once per turn."
+    },
+    "ja": {
+     "effect": "このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。\n①：手札からレベル４以下の水属性モンスターを２体まで特殊召喚する。その後、自分フィールドに同名モンスターが２体以上存在する場合、その内の１体を選ぶ事ができる。その場合、そのモンスターをチューナーとして扱う。\n②：このカードが墓地に存在する状態で、自分の墓地から水属性モンスターが特殊召喚された場合、その内の１体と同名の他のモンスターが自分のフィールドか墓地に存在していれば、このカードを除外して発動できる。自分は２枚ドローする。",
+     "source": "konami"
+    }
+   }
   },
   {
    "aliases": [

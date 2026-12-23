@@ -2769,6 +2769,76 @@
   },
   {
    "archetypes": [
+    "magistus"
+   ],
+   "frame": "spell",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "28069066",
+   "identifiers": {
+    "cardmarketMetacardId": 474108,
+    "konamiId": 24073,
+    "ygoprodeckId": 28069066,
+    "yugipediaIds": [
+     1244471
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/28069066.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/28069066.jpg",
+     "id": 28069066,
+     "small": "https://images.ygoprodeck.com/images/cards_small/28069066.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "spell",
+   "name": "Epistle Magistus",
+   "names": {
+    "en": "Epistle Magistus",
+    "ja": "賢者の書簡"
+   },
+   "ocgDate": "2026-12-05",
+   "passcode": 28069066,
+   "prints": [
+    {
+     "artworkId": 28069066,
+     "id": "the-chronicles-deck-dx-magistus-jp:28069066:CH03-JP027:ultra_rare",
+     "identifiers": {
+      "cardmarketProductId": 928021
+     },
+     "number": "CH03-JP027",
+     "rarity": "ultra_rare",
+     "region": "JP",
+     "scans": {
+      "standard": "https://img.yugipedia.com/5/5a/EpistleMagistus-CH03-JP-UR.png"
+     },
+     "set": "the-chronicles-deck-dx-magistus-jp",
+     "source": "yugipedia"
+    }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24073&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#24073"
+   },
+   "spellTrapSubtype": "Normal",
+   "text": {
+    "en": {
+     "effect": "Activate 1 of these effects;\n● Add 1 \"Magistus\", \"Endymion\", or \"Witchcrafter\" Spell/Trap from your Deck to your hand, except \"Epistle Magistus\".\n● If there are 4 or more face-up Spells on the field: Special Summon 1 Spellcaster monster from your Deck.\nYou can only activate 1 \"Epistle Magistus\" per turn. You cannot Special Summon from the hand, Deck, or GY the turn you activate this card, except Spellcaster monsters."
+    },
+    "ja": {
+     "effect": "このカード名のカードは１ターンに１枚しか発動できず、このカードを発動するターン、自分は魔法使い族モンスターしか手札・デッキ・墓地から特殊召喚できない。\n①：以下の効果から１つを選択して発動できる。\n●デッキから「賢者の書簡」以外の「マギストス」、「エンディミオン」、「ウィッチクラフト」魔法・罠カード１枚を手札に加える。\n●フィールドの表側表示の魔法カードが４枚以上の場合に発動できる。デッキから魔法使い族モンスター１体を特殊召喚する。",
+     "source": "konami"
+    }
+   }
+  },
+  {
+   "archetypes": [
     "ghostrick"
    ],
    "atk": 900,
@@ -24852,6 +24922,13 @@
     },
     {
      "artworkId": 28553439,
+     "id": "encounter-deck-jp:28553439::common",
+     "rarity": "common",
+     "set": "encounter-deck-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 28553439,
      "id": "gold-series-2013-jp:28553439:GS05-JP015:common",
      "number": "GS05-JP015",
      "rarity": "common",
@@ -34091,6 +34168,9 @@
     },
     {
      "artworkId": 28677304,
+     "editions": [
+      "first"
+     ],
      "id": "power-of-the-duelist:28677304:POTD-EN033:ultimate_rare",
      "identifiers": {
       "tcgplayerProductIds": [
@@ -34138,8 +34218,7 @@
      "rarity": "ultimate_rare",
      "region": "EN",
      "scans": {
-      "first": "https://img.yugipedia.com/3/36/ElementalHERODarkNeos-POTD-EN-UtR-1E.jpg",
-      "unlimited": "https://img.yugipedia.com/6/6a/ElementalHERODarkNeos-POTD-EN-UtR-UE.png"
+      "first": "https://img.yugipedia.com/3/36/ElementalHERODarkNeos-POTD-EN-UtR-1E.jpg"
      },
      "set": "power-of-the-duelist",
      "tcgplayer": {
@@ -42218,6 +42297,7 @@
     "it": "Angelechy Bastione",
     "pt": "Bastião de Anjoléquia"
    },
+   "ocgDate": "2026-12-26",
    "passcode": 28904860,
    "prints": [
     {
@@ -42280,6 +42360,15 @@
       "match": "number+rarity",
       "name": "Angelechy Bastion"
      }
+    },
+    {
+     "artworkId": 28904860,
+     "id": "creation-pack-14-ae:28904860:CR14-AE088:common",
+     "number": "CR14-AE088",
+     "rarity": "common",
+     "region": "AE",
+     "set": "creation-pack-14-ae",
+     "source": "yugipedia"
     },
     {
      "artworkId": 28904860,

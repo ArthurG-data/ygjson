@@ -1048,11 +1048,15 @@
    ]
   },
   {
+   "aliases": [
+    "Saggi the Dark Sacrifice Clown"
+   ],
    "archetypes": [
     "endless-darkness"
    ],
    "atk": 600,
    "attribute": "dark",
+   "betaName": "Saggi the Dark Sacrifice Clown",
    "def": 1500,
    "frame": "effect",
    "games": [
@@ -1081,10 +1085,11 @@
    "kind": "monster",
    "level": 3,
    "monsterType": "Spellcaster",
-   "name": "Saggi the Dark Sacrifice Clown",
+   "name": "Saggi the Dark Clown of Sacrifice",
    "names": {
-    "en": "Saggi the Dark Sacrifice Clown",
-    "ja": "身代わりの闇・道化師 サギー"
+    "en": "Saggi the Dark Clown of Sacrifice",
+    "ja": "身代わりの闇・道化師 サギー",
+    "zh-CN": "替身之暗小丑扎奇"
    },
    "ocgDate": "2027-01-23",
    "prints": [],
@@ -1093,11 +1098,694 @@
    ],
    "text": {
     "en": {
-     "effect": "If this card is Normal or Special Summoned: You can add 1 Spell/Trap that mentions \"Endless Darkness\" or 1 \"Dark Sacrifice\" from your Deck to your hand. During your opponent's turn, if you have a banished \"Blue-Eyes\" monster (Quick Effect): You can Tribute this card, then target 1 monster on the field; destroy it. If a Dragon monster(s) you control would be destroyed by card effect, you can banish this card from your hand or field instead. You can only use each effect of \"Saggi the Dark Sacrifice Clown\" once per turn."
+     "effect": "If this card is Normal or Special Summoned: You can add 1 Spell/Trap that mentions \"Endless Darkness\" or 1 \"Dark Sacrifice\" from your Deck to your hand. During your opponent's turn, if you have a banished \"Blue-Eyes\" monster (Quick Effect): You can Tribute this card, then target 1 monster on the field; destroy it. If a Dragon monster(s) you control would be destroyed by card effect, you can banish this card from your hand or field instead. You can only use each effect of \"Saggi the Dark Clown of Sacrifice\" once per turn."
+    },
+    "zh-CN": {
+     "effect": "此卡名的①②③效果1回合仅可各使用1次。①：此卡召唤・特殊召唤的情况下可以发动。从牌组将1张记载有“无尽之暗”卡名的魔法・陷阱卡或“替身之暗”加入手牌。②：有自己的“青眼”怪兽被除外的情况下，在对手回合中，解放此卡，以场上的1只怪兽为对象可以发动。将该怪兽破坏。③：自己场上的龙族怪兽将被效果破坏的情况下，作为代替可将手牌・场上的此卡除外。",
+     "source": "yugipedia"
     }
    },
    "typeline": [
     "Spellcaster",
+    "Effect"
+   ]
+  },
+  {
+   "archetypes": [
+    "infernity"
+   ],
+   "atk": 0,
+   "attribute": "dark",
+   "def": 0,
+   "frame": "effect",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "101404010",
+   "identifiers": {
+    "ygoprodeckId": 101404010,
+    "yugipediaIds": [
+     1247961
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/101404010.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/101404010.jpg",
+     "id": 101404010,
+     "small": "https://images.ygoprodeck.com/images/cards_small/101404010.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "monster",
+   "level": 2,
+   "monsterType": "Warrior",
+   "name": "Infernity Dwarf ZERO",
+   "names": {
+    "en": "Infernity Dwarf ZERO",
+    "ja": "インフェルニティ・ドワーフ・ＺＥＲＯ",
+    "zh-CN": "无限狱矮人・零"
+   },
+   "ocgDate": "2027-01-23",
+   "prints": [],
+   "subtypes": [
+    "Effect"
+   ],
+   "text": {
+    "en": {
+     "effect": "(This card is always treated as a \"Satisfaction\" card.)\nYou can discard this card; send 1 \"Satisfaction\" card from your Deck to the GY, except \"Infernity Dwarf ZERO\". If you have no cards in your hand: You can banish this card from your GY; Special Summon 1 \"Satisfaction\" monster from your Deck, except a Level 2 monster, also you cannot Special Summon from the Extra Deck for the rest of this turn, except Synchro Monsters. You can only use each effect of \"Infernity Dwarf ZERO\" once per turn."
+    },
+    "zh-CN": {
+     "effect": "此卡名在规则上也视为“满足”卡。此卡名的①②效果1回合仅可各使用1次。①：从手牌将此卡舍弃可以发动。从牌组将“无限狱矮人・零”以外的1张“满足”卡送至墓地。②：自己的手牌为0张的情况下，将墓地的此卡除外可以发动。从牌组将等级2以外的1只“满足”怪兽特殊召唤。此回合，自己从额外牌组仅可特殊召唤同步怪兽。",
+     "source": "yugipedia"
+    }
+   },
+   "treatedAsArchetypes": [
+    "Satisfaction"
+   ],
+   "typeline": [
+    "Warrior",
+    "Effect"
+   ]
+  },
+  {
+   "archetypes": [
+    "infernity"
+   ],
+   "atk": 0,
+   "attribute": "dark",
+   "def": 0,
+   "frame": "effect",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "101404011",
+   "identifiers": {
+    "ygoprodeckId": 101404011,
+    "yugipediaIds": [
+     1247990
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/101404011.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/101404011.jpg",
+     "id": 101404011,
+     "small": "https://images.ygoprodeck.com/images/cards_small/101404011.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "monster",
+   "level": 3,
+   "monsterType": "Fiend",
+   "name": "Infernity Necromancer ZERO",
+   "names": {
+    "en": "Infernity Necromancer ZERO",
+    "ja": "インフェルニティ・ネクロマンサー・ＺＥＲＯ",
+    "zh-CN": "无限狱死灵师・零"
+   },
+   "ocgDate": "2027-01-23",
+   "prints": [],
+   "subtypes": [
+    "Effect"
+   ],
+   "text": {
+    "en": {
+     "effect": "(This card is always treated as a \"Satisfaction\" card.)\nYou can discard this card; immediately after this effect resolves, Normal Summon 1 DARK monster with 0 ATK/DEF. You can target 1 DARK monster with 0 ATK/DEF in your GY or banishment, or you can target 2 if you have no cards in your hand; Special Summon that monster(s), also you cannot Special Summon from the Extra Deck for the rest of this turn, except Synchro Monsters. You can only use each effect of \"Infernity Necromancer ZERO\" once per turn."
+    },
+    "zh-CN": {
+     "effect": "此卡名在规则上也视为“满足”卡。此卡名的①②效果1回合仅可各使用1次。①：从手牌将此卡舍弃可以发动。进行1只攻击力和守备力为0的暗属性怪兽的召唤。②：以自己墓地・除外状态的1只攻击力和守备力为0的暗属性怪兽为对象可以发动（自己的手牌为0张的情况下，可将此效果的对象改成2只）。将该怪兽特殊召唤。此回合，自己从额外牌组仅可特殊召唤同步怪兽。",
+     "source": "yugipedia"
+    }
+   },
+   "treatedAsArchetypes": [
+    "Satisfaction"
+   ],
+   "typeline": [
+    "Fiend",
+    "Effect"
+   ]
+  },
+  {
+   "archetypes": [
+    "archfiend"
+   ],
+   "atk": 0,
+   "attribute": "dark",
+   "def": 0,
+   "frame": "effect",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "101404012",
+   "identifiers": {
+    "ygoprodeckId": 101404012,
+    "yugipediaIds": [
+     1247991
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/101404012.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/101404012.jpg",
+     "id": 101404012,
+     "small": "https://images.ygoprodeck.com/images/cards_small/101404012.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "monster",
+   "level": 4,
+   "monsterType": "Fiend",
+   "name": "Infernity Archfiend ZERO",
+   "names": {
+    "en": "Infernity Archfiend ZERO",
+    "ja": "インフェルニティ・デーモン・ＺＥＲＯ",
+    "zh-CN": "无限狱恶魔・零"
+   },
+   "ocgDate": "2027-01-23",
+   "prints": [],
+   "subtypes": [
+    "Effect"
+   ],
+   "text": {
+    "en": {
+     "effect": "(This card is always treated as a \"Satisfaction\" card.)\nIf you control a DARK monster with 0 ATK/DEF: You can Special Summon this card from your hand. If this card is Normal or Special Summoned: You can Set 1 \"Satisfaction\" Spell/Trap from your Deck, then if you have no cards in your hand, you can add 1 \"Satisfaction\" card from your Deck to your hand. You can only use each effect of \"Infernity Archfiend ZERO\" once per turn."
+    },
+    "zh-CN": {
+     "effect": "此卡名在规则上也视为“满足”卡。此卡名的①②效果1回合仅可各使用1次。①：自己场上存在攻击力和守备力为0的暗属性怪兽的情况下可以发动。从手牌将此卡特殊召唤。②：此卡召唤・特殊召唤的情况下可以发动。从牌组将1张“满足”魔法・陷阱卡放置在自己场上。自己的手牌为0张的情况下，进而可从牌组将1张“满足”卡加入手牌。",
+     "source": "yugipedia"
+    }
+   },
+   "treatedAsArchetypes": [
+    "Satisfaction"
+   ],
+   "typeline": [
+    "Fiend",
+    "Effect"
+   ]
+  },
+  {
+   "archetypes": [
+    "infernity"
+   ],
+   "atk": 0,
+   "attribute": "dark",
+   "def": 0,
+   "frame": "effect",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "101404013",
+   "identifiers": {
+    "ygoprodeckId": 101404013,
+    "yugipediaIds": [
+     1247992
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/101404013.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/101404013.jpg",
+     "id": 101404013,
+     "small": "https://images.ygoprodeck.com/images/cards_small/101404013.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "monster",
+   "level": 6,
+   "monsterType": "Fiend",
+   "name": "Infernity Destroyer ZERO",
+   "names": {
+    "en": "Infernity Destroyer ZERO",
+    "ja": "インフェルニティ・デストロイヤー・ＺＥＲＯ",
+    "zh-CN": "无限狱毁灭者・零"
+   },
+   "ocgDate": "2027-01-23",
+   "prints": [],
+   "subtypes": [
+    "Effect"
+   ],
+   "text": {
+    "en": {
+     "effect": "(This card is always treated as a \"Satisfaction\" card.)\nDuring the Main Phase (Quick Effect): You can discard any number of cards, including this card; inflict 200 damage to your opponent for each card discarded, then if you have 4 or more \"Satisfaction\" cards in your GY, you can destroy 1 monster on the field. If you have no cards in your hand: You can Special Summon this card from your GY as a Tuner, and if you do, take 1600 damage. You can only use each effect of \"Infernity Destroyer ZERO\" once per turn."
+    },
+    "zh-CN": {
+     "effect": "此卡名在规则上也视为“满足”卡。此卡名的①②效果1回合仅可各使用1次。①：在自己・对手的主要阶段，舍弃包含此卡在内的任意数量的手牌可以发动。给予对手所舍弃数量×200的伤害。自己墓地存在4张以上“满足”卡的情况下，进而可将场上的1只怪兽破坏。②：自己的手牌为0张的情况下可以发动。将此卡视为协调从墓地特殊召唤，自己受到1600伤害。",
+     "source": "yugipedia"
+    }
+   },
+   "treatedAsArchetypes": [
+    "Satisfaction"
+   ],
+   "typeline": [
+    "Fiend",
+    "Effect"
+   ]
+  },
+  {
+   "archetypes": [
+    "pi-a"
+   ],
+   "atk": 0,
+   "attribute": "earth",
+   "def": 3000,
+   "frame": "effect",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "101404014",
+   "identifiers": {
+    "ygoprodeckId": 101404014,
+    "yugipediaIds": [
+     1248666
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/101404014.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/101404014.jpg",
+     "id": 101404014,
+     "small": "https://images.ygoprodeck.com/images/cards_small/101404014.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "monster",
+   "level": 8,
+   "monsterType": "Illusion",
+   "name": "Piña Punicore",
+   "names": {
+    "en": "Piña Punicore",
+    "ja": "ピィニャ・プニコール",
+    "zh-CN": "皮呐・噗尼克"
+   },
+   "ocgDate": "2027-01-23",
+   "prints": [
+    {
+     "artworkId": 101404014,
+     "id": "pride-and-soul-jp:101404014:PASO-JP014:rare",
+     "number": "PASO-JP014",
+     "rarity": "rare",
+     "region": "JP",
+     "set": "pride-and-soul-jp",
+     "source": "yugipedia"
+    }
+   ],
+   "subtypes": [
+    "Effect"
+   ],
+   "text": {
+    "en": {
+     "effect": "During the Main Phase, if this card is in your hand or GY (Quick Effect): You can target 1 \"Piña\" monster you control; Special Summon this card (but banish it when it leaves the field), and if you do, return that monster to the hand. You can only use this effect of \"Piña Punicore\" once per turn. Once per Chain, when a card or effect is activated that targets this card on the field (Quick Effect): Place 1 \"Piña\" Pendulum Monster from your Extra Deck in your Pendulum Zone."
+    },
+    "zh-CN": {
+     "effect": "此卡名的①效果1回合仅可使用1次。①：此卡存在于手牌・墓地的情况下，在自己・对手的主要阶段，以自己场上的1只“皮呐”怪兽为对象可以发动。将此卡特殊召唤，将对象怪兽放回手牌。以此效果特殊召唤的此卡从场上离开的情况下将被除外。②：以场上的此卡为对象的效果发动时发动（同一连锁上最多1次）。从额外牌组将1只“皮呐”灵摆怪兽放在自己的灵摆区域。",
+     "source": "yugipedia"
+    }
+   },
+   "typeline": [
+    "Illusion",
+    "Effect"
+   ]
+  },
+  {
+   "archetypes": [
+    "pi-a"
+   ],
+   "atk": 0,
+   "attribute": "water",
+   "def": 2000,
+   "frame": "effect",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "101404015",
+   "identifiers": {
+    "ygoprodeckId": 101404015,
+    "yugipediaIds": [
+     1248667
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/101404015.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/101404015.jpg",
+     "id": 101404015,
+     "small": "https://images.ygoprodeck.com/images/cards_small/101404015.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "monster",
+   "level": 4,
+   "monsterType": "Illusion",
+   "name": "Piña Peroro",
+   "names": {
+    "en": "Piña Peroro",
+    "ja": "ピィニャ・ペロロ",
+    "zh-CN": "皮呐・呸噜噜"
+   },
+   "ocgDate": "2027-01-23",
+   "prints": [],
+   "subtypes": [
+    "Effect"
+   ],
+   "text": {
+    "en": {
+     "effect": "Once per Chain, when a card or effect is activated that targets this card on the field (Quick Effect): Special Summon 1 \"Happiña Token\" (Illusion/LIGHT/Level 1/ATK 0/DEF 0), also you cannot use Tokens as Link Material for the rest of this turn. You can only use each of the following effects of \"Piña Peroro\" once per turn. If your opponent controls a card: You can Special Summon this card from your hand. During your Main Phase: You can add 1 non-WATER \"Piña\" monster from your Deck to your hand."
+    },
+    "zh-CN": {
+     "effect": "此卡名的①②效果1回合仅可各使用1次。①：对手场上存在卡的情况下可以发动。从手牌将此卡特殊召唤。②：在自己的主要阶段可以发动。从牌组将水属性以外的1只“皮呐”怪兽加入手牌。③：以场上的此卡为对象的效果发动时发动（同一连锁上最多1次）。将1只“嗨皮呐碎彩衍生物”（幻想魔族・光・星1・攻/守0）特殊召唤至自己场上。此回合，自己不可将衍生物作为连接素材。",
+     "source": "yugipedia"
+    }
+   },
+   "typeline": [
+    "Illusion",
+    "Effect"
+   ]
+  },
+  {
+   "abilities": [
+    "Tuner"
+   ],
+   "archetypes": [
+    "pi-a"
+   ],
+   "atk": 0,
+   "attribute": "fire",
+   "def": 1800,
+   "frame": "effect",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "101404016",
+   "identifiers": {
+    "ygoprodeckId": 101404016,
+    "yugipediaIds": [
+     1248668
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/101404016.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/101404016.jpg",
+     "id": 101404016,
+     "small": "https://images.ygoprodeck.com/images/cards_small/101404016.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": true,
+   "kind": "monster",
+   "level": 4,
+   "monsterType": "Illusion",
+   "name": "Piña Rapapan",
+   "names": {
+    "en": "Piña Rapapan",
+    "ja": "ピィニャ・ラパパン",
+    "zh-CN": "皮呐・啦啪嘭"
+   },
+   "ocgDate": "2027-01-23",
+   "prints": [],
+   "subtypes": [
+    "Effect"
+   ],
+   "text": {
+    "en": {
+     "effect": "Once per Chain, when a card or effect is activated that targets this card on the field (Quick Effect): Special Summon 1 \"Happiña Token\" (Illusion/LIGHT/Level 1/ATK 0/DEF 0) to your opponent's field in Defense Position. You can only use each of the following effects of \"Piña Rapapan\" once per turn. You can target 1 non-FIRE \"Piña\" monster on the field; Special Summon this card from your hand, and if you do, change that monster's battle position. During your Main Phase: You can add 1 \"Piña\" Spell/Trap from your Deck to your hand."
+    },
+    "zh-CN": {
+     "effect": "此卡名的①②效果1回合仅可各使用1次。①：以炎属性以外的场上的1只“皮呐”怪兽为对象可以发动。从手牌将此卡特殊召唤，变更对象怪兽的表示形式。②：在自己的主要阶段可以发动。从牌组将1张“皮呐”魔法・陷阱卡加入手牌。③：以场上的此卡为对象的效果发动时发动（同一连锁上最多1次）。将1只“嗨皮呐碎彩衍生物”（幻想魔族・光・星1・攻/守0）以守备表示特殊召唤至对手场上。",
+     "source": "yugipedia"
+    }
+   },
+   "typeline": [
+    "Illusion",
+    "Tuner",
+    "Effect"
+   ]
+  },
+  {
+   "abilities": [
+    "Tuner"
+   ],
+   "archetypes": [
+    "pi-a"
+   ],
+   "atk": 0,
+   "attribute": "wind",
+   "def": 1700,
+   "frame": "effect",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "101404017",
+   "identifiers": {
+    "ygoprodeckId": 101404017,
+    "yugipediaIds": [
+     1248669
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/101404017.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/101404017.jpg",
+     "id": 101404017,
+     "small": "https://images.ygoprodeck.com/images/cards_small/101404017.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": true,
+   "kind": "monster",
+   "level": 4,
+   "monsterType": "Illusion",
+   "name": "Piña Poppom",
+   "names": {
+    "en": "Piña Poppom",
+    "ja": "ピィニャ・ポッポム",
+    "zh-CN": "皮呐・啵啵姆"
+   },
+   "ocgDate": "2027-01-23",
+   "prints": [],
+   "subtypes": [
+    "Effect"
+   ],
+   "text": {
+    "en": {
+     "effect": "You can target 1 non-WIND \"Piña\" monster on the field; Special Summon 1 \"Piña\" monster with a different Attribute from your Deck, also you cannot Special Summon for the rest of this turn, except Illusion monsters. You can only use this effect of \"Piña Poppom\" once per turn. Once per Chain, when a card or effect is activated that targets this card on the field (Quick Effect): Special Summon 1 \"Happiña Token\" (Illusion/LIGHT/Level 1/ATK 0/DEF 0) to your opponent's field in Defense Position."
+    },
+    "zh-CN": {
+     "effect": "此卡名的①效果1回合仅可使用1次。①：以风属性以外的场上的1只“皮呐”怪兽为对象可以发动。从牌组将属性与该怪兽不同的1只“皮呐”怪兽特殊召唤。此回合，自己仅可特殊召唤幻想魔族怪兽。②：以场上的此卡为对象的效果发动时发动（同一连锁上最多1次）。将1只“嗨皮呐碎彩衍生物”（幻想魔族・光・星1・攻/守0）以守备表示特殊召唤至对手场上。",
+     "source": "yugipedia"
+    }
+   },
+   "typeline": [
+    "Illusion",
+    "Tuner",
+    "Effect"
+   ]
+  },
+  {
+   "archetypes": [
+    "live-twin"
+   ],
+   "atk": 500,
+   "attribute": "light",
+   "def": 0,
+   "frame": "effect",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "101404018",
+   "identifiers": {
+    "ygoprodeckId": 101404018,
+    "yugipediaIds": [
+     1250637
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/101404018.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/101404018.jpg",
+     "id": 101404018,
+     "small": "https://images.ygoprodeck.com/images/cards_small/101404018.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "monster",
+   "level": 2,
+   "monsterType": "Cyberse",
+   "name": "Live☆Twin feat. Magicaluna",
+   "names": {
+    "en": "Live☆Twin feat. Magicaluna",
+    "ja": "Ｌｉｖｅ☆Ｔｗｉｎ ｆｅａｔ． マジカルーナ",
+    "zh-CN": "直播☆双子 嘉宾 魔法露娜"
+   },
+   "ocgDate": "2027-01-23",
+   "prints": [],
+   "subtypes": [
+    "Effect"
+   ],
+   "text": {
+    "en": {
+     "effect": "When a card or effect is activated and this card is in your hand or GY (Quick Effect): You can Tribute 1 LIGHT or DARK monster; Special Summon this card, but if you Summon it from the GY, banish it when it leaves the field. If this card is Normal or Special Summoned: You can add 1 \"Secret Password\" from your Deck or GY to your hand. You can only use each effect of \"Live☆Twin feat. Magicaluna\" once per turn."
+    },
+    "zh-CN": {
+     "effect": "此卡名的①②效果1回合仅可各使用1次。①：此卡存在于手牌・墓地，卡的效果发动时，解放自己场上的1只光・暗属性怪兽可以发动。将此卡特殊召唤。以此效果从墓地特殊召唤的此卡从场上离开的情况下将被除外。②：此卡召唤・特殊召唤的情况下可以发动。从自己牌组・墓地将1张“秘密验证语”加入手牌。",
+     "source": "yugipedia"
+    }
+   },
+   "typeline": [
+    "Cyberse",
+    "Effect"
+   ]
+  },
+  {
+   "archetypes": [
+    "ki-sikil"
+   ],
+   "atk": 2200,
+   "attribute": "light",
+   "def": 2200,
+   "frame": "effect",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "101404019",
+   "identifiers": {
+    "ygoprodeckId": 101404019,
+    "yugipediaIds": [
+     1250638
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/101404019.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/101404019.jpg",
+     "id": 101404019,
+     "small": "https://images.ygoprodeck.com/images/cards_small/101404019.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "monster",
+   "level": 8,
+   "monsterType": "Cyberse",
+   "name": "Live☆Twins Ki-sikil & Lil-la",
+   "names": {
+    "en": "Live☆Twins Ki-sikil & Lil-la",
+    "ja": "Ｌｉｖｅ☆Ｔｗｉｎｓ キスキル・リィラ",
+    "zh-CN": "直播☆双子 姬丝吉尔・璃拉"
+   },
+   "ocgDate": "2027-01-23",
+   "prints": [],
+   "subtypes": [
+    "Effect"
+   ],
+   "text": {
+    "en": {
+     "effect": "If this card is in your hand: You can target 1 \"Ki-sikil\" or \"Lil-la\" monster in your GY or banishment; shuffle it into the Deck, and if you do, Special Summon this card. During the Main Phase (Quick Effect): You can banish 1 \"Live☆Twin\" Spell or \"Secret Password\" from your GY and Tribute this card; Special Summon 1 \"Evil★Twin\" monster from your hand, Deck, or GY, ignoring its Summoning conditions. You can only use each effect of \"Live☆Twins Ki-sikil & Lil-la\" once per turn."
+    },
+    "zh-CN": {
+     "effect": "此卡名的①②效果1回合仅可各使用1次。①：此卡存在于手牌的情况下，以自己墓地・除外状态的1只“姬丝吉尔”怪兽或“璃拉”怪兽为对象可以发动。将该怪兽放回牌组，将此卡特殊召唤。②：在自己・对手的主要阶段，从自己墓地将1张“直播☆双子”魔法卡或“秘密验证语”除外，解放此卡可以发动。从自己手牌・牌组・墓地将1只“邪恶★双子”怪兽无视召唤条件特殊召唤。",
+     "source": "yugipedia"
+    }
+   },
+   "typeline": [
+    "Cyberse",
+    "Effect"
+   ]
+  },
+  {
+   "archetypes": [
+    "sun-god"
+   ],
+   "atk": 1600,
+   "attribute": "dark",
+   "def": 1100,
+   "frame": "effect",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "101404020",
+   "identifiers": {
+    "ygoprodeckId": 101404020,
+    "yugipediaIds": [
+     1250666
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/101404020.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/101404020.jpg",
+     "id": 101404020,
+     "small": "https://images.ygoprodeck.com/images/cards_small/101404020.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "monster",
+   "level": 4,
+   "monsterType": "Machine",
+   "name": "Drillago, Drill Machine of the Sun God",
+   "names": {
+    "en": "Drillago, Drill Machine of the Sun God",
+    "ja": "太陽神の螺穿機－ドリラゴ",
+    "zh-CN": "太阳神的螺穿机－多利拉格"
+   },
+   "ocgDate": "2027-01-23",
+   "prints": [],
+   "subtypes": [
+    "Effect"
+   ],
+   "text": {
+    "en": {
+     "effect": "If this card is in your hand and you control a \"Sun God\" monster: You can Special Summon this card, and if you do, it can attack directly this turn. If this card is Normal or Special Summoned: You can Special Summon 1 \"Sun God\" monster from your hand, except \"Drillago, Drill Machine of the Sun God\". During the End Phase, if \"The Immortal Sun God\" was sent to your GY this turn: You can add this card from the GY to your hand. You can only use each effect of \"Drillago, Drill Machine of the Sun God\" once per turn."
+    },
+    "zh-CN": {
+     "effect": "此卡名的①②③效果1回合仅可各使用1次。①：此卡存在于手牌，且自己场上存在“太阳神”怪兽的情况下可以发动。将此卡特殊召唤。此回合，此卡可直接攻击。②：此卡召唤・特殊召唤的情况下可以发动。从手牌将“太阳神的螺穿机－多利拉格”以外的1只“太阳神”怪兽特殊召唤。③：此回合有“不死之太阳神”被送至自己墓地的情况下，在结束阶段可以发动。将墓地的此卡加入手牌。",
+     "source": "yugipedia"
+    }
+   },
+   "typeline": [
+    "Machine",
     "Effect"
    ]
   },
@@ -1177,6 +1865,72 @@
    },
    "typeline": [
     "Dragon",
+    "Effect"
+   ]
+  },
+  {
+   "atk": 600,
+   "attribute": "earth",
+   "def": 600,
+   "frame": "effect",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "101404024",
+   "identifiers": {
+    "ygoprodeckId": 101404024,
+    "yugipediaIds": [
+     1249976
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/101404024.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/101404024.jpg",
+     "id": 101404024,
+     "small": "https://images.ygoprodeck.com/images/cards_small/101404024.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "monster",
+   "level": 2,
+   "monsterType": "Beast",
+   "name": "Agnus Dia the Sheep Sorcery",
+   "names": {
+    "en": "Agnus Dia the Sheep Sorcery",
+    "ja": "羊魔アニュス・ディア",
+    "zh-CN": "羊魔 羔羊颂者"
+   },
+   "ocgDate": "2027-01-23",
+   "prints": [
+    {
+     "artworkId": 101404024,
+     "id": "pride-and-soul-jp:101404024:PASO-JP024:prismatic_secret",
+     "number": "PASO-JP024",
+     "rarity": "prismatic_secret",
+     "region": "JP",
+     "set": "pride-and-soul-jp",
+     "source": "yugipedia"
+    }
+   ],
+   "subtypes": [
+    "Effect"
+   ],
+   "text": {
+    "en": {
+     "effect": "During your opponent's Standby Phase, if you control no monsters: You can Special Summon this card from your hand. You can only use this effect of \"Agnus Dia the Sheep Sorcery\" once per turn. Each time your opponent Summons a monster(s), place 1 Gallery Counter on this card (max. 3). When your opponent activates a monster effect on the field (Quick Effect): You can remove 3 Gallery Counters from this card; negate the activation, then you can change that monster to face-down Defense Position."
+    },
+    "zh-CN": {
+     "effect": "此卡名的①效果1回合仅可使用1次。①：在对手的准备阶段，自己场上不存在怪兽的情况下可以发动。从手牌将此卡特殊召唤。②：每当对手将怪兽召唤・反转召唤・特殊召唤，就在此卡上放1个听众计数物（最多3个）。③：对手发动场上的怪兽的效果时，去除此卡的3个听众计数物可以发动。将该发动无效。然后，可将该怪兽改成里侧守备表示。",
+     "source": "yugipedia"
+    }
+   },
+   "typeline": [
+    "Beast",
     "Effect"
    ]
   },
@@ -1350,6 +2104,761 @@
   },
   {
    "archetypes": [
+    "pi-a"
+   ],
+   "atk": 2400,
+   "attribute": "dark",
+   "def": 0,
+   "frame": "fusion_pendulum",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "101404031",
+   "identifiers": {
+    "ygoprodeckId": 101404031,
+    "yugipediaIds": [
+     1248673
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/101404031.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/101404031.jpg",
+     "id": 101404031,
+     "small": "https://images.ygoprodeck.com/images/cards_small/101404031.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "monster",
+   "level": 8,
+   "monsterType": "Illusion",
+   "name": "Happiña! Papaparty!!",
+   "names": {
+    "en": "Happiña! Papaparty!!",
+    "ja": "ハッピィニャ！パパパーティー！！",
+    "zh-CN": "嗨皮呐！派派派对！！"
+   },
+   "ocgDate": "2027-01-23",
+   "prints": [
+    {
+     "artworkId": 101404031,
+     "id": "pride-and-soul-jp:101404031:PASO-JP031:rare",
+     "number": "PASO-JP031",
+     "rarity": "rare",
+     "region": "JP",
+     "set": "pride-and-soul-jp",
+     "source": "yugipedia"
+    }
+   ],
+   "scale": 0,
+   "subtypes": [
+    "Fusion",
+    "Pendulum",
+    "Effect"
+   ],
+   "text": {
+    "en": {
+     "effect": "[ Pendulum Effect ] Gains these effects based on the number of \"Happiña Tokens\" on the field.\n● 2+: Your \"Piña\" Effect Monsters cannot be destroyed by battle.\n● 4+: Once per turn: You can add 1 \"Piña\" card from your Deck, GY, or banishment to your hand.\n[ Monster Effect ] 1 \"Piña\" monster + 1+ Tokens\nIf this card is Fusion Summoned: You can target cards on the field up to the number of Tokens used as its material; return them to the hand. When your opponent activates a card or effect that does not target any cards in the field or GY (Quick Effect): You can Tribute 1 Token; negate that effect, then you can place this card in your Pendulum Zone. You can only use each effect of \"Happiña! Papaparty!!\" once per turn.",
+     "pendulumEffect": "Gains these effects based on the number of \"Happiña Tokens\" on the field.\n● 2+: Your \"Piña\" Effect Monsters cannot be destroyed by battle.\n● 4+: Once per turn: You can add 1 \"Piña\" card from your Deck, GY, or banishment to your hand."
+    },
+    "zh-CN": {
+     "effect": "“皮呐”怪兽＋衍生物1只以上\n此卡名的①②怪兽效果1回合仅可各使用1次。①：此卡融合召唤的情况下，以作为其融合素材的衍生物的数量为上限，以场上的卡为对象可以发动。将该卡放回手牌。②：对手发动以场上或墓地的卡为对象的效果以外的效果时，解放自己场上的1只衍生物可以发动。将该效果无效。然后，可将此卡放在自己的灵摆区域。",
+     "pendulumEffect": "①：根据场上的“嗨皮呐碎彩衍生物”的数量，此卡获得以下效果。\n●2只以上：自己的“皮呐”效果怪兽不会因战斗被破坏。\n●4只以上：1回合1次，在自己的主要阶段可以发动。将自己牌组・墓地・除外状态的1张“皮呐”卡加入手牌。",
+     "source": "yugipedia"
+    }
+   },
+   "typeline": [
+    "Illusion",
+    "Fusion",
+    "Pendulum",
+    "Effect"
+   ]
+  },
+  {
+   "archetypes": [
+    "harpie"
+   ],
+   "atk": 2000,
+   "attribute": "wind",
+   "def": 2500,
+   "frame": "fusion",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "101404032",
+   "identifiers": {
+    "ygoprodeckId": 101404032,
+    "yugipediaIds": [
+     1250675
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/101404032.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/101404032.jpg",
+     "id": 101404032,
+     "small": "https://images.ygoprodeck.com/images/cards_small/101404032.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "monster",
+   "level": 7,
+   "monsterType": "Dragon",
+   "name": "Loyal Servant Harpie's Pet Dragon",
+   "names": {
+    "en": "Loyal Servant Harpie's Pet Dragon",
+    "ja": "ハーピィズペット竜・ＬＳ",
+    "zh-CN": "神鹰的宠物龙 忠诚仆从"
+   },
+   "ocgDate": "2027-01-23",
+   "prints": [
+    {
+     "artworkId": 101404032,
+     "id": "pride-and-soul-jp:101404032:PASO-JP032:rare",
+     "number": "PASO-JP032",
+     "rarity": "rare",
+     "region": "JP",
+     "set": "pride-and-soul-jp",
+     "source": "yugipedia"
+    }
+   ],
+   "subtypes": [
+    "Fusion",
+    "Effect"
+   ],
+   "text": {
+    "en": {
+     "effect": "1 \"Harpie Lady\" monster + 1 Dragon or WIND monster\nFor each \"Harpie Lady\" in your field and GY, this card gains 300 ATK, also it can make up to that many attacks on monsters during each Battle Phase. Other WIND and EARTH monsters you control cannot be destroyed by card effects. If this face-up Fusion Summoned card in its owner's control leaves the field by an opponent's card: You can Special Summon 1 \"Harpie Lady\" from your GY. You can only use this effect of \"Loyal Servant Harpie's Pet Dragon\" once per turn."
+    },
+    "zh-CN": {
+     "effect": "“神鹰女郎”怪兽＋龙族或风属性怪兽\n此卡名的③效果1回合仅可使用1次。①：只要自己场上・墓地存在“神鹰女郎”，此卡的攻击力上升其数量×300的数值，依其数量在1次战斗阶段中最多可攻击怪兽那个次数。②：自己场上的其他风・地属性怪兽不会因效果被破坏。③：融合召唤的表侧表示的此卡因对手从场上离开的情况下可以发动。从自己的墓地将1只“神鹰女郎”特殊召唤。",
+     "source": "yugipedia"
+    }
+   },
+   "typeline": [
+    "Dragon",
+    "Fusion",
+    "Effect"
+   ]
+  },
+  {
+   "atk": 3000,
+   "attribute": "dark",
+   "def": 2500,
+   "frame": "synchro",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "101404036",
+   "identifiers": {
+    "ygoprodeckId": 101404036,
+    "yugipediaIds": [
+     1247993
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/101404036.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/101404036.jpg",
+     "id": 101404036,
+     "small": "https://images.ygoprodeck.com/images/cards_small/101404036.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "monster",
+   "level": 8,
+   "monsterType": "Dragon",
+   "name": "Hundred Eyes Dragon the Eyes of the Underworld",
+   "names": {
+    "en": "Hundred Eyes Dragon the Eyes of the Underworld",
+    "ja": "冥府の瞳 ワンハンドレッド・アイ・ドラゴン",
+    "zh-CN": "冥府之瞳 百目龙"
+   },
+   "ocgDate": "2027-01-23",
+   "prints": [
+    {
+     "artworkId": 101404036,
+     "id": "pride-and-soul-jp:101404036:PASO-JP036:prismatic_secret",
+     "number": "PASO-JP036",
+     "rarity": "prismatic_secret",
+     "region": "JP",
+     "set": "pride-and-soul-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 101404036,
+     "id": "pride-and-soul-jp:101404036:PASO-JP036:secret_rare",
+     "number": "PASO-JP036",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "pride-and-soul-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 101404036,
+     "id": "pride-and-soul-jp:101404036:PASO-JP036:ultra_rare",
+     "number": "PASO-JP036",
+     "rarity": "ultra_rare",
+     "region": "JP",
+     "set": "pride-and-soul-jp",
+     "source": "yugipedia"
+    }
+   ],
+   "subtypes": [
+    "Synchro",
+    "Effect"
+   ],
+   "text": {
+    "en": {
+     "effect": "1 DARK Tuner + 1+ non-Tuners\nIf this card is Synchro Summoned or destroyed: You can add 1 \"Satisfaction\" card or \"Infernity\" Trap from your Deck to your hand. Once while face-up on the field, if you have no cards in your hand: You can banish 1 DARK Fiend Synchro Monster from your Extra Deck; this card's name becomes that monster's original name, and replace this effect with that monster's original effects. You can only use each effect of \"Hundred Eyes Dragon the Eyes of the Underworld\" once per turn."
+    },
+    "zh-CN": {
+     "effect": "暗属性协调＋协调以外的怪兽1只以上\n此卡名的①②效果1回合仅可各使用1次。①：此卡同步召唤的情况下或被破坏的情况下可以发动。从牌组将1张“满足”卡或“无限狱”陷阱卡加入手牌。②：只要此卡以表侧表示存在，仅限1次，自己的手牌为0张的情况下，从额外牌组将1只恶魔族・暗属性同步怪兽除外可以发动。此卡获得与该怪兽原本卡名・效果相同的卡名・效果。",
+     "source": "yugipedia"
+    }
+   },
+   "typeline": [
+    "Dragon",
+    "Synchro",
+    "Effect"
+   ]
+  },
+  {
+   "abilities": [
+    "Tuner"
+   ],
+   "archetypes": [
+    "dark-tuner"
+   ],
+   "atk": 0,
+   "attribute": "dark",
+   "def": 0,
+   "frame": "synchro",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "101404037",
+   "identifiers": {
+    "ygoprodeckId": 101404037,
+    "yugipediaIds": [
+     1247994
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/101404037.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/101404037.jpg",
+     "id": 101404037,
+     "small": "https://images.ygoprodeck.com/images/cards_small/101404037.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": true,
+   "kind": "monster",
+   "level": 10,
+   "monsterType": "Warrior",
+   "name": "Dark Tuner Infernity Nightmare",
+   "names": {
+    "en": "Dark Tuner Infernity Nightmare",
+    "ja": "ＤＴインフェルニティ・ナイトメア",
+    "zh-CN": "黑暗协调 无限狱梦魇"
+   },
+   "ocgDate": "2027-01-23",
+   "prints": [
+    {
+     "artworkId": 101404037,
+     "id": "pride-and-soul-jp:101404037:PASO-JP037:rare",
+     "number": "PASO-JP037",
+     "rarity": "rare",
+     "region": "JP",
+     "set": "pride-and-soul-jp",
+     "source": "yugipedia"
+    }
+   ],
+   "subtypes": [
+    "Synchro",
+    "Effect"
+   ],
+   "text": {
+    "en": {
+     "effect": "1 DARK Tuner + 1 non-Tuner\nMust first be either Synchro Summoned, or Special Summoned (from your Extra Deck) by Tributing 2 face-up \"Satisfaction\" monsters. Once per turn, if you have no cards in your hand (Quick Effect): You can Tribute both this face-up card and 1 face-up non-Tuner with a lower Level, and if you do, Special Summon 1 DARK Synchro Monster from your Extra Deck with a Level equal to the difference in Levels of those monsters (this is treated as a Synchro Summon)."
+    },
+    "zh-CN": {
+     "effect": "暗属性协调＋协调以外的怪兽1只\n此卡从额外牌组仅可通过同步召唤及以下方法特殊召唤。●解放自己场上的2只表侧表示的“满足”怪兽的情况下可以特殊召唤。①：在每个自己・对手回合中1次，自己的手牌为0张的情况下可以发动。解放自己场上表侧表示的、此卡和1只等级低于此卡的协调以外的怪兽，根据其等级之差的数值，从额外牌组将1只相同等级的暗属性同步怪兽视为同步召唤特殊召唤。",
+     "source": "yugipedia"
+    }
+   },
+   "typeline": [
+    "Warrior",
+    "Synchro",
+    "Tuner",
+    "Effect"
+   ]
+  },
+  {
+   "archetypes": [
+    "earthbound"
+   ],
+   "atk": 3500,
+   "attribute": "dark",
+   "def": 3000,
+   "frame": "synchro",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "101404038",
+   "identifiers": {
+    "ygoprodeckId": 101404038,
+    "yugipediaIds": [
+     1247996
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/101404038.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/101404038.jpg",
+     "id": 101404038,
+     "small": "https://images.ygoprodeck.com/images/cards_small/101404038.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "monster",
+   "level": 12,
+   "monsterType": "Fiend",
+   "name": "Earthbound Titan Ccapac Apu",
+   "names": {
+    "en": "Earthbound Titan Ccapac Apu",
+    "ja": "地縛巨神 Ｃｃａｐａｃ Ａｐｕ",
+    "zh-CN": "地缚巨神 Ccapac Apu"
+   },
+   "ocgDate": "2027-01-23",
+   "prints": [],
+   "subtypes": [
+    "Synchro",
+    "Effect"
+   ],
+   "text": {
+    "en": {
+     "effect": "1 DARK Tuner + 1+ non-Tuners\nWhile a card is in the Field Zone, this card can attack directly, also your opponent's monsters cannot target it for attacks. Unaffected by activated Spell/Trap effects while you have no cards in your hand. Once per turn (Quick Effect): You can target 1 face-up card on the field; destroy it, and if it was a monster, this card gains ATK equal to that monster's original ATK until the end of this turn."
+    },
+    "zh-CN": {
+     "effect": "暗属性协调＋协调以外的怪兽1只以上\n①：只要场地区域存在卡，此卡可直接攻击，对手怪兽不可将此卡选择为攻击对象。②：只要自己的手牌为0张，此卡不受魔法・陷阱卡的发动的效果影响。③：在每个自己・对手回合中1次，以场上的1张表侧表示卡为对象可以发动。将该卡破坏。以此效果破坏了怪兽的情况下，此卡的攻击力直至回合结束时为止上升相当于其原本攻击力的数值。",
+     "source": "yugipedia"
+    }
+   },
+   "typeline": [
+    "Fiend",
+    "Synchro",
+    "Effect"
+   ]
+  },
+  {
+   "archetypes": [
+    "pi-a"
+   ],
+   "atk": 2800,
+   "attribute": "dark",
+   "def": 0,
+   "frame": "synchro_pendulum",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "101404039",
+   "identifiers": {
+    "ygoprodeckId": 101404039,
+    "yugipediaIds": [
+     1248674
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/101404039.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/101404039.jpg",
+     "id": 101404039,
+     "small": "https://images.ygoprodeck.com/images/cards_small/101404039.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "monster",
+   "level": 8,
+   "monsterType": "Illusion",
+   "name": "Happiña! Papaparade!!",
+   "names": {
+    "en": "Happiña! Papaparade!!",
+    "ja": "ハッピィニャ！パパパレード！！",
+    "zh-CN": "嗨皮呐！砰砰砰游行！！"
+   },
+   "ocgDate": "2027-01-23",
+   "prints": [
+    {
+     "artworkId": 101404039,
+     "id": "pride-and-soul-jp:101404039:PASO-JP039:rare",
+     "number": "PASO-JP039",
+     "rarity": "rare",
+     "region": "JP",
+     "set": "pride-and-soul-jp",
+     "source": "yugipedia"
+    }
+   ],
+   "scale": 9,
+   "subtypes": [
+    "Synchro",
+    "Pendulum",
+    "Effect"
+   ],
+   "text": {
+    "en": {
+     "effect": "[ Pendulum Effect ] Gains these effects based on the number of \"Happiña Tokens\" on the field.\n● 3+: \"Piña\" Effect Monsters you control are unaffected by your opponent's activated effects, unless they target them.\n● 5+: Once per turn: You can target up to 2 cards on the field; destroy them.\n[ Monster Effect ] 1 Tuner + 1+ non-Tuners\nIf this card is Synchro Summoned: You can target 1 other \"Piña\" card you control; add 1 \"Piña\" card with a different name from your Deck to your hand. When your opponent would Special Summon a monster(s) from the Extra Deck (Quick Effect): You can Tribute 1 Token; negate the Summon, and if you do, destroy that monster(s), then you can place this card in your Pendulum Zone. You can only use each effect of \"Happiña! Papaparade!!\" once per turn.",
+     "pendulumEffect": "Gains these effects based on the number of \"Happiña Tokens\" on the field.\n● 3+: \"Piña\" Effect Monsters you control are unaffected by your opponent's activated effects, unless they target them.\n● 5+: Once per turn: You can target up to 2 cards on the field; destroy them."
+    },
+    "zh-CN": {
+     "effect": "协调＋协调以外的怪兽1只以上\n此卡名的①②怪兽效果1回合仅可各使用1次。①：此卡同步召唤的情况下，以自己场上的1张其他的“皮呐”卡为对象可以发动。从牌组将1张卡名与该卡不同的“皮呐”卡加入手牌。②：对手从额外牌组特殊召唤怪兽之际，解放自己场上的1只衍生物可以发动。将其无效，将该怪兽破坏。然后，可将此卡放在自己的灵摆区域。",
+     "pendulumEffect": "①：根据场上的“嗨皮呐碎彩衍生物”的数量，此卡获得以下效果。●3只以上：自己场上的“皮呐”效果怪兽不受对手发动的效果影响，除非是以自身为对象的效果。●5只以上：1回合1次，以场上的最多2张卡为对象可以发动。将该卡破坏。",
+     "source": "yugipedia"
+    }
+   },
+   "typeline": [
+    "Illusion",
+    "Synchro",
+    "Pendulum",
+    "Effect"
+   ]
+  },
+  {
+   "archetypes": [
+    "pi-a"
+   ],
+   "atk": 3000,
+   "attribute": "light",
+   "def": 0,
+   "frame": "xyz",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "101404040",
+   "identifiers": {
+    "ygoprodeckId": 101404040,
+    "yugipediaIds": [
+     1248678
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/101404040.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/101404040.jpg",
+     "id": 101404040,
+     "small": "https://images.ygoprodeck.com/images/cards_small/101404040.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "monster",
+   "monsterType": "Illusion",
+   "name": "Happiña! Pupupunicore!!",
+   "names": {
+    "en": "Happiña! Pupupunicore!!",
+    "ja": "ハッピィニャ！プププニコール！！",
+    "zh-CN": "嗨皮呐！噗噗噗尼克！！"
+   },
+   "ocgDate": "2027-01-23",
+   "prints": [
+    {
+     "artworkId": 101404040,
+     "id": "pride-and-soul-jp:101404040:PASO-JP040:prismatic_secret",
+     "number": "PASO-JP040",
+     "rarity": "prismatic_secret",
+     "region": "JP",
+     "set": "pride-and-soul-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 101404040,
+     "id": "pride-and-soul-jp:101404040:PASO-JP040:secret_rare",
+     "number": "PASO-JP040",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "pride-and-soul-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 101404040,
+     "id": "pride-and-soul-jp:101404040:PASO-JP040:ultra_rare",
+     "number": "PASO-JP040",
+     "rarity": "ultra_rare",
+     "region": "JP",
+     "set": "pride-and-soul-jp",
+     "source": "yugipedia"
+    }
+   ],
+   "rank": 8,
+   "subtypes": [
+    "Xyz",
+    "Effect"
+   ],
+   "text": {
+    "en": {
+     "effect": "2+ Level 8 monsters\nIf a Token is on the field, you can also Xyz Summon this card by using 1 Level 8 \"Piña\" monster you control. Once per turn: You can target up to 3 other \"Piña\" monsters you control; attach them to this card. Once per Chain, when your opponent activates a monster effect (Quick Effect): You can detach 1 material from this card; the activated effect becomes \"Destroy 1 \"Happiña Token\" on the field\"."
+    },
+    "zh-CN": {
+     "effect": "等级8怪兽×2只以上\n此卡在场上存在衍生物的情况下，也可重叠在自己场上等级8的“皮呐”怪兽上面来超量召唤。①：1回合1次，以自己场上最多3只其他的“皮呐”怪兽为对象可以发动。将该怪兽作为此卡的超量素材。②：对手发动怪兽的效果时，去除此卡的1个超量素材可以发动（同一连锁上最多1次）。该效果变为“将场上的1只“嗨皮呐碎彩衍生物”破坏”。",
+     "source": "yugipedia"
+    }
+   },
+   "typeline": [
+    "Illusion",
+    "Xyz",
+    "Effect"
+   ]
+  },
+  {
+   "archetypes": [
+    "evil-twin"
+   ],
+   "atk": 100,
+   "attribute": "dark",
+   "frame": "link",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "101404044",
+   "identifiers": {
+    "ygoprodeckId": 101404044,
+    "yugipediaIds": [
+     1250641
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/101404044.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/101404044.jpg",
+     "id": 101404044,
+     "small": "https://images.ygoprodeck.com/images/cards_small/101404044.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "monster",
+   "linkArrows": [
+    "Left"
+   ],
+   "linkRating": 1,
+   "monsterType": "Fiend",
+   "name": "Evil★Twin Lil-la Jail",
+   "names": {
+    "en": "Evil★Twin Lil-la Jail",
+    "ja": "Ｅｖｉｌ★Ｔｗｉｎ リィラ・ジェイル",
+    "zh-CN": "邪恶★双子 璃拉・越狱"
+   },
+   "ocgDate": "2027-01-23",
+   "prints": [],
+   "subtypes": [
+    "Link",
+    "Effect"
+   ],
+   "text": {
+    "en": {
+     "effect": "1 \"Lil-la\" monster\nYou can only Link Summon \"Evil★Twin Lil-la Jail\" once per turn. You can send 1 \"Ki-sikil\" monster from your Deck or Extra Deck to the GY; during the End Phase of this turn, destroy 1 monster your opponent controls that was Special Summoned this turn. You can only use this effect of \"Evil★Twin Lil-la Jail\" once per turn."
+    },
+    "zh-CN": {
+     "effect": "“璃拉”怪兽1只\n自己1回合仅可连接召唤“邪恶★双子 璃拉・越狱”1次。此卡名的效果1回合仅可使用1次。①：从牌组・额外牌组将1只“姬丝吉尔”怪兽送至墓地可以发动。在此回合的结束阶段，将对手场上的1只在此回合被特殊召唤的怪兽破坏。",
+     "source": "yugipedia"
+    }
+   },
+   "typeline": [
+    "Fiend",
+    "Link",
+    "Effect"
+   ]
+  },
+  {
+   "archetypes": [
+    "evil-twin"
+   ],
+   "atk": 500,
+   "attribute": "dark",
+   "frame": "link",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "101404045",
+   "identifiers": {
+    "ygoprodeckId": 101404045,
+    "yugipediaIds": [
+     1250642
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/101404045.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/101404045.jpg",
+     "id": 101404045,
+     "small": "https://images.ygoprodeck.com/images/cards_small/101404045.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "monster",
+   "linkArrows": [
+    "Bottom-Left",
+    "Bottom-Right"
+   ],
+   "linkRating": 2,
+   "monsterType": "Fiend",
+   "name": "Evil★Twin's Techy Tikki",
+   "names": {
+    "en": "Evil★Twin's Techy Tikki",
+    "ja": "Ｅｖｉｌ★Ｔｗｉｎ＇ｓ テッキー・ティッキー",
+    "zh-CN": "邪恶★双子 调机・电姬"
+   },
+   "ocgDate": "2027-01-23",
+   "prints": [],
+   "subtypes": [
+    "Link",
+    "Effect"
+   ],
+   "text": {
+    "en": {
+     "effect": "2 monsters, including a \"Live☆Twin\" or \"Evil★Twin\" monster\nIf this card is Special Summoned: You can target 1 face-up card your opponent controls; negate its effects until the end of this turn. You can target 1 \"Ki-sikil\" or \"Lil-la\" monster in your GY; Special Summon it, also you cannot Special Summon from the Extra Deck for the rest of this turn, except \"Evil★Twin\" monsters. You can only use each effect of \"Evil★Twin's Techy Tikki\" once per turn."
+    },
+    "zh-CN": {
+     "effect": "包含“直播☆双子”、“邪恶★双子”怪兽中的任一在内的怪兽2只\n此卡名的①②效果1回合仅可各使用1次。①：此卡特殊召唤的情况下，以对手场上的1张表侧表示卡为对象可以发动。将该卡的效果直至回合结束时为止无效。②：以自己墓地的1只“姬丝吉尔”怪兽或“璃拉”怪兽为对象可以发动。将该怪兽特殊召唤。此回合，自己从额外牌组仅可特殊召唤“邪恶★双子”怪兽。",
+     "source": "yugipedia"
+    }
+   },
+   "typeline": [
+    "Fiend",
+    "Link",
+    "Effect"
+   ]
+  },
+  {
+   "archetypes": [
+    "evil-twin"
+   ],
+   "atk": 3300,
+   "attribute": "dark",
+   "frame": "link",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "101404046",
+   "identifiers": {
+    "ygoprodeckId": 101404046,
+    "yugipediaIds": [
+     1250643
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/101404046.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/101404046.jpg",
+     "id": 101404046,
+     "small": "https://images.ygoprodeck.com/images/cards_small/101404046.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "monster",
+   "linkArrows": [
+    "Top",
+    "Left",
+    "Right",
+    "Bottom"
+   ],
+   "linkRating": 4,
+   "monsterType": "Fiend",
+   "name": "Evil★Twins Ki-sikil & Lil-la Lilitu",
+   "names": {
+    "en": "Evil★Twins Ki-sikil & Lil-la Lilitu",
+    "ja": "Ｅｖｉｌ★Ｔｗｉｎｓ キスキル・リィラ・リリートゥ",
+    "zh-CN": "邪恶★双子 姬丝吉尔・璃拉・莉莉图"
+   },
+   "ocgDate": "2027-01-23",
+   "prints": [
+    {
+     "artworkId": 101404046,
+     "id": "pride-and-soul-jp:101404046:PASO-JP046:prismatic_secret",
+     "number": "PASO-JP046",
+     "rarity": "prismatic_secret",
+     "region": "JP",
+     "set": "pride-and-soul-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 101404046,
+     "id": "pride-and-soul-jp:101404046:PASO-JP046:secret_rare",
+     "number": "PASO-JP046",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "pride-and-soul-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 101404046,
+     "id": "pride-and-soul-jp:101404046:PASO-JP046:ultra_rare",
+     "number": "PASO-JP046",
+     "rarity": "ultra_rare",
+     "region": "JP",
+     "set": "pride-and-soul-jp",
+     "source": "yugipedia"
+    }
+   ],
+   "subtypes": [
+    "Link",
+    "Effect"
+   ],
+   "text": {
+    "en": {
+     "effect": "2+ monsters, including a \"Ki-sikil\" or \"Lil-la\" monster\nIf this card is Special Summoned: You can Set any number of \"Evil★Twin\" Traps with different names from your Deck and/or GY. (Quick Effect): You can banish 1 \"Evil★Twin\" card from your GY and Tribute this card; Special Summon 1 \"Evil★Twin\" Link Monster from your Extra Deck, except a Link-4 DARK monster. You can only use 1 \"Evil★Twins Ki-sikil & Lil-la Lilitu\" effect per turn, and only once that turn."
+    },
+    "zh-CN": {
+     "effect": "包含“姬丝吉尔”、“璃拉”怪兽中的任一在内的怪兽2只以上\n此卡名的①②效果1回合1次，仅可使用其中1个。①：此卡特殊召唤的情况下可以发动。从自己牌组・墓地将任意数量的“邪恶★双子”陷阱卡放置在自己场上（同名卡最多1张）。②：在自己・对手回合中，从自己墓地将1张“邪恶★双子”卡除外，解放此卡可以发动。从额外牌组将暗属性・连接4怪兽以外的1只“邪恶★双子”连接怪兽特殊召唤。",
+     "source": "yugipedia"
+    }
+   },
+   "typeline": [
+    "Fiend",
+    "Link",
+    "Effect"
+   ]
+  },
+  {
+   "archetypes": [
     "endless-darkness"
    ],
    "frame": "spell",
@@ -1479,6 +2988,466 @@
   },
   {
    "archetypes": [
+    "satisfaction"
+   ],
+   "frame": "spell",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "101404054",
+   "identifiers": {
+    "ygoprodeckId": 101404054,
+    "yugipediaIds": [
+     1248000
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/101404054.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/101404054.jpg",
+     "id": 101404054,
+     "small": "https://images.ygoprodeck.com/images/cards_small/101404054.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "spell",
+   "name": "Satisfaction Pride",
+   "names": {
+    "en": "Satisfaction Pride",
+    "ja": "サティスファクション・プライド",
+    "zh-CN": "满足・自傲"
+   },
+   "ocgDate": "2027-01-23",
+   "prints": [],
+   "spellTrapSubtype": "Field",
+   "text": {
+    "en": {
+     "effect": "For the Synchro Summon of a DARK Synchro Monster, you can treat 1 \"Satisfaction\" monster you control as a Tuner. You can only use each of the following effects of \"Satisfaction Pride\" once per turn. If you have no cards in your hand: You can add 1 \"Satisfaction\" monster from your Deck to your hand. You can discard 1 card; Special Summon 2 \"Satisfaction Tokens\" (Fiend/DARK/Level 2/ATK 0/DEF 0), also you cannot Special Summon from the Extra Deck for the rest of this turn, except Synchro Monsters."
+    },
+    "zh-CN": {
+     "effect": "此卡名的②③效果1回合仅可各使用1次。①：要同步召唤暗属性同步怪兽的情况下，可将自己场上的1只“满足”怪兽视为协调。②：自己的手牌为0张的情况下可以发动。从牌组将1只“满足”怪兽加入手牌。③：舍弃1张手牌可以发动。将2只“满足衍生物”（恶魔族・暗・星2・攻/守0）特殊召唤至自己场上。此回合，自己从额外牌组仅可特殊召唤同步怪兽。",
+     "source": "yugipedia"
+    }
+   }
+  },
+  {
+   "archetypes": [
+    "satisfaction"
+   ],
+   "frame": "spell",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "101404055",
+   "identifiers": {
+    "ygoprodeckId": 101404055,
+    "yugipediaIds": [
+     1248014
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/101404055.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/101404055.jpg",
+     "id": 101404055,
+     "small": "https://images.ygoprodeck.com/images/cards_small/101404055.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "spell",
+   "name": "Zero Satisfaction",
+   "names": {
+    "en": "Zero Satisfaction",
+    "ja": "ゼロ・サティスファクション",
+    "zh-CN": "零・满足"
+   },
+   "ocgDate": "2027-01-23",
+   "prints": [],
+   "spellTrapSubtype": "Continuous",
+   "text": {
+    "en": {
+     "effect": "During your Main Phase: You can Special Summon 1 DARK monster with 0 ATK/DEF from your hand or GY. You can send this face-up card from your Spell & Trap Zone to the GY; discard your entire hand, then add \"Satisfaction\" cards with different names from each other from your Deck to your hand, except \"Zero Satisfaction\", up to the number of cards discarded. You can only use each effect of \"Zero Satisfaction\" once per turn, also you cannot Special Summon from the Extra Deck the turn you activate either of this card's effects, except Synchro Monsters."
+    },
+    "zh-CN": {
+     "effect": "此卡名的①②效果1回合仅可各使用1次，发动此效果的回合中，自己从额外牌组仅可特殊召唤同步怪兽。①：在自己的主要阶段可以发动。从自己手牌・墓地将1只攻击力和守备力为0的暗属性怪兽特殊召唤。②：将魔法与陷阱区域表侧表示的此卡送至墓地可以发动。将自己的手牌全部舍弃。然后，以所舍弃的数量为上限，从牌组将“零・满足”以外的“满足”卡加入手牌（同名卡最多1张）。",
+     "source": "yugipedia"
+    }
+   }
+  },
+  {
+   "archetypes": [
+    "pi-a"
+   ],
+   "frame": "spell",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "101404056",
+   "identifiers": {
+    "ygoprodeckId": 101404056,
+    "yugipediaIds": [
+     1248681
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/101404056.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/101404056.jpg",
+     "id": 101404056,
+     "small": "https://images.ygoprodeck.com/images/cards_small/101404056.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "spell",
+   "name": "Piña Planet",
+   "names": {
+    "en": "Piña Planet",
+    "ja": "ピィニャ・プラネット",
+    "zh-CN": "皮呐星球"
+   },
+   "ocgDate": "2027-01-23",
+   "prints": [],
+   "spellTrapSubtype": "Field",
+   "text": {
+    "en": {
+     "effect": "When this card is activated: You can add 1 \"Piña\" card from your Deck to your hand, except \"Piña Planet\". Once per turn: You can target 1 Illusion monster you control; it gains 400 ATK for each \"Piña\" monster currently on the field. Once per turn, during the End Phase, if the turn player controls a \"Happiña Token\": They can draw 1 card. You can only activate 1 \"Piña Planet\" per turn."
+    },
+    "zh-CN": {
+     "effect": "此卡名的卡1回合仅可发动1张。①：作为此卡发动时的效果处理，可从牌组将“皮呐星球”以外的1张“皮呐”卡加入手牌。②：1回合1次，以自己场上的1只幻想魔族怪兽为对象可以发动。该怪兽的攻击力上升场上的“皮呐”怪兽的数量×400的数值。③：双方玩家在自身的结束阶段，自身场上存在“嗨皮呐碎彩衍生物”的情况下可以发动。抽1张。",
+     "source": "yugipedia"
+    }
+   }
+  },
+  {
+   "archetypes": [
+    "pi-a"
+   ],
+   "frame": "spell",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "101404057",
+   "identifiers": {
+    "ygoprodeckId": 101404057,
+    "yugipediaIds": [
+     1248683
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/101404057.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/101404057.jpg",
+     "id": 101404057,
+     "small": "https://images.ygoprodeck.com/images/cards_small/101404057.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "spell",
+   "name": "Piña Circle",
+   "names": {
+    "en": "Piña Circle",
+    "ja": "ピィニャ・サークル",
+    "zh-CN": "皮呐圆环"
+   },
+   "ocgDate": "2027-01-23",
+   "prints": [],
+   "spellTrapSubtype": "Quick-Play",
+   "text": {
+    "en": {
+     "effect": "Target 1 monster on the field; Special Summon 1 \"Happiña Token\" (Illusion/LIGHT/Level 1/ATK 0/DEF 0) to its controller's field in Defense Position. During your Main Phase: You can banish this card from your GY; Fusion Summon 1 Illusion Fusion Monster from your Extra Deck, using monsters you control, including a Token, and/or Tokens your opponent controls. You can only use each effect of \"Piña Circle\" once per turn."
+    },
+    "zh-CN": {
+     "effect": "此卡名的①②效果1回合仅可各使用1次。①：以场上的1只怪兽为对象可以发动。将1只“嗨皮呐碎彩衍生物”（幻想魔族・光・星1・攻/守0）以守备表示特殊召唤至该怪兽控制者的场上。②：在自己的主要阶段将墓地的此卡除外可以发动。将包含衍生物在内的、自己场上的怪兽作为融合素材，将1只幻想魔族的融合怪兽融合召唤。在此之际，对手场上的衍生物也可作为融合素材。",
+     "source": "yugipedia"
+    }
+   }
+  },
+  {
+   "archetypes": [
+    "live-twin"
+   ],
+   "frame": "spell",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "101404059",
+   "identifiers": {
+    "ygoprodeckId": 101404059,
+    "yugipediaIds": [
+     1250644
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/101404059.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/101404059.jpg",
+     "id": 101404059,
+     "small": "https://images.ygoprodeck.com/images/cards_small/101404059.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "spell",
+   "name": "Live☆Twin Premium",
+   "names": {
+    "en": "Live☆Twin Premium",
+    "ja": "Ｌｉｖｅ☆Ｔｗｉｎ プレミアム",
+    "zh-CN": "直播☆双子 尊享"
+   },
+   "ocgDate": "2027-01-23",
+   "prints": [],
+   "spellTrapSubtype": "Field",
+   "text": {
+    "en": {
+     "effect": "When this card is activated: You lose 1000 LP, then you can Special Summon up to 2 \"Live☆Twin\" monsters from your hand. You can discard 1 \"Live☆Twin\" or \"Evil★Twin\" card; add 1 \"Live☆Twin\" or \"Evil★Twin\" card of a different type (Monster, Spell, Trap) from your Deck or GY to your hand. You can only use each effect of \"Live☆Twin Premium\" once per turn."
+    },
+    "zh-CN": {
+     "effect": "此卡名的①②效果1回合仅可各使用1次。①：作为此卡发动时的效果处理，自己失去1000LP。然后，可从手牌将最多2只“直播☆双子”怪兽特殊召唤。②：从手牌将1张“直播☆双子”卡或“邪恶★双子”卡舍弃可以发动。从自己牌组・墓地将1张种类（怪兽・魔法・陷阱）与所舍弃的卡不同的、“直播☆双子”卡或“邪恶★双子”卡加入手牌。",
+     "source": "yugipedia"
+    }
+   }
+  },
+  {
+   "archetypes": [
+    "sun-god"
+   ],
+   "frame": "spell",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "101404060",
+   "identifiers": {
+    "ygoprodeckId": 101404060,
+    "yugipediaIds": [
+     1250668
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/101404060.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/101404060.jpg",
+     "id": 101404060,
+     "small": "https://images.ygoprodeck.com/images/cards_small/101404060.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "spell",
+   "name": "Sun God Deunification",
+   "names": {
+    "en": "Sun God Deunification",
+    "ja": "太陽神解合",
+    "zh-CN": "太阳神解合"
+   },
+   "ocgDate": "2027-01-23",
+   "prints": [],
+   "spellTrapSubtype": "Quick-Play",
+   "text": {
+    "en": {
+     "effect": "Activate 1 of these effects;\n● Tribute 1 \"The Winged Dragon of Ra\" monster; gain LP equal to the ATK it had on the field, then you can Special Summon 1 \"The Winged Dragon of Ra\" from your GY, ignoring its Summoning conditions, and if you do, its ATK/DEF become 4000.\n● Fusion Summon 1 \"Sun God\" Fusion Monster from your Extra Deck, by shuffling its materials from your GY into the Deck, but send it to the GY during the End Phase.\nYou can only activate 1 \"Sun God Deunification\" per turn."
+    },
+    "zh-CN": {
+     "effect": "此卡名的卡1回合仅可发动1张。①：可从以下效果中选择1个发动。\n●解放自己场上的1只“拉之翼神龙”怪兽可以发动。依该怪兽的攻击力数值恢复自己的LP。然后，可从自己墓地将1只“拉之翼神龙”无视召唤条件，将攻击力・守备力改成4000并特殊召唤。\n●将自己墓地的怪兽作为融合素材放回牌组，将1只“太阳神”融合怪兽融合召唤。以此效果特殊召唤的怪兽将在结束阶段被送至墓地。",
+     "source": "yugipedia"
+    }
+   }
+  },
+  {
+   "archetypes": [
+    "amazoness"
+   ],
+   "frame": "spell",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "101404061",
+   "identifiers": {
+    "ygoprodeckId": 101404061,
+    "yugipediaIds": [
+     1250674
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/101404061.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/101404061.jpg",
+     "id": 101404061,
+     "small": "https://images.ygoprodeck.com/images/cards_small/101404061.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "spell",
+   "name": "Amazoness Pride",
+   "names": {
+    "en": "Amazoness Pride",
+    "ja": "アマゾネスの誇り",
+    "zh-CN": "亚马逊的骄傲"
+   },
+   "ocgDate": "2027-01-23",
+   "prints": [],
+   "spellTrapSubtype": "Normal",
+   "text": {
+    "en": {
+     "effect": "Fusion Summon 1 EARTH or WIND Fusion Monster from your Extra Deck, by shuffling its materials from your hand or field into the Deck. If you have an \"Amazoness\" monster in your field or GY, you can also use monsters in your GY and/or banishment. You can banish this card from your GY, then target 1 \"Amazoness\" monster you control; it gains 500 ATK for each \"Harpie Lady\" in your GY. You can only use each effect of \"Amazoness Pride\" once per turn."
+    },
+    "zh-CN": {
+     "effect": "此卡名的①②效果1回合仅可各使用1次。①：将自己手牌・场上的怪兽作为融合素材放回牌组，将1只地・风属性的融合怪兽融合召唤。自己场上或墓地存在“亚马逊”怪兽的情况下，也可将自己墓地・除外状态的怪兽作为融合素材。②：将墓地的此卡除外，以自己场上的1只“亚马逊”怪兽为对象可以发动。该怪兽的攻击力上升自己墓地的“神鹰女郎”的数量×500的数值。",
+     "source": "yugipedia"
+    }
+   }
+  },
+  {
+   "archetypes": [
+    "dark-time-wizard"
+   ],
+   "frame": "spell",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "101404066",
+   "identifiers": {
+    "ygoprodeckId": 101404066,
+    "yugipediaIds": [
+     1250670
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/101404066.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/101404066.jpg",
+     "id": 101404066,
+     "small": "https://images.ygoprodeck.com/images/cards_small/101404066.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "spell",
+   "name": "Last Time Magic",
+   "names": {
+    "en": "Last Time Magic",
+    "ja": "最後の賭け",
+    "zh-CN": "最后的时间魔术"
+   },
+   "ocgDate": "2027-01-23",
+   "prints": [],
+   "spellTrapSubtype": "Quick-Play",
+   "text": {
+    "en": {
+     "effect": "Fusion Summon 1 Fusion Monster that mentions \"Dark Time Wizard\" from your Extra Deck, using monsters from your hand or field. If this card was activated during your opponent's Battle Phase, you can also use 1 face-up monster your opponent controls, treating its name as \"Red-Eyes Black Dragon\". During your Main Phase: You can banish this card from your GY; roll a six-sided die twice, and if the total was 6 or higher, add 1 monster that mentions \"Dark Time Wizard\" or 1 \"Red-Eyes\" monster from your Deck to your hand."
+    },
+    "zh-CN": {
+     "effect": "①：将自己手牌・场上的怪兽作为融合素材，将1只记载有“时间黑魔术师”卡名的融合怪兽融合召唤。在对手的战斗阶段发动的情况下，也可将对手场上的最多1只表侧表示怪兽作为融合素材（其卡名视为“真红眼黑龙”）。②：在自己的主要阶段将墓地的此卡除外可以发动。掷2次骰子，掷出的数字合计为6以上的情况下，从牌组将1只记载有“时间黑魔术师”卡名的怪兽或“真红眼”怪兽加入手牌。",
+     "source": "yugipedia"
+    }
+   }
+  },
+  {
+   "archetypes": [
+    "chaos"
+   ],
+   "frame": "spell",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "101404068",
+   "identifiers": {
+    "ygoprodeckId": 101404068,
+    "yugipediaIds": [
+     1250673
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/101404068.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/101404068.jpg",
+     "id": 101404068,
+     "small": "https://images.ygoprodeck.com/images/cards_small/101404068.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "spell",
+   "name": "Chaos Ultima",
+   "names": {
+    "en": "Chaos Ultima",
+    "ja": "混沌奥義－カオス・アルテマ",
+    "zh-CN": "混元奥义－混沌终极"
+   },
+   "ocgDate": "2027-01-23",
+   "prints": [
+    {
+     "artworkId": 101404068,
+     "id": "pride-and-soul-jp:101404068:PASO-JP068:prismatic_secret",
+     "number": "PASO-JP068",
+     "rarity": "prismatic_secret",
+     "region": "JP",
+     "set": "pride-and-soul-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 101404068,
+     "id": "pride-and-soul-jp:101404068:PASO-JP068:secret_rare",
+     "number": "PASO-JP068",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "pride-and-soul-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 101404068,
+     "id": "pride-and-soul-jp:101404068:PASO-JP068:ultra_rare",
+     "number": "PASO-JP068",
+     "rarity": "ultra_rare",
+     "region": "JP",
+     "set": "pride-and-soul-jp",
+     "source": "yugipedia"
+    }
+   ],
+   "spellTrapSubtype": "Quick-Play",
+   "text": {
+    "en": {
+     "effect": "Activate 1 of these effects;\n● If you control a Level 8 monster that mentions \"Light and Darkness Ritual\": Banish (face-down) 1 card your opponent controls.\n● Add 1 monster that mentions \"Light and Darkness Ritual\" from your Deck to your hand.\n If this card is discarded, or if this card in its owner's possession is destroyed by an opponent's card: You can add 1 monster that mentions \"Light and Darkness Ritual\" from your Deck to your hand. You can only use 1 \"Chaos Ultima\" effect per turn, and only once that turn."
+    },
+    "zh-CN": {
+     "effect": "此卡名的①②效果1回合1次，仅可使用其中1个。①：可从以下效果中选择1个发动。\n●自己场上存在记载有“光与暗的仪式”卡名的等级8怪兽的情况下可以发动。将对手场上的1张卡以里侧除外。\n●从牌组将1只记载有“光与暗的仪式”卡名的怪兽加入手牌。\n②：此卡从手牌被舍弃的情况下，或因对手被破坏的情况下可以发动。从牌组将1只记载有“光与暗的仪式”卡名的怪兽加入手牌。",
+     "source": "yugipedia"
+    }
+   }
+  },
+  {
+   "archetypes": [
     "endless-darkness"
    ],
    "frame": "trap",
@@ -1517,6 +3486,150 @@
    "text": {
     "en": {
      "effect": "Target 1 monster in your field or GY that mentions \"Endless Darkness\"; you lose LP equal to its ATK, and if you do, monsters your opponent controls lose an equal amount of ATK this turn. You can banish this card from your GY, then target 1 monster your opponent controls with 0 ATK; banish it. You can only use each effect of \"Pandemic Infection\" once per turn."
+    }
+   }
+  },
+  {
+   "archetypes": [
+    "satisfaction"
+   ],
+   "frame": "trap",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "101404074",
+   "identifiers": {
+    "ygoprodeckId": 101404074,
+    "yugipediaIds": [
+     1248025
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/101404074.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/101404074.jpg",
+     "id": 101404074,
+     "small": "https://images.ygoprodeck.com/images/cards_small/101404074.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "trap",
+   "name": "Max Satisfaction",
+   "names": {
+    "en": "Max Satisfaction",
+    "ja": "マックス・サティスファクション",
+    "zh-CN": "极大・满足"
+   },
+   "ocgDate": "2027-01-23",
+   "prints": [],
+   "spellTrapSubtype": "Normal",
+   "text": {
+    "en": {
+     "effect": "If you have less cards in your hand than your opponent: Special Summon \"Satisfaction\" monsters and/or DARK Synchro Monsters from your hand and/or GY up to the difference between the number of cards in the hands, also you cannot Special Summon from the Extra Deck until the end of your next turn after this card resolves, except Synchro Monsters. If this card is in your GY and you have no cards in your hand: You can Set this card. You can only use 1 \"Max Satisfaction\" effect per turn, and only once that turn."
+    },
+    "zh-CN": {
+     "effect": "此卡名的①②效果1回合1次，仅可使用其中1个。①：自己的手牌少于对手的情况下可以发动。以双方手牌数之差为上限，从自己手牌・墓地将“满足”怪兽或暗属性同步怪兽特殊召唤。此卡发动后，直至下个自己回合结束时为止，自己从额外牌组仅可特殊召唤同步怪兽。②：此卡存在于墓地，且自己的手牌为0张的情况下可以发动。将此卡放置在自己场上。",
+     "source": "yugipedia"
+    }
+   }
+  },
+  {
+   "archetypes": [
+    "pi-a"
+   ],
+   "frame": "trap",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "101404075",
+   "identifiers": {
+    "ygoprodeckId": 101404075,
+    "yugipediaIds": [
+     1248690
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/101404075.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/101404075.jpg",
+     "id": 101404075,
+     "small": "https://images.ygoprodeck.com/images/cards_small/101404075.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "trap",
+   "name": "Piña Dive",
+   "names": {
+    "en": "Piña Dive",
+    "ja": "ピィニャ・ダイブ",
+    "zh-CN": "皮呐俯冲"
+   },
+   "ocgDate": "2027-01-23",
+   "prints": [],
+   "spellTrapSubtype": "Normal",
+   "text": {
+    "en": {
+     "effect": "Target face-up cards on the field up to the number of \"Happiña Tokens\" you control; negate their effects until the end of this turn. If a face-up \"Piña\" Xyz Monster(s) you control leaves the field by an opponent's card while this card is in your GY, even during the Damage Step: You can banish this card; Special Summon as many \"Piña\" monsters from your GY as possible. You can only use each effect of \"Piña Dive\" once per turn."
+    },
+    "zh-CN": {
+     "effect": "此卡名的①②效果1回合仅可各使用1次。①：以自己场上的“嗨皮呐碎彩衍生物”的数量为上限，以场上的表侧表示卡为对象可以发动。将该卡的效果直至回合结束时为止无效。②：此卡存在于墓地的状态下，自己场上的表侧表示“皮呐”超量怪兽因对手从场上离开的情况下，将此卡除外可以发动（伤害步骤也可以发动）。从自己墓地将“皮呐”怪兽尽可能地特殊召唤。",
+     "source": "yugipedia"
+    }
+   }
+  },
+  {
+   "archetypes": [
+    "evil-twin"
+   ],
+   "frame": "trap",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "101404076",
+   "identifiers": {
+    "ygoprodeckId": 101404076,
+    "yugipediaIds": [
+     1250645
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/101404076.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/101404076.jpg",
+     "id": 101404076,
+     "small": "https://images.ygoprodeck.com/images/cards_small/101404076.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "trap",
+   "name": "Evil★Twin Legacy",
+   "names": {
+    "en": "Evil★Twin Legacy",
+    "ja": "Ｅｖｉｌ★Ｔｗｉｎ レガシー",
+    "zh-CN": "邪恶★双子 传奇"
+   },
+   "ocgDate": "2027-01-23",
+   "prints": [],
+   "spellTrapSubtype": "Counter",
+   "text": {
+    "en": {
+     "effect": "When a Spell/Trap Card, or monster effect, is activated and you control an \"Evil★Twin\" monster: Negate the activation, then you can apply any of these effects in sequence, based on the monsters you control.\n● \"Ki-sikil\" monster: Draw 1 card.\n● \"Lil-la\" monster: Destroy 1 card on the field.\nYou can only activate 1 \"Evil★Twin Legacy\" per turn."
+    },
+    "zh-CN": {
+     "effect": "此卡名的卡1回合仅可发动1张。①：自己场上存在“邪恶★双子”怪兽，且怪兽的效果・魔法・陷阱卡发动时可以发动。将该发动无效。然后，可根据自己场上存在的怪兽分别适用以下效果。\n●“姬丝吉尔”怪兽：自己抽1张。\n●“璃拉”怪兽：将场上的1张卡破坏。",
+     "source": "yugipedia"
     }
    }
   }

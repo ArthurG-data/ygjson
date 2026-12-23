@@ -5784,7 +5784,10 @@
      "artworkId": 39111158,
      "id": "glorious-victors:39111158:GLVI-EN012:rare",
      "identifiers": {
-      "cardmarketProductId": 926692
+      "cardmarketProductId": 926692,
+      "tcgplayerProductIds": [
+       735827
+      ]
      },
      "languages": {
       "de": {
@@ -5829,7 +5832,11 @@
      "scans": {
       "first": "https://img.yugipedia.com/b/b2/TriHornedDragon-GLVI-EN-R-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Tri-Horned Dragon"
+     }
     },
     {
      "artworkId": 39111158,
@@ -17473,6 +17480,15 @@
       "match": "number+rarity",
       "name": "Silent Swordsman Zero"
      }
+    },
+    {
+     "artworkId": 39321065,
+     "id": "duel-arrival-box-heroes-edition-ae:39321065:DA01-AE063:ultra_rare",
+     "number": "DA01-AE063",
+     "rarity": "ultra_rare",
+     "region": "AE",
+     "set": "duel-arrival-box-heroes-edition-ae",
+     "source": "yugipedia"
     },
     {
      "artworkId": 39321065,
@@ -47234,6 +47250,13 @@
       "standard": "https://img.yugipedia.com/f/f4/VylonDisigma-DT12-JP-DUPR-DT.jpg"
      },
      "set": "duel-terminal-xyz-startup-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 39987164,
+     "id": "encounter-deck-jp:39987164::common",
+     "rarity": "common",
+     "set": "encounter-deck-jp",
      "source": "yugipedia"
     },
     {

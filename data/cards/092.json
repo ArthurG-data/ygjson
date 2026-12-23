@@ -1069,7 +1069,10 @@
      "artworkId": 92015800,
      "id": "glorious-victors:92015800:GLVI-EN027:rare",
      "identifiers": {
-      "cardmarketProductId": 926709
+      "cardmarketProductId": 926709,
+      "tcgplayerProductIds": [
+       735855
+      ]
      },
      "languages": {
       "de": {
@@ -1114,7 +1117,11 @@
      "scans": {
       "first": "https://img.yugipedia.com/c/cf/Number76HarmonizerGradielle-GLVI-EN-R-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Number 76: Harmonizer Gradielle"
+     }
     },
     {
      "artworkId": 92015800,
@@ -5502,6 +5509,15 @@
       "match": "number+rarity",
       "name": "Gadget Trio"
      }
+    },
+    {
+     "artworkId": 92110878,
+     "id": "duel-arrival-box-heroes-edition-ae:92110878:DA01-AE065:ultra_rare",
+     "number": "DA01-AE065",
+     "rarity": "ultra_rare",
+     "region": "AE",
+     "set": "duel-arrival-box-heroes-edition-ae",
+     "source": "yugipedia"
     },
     {
      "artworkId": 92110878,
@@ -35662,7 +35678,10 @@
      "artworkId": 92826944,
      "id": "glorious-victors:92826944:GLVI-EN049:rare",
      "identifiers": {
-      "cardmarketProductId": 926734
+      "cardmarketProductId": 926734,
+      "tcgplayerProductIds": [
+       735889
+      ]
      },
      "languages": {
       "de": {
@@ -35707,7 +35726,11 @@
      "scans": {
       "first": "https://img.yugipedia.com/e/ea/Mezuki-GLVI-EN-R-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Mezuki"
+     }
     },
     {
      "artworkId": 92826944,

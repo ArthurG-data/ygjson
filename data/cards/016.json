@@ -2065,6 +2065,11 @@
     {
      "artworkId": 16037007,
      "id": "glorious-victors:16037007:GLVI-EN056:rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735898
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -2108,11 +2113,20 @@
      "scans": {
       "first": "https://img.yugipedia.com/f/fa/Number74MasterofBlades-GLVI-EN-R-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Number 74: Master of Blades"
+     }
     },
     {
      "artworkId": 16037007,
      "id": "glorious-victors:16037007:GLVI-EN056:super_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735899
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -2153,7 +2167,11 @@
      "number": "GLVI-EN056",
      "rarity": "super_rare",
      "region": "EN",
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Number 74: Master of Blades (Super Rare)"
+     }
     },
     {
      "artworkId": 16037007,
@@ -17890,6 +17908,15 @@
       "match": "number+rarity-from-tcgplayer",
       "name": "Odd-Eyes Revolution Dragon"
      }
+    },
+    {
+     "artworkId": 16306932,
+     "id": "ots-winner-s-pack-vol-1-ae:16306932:27OW-AE001:ultra_rare",
+     "number": "27OW-AE001",
+     "rarity": "ultra_rare",
+     "region": "AE",
+     "set": "ots-winner-s-pack-vol-1-ae",
+     "source": "yugipedia"
     },
     {
      "artworkId": 16306932,
@@ -40865,6 +40892,15 @@
    "prints": [
     {
      "artworkId": 16832845,
+     "id": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp:16832845:MVB1-JP054:secret_rare",
+     "number": "MVB1-JP054",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 16832845,
      "id": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp:16832845:MVB1-JP054:ultra_rare",
      "number": "MVB1-JP054",
      "rarity": "ultra_rare",
@@ -41138,7 +41174,7 @@
      "source": "konami"
     },
     "ja": {
-     "effect": "①：元々のレベルが７以上のモンスターが、自分及び相手のフィールドからそれぞれ１体以上、墓地へ送られたターンに発動できる。お互いの墓地のモンスターを全て除外する。その後、この効果で除外したモンスターの内、レベルが一番高い魔法使い族モンスター１体を自分フィールドに特殊召喚できる。",
+     "effect": "①：元々のレベルが７以上のモンスターが、自分及び相手フィールドからそれぞれ１体以上、墓地へ送られたターンに発動できる。お互いの墓地のモンスターを全て除外する。その後、この効果で除外したモンスターの内、レベルが一番高い魔法使い族モンスター１体を自分フィールドに特殊召喚できる。",
      "source": "konami"
     },
     "ko": {

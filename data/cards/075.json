@@ -19430,6 +19430,13 @@
     },
     {
      "artworkId": 75380687,
+     "id": "encounter-deck-jp:75380687::common",
+     "rarity": "common",
+     "set": "encounter-deck-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 75380687,
      "id": "legendary-dragon-decks-2020-reprint:75380687:LEDD-ENA35:common",
      "identifiers": {
       "tcgplayerProductIds": [
@@ -19685,6 +19692,11 @@
     {
      "artworkId": 75390004,
      "id": "glorious-victors:75390004:GLVI-EN046:rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735883
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -19728,7 +19740,65 @@
      "scans": {
       "first": "https://img.yugipedia.com/0/0d/Megazowler-GLVI-EN-R-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Megazowler"
+     }
+    },
+    {
+     "artworkId": 75390004,
+     "id": "glorious-victors:75390004:GLVI-EN046:super_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735884
+      ]
+     },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-DE046",
+       "source": "yugipedia"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-SP046",
+       "source": "yugipedia"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-FR046",
+       "source": "yugipedia"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-IT046",
+       "source": "yugipedia"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-PT046",
+       "source": "yugipedia"
+      }
+     },
+     "number": "GLVI-EN046",
+     "rarity": "super_rare",
+     "region": "EN",
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Megazowler (Super Rare)"
+     }
     },
     {
      "artworkId": 75390004,
@@ -43260,7 +43330,66 @@
     },
     {
      "artworkId": 75934716,
+     "id": "glorious-victors:75934716:GLVI-EN016:collectors_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735832
+      ]
+     },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-DE016",
+       "source": "yugipedia"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-SP016",
+       "source": "yugipedia"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-FR016",
+       "source": "yugipedia"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-IT016",
+       "source": "yugipedia"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-PT016",
+       "source": "yugipedia"
+      }
+     },
+     "number": "GLVI-EN016",
+     "rarity": "collectors_rare",
+     "region": "EN",
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Cielo, the Veil of Raise Moon (Collector's Rare)"
+     }
+    },
+    {
+     "artworkId": 75934716,
      "id": "glorious-victors:75934716:GLVI-EN016:secret_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735831
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -43304,11 +43433,20 @@
      "scans": {
       "first": "https://img.yugipedia.com/e/e2/CielotheVeilofRaiseMoon-GLVI-EN-ScR-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Cielo, the Veil of Raise Moon"
+     }
     },
     {
      "artworkId": 75934716,
      "id": "glorious-victors:75934716:GLVI-EN016:starlight_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735833
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -43349,7 +43487,11 @@
      "number": "GLVI-EN016",
      "rarity": "starlight_rare",
      "region": "EN",
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Cielo, the Veil of Raise Moon (Starlight Rare)"
+     }
     }
    ],
    "rulings": {
@@ -45642,7 +45784,8 @@
    "betaName": "Mystic Box of Chaos",
    "frame": "spell",
    "games": [
-    "paper"
+    "paper",
+    "master_duel"
    ],
    "hasEffect": true,
    "id": "75983808",

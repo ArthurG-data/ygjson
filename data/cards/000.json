@@ -5003,7 +5003,8 @@
    "def": 2000,
    "frame": "ritual",
    "games": [
-    "paper"
+    "paper",
+    "master_duel"
    ],
    "hasEffect": true,
    "id": "64865",
@@ -21561,6 +21562,15 @@
    "prints": [
     {
      "artworkId": 342673,
+     "id": "duel-arrival-box-heroes-edition-ae:342673:DA01-AE068:ultra_rare",
+     "number": "DA01-AE068",
+     "rarity": "ultra_rare",
+     "region": "AE",
+     "set": "duel-arrival-box-heroes-edition-ae",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 342673,
      "id": "infinite-forbidden-1-bonus-pack-ae:342673:INFO-AE006:qc_secret_rare",
      "number": "INFO-AE006",
      "rarity": "qc_secret_rare",
@@ -24309,9 +24319,6 @@
     },
     {
      "artworkId": 403847,
-     "editions": [
-      "unlimited"
-     ],
      "id": "legacy-of-darkness:403847:LOD-EN027:rare",
      "identifiers": {
       "tcgplayerProductIds": [
@@ -28808,6 +28815,15 @@
       "standard": "https://img.yugipedia.com/d/dc/BahamutShark-VJMP-JP-UR.png"
      },
      "set": "v-jump-october-2012-promotional-card-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 440556,
+     "id": "winner-s-pack-2026-vol-4-jp:440556:26WP-JP402:ultra_parallel_rare",
+     "number": "26WP-JP402",
+     "rarity": "ultra_parallel_rare",
+     "region": "JP",
+     "set": "winner-s-pack-2026-vol-4-jp",
      "source": "yugipedia"
     }
    ],
@@ -48481,7 +48497,10 @@
      "artworkId": 899287,
      "id": "glorious-victors:899287:GLVI-EN058:rare",
      "identifiers": {
-      "cardmarketProductId": 926744
+      "cardmarketProductId": 926744,
+      "tcgplayerProductIds": [
+       735902
+      ]
      },
      "languages": {
       "de": {
@@ -48526,7 +48545,11 @@
      "scans": {
       "first": "https://img.yugipedia.com/7/70/GlifethePhantomBird-GLVI-EN-R-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Glife the Phantom Bird"
+     }
     }
    ],
    "rulings": {

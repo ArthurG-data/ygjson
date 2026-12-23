@@ -18204,6 +18204,11 @@
     {
      "artworkId": 11333460,
      "id": "glorious-victors:11333460:GLVI-EN017:starlight_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735835
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -18244,11 +18249,20 @@
      "number": "GLVI-EN017",
      "rarity": "starlight_rare",
      "region": "EN",
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Carol, the Elegance of Raise Moon (Starlight Rare)"
+     }
     },
     {
      "artworkId": 11333460,
      "id": "glorious-victors:11333460:GLVI-EN017:ultra_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735834
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -18292,7 +18306,11 @@
      "scans": {
       "first": "https://img.yugipedia.com/5/55/CaroltheEleganceofRaiseMoon-GLVI-EN-UR-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Carol, the Elegance of Raise Moon"
+     }
     }
    ],
    "rulings": {
@@ -30784,6 +30802,106 @@
     },
     "zh-CN": {
      "effect": "①：将场上的怪兽破坏，数量最多为自己场上“灵兽”怪兽的数量。",
+     "source": "konami"
+    }
+   }
+  },
+  {
+   "archetypes": [
+    "white"
+   ],
+   "frame": "trap",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "11584651",
+   "identifiers": {
+    "konamiId": 24311,
+    "ygoprodeckId": 11584651,
+    "yugipediaIds": [
+     1242313
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/11584651.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/11584651.jpg",
+     "id": 11584651,
+     "small": "https://images.ygoprodeck.com/images/cards_small/11584651.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "trap",
+   "name": "White Line",
+   "names": {
+    "en": "White Line",
+    "ja": "白の防衛線"
+   },
+   "ocgDate": "2026-12-19",
+   "passcode": 11584651,
+   "prints": [
+    {
+     "artworkId": 11584651,
+     "id": "premium-pack-2027-jp:11584651:27PP-JP017:common",
+     "number": "27PP-JP017",
+     "rarity": "common",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 11584651,
+     "id": "premium-pack-2027-jp:11584651:27PP-JP017:normal_parallel_rare",
+     "number": "27PP-JP017",
+     "rarity": "normal_parallel_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 11584651,
+     "id": "premium-pack-2027-jp:11584651:27PP-JP017:secret_rare",
+     "number": "27PP-JP017",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 11584651,
+     "id": "premium-pack-2027-jp:11584651:27PP-JP017:secret_rare:red",
+     "number": "27PP-JP017",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia",
+     "variant": "red"
+    },
+    {
+     "artworkId": 11584651,
+     "id": "premium-pack-2027-jp:11584651:27PP-JP017:super_rare",
+     "number": "27PP-JP017",
+     "rarity": "super_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24311&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#24311"
+   },
+   "spellTrapSubtype": "Normal",
+   "text": {
+    "en": {
+     "effect": "If you control a WATER monster: Target 1 Attack Position monster your opponent controls; you take no effect damage for the rest of this turn, also change that monster to Defense Position, and if you do, negate its effects. If you control 2 or more monsters with the same name and this card is in your GY: You can Set this card, but banish it when it leaves the field. You can only use each effect of \"White Line\" once per turn."
+    },
+    "ja": {
+     "effect": "このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。\n①：自分フィールドに水属性モンスターが存在する場合、相手フィールドの攻撃表示モンスター１体を対象として発動できる。そのモンスターを守備表示にし、その効果は無効化される。このターン、自分が受ける効果ダメージは０になる。\n②：このカードが墓地に存在し、自分フィールドに同名モンスターが２体以上存在する場合に発動できる。このカードを自分フィールドにセットする。この効果でセットしたこのカードはフィールドから離れた場合に除外される。",
      "source": "konami"
     }
    }
@@ -47748,7 +47866,10 @@
      "artworkId": 11901678,
      "id": "glorious-victors:11901678:GLVI-EN013:rare",
      "identifiers": {
-      "cardmarketProductId": 926693
+      "cardmarketProductId": 926693,
+      "tcgplayerProductIds": [
+       735828
+      ]
      },
      "languages": {
       "de": {
@@ -47793,7 +47914,11 @@
      "scans": {
       "first": "https://img.yugipedia.com/0/0b/BlackSkullDragon-GLVI-EN-R-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Black Skull Dragon"
+     }
     },
     {
      "artworkId": 11901678,

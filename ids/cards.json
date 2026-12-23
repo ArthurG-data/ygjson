@@ -122,6 +122,14 @@
    "uuid": "d645bc09-5dcd-5e87-a69e-4f699bef2aef"
   },
   {
+   "id": "100200300",
+   "konamiId": 24189,
+   "name": "The Three Skyblaster Musketeers of Summoning God",
+   "status": "live",
+   "successors": [],
+   "uuid": "f3709706-5f60-5bec-aaf3-e5992d495c59"
+  },
+  {
    "id": "10024317",
    "konamiId": 15711,
    "name": "Parametalfoes Melcaster",
@@ -216,6 +224,20 @@
    "status": "live",
    "successors": [],
    "uuid": "86543808-9f74-5488-ac3f-e7af661ae568"
+  },
+  {
+   "id": "100457005",
+   "name": "Counterattack Hand",
+   "status": "live",
+   "successors": [],
+   "uuid": "c583b425-3d5b-552d-9bd4-fc0c6ffc3f48"
+  },
+  {
+   "id": "100457006",
+   "name": "Lightning Blast",
+   "status": "live",
+   "successors": [],
+   "uuid": "9a4eb5de-7093-587f-b79e-1d26177c1e28"
   },
   {
    "id": "100460001",
@@ -379,7 +401,7 @@
   },
   {
    "id": "100461001",
-   "name": "Buster Blader, the One Who Surpasses the Limits",
+   "name": "Buster Blader, the Breaker of Limits",
    "status": "live",
    "successors": [],
    "uuid": "1b1def76-b01c-5986-bb0d-b3cbe33440ef"
@@ -409,52 +431,73 @@
    "id": "100462001",
    "konamiId": 24075,
    "name": "Trinitas Magistus",
-   "status": "live",
-   "successors": [],
+   "status": "retired",
+   "successors": [
+    "91448779"
+   ],
    "uuid": "d6704d0b-015d-530f-afc4-85b2d65ceb80"
   },
   {
    "id": "100462002",
    "konamiId": 24076,
    "name": "Invoked Magistus Heruvim",
-   "status": "live",
-   "successors": [],
+   "status": "retired",
+   "successors": [
+    "27937428"
+   ],
    "uuid": "745e7b62-0fe9-5bcb-b379-626cf1c413bf"
   },
   {
    "id": "100462003",
    "konamiId": 24077,
    "name": "Endymion, the Lord of Magistus",
-   "status": "live",
-   "successors": [],
+   "status": "retired",
+   "successors": [
+    "54331123"
+   ],
    "uuid": "cd104265-659d-5510-9de3-1578467af8b3"
   },
   {
    "id": "100462004",
    "konamiId": 24078,
    "name": "Magistus Witchcrafter Aruru",
-   "status": "live",
-   "successors": [],
+   "status": "retired",
+   "successors": [
+    "90726122"
+   ],
    "uuid": "abd23730-1429-5d2c-8d0f-f6b0d2d2d9a7"
   },
   {
    "id": "100462005",
    "konamiId": 24079,
    "name": "Wisprath Magistus",
-   "status": "live",
-   "successors": [],
+   "status": "retired",
+   "successors": [
+    "26114830"
+   ],
    "uuid": "2fbe9fd0-efb4-571d-aeae-1cededbd3d98"
   },
   {
    "id": "100462028",
    "konamiId": 24074,
    "name": "Dunamis Magistus",
-   "status": "live",
-   "successors": [],
+   "status": "retired",
+   "successors": [
+    "54453775"
+   ],
    "uuid": "1107f885-eabf-56ae-8556-8ff35d8a25ec"
   },
   {
+   "id": "100462101",
+   "konamiId": 24072,
+   "name": "Apprentice Magician of the Lamp",
+   "status": "live",
+   "successors": [],
+   "uuid": "e14d85de-d813-5594-b52c-d9ff13718fd6"
+  },
+  {
    "id": "100463001",
+   "konamiId": 24058,
    "name": "Obelisk the Tormentor, the Pharaoh's Memory",
    "status": "live",
    "successors": [],
@@ -463,61 +506,78 @@
   {
    "id": "100463002",
    "name": "Gandora-X the Blackmetal Rampaging Dragon",
-   "status": "live",
-   "successors": [],
+   "status": "retired",
+   "successors": [
+    "62459628"
+   ],
    "uuid": "3601f622-7869-5418-ae76-8cbcc4abde76"
   },
   {
    "id": "100463003",
    "name": "Illusion Palladium Oracle Mahad",
-   "status": "live",
-   "successors": [],
+   "status": "retired",
+   "successors": [
+    "9843627"
+   ],
    "uuid": "763fac6d-fc80-5d76-bfc1-8f5e585b255d"
   },
   {
    "id": "100463004",
    "name": "Cubic Vajra",
-   "status": "live",
-   "successors": [],
+   "status": "retired",
+   "successors": [
+    "35848331"
+   ],
    "uuid": "0be35b89-c55e-5a98-b9a2-7c1f4bbdf2af"
   },
   {
    "id": "100463005",
    "name": "Time Chain",
-   "status": "live",
-   "successors": [],
+   "status": "retired",
+   "successors": [
+    "61237030"
+   ],
    "uuid": "bf408261-2d20-5e83-8590-53b7efbd11f6"
   },
   {
    "id": "100463006",
    "name": "Enhanced Counter",
-   "status": "live",
-   "successors": [],
+   "status": "retired",
+   "successors": [
+    "4621189"
+   ],
    "uuid": "1f998f88-a4e1-5736-8496-f346291347e3"
   },
   {
    "id": "100463007",
    "name": "Dragon's Orb",
-   "status": "live",
-   "successors": [],
+   "status": "retired",
+   "successors": [
+    "30126783"
+   ],
    "uuid": "88b65480-9b68-5e8c-8032-d55919ad0529"
   },
   {
    "id": "100463008",
    "name": "Warrior's Devotion",
-   "status": "live",
-   "successors": [],
+   "status": "retired",
+   "successors": [
+    "67510492"
+   ],
    "uuid": "4144c37f-d7a9-53e8-81d8-8c07e492e709"
   },
   {
    "id": "100463009",
    "name": "High Speed Aria",
-   "status": "live",
-   "successors": [],
+   "status": "retired",
+   "successors": [
+    "93509597"
+   ],
    "uuid": "dec62723-5643-5cf9-9bc2-0b17a4c167c7"
   },
   {
    "id": "100464001",
+   "konamiId": 24321,
    "name": "Minjal Khery Hebet",
    "status": "live",
    "successors": [],
@@ -525,6 +585,7 @@
   },
   {
    "id": "100464002",
+   "konamiId": 24322,
    "name": "Black Shasta",
    "status": "live",
    "successors": [],
@@ -532,6 +593,7 @@
   },
   {
    "id": "100464003",
+   "konamiId": 24323,
    "name": "Craydeath the Four Dimensional Dragon",
    "status": "live",
    "successors": [],
@@ -539,6 +601,7 @@
   },
   {
    "id": "100464004",
+   "konamiId": 24324,
    "name": "Triad Proteus",
    "status": "live",
    "successors": [],
@@ -546,6 +609,7 @@
   },
   {
    "id": "100464005",
+   "konamiId": 24325,
    "name": "Finger Game",
    "status": "live",
    "successors": [],
@@ -554,142 +618,210 @@
   {
    "id": "100465001",
    "name": "Bau the Black Dog Beast",
-   "status": "live",
-   "successors": [],
+   "status": "retired",
+   "successors": [
+    "46685227"
+   ],
    "uuid": "a2f4b1db-9276-5f5b-a556-201124554d2b"
   },
   {
    "id": "100465002",
    "name": "Stairway to the Underworld",
-   "status": "live",
-   "successors": [],
+   "status": "retired",
+   "successors": [
+    "8341343"
+   ],
    "uuid": "ba632b7b-0858-5256-8d2d-97ef16271be6"
   },
   {
    "id": "100465003",
    "name": "Domain of the Dark Ruler",
-   "status": "live",
-   "successors": [],
+   "status": "retired",
+   "successors": [
+    "70012519"
+   ],
    "uuid": "ca22e1dc-afa4-5a3c-887d-bb4debf88cb6"
   },
   {
    "id": "100465004",
    "name": "Cyber Struve",
-   "status": "live",
-   "successors": [],
+   "status": "retired",
+   "successors": [
+    "97378827"
+   ],
    "uuid": "e7b9500f-3e51-5904-9c2e-e5271afd0aaf"
   },
   {
    "id": "100465005",
    "name": "Cyber Thuban",
-   "status": "live",
-   "successors": [],
+   "status": "retired",
+   "successors": [
+    "24767926"
+   ],
    "uuid": "94457807-7e55-5a1c-9149-2ba49aa0574a"
   },
   {
    "id": "100465006",
    "name": "Cyber Alnair",
-   "status": "live",
-   "successors": [],
+   "status": "retired",
+   "successors": [
+    "50761535"
+   ],
    "uuid": "f2398b66-b55b-5dc9-b3d7-a975e12a73fa"
   },
   {
    "id": "100465007",
    "name": "Cyber Alsafi",
-   "status": "live",
-   "successors": [],
+   "status": "retired",
+   "successors": [
+    "97156239"
+   ],
    "uuid": "6b0a10ff-fd45-553b-abb0-99c11d5454b7"
   },
   {
    "id": "100465008",
    "name": "Infernity Spear Bearer",
-   "status": "live",
-   "successors": [],
+   "status": "retired",
+   "successors": [
+    "23540338"
+   ],
    "uuid": "c4ba7128-e1a8-5524-b6fd-83371cc93bed"
   },
   {
    "id": "100465009",
    "name": "Infernity Shield Bearer",
-   "status": "live",
-   "successors": [],
+   "status": "retired",
+   "successors": [
+    "59049043"
+   ],
    "uuid": "4d6e5514-5b15-5e90-9a1d-2e8fd9d0a23d"
   },
   {
    "id": "100465010",
    "name": "Void Ogre Dragon Zero",
-   "status": "live",
-   "successors": [],
+   "status": "retired",
+   "successors": [
+    "96034682"
+   ],
    "uuid": "35787ffb-a995-54ff-88a2-de5a81937c7c"
   },
   {
    "id": "100465011",
    "name": "Zero Gate of the Void",
-   "status": "live",
-   "successors": [],
+   "status": "retired",
+   "successors": [
+    "22428796"
+   ],
    "uuid": "77154fef-11aa-540c-8e8b-304ff192458d"
   },
   {
    "id": "100465012",
    "name": "Rainbow Spider",
-   "status": "live",
-   "successors": [],
+   "status": "retired",
+   "successors": [
+    "59827495"
+   ],
    "uuid": "f2fab2e0-e04b-5cc4-8b00-d25af3e09ead"
   },
   {
    "id": "100465013",
    "name": "Beetle Gardna",
-   "status": "live",
-   "successors": [],
+   "status": "retired",
+   "successors": [
+    "85211100"
+   ],
    "uuid": "75ae8a80-80cb-5b84-af2d-c57639f95d6f"
   },
   {
    "id": "100465014",
    "name": "Arachno-Cannibalism",
-   "status": "live",
-   "successors": [],
+   "status": "retired",
+   "successors": [
+    "21606108"
+   ],
    "uuid": "85cfb6c6-515f-5990-a15e-4dd940d4ec86"
   },
   {
    "id": "100465015",
    "name": "White Prosperity",
-   "status": "live",
-   "successors": [],
+   "status": "retired",
+   "successors": [
+    "58704817"
+   ],
    "uuid": "927b26b8-71a6-5a44-b821-7b6091cadbbc"
   },
   {
    "id": "100465016",
    "name": "White Nightmare",
-   "status": "live",
-   "successors": [],
+   "status": "retired",
+   "successors": [
+    "84199552"
+   ],
    "uuid": "bd3d28ec-0340-5265-9061-55230fb95afd"
   },
   {
    "id": "100465017",
    "name": "White Line",
-   "status": "live",
-   "successors": [],
+   "status": "retired",
+   "successors": [
+    "11584651"
+   ],
    "uuid": "74b5ae0f-5e36-5d5b-af64-b14ca861f683"
   },
   {
    "id": "100465018",
    "name": "Ancient Dragon Priestess",
-   "status": "live",
-   "successors": [],
+   "status": "retired",
+   "successors": [
+    "57988265"
+   ],
    "uuid": "610a7d7b-e736-5bce-a916-7ac557cf6867"
   },
   {
    "id": "100465019",
    "name": "Rogue, the Dagger of Endymion",
-   "status": "live",
-   "successors": [],
+   "status": "retired",
+   "successors": [
+    "83977964"
+   ],
    "uuid": "21c60b63-7bcd-5940-a8ce-f9c1ac583300"
   },
   {
    "id": "100465020",
    "name": "Protector of the Grand Tower",
+   "status": "retired",
+   "successors": [
+    "10361079"
+   ],
+   "uuid": "d38eac19-010f-5402-bca6-328d2461f48d"
+  },
+  {
+   "id": "100466001",
+   "name": "Ka Diabound",
    "status": "live",
    "successors": [],
-   "uuid": "d38eac19-010f-5402-bca6-328d2461f48d"
+   "uuid": "cf6c7f8d-3420-5b83-836d-0cac2ffe2265"
+  },
+  {
+   "id": "100466007",
+   "name": "Spiral Wave",
+   "status": "live",
+   "successors": [],
+   "uuid": "0c57748d-728a-58a6-a076-d1d047ee06f2"
+  },
+  {
+   "id": "100466008",
+   "name": "Shadow Camouflage",
+   "status": "live",
+   "successors": [],
+   "uuid": "b2000d1c-e58a-543d-9ea3-6f0c28ecbcaa"
+  },
+  {
+   "id": "100468001",
+   "name": "Potato & Chips ~Norishio~",
+   "status": "live",
+   "successors": [],
+   "uuid": "119947dd-46b0-5f39-a9d7-ae398ca632b8"
   },
   {
    "id": "1005587",
@@ -1596,10 +1728,87 @@
   },
   {
    "id": "101404004",
-   "name": "Saggi the Dark Sacrifice Clown",
+   "name": "Saggi the Dark Clown of Sacrifice",
    "status": "live",
    "successors": [],
    "uuid": "8b9dd500-b8bc-5e9e-af19-a1c5d997fdc4"
+  },
+  {
+   "id": "101404010",
+   "name": "Infernity Dwarf ZERO",
+   "status": "live",
+   "successors": [],
+   "uuid": "89240ce7-9d26-5140-a3f2-4da6010199e1"
+  },
+  {
+   "id": "101404011",
+   "name": "Infernity Necromancer ZERO",
+   "status": "live",
+   "successors": [],
+   "uuid": "0ffe261d-65df-518e-99ef-2ed8dfd0f31e"
+  },
+  {
+   "id": "101404012",
+   "name": "Infernity Archfiend ZERO",
+   "status": "live",
+   "successors": [],
+   "uuid": "e4010116-cdf2-5848-a6fb-d5afa057f64d"
+  },
+  {
+   "id": "101404013",
+   "name": "Infernity Destroyer ZERO",
+   "status": "live",
+   "successors": [],
+   "uuid": "08b18096-0c93-52b4-a036-175ab9bf20b3"
+  },
+  {
+   "id": "101404014",
+   "name": "Piña Punicore",
+   "status": "live",
+   "successors": [],
+   "uuid": "a8c765a1-a6aa-5e9d-a534-c1c4292fa4fa"
+  },
+  {
+   "id": "101404015",
+   "name": "Piña Peroro",
+   "status": "live",
+   "successors": [],
+   "uuid": "a2c2e93d-a45a-51ea-b60e-019e44d290e3"
+  },
+  {
+   "id": "101404016",
+   "name": "Piña Rapapan",
+   "status": "live",
+   "successors": [],
+   "uuid": "d2fdaeba-8420-5e02-947f-46e3bfdee848"
+  },
+  {
+   "id": "101404017",
+   "name": "Piña Poppom",
+   "status": "live",
+   "successors": [],
+   "uuid": "bbfdbea6-622d-509e-8524-122c6d1de6b2"
+  },
+  {
+   "id": "101404018",
+   "name": "Live☆Twin feat. Magicaluna",
+   "status": "live",
+   "successors": [],
+   "uuid": "9c8db60c-c1d6-544f-9ee1-12f3046222c7"
+  },
+  {
+   "id": "101404019",
+   "name": "Live☆Twins Ki-sikil & Lil-la",
+   "status": "live",
+   "successors": [],
+   "uuid": "bcc254eb-1a2a-5d7e-ba5a-6f79e64791e7"
+  },
+  {
+   "id": "101404020",
+   "name": "Drillago, Drill Machine of the Sun God",
+   "status": "live",
+   "successors": [],
+   "uuid": "eb1e7404-9bbb-5c52-98aa-62618f9fbf13"
   },
   {
    "id": "101404022",
@@ -1607,6 +1816,13 @@
    "status": "live",
    "successors": [],
    "uuid": "b3535aad-3830-5e7e-a4a4-58ef61cde430"
+  },
+  {
+   "id": "101404024",
+   "name": "Agnus Dia the Sheep Sorcery",
+   "status": "live",
+   "successors": [],
+   "uuid": "d4b60a72-4387-5a99-80aa-94c8783a5669"
   },
   {
    "id": "101404027",
@@ -1621,6 +1837,76 @@
    "status": "live",
    "successors": [],
    "uuid": "6f8ead4d-585e-5280-a2ed-62475f0104c9"
+  },
+  {
+   "id": "101404031",
+   "name": "Happiña! Papaparty!!",
+   "status": "live",
+   "successors": [],
+   "uuid": "bc05e79e-5c45-5192-b294-d9ef74d2490b"
+  },
+  {
+   "id": "101404032",
+   "name": "Loyal Servant Harpie's Pet Dragon",
+   "status": "live",
+   "successors": [],
+   "uuid": "89a198d2-436d-5038-9eec-6fb0cd31a4b4"
+  },
+  {
+   "id": "101404036",
+   "name": "Hundred Eyes Dragon the Eyes of the Underworld",
+   "status": "live",
+   "successors": [],
+   "uuid": "70ad3f91-cd90-5d68-8116-3510a8bba5ff"
+  },
+  {
+   "id": "101404037",
+   "name": "Dark Tuner Infernity Nightmare",
+   "status": "live",
+   "successors": [],
+   "uuid": "fb584e11-c9d7-5ecc-bde2-1654dc179cb6"
+  },
+  {
+   "id": "101404038",
+   "name": "Earthbound Titan Ccapac Apu",
+   "status": "live",
+   "successors": [],
+   "uuid": "669320be-03ba-57b1-96b7-e86bc8cbeba4"
+  },
+  {
+   "id": "101404039",
+   "name": "Happiña! Papaparade!!",
+   "status": "live",
+   "successors": [],
+   "uuid": "03cf259d-cc80-5be9-9e51-a631c2e54071"
+  },
+  {
+   "id": "101404040",
+   "name": "Happiña! Pupupunicore!!",
+   "status": "live",
+   "successors": [],
+   "uuid": "5dbabae5-4a8b-545d-a63e-9c9171da63a2"
+  },
+  {
+   "id": "101404044",
+   "name": "Evil★Twin Lil-la Jail",
+   "status": "live",
+   "successors": [],
+   "uuid": "3fdf2421-196c-5650-8544-ce462c911f79"
+  },
+  {
+   "id": "101404045",
+   "name": "Evil★Twin's Techy Tikki",
+   "status": "live",
+   "successors": [],
+   "uuid": "6e0a68ec-97dc-57be-9874-e2bb0e90e40f"
+  },
+  {
+   "id": "101404046",
+   "name": "Evil★Twins Ki-sikil & Lil-la Lilitu",
+   "status": "live",
+   "successors": [],
+   "uuid": "78ac2e4e-9456-50d7-80fc-076bf98de19a"
   },
   {
    "id": "101404049",
@@ -1644,11 +1930,95 @@
    "uuid": "1f09d4dd-8746-5aad-ab35-4c9cac2752bb"
   },
   {
+   "id": "101404054",
+   "name": "Satisfaction Pride",
+   "status": "live",
+   "successors": [],
+   "uuid": "d26f1555-14be-5b05-9842-1eb0d23a05e2"
+  },
+  {
+   "id": "101404055",
+   "name": "Zero Satisfaction",
+   "status": "live",
+   "successors": [],
+   "uuid": "961b8a24-f554-58f7-b03d-25675ff79feb"
+  },
+  {
+   "id": "101404056",
+   "name": "Piña Planet",
+   "status": "live",
+   "successors": [],
+   "uuid": "bad29c05-877a-54a9-9303-76322038d6d3"
+  },
+  {
+   "id": "101404057",
+   "name": "Piña Circle",
+   "status": "live",
+   "successors": [],
+   "uuid": "0881ebe8-cf8a-5cf6-8785-3123faf8fdc4"
+  },
+  {
+   "id": "101404059",
+   "name": "Live☆Twin Premium",
+   "status": "live",
+   "successors": [],
+   "uuid": "29baa26a-5534-54d7-9934-c090942809b3"
+  },
+  {
+   "id": "101404060",
+   "name": "Sun God Deunification",
+   "status": "live",
+   "successors": [],
+   "uuid": "ed575a23-fdd5-51bf-b32f-fc4df5513ead"
+  },
+  {
+   "id": "101404061",
+   "name": "Amazoness Pride",
+   "status": "live",
+   "successors": [],
+   "uuid": "877711d2-8dc4-5ee6-83e1-fa6aa3490ad5"
+  },
+  {
+   "id": "101404066",
+   "name": "Last Time Magic",
+   "status": "live",
+   "successors": [],
+   "uuid": "bd727937-857c-5cc3-8ce9-fd897375ff03"
+  },
+  {
+   "id": "101404068",
+   "name": "Chaos Ultima",
+   "status": "live",
+   "successors": [],
+   "uuid": "be3dba7e-b77d-56f9-a1fa-071db4f01040"
+  },
+  {
    "id": "101404071",
    "name": "Pandemic Infection",
    "status": "live",
    "successors": [],
    "uuid": "d960a39c-8eaf-5a85-886b-8d8d609ad8f4"
+  },
+  {
+   "id": "101404074",
+   "name": "Max Satisfaction",
+   "status": "live",
+   "successors": [],
+   "uuid": "4c538bb2-3534-512a-a3c2-11077a2d00ab"
+  },
+  {
+   "id": "101404075",
+   "name": "Piña Dive",
+   "status": "live",
+   "successors": [],
+   "uuid": "f50c559b-c825-56c3-ba5b-5984dc836db5"
+  },
+  {
+   "id": "101404076",
+   "name": "Evil★Twin Legacy",
+   "status": "live",
+   "successors": [],
+   "uuid": "8c5afecf-1a8c-5666-81ab-bdc71b6620f4"
   },
   {
    "id": "10140443",
@@ -1905,6 +2275,14 @@
    "status": "live",
    "successors": [],
    "uuid": "36041506-a969-522a-9082-4aa7c3356787"
+  },
+  {
+   "id": "10361079",
+   "konamiId": 24314,
+   "name": "Protector of the Grand Tower",
+   "status": "live",
+   "successors": [],
+   "uuid": "e56b6690-ed38-54ea-b062-4dda837eb117"
   },
   {
    "id": "10365322",
@@ -3512,6 +3890,14 @@
    "status": "live",
    "successors": [],
    "uuid": "e59fde24-fba2-54f2-9e92-f9572c4a01c2"
+  },
+  {
+   "id": "11584651",
+   "konamiId": 24311,
+   "name": "White Line",
+   "status": "live",
+   "successors": [],
+   "uuid": "aae18f1b-3772-50e6-8587-8e52167c342f"
   },
   {
    "id": "11587414",
@@ -16590,6 +16976,14 @@
    "uuid": "7505b673-f753-5ae3-978b-d0a3caef871b"
   },
   {
+   "id": "21606108",
+   "konamiId": 24308,
+   "name": "Arachno-Cannibalism",
+   "status": "live",
+   "successors": [],
+   "uuid": "f4e00d40-05eb-5fb3-840e-bc054321738c"
+  },
+  {
    "id": "21607304",
    "konamiId": 12875,
    "name": "Subterror Behemoth Voltelluric",
@@ -17612,6 +18006,14 @@
    "status": "live",
    "successors": [],
    "uuid": "4e32dd10-99a4-50e5-bf37-5e76642c8912"
+  },
+  {
+   "id": "22428796",
+   "konamiId": 24305,
+   "name": "Zero Gate of the Void",
+   "status": "live",
+   "successors": [],
+   "uuid": "8e48c8ef-8177-5b19-94f4-65157acab9d2"
   },
   {
    "id": "22431243",
@@ -19092,6 +19494,14 @@
    "status": "live",
    "successors": [],
    "uuid": "edfd9116-51b3-546f-81c9-77be56104f06"
+  },
+  {
+   "id": "23540338",
+   "konamiId": 24302,
+   "name": "Infernity Spear Bearer",
+   "status": "live",
+   "successors": [],
+   "uuid": "f48a4414-28e0-5e30-8786-6ee5077c67f0"
   },
   {
    "id": "23545031",
@@ -20878,6 +21288,14 @@
    "uuid": "ec9801f4-3344-539e-9829-887a3f5a2e90"
   },
   {
+   "id": "24767926",
+   "konamiId": 24299,
+   "name": "Cyber Thuban",
+   "status": "live",
+   "successors": [],
+   "uuid": "d820978e-fc69-554c-b66f-fe50a32cb9c6"
+  },
+  {
    "id": "24779554",
    "konamiId": 20195,
    "name": "Rucia of the White Forest",
@@ -22524,6 +22942,14 @@
    "status": "live",
    "successors": [],
    "uuid": "03028649-0694-50b8-a297-89e3f7afdd13"
+  },
+  {
+   "id": "26114830",
+   "konamiId": 24079,
+   "name": "Wisprath Magistus",
+   "status": "live",
+   "successors": [],
+   "uuid": "1e8ad06e-62cf-5c11-9b1a-255c267a2157"
   },
   {
    "id": "26116996",
@@ -24774,6 +25200,14 @@
    "uuid": "53970f37-e3dd-58c6-a7f0-9c6864e3084f"
   },
   {
+   "id": "27937428",
+   "konamiId": 24076,
+   "name": "Invoked Magistus Heruvim",
+   "status": "live",
+   "successors": [],
+   "uuid": "fd282ff9-78b7-5c99-8643-32375f75b2ba"
+  },
+  {
    "id": "27944249",
    "konamiId": 9169,
    "name": "Windaar, Sage of Gusto",
@@ -24956,6 +25390,14 @@
    "status": "live",
    "successors": [],
    "uuid": "2501e989-4274-5fca-889a-0855389ca84b"
+  },
+  {
+   "id": "28069066",
+   "konamiId": 24073,
+   "name": "Epistle Magistus",
+   "status": "live",
+   "successors": [],
+   "uuid": "3d6cc88d-f8b6-540f-bd08-9d2cb008572b"
   },
   {
    "id": "28095622",
@@ -28655,6 +29097,14 @@
    "status": "live",
    "successors": [],
    "uuid": "3d8a1916-5cf7-5d08-acb0-61d786e8e281"
+  },
+  {
+   "id": "30126783",
+   "konamiId": 24064,
+   "name": "Dragon's Orb",
+   "status": "live",
+   "successors": [],
+   "uuid": "45aff4af-e334-5c00-9873-7815bd2aff04"
   },
   {
    "id": "30126992",
@@ -34099,7 +34549,7 @@
   {
    "id": "34041788",
    "konamiId": 22321,
-   "name": "Endymion Empire",
+   "name": "Empire of Endymion",
    "status": "live",
    "successors": [],
    "uuid": "9b7602a6-fc06-577e-aec7-f66b8899029b"
@@ -36455,6 +36905,14 @@
    "status": "live",
    "successors": [],
    "uuid": "062187aa-48d9-5662-a7c4-f49eea66c48f"
+  },
+  {
+   "id": "35848331",
+   "konamiId": 24061,
+   "name": "Cubic Vajra",
+   "status": "live",
+   "successors": [],
+   "uuid": "94efe7c3-34f4-55f7-8025-cbe28086728c"
   },
   {
    "id": "35866404",
@@ -50217,6 +50675,14 @@
    "uuid": "73b1a45b-0db1-537a-a992-b7626da21354"
   },
   {
+   "id": "4621189",
+   "konamiId": 24063,
+   "name": "Enhanced Counter",
+   "status": "live",
+   "successors": [],
+   "uuid": "2e78ce6e-6e8d-51f8-9486-007de748de20"
+  },
+  {
    "id": "46221535",
    "konamiId": 21622,
    "name": "Drill Armed Dragon",
@@ -50807,6 +51273,14 @@
    "status": "live",
    "successors": [],
    "uuid": "0bd1fec5-dbb6-58b7-8f3d-0c6f58552d00"
+  },
+  {
+   "id": "46685227",
+   "konamiId": 6552,
+   "name": "Bau the Black Dog Beast",
+   "status": "live",
+   "successors": [],
+   "uuid": "b73bfd24-494c-5426-a5d8-ef45253d4e52"
   },
   {
    "id": "46696593",
@@ -53410,8 +53884,8 @@
   },
   {
    "id": "48739627",
-   "konamiId": 21466,
-   "name": "Theorealize",
+   "konamiId": 21465,
+   "name": "Artmage Academic Arcane Arts Acropolis",
    "status": "live",
    "successors": [],
    "uuid": "5f83fb03-76bc-5ec6-b615-4c0ed6f53aae"
@@ -55959,6 +56433,14 @@
    "status": "live",
    "successors": [],
    "uuid": "f1baf0ac-6196-5209-ba36-cedafee97642"
+  },
+  {
+   "id": "50761535",
+   "konamiId": 24300,
+   "name": "Cyber Alnair",
+   "status": "live",
+   "successors": [],
+   "uuid": "2fa4eed3-056c-5c59-87bf-73361b62dee7"
   },
   {
    "id": "50766506",
@@ -60609,6 +61091,14 @@
    "uuid": "eec8838e-ae27-5143-84ab-641a673a9129"
   },
   {
+   "id": "54331123",
+   "konamiId": 24077,
+   "name": "Endymion, the Lord of Magistus",
+   "status": "live",
+   "successors": [],
+   "uuid": "fad0d207-903e-5b41-9d05-39563efa8ba2"
+  },
+  {
    "id": "54332792",
    "konamiId": 20603,
    "name": "Neo Kaiser Sea Horse",
@@ -60799,6 +61289,14 @@
    "status": "live",
    "successors": [],
    "uuid": "801910df-cc72-545e-8692-cdb5975cbbb8"
+  },
+  {
+   "id": "54453775",
+   "konamiId": 24074,
+   "name": "Dunamis Magistus",
+   "status": "live",
+   "successors": [],
+   "uuid": "f246e6cc-2c3c-542f-8626-4e504cfdc7e9"
   },
   {
    "id": "54455435",
@@ -65425,6 +65923,14 @@
    "uuid": "95fc266d-f3c8-5913-9cc8-508768d3eb99"
   },
   {
+   "id": "57988265",
+   "konamiId": 24312,
+   "name": "Ancient Dragon Priestess",
+   "status": "live",
+   "successors": [],
+   "uuid": "9c99983f-1b9f-58e8-bc8d-0a5593f32bbe"
+  },
+  {
    "id": "57995165",
    "konamiId": 13952,
    "name": "Extra-Foolish Burial",
@@ -66457,6 +66963,14 @@
    "uuid": "97d6a5f9-a019-5caf-966d-2d9e7537befe"
   },
   {
+   "id": "58704817",
+   "konamiId": 24309,
+   "name": "White Prosperity",
+   "status": "live",
+   "successors": [],
+   "uuid": "9d8ffe0f-945e-59fe-b09a-93577ccc9a66"
+  },
+  {
    "id": "58707981",
    "konamiId": 20205,
    "name": "Disablaster the Negation Fortress",
@@ -66879,6 +67393,14 @@
    "status": "live",
    "successors": [],
    "uuid": "d979ac76-88fe-5d23-abbe-551dc3610b44"
+  },
+  {
+   "id": "59049043",
+   "konamiId": 24303,
+   "name": "Infernity Shield Bearer",
+   "status": "live",
+   "successors": [],
+   "uuid": "4ab2cb00-d062-5af9-98ae-927003cb3779"
   },
   {
    "id": "59053232",
@@ -67887,6 +68409,14 @@
    "status": "live",
    "successors": [],
    "uuid": "096af629-273e-5646-9432-a5147992e638"
+  },
+  {
+   "id": "59827495",
+   "konamiId": 24306,
+   "name": "Rainbow Spider",
+   "status": "live",
+   "successors": [],
+   "uuid": "f605c655-c702-5875-a302-5c1fd525c0d3"
   },
   {
    "id": "59829423",
@@ -69672,6 +70202,14 @@
    "uuid": "e4713bfc-3804-5a6c-84e5-50fca6db7b93"
   },
   {
+   "id": "61237030",
+   "konamiId": 24062,
+   "name": "Time Chain",
+   "status": "live",
+   "successors": [],
+   "uuid": "0f383985-e8d1-5716-92ff-051eedc80203"
+  },
+  {
    "id": "61245403",
    "konamiId": 18436,
    "name": "Cattycorn",
@@ -71182,6 +71720,14 @@
    "status": "live",
    "successors": [],
    "uuid": "418b080d-38d1-59b6-94e3-235e7357bb21"
+  },
+  {
+   "id": "62459628",
+   "konamiId": 24059,
+   "name": "Gandora-X the Blackmetal Rampaging Dragon",
+   "status": "live",
+   "successors": [],
+   "uuid": "2f546efd-238a-5364-9944-38687290da9e"
   },
   {
    "id": "62472614",
@@ -77648,6 +78194,14 @@
    "uuid": "22195393-fb3c-531e-bb25-0659688840cb"
   },
   {
+   "id": "67510492",
+   "konamiId": 24065,
+   "name": "Warrior's Devotion",
+   "status": "live",
+   "successors": [],
+   "uuid": "ef2ca316-2866-5a41-b311-64ba4a5619fc"
+  },
+  {
    "id": "67511500",
    "konamiId": 10059,
    "name": "Lady of D.",
@@ -80797,6 +81351,14 @@
    "status": "live",
    "successors": [],
    "uuid": "81176311-ffe1-5b15-ace0-466f00229615"
+  },
+  {
+   "id": "70012519",
+   "konamiId": 6562,
+   "name": "Domain of the Dark Ruler",
+   "status": "live",
+   "successors": [],
+   "uuid": "9e82c7e2-af48-5dee-8d6a-bdbd74961174"
   },
   {
    "id": "70026064",
@@ -85017,7 +85579,7 @@
   {
    "id": "73320394",
    "konamiId": 23486,
-   "name": "Evil Lord - Zorc",
+   "name": "Evil Dark Lord - Zorc",
    "status": "live",
    "successors": [],
    "uuid": "2c4021bf-6444-5fff-bce9-888892cdeb5d"
@@ -86831,8 +87393,8 @@
   },
   {
    "id": "74733322",
-   "konamiId": 21465,
-   "name": "Artmage Academic Arcane Arts Acropolis",
+   "konamiId": 21466,
+   "name": "Theorealize",
    "status": "live",
    "successors": [],
    "uuid": "b699c087-0b94-5922-bc28-97c5718a1f81"
@@ -97766,6 +98328,14 @@
    "uuid": "c278421c-e3a6-5aa2-8bcb-1d1bb38366e8"
   },
   {
+   "id": "8341343",
+   "konamiId": 6557,
+   "name": "Stairway to the Underworld",
+   "status": "live",
+   "successors": [],
+   "uuid": "ba52d25e-6617-5b4c-8485-de085fc50a54"
+  },
+  {
    "id": "83414006",
    "konamiId": 9071,
    "name": "Vision HERO Poisoner",
@@ -98374,6 +98944,14 @@
    "uuid": "449af808-66db-5dc0-8884-5ee9f1590203"
   },
   {
+   "id": "83977964",
+   "konamiId": 24313,
+   "name": "Rogue, the Dagger of Endymion",
+   "status": "live",
+   "successors": [],
+   "uuid": "56978357-bc58-53f1-8c0a-48462f0f7ec8"
+  },
+  {
    "id": "83980492",
    "konamiId": 11658,
    "name": "Dragong",
@@ -98636,6 +99214,14 @@
    "status": "live",
    "successors": [],
    "uuid": "44a93908-4598-5363-bf4b-455ccfe49640"
+  },
+  {
+   "id": "84199552",
+   "konamiId": 24310,
+   "name": "White Nightmare",
+   "status": "live",
+   "successors": [],
+   "uuid": "c4328120-608b-5d09-87d3-c2a78cd568ca"
   },
   {
    "id": "84206435",
@@ -100036,6 +100622,14 @@
    "status": "live",
    "successors": [],
    "uuid": "1ec85ed2-dfd3-52e0-b235-b7644cad2585"
+  },
+  {
+   "id": "85211100",
+   "konamiId": 24307,
+   "name": "Beetle Gardna",
+   "status": "live",
+   "successors": [],
+   "uuid": "155250c4-9eba-5a46-b796-42710c86c67a"
   },
   {
    "id": "85215458",
@@ -106128,7 +106722,7 @@
   {
    "id": "90249148",
    "konamiId": 23571,
-   "name": "Dark Necrofear, the Ruler of Demise",
+   "name": "Dark Necrofear the Darkest Destructor",
    "status": "live",
    "successors": [],
    "uuid": "8154dda6-7d89-5d5d-9984-4be641345692"
@@ -106772,6 +107366,14 @@
    "status": "live",
    "successors": [],
    "uuid": "19ed2e6f-d900-5455-80bd-89bc01359cb7"
+  },
+  {
+   "id": "90726122",
+   "konamiId": 24078,
+   "name": "Magistus Witchcrafter Aruru",
+   "status": "live",
+   "successors": [],
+   "uuid": "348f3f70-9ea1-5aff-8fa6-4408ec5a1f62"
   },
   {
    "id": "90726340",
@@ -107670,6 +108272,14 @@
    "status": "live",
    "successors": [],
    "uuid": "c9395a27-17d5-5096-bd68-3f55fe240418"
+  },
+  {
+   "id": "91448779",
+   "konamiId": 24075,
+   "name": "Trinitas Magistus",
+   "status": "live",
+   "successors": [],
+   "uuid": "3b68506a-e27c-5fbb-b985-4d96b1d572dd"
   },
   {
    "id": "91449144",
@@ -110430,6 +111040,14 @@
    "status": "live",
    "successors": [],
    "uuid": "753a50ca-4d74-5e3a-8b02-9506cb2439d7"
+  },
+  {
+   "id": "93509597",
+   "konamiId": 24066,
+   "name": "High Speed Aria",
+   "status": "live",
+   "successors": [],
+   "uuid": "6faadb57-f652-5445-a6cd-880454185eed"
   },
   {
    "id": "93509766",
@@ -113672,6 +114290,14 @@
    "uuid": "1103b7c5-c927-5bc5-af3e-a42af1ed12e2"
   },
   {
+   "id": "96034682",
+   "konamiId": 24304,
+   "name": "Void Ogre Dragon Zero",
+   "status": "live",
+   "successors": [],
+   "uuid": "5875ef73-a99a-5844-bae8-39c6920e9fc9"
+  },
+  {
    "id": "96051150",
    "konamiId": 10470,
    "name": "Hazy Flame Mantikor",
@@ -114944,6 +115570,14 @@
    "uuid": "24572608-0808-5a92-a3f4-f22d0fb2ada6"
   },
   {
+   "id": "97156239",
+   "konamiId": 24301,
+   "name": "Cyber Alsafi",
+   "status": "live",
+   "successors": [],
+   "uuid": "77a101a5-9e11-5ac1-9387-7ee565b661bf"
+  },
+  {
    "id": "97165977",
    "konamiId": 12319,
    "name": "Lunalight Panther Dancer",
@@ -115174,6 +115808,14 @@
    "status": "live",
    "successors": [],
    "uuid": "a3e638b5-f86d-555a-b25b-b75eb340c316"
+  },
+  {
+   "id": "97378827",
+   "konamiId": 24298,
+   "name": "Cyber Struve",
+   "status": "live",
+   "successors": [],
+   "uuid": "96ba07c9-198e-5ac8-8ac0-4779e4cf4d0d"
   },
   {
    "id": "97383507",
@@ -116526,6 +117168,14 @@
    "status": "live",
    "successors": [],
    "uuid": "cbfe4cbf-8df2-5e08-8021-137f263903cb"
+  },
+  {
+   "id": "9843627",
+   "konamiId": 24060,
+   "name": "Illusion Palladium Oracle Mahad",
+   "status": "live",
+   "successors": [],
+   "uuid": "cec6e1bf-edad-53a9-84a5-1f9c4d293e29"
   },
   {
    "id": "98437424",

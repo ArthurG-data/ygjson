@@ -6071,7 +6071,8 @@
    "def": 2000,
    "frame": "effect",
    "games": [
-    "paper"
+    "paper",
+    "master_duel"
    ],
    "hasEffect": true,
    "id": "95136979",
@@ -6110,6 +6111,15 @@
    "ocgDate": "2026-05-30",
    "passcode": 95136979,
    "prints": [
+    {
+     "artworkId": 95136979,
+     "id": "creation-pack-14-ae:95136979:CR14-AE069:super_rare",
+     "number": "CR14-AE069",
+     "rarity": "super_rare",
+     "region": "AE",
+     "set": "creation-pack-14-ae",
+     "source": "yugipedia"
+    },
     {
      "artworkId": 95136979,
      "id": "magnificent-maestros:95136979:MAMS-EN053:secret_rare",
@@ -11450,6 +11460,15 @@
       "match": "number+rarity",
       "name": "Thunder Dragon Fusion"
      }
+    },
+    {
+     "artworkId": 95238394,
+     "id": "duel-arrival-box-heroes-edition-ae:95238394:DA01-AE086:ultra_rare",
+     "number": "DA01-AE086",
+     "rarity": "ultra_rare",
+     "region": "AE",
+     "set": "duel-arrival-box-heroes-edition-ae",
+     "source": "yugipedia"
     },
     {
      "artworkId": 95238394,
@@ -39690,7 +39709,7 @@
      "source": "konami"
     },
     "ja": {
-     "effect": "①：このターンに特殊召喚された自分フィールドのドラゴン族モンスター１体を対象として発動できる。このターン、そのモンスターは通常の攻撃に加えて、相手フィールドのこのターンに特殊召喚されたモンスターの数まで、１度のバトルフェイズ中に攻撃できる。",
+     "effect": "①：このターンに特殊召喚された自分フィールドのドラゴン族モンスター１体を対象として発動できる。このターン、そのモンスターは通常の攻撃に加えて、このターンに特殊召喚された相手フィールドのモンスターの数まで、１度のバトルフェイズ中に攻撃できる。",
      "source": "konami"
     },
     "ko": {
@@ -43782,7 +43801,10 @@
      "artworkId": 95784714,
      "id": "glorious-victors:95784714:GLVI-EN051:rare",
      "identifiers": {
-      "cardmarketProductId": 926737
+      "cardmarketProductId": 926737,
+      "tcgplayerProductIds": [
+       735892
+      ]
      },
      "languages": {
       "de": {
@@ -43827,7 +43849,11 @@
      "scans": {
       "first": "https://img.yugipedia.com/6/6a/FlyingMarytheWanderingGhostShip-GLVI-EN-R-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Flying Mary, the Wandering Ghost Ship"
+     }
     },
     {
      "artworkId": 95784714,

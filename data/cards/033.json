@@ -31001,7 +31001,8 @@
    "betaName": "Ritual of Light and Darkness",
    "frame": "spell",
    "games": [
-    "paper"
+    "paper",
+    "master_duel"
    ],
    "hasEffect": true,
    "id": "33599853",
@@ -35814,6 +35815,15 @@
    "prints": [
     {
      "artworkId": 33700664,
+     "id": "creation-pack-14-ae:33700664:CR14-AE085:super_rare",
+     "number": "CR14-AE085",
+     "rarity": "super_rare",
+     "region": "AE",
+     "set": "creation-pack-14-ae",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 33700664,
      "id": "deck-build-pack-glorious-victors-jp:33700664:DBGV-JP039:common",
      "number": "DBGV-JP039",
      "rarity": "common",
@@ -35875,6 +35885,11 @@
     {
      "artworkId": 33700664,
      "id": "glorious-victors:33700664:GLVI-EN039:collectors_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735875
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -35915,11 +35930,20 @@
      "number": "GLVI-EN039",
      "rarity": "collectors_rare",
      "region": "EN",
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Trirealm Rift Vilvortex (Collector's Rare)"
+     }
     },
     {
      "artworkId": 33700664,
      "id": "glorious-victors:33700664:GLVI-EN039:super_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735874
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -35963,7 +35987,11 @@
      "scans": {
       "first": "https://img.yugipedia.com/9/9b/TrirealmRiftVilvortex-GLVI-EN-SR-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Trirealm Rift Vilvortex"
+     }
     }
    ],
    "rulings": {
@@ -42667,6 +42695,15 @@
    "prints": [
     {
      "artworkId": 33822112,
+     "id": "creation-pack-14-ae:33822112:CR14-AE082:ultra_rare",
+     "number": "CR14-AE082",
+     "rarity": "ultra_rare",
+     "region": "AE",
+     "set": "creation-pack-14-ae",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 33822112,
      "id": "deck-build-pack-glorious-victors-jp:33822112:DBGV-JP037:prismatic_secret",
      "number": "DBGV-JP037",
      "rarity": "prismatic_secret",
@@ -42758,6 +42795,11 @@
     {
      "artworkId": 33822112,
      "id": "glorious-victors:33822112:GLVI-EN037:collectors_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735870
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -42798,11 +42840,20 @@
      "number": "GLVI-EN037",
      "rarity": "collectors_rare",
      "region": "EN",
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Trirealm Rift Savage Storms (Collector's Rare)"
+     }
     },
     {
      "artworkId": 33822112,
      "id": "glorious-victors:33822112:GLVI-EN037:ultra_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735869
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -42846,7 +42897,11 @@
      "scans": {
       "first": "https://img.yugipedia.com/0/08/TrirealmRiftSavageStorms-GLVI-EN-UR-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Trirealm Rift Savage Storms"
+     }
     }
    ],
    "rulings": {
@@ -44139,6 +44194,7 @@
      "art": "https://images.ygoprodeck.com/images/cards_cropped/33854624.jpg",
      "card": "https://images.ygoprodeck.com/images/cards/33854624.jpg",
      "id": 33854624,
+     "konamiIllustrationId": 1,
      "small": "https://images.ygoprodeck.com/images/cards_small/33854624.jpg"
     }
    ],
@@ -44173,6 +44229,7 @@
        651443
       ]
      },
+     "konamiIllustrationId": 1,
      "languages": {
       "de": {
        "editions": [
@@ -44231,6 +44288,7 @@
        514771
       ]
      },
+     "konamiIllustrationId": 1,
      "languages": {
       "de": {
        "editions": [
@@ -44283,6 +44341,7 @@
     {
      "artworkId": 33854624,
      "id": "advanced-event-pack-2025-vol-1-version-2-kr:33854624:AE22-KRS01:secret_rare",
+     "konamiIllustrationId": 1,
      "number": "AE22-KRS01",
      "rarity": "secret_rare",
      "region": "KR",
@@ -44292,6 +44351,7 @@
     {
      "artworkId": 33854624,
      "id": "complete-file-story-of-white-jp:33854624:CF01-JP137:qc_secret_rare",
+     "konamiIllustrationId": 1,
      "number": "CF01-JP137",
      "rarity": "qc_secret_rare",
      "region": "JP",
@@ -44304,6 +44364,7 @@
     {
      "artworkId": 33854624,
      "id": "complete-file-story-of-white-jp:33854624:CF01-JP137:ultra_rare",
+     "konamiIllustrationId": 1,
      "number": "CF01-JP137",
      "rarity": "ultra_rare",
      "region": "JP",
@@ -44319,6 +44380,7 @@
      "identifiers": {
       "cardmarketProductId": 668503
      },
+     "konamiIllustrationId": 1,
      "number": "DABL-JP006",
      "rarity": "rare",
      "region": "JP",
@@ -44331,6 +44393,7 @@
     {
      "artworkId": 33854624,
      "id": "darkwing-blast-kr:33854624:DABL-KR006:rare",
+     "konamiIllustrationId": 1,
      "number": "DABL-KR006",
      "rarity": "rare",
      "region": "KR",
@@ -44349,6 +44412,7 @@
        450156
       ]
      },
+     "konamiIllustrationId": 1,
      "languages": {
       "de": {
        "editions": [
@@ -44401,6 +44465,7 @@
     {
      "artworkId": 33854624,
      "id": "deck-build-pack-justice-hunters-sc:33854624:DBJH-SC052:common",
+     "konamiIllustrationId": 1,
      "number": "DBJH-SC052",
      "rarity": "common",
      "region": "SC",
@@ -44410,6 +44475,7 @@
     {
      "artworkId": 33854624,
      "id": "deck-build-pack-justice-hunters-sc:33854624:DBJH-SC052:normal_parallel_rare",
+     "konamiIllustrationId": 1,
      "number": "DBJH-SC052",
      "rarity": "normal_parallel_rare",
      "region": "SC",
@@ -44419,6 +44485,7 @@
     {
      "artworkId": 33854624,
      "id": "limit-over-collection-the-rivals-sc:33854624:LOCR-SC045:prismatic_secret",
+     "konamiIllustrationId": 1,
      "number": "LOCR-SC045",
      "rarity": "prismatic_secret",
      "region": "SC",
@@ -44428,6 +44495,7 @@
     {
      "artworkId": 33854624,
      "id": "limit-over-collection-the-rivals-sc:33854624:LOCR-SC045:secret_rare",
+     "konamiIllustrationId": 1,
      "number": "LOCR-SC045",
      "rarity": "secret_rare",
      "region": "SC",
@@ -44437,6 +44505,7 @@
     {
      "artworkId": 33854624,
      "id": "limit-over-collection-the-rivals-sc:33854624:LOCR-SC045:super_rare",
+     "konamiIllustrationId": 1,
      "number": "LOCR-SC045",
      "rarity": "super_rare",
      "region": "SC",
@@ -44446,6 +44515,7 @@
     {
      "artworkId": 33854624,
      "id": "limit-over-collection-the-rivals-sc:33854624:LOCR-SC045:ultimate_rare",
+     "konamiIllustrationId": 1,
      "number": "LOCR-SC045",
      "rarity": "ultimate_rare",
      "region": "SC",
@@ -44455,6 +44525,7 @@
     {
      "artworkId": 33854624,
      "id": "mega-pack-08-sc:33854624:MGP8-SC006:super_rare",
+     "konamiIllustrationId": 1,
      "number": "MGP8-SC006",
      "rarity": "super_rare",
      "region": "SC",
@@ -44463,7 +44534,38 @@
     },
     {
      "artworkId": 33854624,
+     "id": "rarity-collection-climax-scene-edition-jp:33854624:RC05-JP023:secret_rare",
+     "konamiIllustrationId": 1,
+     "number": "RC05-JP023",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "rarity-collection-climax-scene-edition-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 33854624,
+     "id": "rarity-collection-climax-scene-edition-jp:33854624:RC05-JP023:super_rare",
+     "konamiIllustrationId": 1,
+     "number": "RC05-JP023",
+     "rarity": "super_rare",
+     "region": "JP",
+     "set": "rarity-collection-climax-scene-edition-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 33854624,
+     "id": "rarity-collection-climax-scene-edition-jp:33854624:RC05-JP023:ultra_rare",
+     "konamiIllustrationId": 1,
+     "number": "RC05-JP023",
+     "rarity": "ultra_rare",
+     "region": "JP",
+     "set": "rarity-collection-climax-scene-edition-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 33854624,
      "id": "the-chronicles-deck-the-fallen-the-virtuous-all-foil-edition-ae:33854624:CH01-AE011:common",
+     "konamiIllustrationId": 1,
      "number": "CH01-AE011",
      "rarity": "common",
      "region": "AE",
@@ -44476,6 +44578,7 @@
      "identifiers": {
       "cardmarketProductId": 855482
      },
+     "konamiIllustrationId": 1,
      "number": "CH01-JP011",
      "rarity": "common",
      "region": "JP",
@@ -44488,6 +44591,7 @@
     {
      "artworkId": 33854624,
      "id": "the-chronicles-deck-the-fallen-the-virtuous-all-foil-edition-kr:33854624:CH01-KR011:common",
+     "konamiIllustrationId": 1,
      "number": "CH01-KR011",
      "rarity": "common",
      "region": "KR",
@@ -44497,6 +44601,7 @@
     {
      "artworkId": 33854624,
      "id": "the-chronicles-deck-the-fallen-the-virtuous-all-foil-edition-sc:33854624:CH01-SC011:common",
+     "konamiIllustrationId": 1,
      "number": "CH01-SC011",
      "rarity": "common",
      "region": "SC",
@@ -44512,6 +44617,7 @@
        658237
       ]
      },
+     "konamiIllustrationId": 1,
      "languages": {
       "de": {
        "editions": [
@@ -44564,6 +44670,7 @@
     {
      "artworkId": 33854624,
      "id": "the-fallen-the-virtuous-ae:33854624:TFTV-AE112:prismatic_secret",
+     "konamiIllustrationId": 1,
      "number": "TFTV-AE112",
      "rarity": "prismatic_secret",
      "region": "AE",
@@ -44573,6 +44680,7 @@
     {
      "artworkId": 33854624,
      "id": "the-fallen-the-virtuous-ae:33854624:TFTV-AE112:secret_rare",
+     "konamiIllustrationId": 1,
      "number": "TFTV-AE112",
      "rarity": "secret_rare",
      "region": "AE",

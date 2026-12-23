@@ -6236,6 +6236,15 @@
      "region": "SC",
      "set": "tactical-try-deck-rescue-ace-sc",
      "source": "yugipedia"
+    },
+    {
+     "artworkId": 45112597,
+     "id": "winner-s-pack-2026-vol-4-jp:45112597:26WP-JP403:ultra_parallel_rare",
+     "number": "26WP-JP403",
+     "rarity": "ultra_parallel_rare",
+     "region": "JP",
+     "set": "winner-s-pack-2026-vol-4-jp",
+     "source": "yugipedia"
     }
    ],
    "rulings": {
@@ -9465,6 +9474,11 @@
     {
      "artworkId": 45151304,
      "id": "glorious-victors:45151304:GLVI-EN009:rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735821
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -9508,7 +9522,65 @@
      "scans": {
       "first": "https://img.yugipedia.com/b/b5/AmduatZenet-GLVI-EN-R-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Amduat Zenet"
+     }
+    },
+    {
+     "artworkId": 45151304,
+     "id": "glorious-victors:45151304:GLVI-EN009:super_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735822
+      ]
+     },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-DE009",
+       "source": "yugipedia"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-SP009",
+       "source": "yugipedia"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-FR009",
+       "source": "yugipedia"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-IT009",
+       "source": "yugipedia"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-PT009",
+       "source": "yugipedia"
+      }
+     },
+     "number": "GLVI-EN009",
+     "rarity": "super_rare",
+     "region": "EN",
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Amduat Zenet (Super Rare)"
+     }
     }
    ],
    "rulings": {
@@ -27115,7 +27187,7 @@
      "source": "konami"
     },
     "ja": {
-     "effect": "このカードはルール上「エルフの剣士」カードとしても扱う。①：自分の手札がある場合、このカードは攻撃できない。②：１ターンに１度、自分メインフェイズに発動できる。手札から「エルフの剣士」モンスター１体を特殊召喚する。③：このカードの攻撃で相手に戦闘ダメージを与えた時に発動できる。自分フィールドの「エルフの剣士」モンスターの数だけ、自分はデッキからドローする。",
+     "effect": "このカード名はルール上「エルフの剣士」カードとしても扱う。\n①：自分の手札がある限り、このカードは攻撃できない。\n②：１ターンに１度、自分メインフェイズに発動できる。手札から「エルフの剣士」モンスター１体を特殊召喚する。\n③：このカードの攻撃で相手に戦闘ダメージを与えた時に発動できる。自分フィールドの「エルフの剣士」モンスターの数だけ自分はドローする。",
      "source": "konami"
     },
     "ko": {
@@ -35927,7 +35999,10 @@
      "artworkId": 45725480,
      "id": "glorious-victors:45725480:GLVI-EN030:rare",
      "identifiers": {
-      "cardmarketProductId": 926712
+      "cardmarketProductId": 926712,
+      "tcgplayerProductIds": [
+       735859
+      ]
      },
      "languages": {
       "de": {
@@ -35972,7 +36047,11 @@
      "scans": {
       "first": "https://img.yugipedia.com/7/7f/SacredSwordofSevenStars-GLVI-EN-R-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Sacred Sword of Seven Stars"
+     }
     },
     {
      "artworkId": 45725480,
@@ -50483,6 +50562,9 @@
     },
     {
      "artworkId": 45945685,
+     "editions": [
+      "first"
+     ],
      "id": "starter-deck-syrus-truesdale:45945685:YSDS-EN006:common",
      "identifiers": {
       "cardmarketProductId": 107811,
@@ -50529,8 +50611,7 @@
      "rarity": "common",
      "region": "EN",
      "scans": {
-      "first": "https://img.yugipedia.com/3/32/Cycroid-YSDS-EN-C-1E.png",
-      "unlimited": "https://img.yugipedia.com/4/42/Cycroid-YSDS-EN-C-UE.png"
+      "first": "https://img.yugipedia.com/3/32/Cycroid-YSDS-EN-C-1E.png"
      },
      "set": "starter-deck-syrus-truesdale",
      "tcgplayer": {

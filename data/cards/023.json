@@ -1881,6 +1881,13 @@
     },
     {
      "artworkId": 23020408,
+     "id": "encounter-deck-jp:23020408::common",
+     "rarity": "common",
+     "set": "encounter-deck-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 23020408,
      "id": "legendary-duelists-magical-hero:23020408:LED6-EN003:ultra_rare",
      "identifiers": {
       "cardmarketProductId": 430644,
@@ -33833,6 +33840,117 @@
    },
    "typeline": [
     "Fish",
+    "Effect"
+   ]
+  },
+  {
+   "archetypes": [
+    "infernity"
+   ],
+   "atk": 1100,
+   "attribute": "dark",
+   "def": 0,
+   "frame": "effect",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "23540338",
+   "identifiers": {
+    "konamiId": 24302,
+    "ygoprodeckId": 23540338,
+    "yugipediaIds": [
+     1242304
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/23540338.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/23540338.jpg",
+     "id": 23540338,
+     "small": "https://images.ygoprodeck.com/images/cards_small/23540338.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "monster",
+   "level": 3,
+   "monsterType": "Fiend",
+   "name": "Infernity Spear Bearer",
+   "names": {
+    "en": "Infernity Spear Bearer",
+    "ja": "インフェルニティ・スピアベアラー"
+   },
+   "ocgDate": "2026-12-19",
+   "passcode": 23540338,
+   "prints": [
+    {
+     "artworkId": 23540338,
+     "id": "premium-pack-2027-jp:23540338:27PP-JP008:common",
+     "number": "27PP-JP008",
+     "rarity": "common",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 23540338,
+     "id": "premium-pack-2027-jp:23540338:27PP-JP008:normal_parallel_rare",
+     "number": "27PP-JP008",
+     "rarity": "normal_parallel_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 23540338,
+     "id": "premium-pack-2027-jp:23540338:27PP-JP008:secret_rare",
+     "number": "27PP-JP008",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 23540338,
+     "id": "premium-pack-2027-jp:23540338:27PP-JP008:secret_rare:red",
+     "number": "27PP-JP008",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia",
+     "variant": "red"
+    },
+    {
+     "artworkId": 23540338,
+     "id": "premium-pack-2027-jp:23540338:27PP-JP008:super_rare",
+     "number": "27PP-JP008",
+     "rarity": "super_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24302&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#24302"
+   },
+   "subtypes": [
+    "Effect"
+   ],
+   "text": {
+    "en": {
+     "effect": "Gains 800 ATK while you have no cards in your hand. You can only use each of the following effects of \"Infernity Spear Bearer\" once per turn. If this card is Normal Summoned: You can Special Summon 1 \"Infernity\" monster with 0 ATK from your Deck, also you cannot Special Summon from the Extra Deck for the rest of this turn, except Synchro Monsters. You can banish this card and 1 other \"Infernity\" card from your GY; send 1 \"Void\" Spell/Trap from your Deck to the GY."
+    },
+    "ja": {
+     "effect": "このカード名の①③の効果はそれぞれ１ターンに１度しか使用できない。\n①：このカードが召喚した場合に発動できる。デッキから攻撃力０の「インフェルニティ」モンスター１体を特殊召喚する。この効果の発動後、ターン終了時まで自分はSモンスターしかEXデッキから特殊召喚できない。\n②：自分の手札が０枚である限り、このカードの攻撃力は８００アップする。\n③：自分の墓地からこのカードと「インフェルニティ」カード１枚を除外して発動できる。デッキから「煉獄」魔法・罠カード１枚を墓地へ送る。",
+     "source": "konami"
+    }
+   },
+   "typeline": [
+    "Fiend",
     "Effect"
    ]
   },

@@ -22862,6 +22862,11 @@
     {
      "artworkId": 52467217,
      "id": "glorious-victors:52467217:GLVI-EN050:rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735890
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -22905,11 +22910,20 @@
      "scans": {
       "first": "https://img.yugipedia.com/5/59/Gozuki-GLVI-EN-R-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Gozuki"
+     }
     },
     {
      "artworkId": 52467217,
      "id": "glorious-victors:52467217:GLVI-EN050:super_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735891
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -22950,7 +22964,11 @@
      "number": "GLVI-EN050",
      "rarity": "super_rare",
      "region": "EN",
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Gozuki (Super Rare)"
+     }
     },
     {
      "artworkId": 52467217,
@@ -38920,7 +38938,8 @@
    "def": 1000,
    "frame": "effect",
    "games": [
-    "paper"
+    "paper",
+    "master_duel"
    ],
    "hasEffect": true,
    "id": "52768390",

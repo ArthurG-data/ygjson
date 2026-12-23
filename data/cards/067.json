@@ -8342,6 +8342,13 @@
     },
     {
      "artworkId": 67169062,
+     "id": "encounter-deck-jp:67169062::common",
+     "rarity": "common",
+     "set": "encounter-deck-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 67169062,
      "id": "event-pack-2024-vol-3-jp:67169062:24EP-JP311:common",
      "number": "24EP-JP311",
      "rarity": "common",
@@ -26651,6 +26658,66 @@
    ]
   },
   {
+   "frame": "trap",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "67510492",
+   "identifiers": {
+    "konamiId": 24065,
+    "ygoprodeckId": 67510492,
+    "yugipediaIds": [
+     1234310
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/67510492.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/67510492.jpg",
+     "id": 67510492,
+     "small": "https://images.ygoprodeck.com/images/cards_small/67510492.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "trap",
+   "name": "Warrior's Devotion",
+   "names": {
+    "en": "Warrior's Devotion",
+    "ja": "戦士の献身"
+   },
+   "ocgDate": "2026-12-19",
+   "passcode": 67510492,
+   "prints": [
+    {
+     "artworkId": 67510492,
+     "id": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp:67510492:MVB1-JP008:ultra_rare",
+     "number": "MVB1-JP008",
+     "rarity": "ultra_rare",
+     "region": "JP",
+     "set": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp",
+     "source": "yugipedia"
+    }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24065&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#24065"
+   },
+   "spellTrapSubtype": "Normal",
+   "text": {
+    "en": {
+     "effect": "Send 1 Warrior monster from your hand or Deck to the GY, then target 1 face-up monster your opponent controls; it loses ATK equal to the sent monster's ATK. If a Warrior monster(s) you control would be destroyed by battle or card effect, you can banish this card from your GY instead. You can only use each effect of \"Warrior's Devotion\" once per turn."
+    },
+    "ja": {
+     "effect": "このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。\n①：手札・デッキから戦士族モンスター１体を墓地へ送り、相手フィールドの表側表示モンスター１体を対象として発動できる。このカードを発動するために墓地へ送ったモンスターの攻撃力分だけ対象のモンスターの攻撃力をダウンする。\n②：自分フィールドの戦士族モンスターが戦闘・効果で破壊される場合、代わりに墓地のこのカードを除外できる。",
+     "source": "konami"
+    }
+   }
+  },
+  {
    "atk": 1500,
    "attribute": "dark",
    "def": 1100,
@@ -36172,6 +36239,11 @@
     {
      "artworkId": 67723438,
      "id": "glorious-victors:67723438:GLVI-EN059:rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735903
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -36215,7 +36287,65 @@
      "scans": {
       "first": "https://img.yugipedia.com/5/5c/EmergencyTeleport-GLVI-EN-R-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Emergency Teleport"
+     }
+    },
+    {
+     "artworkId": 67723438,
+     "id": "glorious-victors:67723438:GLVI-EN059:super_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735904
+      ]
+     },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-DE059",
+       "source": "yugipedia"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-SP059",
+       "source": "yugipedia"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-FR059",
+       "source": "yugipedia"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-IT059",
+       "source": "yugipedia"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-PT059",
+       "source": "yugipedia"
+      }
+     },
+     "number": "GLVI-EN059",
+     "rarity": "super_rare",
+     "region": "EN",
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Emergency Teleport (Super Rare)"
+     }
     },
     {
      "artworkId": 67723438,
@@ -42090,7 +42220,8 @@
    ],
    "frame": "spell",
    "games": [
-    "paper"
+    "paper",
+    "master_duel"
    ],
    "hasEffect": true,
    "id": "67803035",
@@ -42127,6 +42258,15 @@
    "ocgDate": "2026-05-30",
    "passcode": 67803035,
    "prints": [
+    {
+     "artworkId": 67803035,
+     "id": "creation-pack-14-ae:67803035:CR14-AE074:ultra_rare",
+     "number": "CR14-AE074",
+     "rarity": "ultra_rare",
+     "region": "AE",
+     "set": "creation-pack-14-ae",
+     "source": "yugipedia"
+    },
     {
      "artworkId": 67803035,
      "id": "magnificent-maestros:67803035:MAMS-EN058:secret_rare",

@@ -4835,6 +4835,15 @@
    "prints": [
     {
      "artworkId": 12081875,
+     "id": "duel-arrival-box-heroes-edition-ae:12081875:DA01-AE085:ultra_rare",
+     "number": "DA01-AE085",
+     "rarity": "ultra_rare",
+     "region": "AE",
+     "set": "duel-arrival-box-heroes-edition-ae",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 12081875,
      "editions": [
       "first",
       "unlimited"
@@ -12669,6 +12678,13 @@
      "rarity": "common",
      "region": "SC",
      "set": "chaos-origins-complement-pack-sc",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 12219047,
+     "id": "encounter-deck-jp:12219047::common",
+     "rarity": "common",
+     "set": "encounter-deck-jp",
      "source": "yugipedia"
     },
     {
@@ -31418,6 +31434,13 @@
     },
     {
      "artworkId": 12538374,
+     "id": "encounter-deck-jp:12538374::common",
+     "rarity": "common",
+     "set": "encounter-deck-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 12538374,
      "id": "entry-pack-volume-4-sc:12538374:SCTP-SC054:common",
      "number": "SCTP-SC054",
      "rarity": "common",
@@ -32262,6 +32285,11 @@
     {
      "artworkId": 12555008,
      "id": "glorious-victors:12555008:GLVI-EN010:rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735823
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -32305,11 +32333,20 @@
      "scans": {
       "first": "https://img.yugipedia.com/2/29/ZenetCataract-GLVI-EN-R-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Zenet Cataract"
+     }
     },
     {
      "artworkId": 12555008,
      "id": "glorious-victors:12555008:GLVI-EN010:super_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735824
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -32350,7 +32387,11 @@
      "number": "GLVI-EN010",
      "rarity": "super_rare",
      "region": "EN",
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Zenet Cataract (Super Rare)"
+     }
     }
    ],
    "rulings": {
@@ -35350,6 +35391,9 @@
     },
     {
      "artworkId": 12600382,
+     "editions": [
+      "unlimited"
+     ],
      "id": "dark-crisis:12600382:DCR-EN020:ultra_rare",
      "identifiers": {
       "tcgplayerProductIds": [
@@ -46375,6 +46419,7 @@
     "it": "Problema Finale Angelechy",
     "pt": "Problema Final de Anjoléquia"
    },
+   "ocgDate": "2026-12-26",
    "passcode": 12845564,
    "prints": [
     {
@@ -46437,6 +46482,15 @@
       "match": "number+rarity",
       "name": "Angelechy Endgame Problem"
      }
+    },
+    {
+     "artworkId": 12845564,
+     "id": "creation-pack-14-ae:12845564:CR14-AE096:common",
+     "number": "CR14-AE096",
+     "rarity": "common",
+     "region": "AE",
+     "set": "creation-pack-14-ae",
+     "source": "yugipedia"
     }
    ],
    "rulings": {

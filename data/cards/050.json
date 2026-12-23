@@ -2943,7 +2943,8 @@
    "def": 2000,
    "frame": "effect",
    "games": [
-    "paper"
+    "paper",
+    "master_duel"
    ],
    "hasEffect": true,
    "id": "50073633",
@@ -15963,6 +15964,7 @@
     "it": "Angelechy Castellano",
     "pt": "Castelão de Anjoléquia"
    },
+   "ocgDate": "2026-12-26",
    "passcode": 50284408,
    "prints": [
     {
@@ -16025,6 +16027,15 @@
       "match": "number+rarity",
       "name": "Angelechy Castellan"
      }
+    },
+    {
+     "artworkId": 50284408,
+     "id": "creation-pack-14-ae:50284408:CR14-AE091:super_rare",
+     "number": "CR14-AE091",
+     "rarity": "super_rare",
+     "region": "AE",
+     "set": "creation-pack-14-ae",
+     "source": "yugipedia"
     }
    ],
    "rulings": {
@@ -36850,6 +36861,117 @@
    "typeline": [
     "Spellcaster",
     "Link",
+    "Effect"
+   ]
+  },
+  {
+   "archetypes": [
+    "cyber"
+   ],
+   "atk": 1000,
+   "attribute": "light",
+   "def": 1600,
+   "frame": "effect",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "50761535",
+   "identifiers": {
+    "konamiId": 24300,
+    "ygoprodeckId": 50761535,
+    "yugipediaIds": [
+     1242302
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/50761535.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/50761535.jpg",
+     "id": 50761535,
+     "small": "https://images.ygoprodeck.com/images/cards_small/50761535.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "monster",
+   "level": 4,
+   "monsterType": "Machine",
+   "name": "Cyber Alnair",
+   "names": {
+    "en": "Cyber Alnair",
+    "ja": "サイバー・アルナイル"
+   },
+   "ocgDate": "2026-12-19",
+   "passcode": 50761535,
+   "prints": [
+    {
+     "artworkId": 50761535,
+     "id": "premium-pack-2027-jp:50761535:27PP-JP006:common",
+     "number": "27PP-JP006",
+     "rarity": "common",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 50761535,
+     "id": "premium-pack-2027-jp:50761535:27PP-JP006:normal_parallel_rare",
+     "number": "27PP-JP006",
+     "rarity": "normal_parallel_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 50761535,
+     "id": "premium-pack-2027-jp:50761535:27PP-JP006:secret_rare",
+     "number": "27PP-JP006",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 50761535,
+     "id": "premium-pack-2027-jp:50761535:27PP-JP006:secret_rare:red",
+     "number": "27PP-JP006",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia",
+     "variant": "red"
+    },
+    {
+     "artworkId": 50761535,
+     "id": "premium-pack-2027-jp:50761535:27PP-JP006:super_rare",
+     "number": "27PP-JP006",
+     "rarity": "super_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24300&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#24300"
+   },
+   "subtypes": [
+    "Effect"
+   ],
+   "text": {
+    "en": {
+     "effect": "Cannot be Normal Summoned/Set. Must first be Special Summoned (from your hand) while you control a Machine \"Cyber\" monster. If this card is Special Summoned: You can add 1 \"Cyber Emergency\" from your Deck to your hand. If this card is banished: You can activate this effect; during the End Phase of this turn, shuffle up to 7 of your banished Machine \"Cyber\" monsters into the Deck. You can only use each effect of \"Cyber Alnair\" once per turn."
+    },
+    "ja": {
+     "effect": "このカードは通常召喚できない。\n自分フィールドに機械族の「サイバー」モンスターが存在する場合に特殊召喚できる。\nこのカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。\n①：このカードが特殊召喚した場合に発動できる。デッキから「エマージェンシー・サイバー」１枚を手札に加える。\n②：このカードが除外された場合に発動できる。このターンのエンドフェイズに、自分の除外状態の機械族の「サイバー」モンスターを７体までデッキに戻す。",
+     "source": "konami"
+    }
+   },
+   "typeline": [
+    "Machine",
     "Effect"
    ]
   },

@@ -268,6 +268,15 @@
     },
     {
      "artworkId": 59016454,
+     "id": "duel-arrival-box-heroes-edition-ae:59016454:DA01-AE075:ultra_rare",
+     "number": "DA01-AE075",
+     "rarity": "ultra_rare",
+     "region": "AE",
+     "set": "duel-arrival-box-heroes-edition-ae",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 59016454,
      "id": "the-infinite-forbidden-ae:59016454:INFO-AE069:rare",
      "number": "INFO-AE069",
      "rarity": "rare",
@@ -2578,6 +2587,117 @@
    }
   },
   {
+   "archetypes": [
+    "infernity"
+   ],
+   "atk": 0,
+   "attribute": "dark",
+   "def": 1100,
+   "frame": "effect",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "59049043",
+   "identifiers": {
+    "konamiId": 24303,
+    "ygoprodeckId": 59049043,
+    "yugipediaIds": [
+     1242305
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/59049043.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/59049043.jpg",
+     "id": 59049043,
+     "small": "https://images.ygoprodeck.com/images/cards_small/59049043.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "monster",
+   "level": 3,
+   "monsterType": "Fiend",
+   "name": "Infernity Shield Bearer",
+   "names": {
+    "en": "Infernity Shield Bearer",
+    "ja": "インフェルニティ・シールドベアラー"
+   },
+   "ocgDate": "2026-12-19",
+   "passcode": 59049043,
+   "prints": [
+    {
+     "artworkId": 59049043,
+     "id": "premium-pack-2027-jp:59049043:27PP-JP009:common",
+     "number": "27PP-JP009",
+     "rarity": "common",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 59049043,
+     "id": "premium-pack-2027-jp:59049043:27PP-JP009:normal_parallel_rare",
+     "number": "27PP-JP009",
+     "rarity": "normal_parallel_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 59049043,
+     "id": "premium-pack-2027-jp:59049043:27PP-JP009:secret_rare",
+     "number": "27PP-JP009",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 59049043,
+     "id": "premium-pack-2027-jp:59049043:27PP-JP009:secret_rare:red",
+     "number": "27PP-JP009",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia",
+     "variant": "red"
+    },
+    {
+     "artworkId": 59049043,
+     "id": "premium-pack-2027-jp:59049043:27PP-JP009:super_rare",
+     "number": "27PP-JP009",
+     "rarity": "super_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24303&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#24303"
+   },
+   "subtypes": [
+    "Effect"
+   ],
+   "text": {
+    "en": {
+     "effect": "Gains 800 DEF while you have no cards in your hand. You can only use each of the following effects of \"Infernity Shield Bearer\" once per turn. If this card is Normal Summoned: You can Special Summon 1 \"Infernity\" monster with 0 DEF from your hand or GY, also you cannot Special Summon from the Extra Deck for the rest of this turn, except Synchro Monsters. You can banish this card from your GY; add 1 Level 5 or higher \"Infernity\" monster from your Deck or GY to your hand."
+    },
+    "ja": {
+     "effect": "このカード名の①③の効果はそれぞれ１ターンに１度しか使用できない。\n①：このカードが召喚した場合に発動できる。自分の手札・墓地から守備力０の「インフェルニティ」モンスター１体を特殊召喚する。この効果の発動後、ターン終了時まで自分はSモンスターしかEXデッキから特殊召喚できない。\n②：自分の手札が０枚である限り、このカードの守備力は８００アップする。\n③：墓地のこのカードを除外して発動できる。自分のデッキ・墓地からレベル５以上の「インフェルニティ」モンスター１体を手札に加える。",
+     "source": "konami"
+    }
+   },
+   "typeline": [
+    "Fiend",
+    "Effect"
+   ]
+  },
+  {
    "atk": 450,
    "attribute": "water",
    "def": 500,
@@ -4007,6 +4127,7 @@
     "it": "Mossa Brillante Angelechy",
     "pt": "Movimento Brilhante de Anjoléquia"
    },
+   "ocgDate": "2026-12-26",
    "passcode": 59062857,
    "prints": [
     {
@@ -4069,6 +4190,15 @@
       "match": "number+rarity",
       "name": "Angelechy Brilliant Move"
      }
+    },
+    {
+     "artworkId": 59062857,
+     "id": "creation-pack-14-ae:59062857:CR14-AE094:super_rare",
+     "number": "CR14-AE094",
+     "rarity": "super_rare",
+     "region": "AE",
+     "set": "creation-pack-14-ae",
+     "source": "yugipedia"
     }
    ],
    "rulings": {
@@ -20663,6 +20793,15 @@
      "region": "KR",
      "set": "structure-deck-cyber-style-s-successor-kr",
      "source": "yugipedia"
+    },
+    {
+     "artworkId": 59432181,
+     "id": "ultimate-tournament-pack-vol-1-ae:59432181:27UP-AE017:normal_parallel_rare",
+     "number": "27UP-AE017",
+     "rarity": "normal_parallel_rare",
+     "region": "AE",
+     "set": "ultimate-tournament-pack-vol-1-ae",
+     "source": "yugipedia"
     }
    ],
    "rulings": {
@@ -22854,6 +22993,30 @@
       "match": "number+rarity",
       "name": "Ghost Ogre & Snow Rabbit"
      }
+    },
+    {
+     "id": "rarity-collection-climax-scene-edition-jp:59438930:RC05-JP040:secret_rare",
+     "number": "RC05-JP040",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "rarity-collection-climax-scene-edition-jp",
+     "source": "yugipedia"
+    },
+    {
+     "id": "rarity-collection-climax-scene-edition-jp:59438930:RC05-JP040:super_rare",
+     "number": "RC05-JP040",
+     "rarity": "super_rare",
+     "region": "JP",
+     "set": "rarity-collection-climax-scene-edition-jp",
+     "source": "yugipedia"
+    },
+    {
+     "id": "rarity-collection-climax-scene-edition-jp:59438930:RC05-JP040:ultra_rare",
+     "number": "RC05-JP040",
+     "rarity": "ultra_rare",
+     "region": "JP",
+     "set": "rarity-collection-climax-scene-edition-jp",
+     "source": "yugipedia"
     },
     {
      "id": "rarity-collection-premium-gold-edition-jp:59438930:RC03-JP007:collectors_rare",
@@ -45404,6 +45567,117 @@
    "typeline": [
     "Dragon",
     "Synchro",
+    "Effect"
+   ]
+  },
+  {
+   "archetypes": [
+    "spider"
+   ],
+   "atk": 1700,
+   "attribute": "light",
+   "def": 0,
+   "frame": "effect",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "59827495",
+   "identifiers": {
+    "konamiId": 24306,
+    "ygoprodeckId": 59827495,
+    "yugipediaIds": [
+     1242307
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/59827495.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/59827495.jpg",
+     "id": 59827495,
+     "small": "https://images.ygoprodeck.com/images/cards_small/59827495.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "monster",
+   "level": 4,
+   "monsterType": "Insect",
+   "name": "Rainbow Spider",
+   "names": {
+    "en": "Rainbow Spider",
+    "ja": "レインボー・スパイダー"
+   },
+   "ocgDate": "2026-12-19",
+   "passcode": 59827495,
+   "prints": [
+    {
+     "artworkId": 59827495,
+     "id": "premium-pack-2027-jp:59827495:27PP-JP012:common",
+     "number": "27PP-JP012",
+     "rarity": "common",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 59827495,
+     "id": "premium-pack-2027-jp:59827495:27PP-JP012:normal_parallel_rare",
+     "number": "27PP-JP012",
+     "rarity": "normal_parallel_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 59827495,
+     "id": "premium-pack-2027-jp:59827495:27PP-JP012:secret_rare",
+     "number": "27PP-JP012",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 59827495,
+     "id": "premium-pack-2027-jp:59827495:27PP-JP012:secret_rare:red",
+     "number": "27PP-JP012",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia",
+     "variant": "red"
+    },
+    {
+     "artworkId": 59827495,
+     "id": "premium-pack-2027-jp:59827495:27PP-JP012:super_rare",
+     "number": "27PP-JP012",
+     "rarity": "super_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24306&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#24306"
+   },
+   "subtypes": [
+    "Effect"
+   ],
+   "text": {
+    "en": {
+     "effect": "If this card is Normal Summoned: You can Special Summon 1 Level 4 Insect monster from your hand or GY. You can banish this card from your GY, then target 1 Insect Xyz Monster you control; detach 1 material from that monster you control, and if you do, Special Summon from your Extra Deck, 1 \"Number\" monster that is 1 Rank higher than that monster, by using it as material (this is treated as an Xyz Summon, transfer its materials), also you cannot Special Summon for the rest of this turn. You can only use each effect of \"Rainbow Spider\" once per turn."
+    },
+    "ja": {
+     "effect": "このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。\n①：このカードが召喚した場合に発動できる。自分の手札・墓地から昆虫族・レベル４モンスター１体を特殊召喚する。\n②：墓地のこのカードを除外し、自分フィールドの昆虫族Xモンスター１体を対象として発動できる。その自分のモンスターのX素材を１つ取り除き、そのモンスターよりランクが１つ高い「No.」モンスター１体を、対象のモンスターの上に重ねてX召喚扱いでEXデッキから特殊召喚する。このターン、自分はモンスターを特殊召喚できない。",
+     "source": "konami"
+    }
+   },
+   "typeline": [
+    "Insect",
     "Effect"
    ]
   },
