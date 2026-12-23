@@ -7197,6 +7197,13 @@
     },
     {
      "artworkId": 80117527,
+     "id": "encounter-deck-jp:80117527::common",
+     "rarity": "common",
+     "set": "encounter-deck-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 80117527,
      "id": "galactic-overlord:80117527:GAOV-EN090:secret_rare",
      "identifiers": {
       "cardmarketProductId": 254865,
@@ -30514,7 +30521,7 @@
      "source": "konami"
     },
     "ja": {
-     "effect": "相手フィールドの表側攻撃表示モンスター１体を対象としてこのカードを発動できる。①：対象のモンスターの攻撃で攻撃対象モンスターが破壊されなかったダメージステップ終了時、自分の墓地のモンスター１体を除外してこの効果を発動できる。対象のモンスターはもう１度攻撃可能になり、続けて攻撃しなければならない。②：対象のモンスターがフィールドから離れた場合にこのカードは破壊される。",
+     "effect": "相手フィールドの表側攻撃表示モンスター１体を対象としてこのカードを発動できる。\n①：対象のモンスターの攻撃で攻撃対象モンスターが破壊されなかったダメージステップ終了時、自分の墓地からモンスター１体を除外して発動できる。対象のモンスターはもう１度攻撃可能になり、続けて攻撃しなければならない。\n②：対象のモンスターがフィールドから離れる時にこのカードは破壊される。",
      "source": "konami"
     },
     "ko": {
@@ -30567,6 +30574,7 @@
     "it": "Apertura in e4 Angelechy",
     "pt": "Abertura e4 de Anjoléquia"
    },
+   "ocgDate": "2026-12-26",
    "passcode": 80565021,
    "prints": [
     {
@@ -30629,6 +30637,15 @@
       "match": "number+rarity",
       "name": "Angelechy Opening to e4"
      }
+    },
+    {
+     "artworkId": 80565021,
+     "id": "creation-pack-14-ae:80565021:CR14-AE099:ultra_rare",
+     "number": "CR14-AE099",
+     "rarity": "ultra_rare",
+     "region": "AE",
+     "set": "creation-pack-14-ae",
+     "source": "yugipedia"
     }
    ],
    "rulings": {

@@ -11600,6 +11600,114 @@
    }
   },
   {
+   "atk": 0,
+   "attribute": "earth",
+   "def": 2000,
+   "frame": "effect",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "85211100",
+   "identifiers": {
+    "konamiId": 24307,
+    "ygoprodeckId": 85211100,
+    "yugipediaIds": [
+     1242308
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/85211100.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/85211100.jpg",
+     "id": 85211100,
+     "small": "https://images.ygoprodeck.com/images/cards_small/85211100.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "monster",
+   "level": 4,
+   "monsterType": "Insect",
+   "name": "Beetle Gardna",
+   "names": {
+    "en": "Beetle Gardna",
+    "ja": "ビートル・ガードナー"
+   },
+   "ocgDate": "2026-12-19",
+   "passcode": 85211100,
+   "prints": [
+    {
+     "artworkId": 85211100,
+     "id": "premium-pack-2027-jp:85211100:27PP-JP013:common",
+     "number": "27PP-JP013",
+     "rarity": "common",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 85211100,
+     "id": "premium-pack-2027-jp:85211100:27PP-JP013:normal_parallel_rare",
+     "number": "27PP-JP013",
+     "rarity": "normal_parallel_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 85211100,
+     "id": "premium-pack-2027-jp:85211100:27PP-JP013:secret_rare",
+     "number": "27PP-JP013",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 85211100,
+     "id": "premium-pack-2027-jp:85211100:27PP-JP013:secret_rare:red",
+     "number": "27PP-JP013",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia",
+     "variant": "red"
+    },
+    {
+     "artworkId": 85211100,
+     "id": "premium-pack-2027-jp:85211100:27PP-JP013:super_rare",
+     "number": "27PP-JP013",
+     "rarity": "super_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24307&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#24307"
+   },
+   "subtypes": [
+    "Effect"
+   ],
+   "text": {
+    "en": {
+     "effect": "If this card is Normal Summoned or flipped face-up: You can target 1 monster in your opponent's GY; Special Summon it to your field in Defense Position, but its effects are negated, also it becomes an Insect monster. If this card is sent to the GY and you control a face-up non-Insect monster: You can banish 1 face-up monster on the field until the End Phase. You can only use each effect of \"Beetle Gardna\" once per turn."
+    },
+    "ja": {
+     "effect": "このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。\n①：このカードが召喚・リバースした場合、相手の墓地のモンスター１体を対象として発動できる。そのモンスターを自分フィールドに守備表示で特殊召喚する。この効果で特殊召喚したモンスターの効果は無効化され、昆虫族になる。\n②：このカードが墓地へ送られた場合、自分フィールドに昆虫族以外の表側表示モンスターが存在しなければ発動できる。フィールドの表側表示モンスター１体をエンドフェイズまで除外する。",
+     "source": "konami"
+    }
+   },
+   "typeline": [
+    "Insect",
+    "Effect"
+   ]
+  },
+  {
    "archetypes": [
     "blackwing"
    ],
@@ -16109,9 +16217,6 @@
     },
     {
      "artworkId": 85306040,
-     "editions": [
-      "first"
-     ],
      "id": "cybernetic-revolution:85306040:CRV-EN020:ultimate_rare",
      "identifiers": {
       "tcgplayerProductIds": [
@@ -16168,7 +16273,8 @@
      "rarity": "ultimate_rare",
      "region": "EN",
      "scans": {
-      "first": "https://img.yugipedia.com/f/f0/GoblinEliteAttackForce-CRV-EN-UtR-1E.jpg"
+      "first": "https://img.yugipedia.com/f/f0/GoblinEliteAttackForce-CRV-EN-UtR-1E.jpg",
+      "unlimited": "https://img.yugipedia.com/0/09/GoblinEliteAttackForce-CRV-EN-UtR-UE.png"
      },
      "set": "cybernetic-revolution",
      "tcgplayer": {
@@ -36295,9 +36401,6 @@
     },
     {
      "artworkId": 85742772,
-     "editions": [
-      "unlimited"
-     ],
      "id": "pharaoh-s-servant:85742772:PSV-EN073:rare",
      "identifiers": {
       "tcgplayerProductIds": [
@@ -41956,7 +42059,10 @@
      "artworkId": 85852291,
      "id": "glorious-victors:85852291:GLVI-EN029:rare",
      "identifiers": {
-      "cardmarketProductId": 926711
+      "cardmarketProductId": 926711,
+      "tcgplayerProductIds": [
+       735858
+      ]
      },
      "languages": {
       "de": {
@@ -42001,7 +42107,11 @@
      "scans": {
       "first": "https://img.yugipedia.com/3/31/MagicalMallet-GLVI-EN-R-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Magical Mallet"
+     }
     },
     {
      "artworkId": 85852291,

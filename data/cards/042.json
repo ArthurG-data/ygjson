@@ -15340,7 +15340,7 @@
      "source": "konami"
     },
     "ja": {
-     "effect": "①：自分フィールドの機械族・レベル４モンスターを任意の数だけ対象として発動できる。このカードは発動後、効果モンスター（機械族・地・星４・攻／守０）となり、モンスターゾーンに特殊召喚する。その後、対象の表側表示モンスターを装備カード扱いとしてこのカードに装備する。このカードは罠カードとしても扱う。②：このカードの効果で特殊召喚されたこのカードの攻撃力は、このカードの効果で装備したモンスターの攻撃力の合計分アップし、相手は他の自分フィールドのモンスターを攻撃対象にできず、効果の対象にもできない。",
+     "effect": "①：自分フィールドの機械族・レベル４モンスターを任意の数だけ対象としてこのカードを発動できる。このカードは効果モンスター（機械族・地・星４・攻／守０）となり、モンスターゾーンに特殊召喚する（罠カードとしても扱う）。その後、対象の表側表示モンスターを装備魔法カード扱いでこのカードに装備する。\n②：このカードの効果で特殊召喚されたこのカードの攻撃力は、このカードの効果で装備しているモンスターの攻撃力の合計分アップし、自分フィールドの他のモンスターを、相手モンスターは攻撃対象に選択できず、相手は効果の対象にできない。",
      "source": "konami"
     },
     "ko": {
@@ -22774,6 +22774,7 @@
     "it": "Angelechy Shatranga",
     "pt": "Shatranga de Anjoléquia"
    },
+   "ocgDate": "2026-12-26",
    "passcode": 42410161,
    "prints": [
     {
@@ -22836,6 +22837,15 @@
       "match": "number+rarity",
       "name": "Angelechy Shatranga"
      }
+    },
+    {
+     "artworkId": 42410161,
+     "id": "creation-pack-14-ae:42410161:CR14-AE087:ultimate_rare",
+     "number": "CR14-AE087",
+     "rarity": "ultimate_rare",
+     "region": "AE",
+     "set": "creation-pack-14-ae",
+     "source": "yugipedia"
     }
    ],
    "rulings": {
@@ -37809,9 +37819,6 @@
     },
     {
      "artworkId": 42703248,
-     "editions": [
-      "first"
-     ],
      "id": "starter-deck-syrus-truesdale:42703248:YSDS-EN023:common",
      "identifiers": {
       "cardmarketProductId": 107828,
@@ -37858,7 +37865,8 @@
      "rarity": "common",
      "region": "EN",
      "scans": {
-      "first": "https://img.yugipedia.com/8/8e/GiantTrunade-YSDS-EN-C-1E.png"
+      "first": "https://img.yugipedia.com/8/8e/GiantTrunade-YSDS-EN-C-1E.png",
+      "unlimited": "https://img.yugipedia.com/0/06/GiantTrunade-YSDS-EN-C-UE.png"
      },
      "set": "starter-deck-syrus-truesdale",
      "tcgplayer": {
@@ -49137,6 +49145,13 @@
    "ocgDate": "2009-12-12",
    "passcode": 42940404,
    "prints": [
+    {
+     "artworkId": 42940404,
+     "id": "encounter-deck-jp:42940404::common",
+     "rarity": "common",
+     "set": "encounter-deck-jp",
+     "source": "yugipedia"
+    },
     {
      "artworkId": 42940404,
      "id": "machina-mayhem-structure-deck:42940404:SDMM-EN002:super_rare",

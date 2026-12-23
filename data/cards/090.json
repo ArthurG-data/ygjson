@@ -11387,8 +11387,12 @@
    ]
   },
   {
+   "aliases": [
+    "Dark Necrofear, the Ruler of Demise"
+   ],
    "atk": 2200,
    "attribute": "dark",
+   "betaName": "Dark Necrofear, the Ruler of Demise",
    "def": 2800,
    "frame": "effect",
    "games": [
@@ -11397,7 +11401,6 @@
    "hasEffect": true,
    "id": "90249148",
    "identifiers": {
-    "cardmarketMetacardId": 470620,
     "konamiId": 23571,
     "ygoprodeckId": 90249148,
     "yugipediaIds": [
@@ -11420,9 +11423,9 @@
    "kind": "monster",
    "level": 8,
    "monsterType": "Fiend",
-   "name": "Dark Necrofear, the Ruler of Demise",
+   "name": "Dark Necrofear the Darkest Destructor",
    "names": {
-    "en": "Dark Necrofear, the Ruler of Demise",
+    "en": "Dark Necrofear the Darkest Destructor",
     "ja": "死の世界の支配者－ダーク・ネクロフィア"
    },
    "ocgDate": "2026-09-26",
@@ -11442,9 +11445,6 @@
      "number": "YAC1-JP007",
      "rarity": "prismatic_secret",
      "region": "JP",
-     "scans": {
-      "standard": "https://img.yugipedia.com/d/d6/DarkNecrofeartheRulerofDemise-YAC1-JP-PScR.png"
-     },
      "set": "original-artwork-collection-jp",
      "source": "yugipedia"
     },
@@ -11455,9 +11455,6 @@
      "number": "YAC1-JP007",
      "rarity": "secret_rare",
      "region": "JP",
-     "scans": {
-      "standard": "https://img.yugipedia.com/6/69/DarkNecrofeartheRulerofDemise-YAC1-JP-ScR.png"
-     },
      "set": "original-artwork-collection-jp",
      "source": "yugipedia"
     },
@@ -11466,9 +11463,6 @@
      "number": "YAC1-JP007",
      "rarity": "ultra_rare",
      "region": "JP",
-     "scans": {
-      "standard": "https://img.yugipedia.com/a/a6/DarkNecrofeartheRulerofDemise-YAC1-JP-UR-EA.png"
-     },
      "set": "original-artwork-collection-jp",
      "source": "yugipedia"
     },
@@ -11491,7 +11485,7 @@
    ],
    "text": {
     "en": {
-     "effect": "Cannot be Normal Summoned/Set. Must be Special Summoned by card effect. If you have 3 or more Fiend and/or Zombie monsters in your GY: You can Special Summon this card from your hand. If this card on the field is destroyed: You can add this card to your hand, and if you do, take control of 1 monster your opponent controls (until the End Phase), then you can inflict damage to your opponent equal to half its ATK. You can only use each effect of \"Dark Necrofear, the Ruler of Demise\" once per turn."
+     "effect": "Cannot be Normal Summoned/Set. Must be Special Summoned by card effect. If you have 3 or more Fiend and/or Zombie monsters in your GY: You can Special Summon this card from your hand. If this card on the field is destroyed: You can add this card to your hand, and if you do, take control of 1 monster your opponent controls (until the End Phase), then you can inflict damage to your opponent equal to half its ATK. You can only use each effect of \"Dark Necrofear the Darkest Destructor\" once per turn."
     },
     "ja": {
      "effect": "このカードは通常召喚できず、カードの効果でのみ特殊召喚できる。\nこのカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。\n①：自分の墓地に悪魔族・アンデット族モンスターが３体以上存在する場合に発動できる。このカードを手札から特殊召喚する。\n②：フィールドのこのカードが破壊された場合に発動できる。このカードを手札に加え、相手フィールドのモンスター１体のコントロールをエンドフェイズまで得る。その後、この効果でコントロールを得たモンスターの攻撃力の半分のダメージを相手に与える事ができる。",
@@ -36010,6 +36004,105 @@
   },
   {
    "archetypes": [
+    "magistus"
+   ],
+   "atk": 2800,
+   "attribute": "light",
+   "def": 1000,
+   "frame": "effect",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "90726122",
+   "identifiers": {
+    "cardmarketMetacardId": 474113,
+    "konamiId": 24078,
+    "ygoprodeckId": 90726122,
+    "yugipediaIds": [
+     1233929
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/90726122.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/90726122.jpg",
+     "id": 90726122,
+     "small": "https://images.ygoprodeck.com/images/cards_small/90726122.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "monster",
+   "level": 8,
+   "monsterType": "Spellcaster",
+   "name": "Magistus Witchcrafter Aruru",
+   "names": {
+    "en": "Magistus Witchcrafter Aruru",
+    "ja": "結晶の魔女神アルル"
+   },
+   "ocgDate": "2026-12-05",
+   "passcode": 90726122,
+   "prints": [
+    {
+     "artworkId": 90726122,
+     "id": "the-chronicles-deck-dx-magistus-jp:90726122:CH03-JPP04:prismatic_secret",
+     "number": "CH03-JPP04",
+     "rarity": "prismatic_secret",
+     "region": "JP",
+     "set": "the-chronicles-deck-dx-magistus-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 90726122,
+     "id": "the-chronicles-deck-dx-magistus-jp:90726122:CH03-JPP04:secret_rare",
+     "number": "CH03-JPP04",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "scans": {
+      "standard": "https://img.yugipedia.com/6/69/MagistusWitchcrafterAruru-CH03-JP-ScR.png"
+     },
+     "set": "the-chronicles-deck-dx-magistus-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 90726122,
+     "id": "the-chronicles-deck-dx-magistus-jp:90726122:CH03-JPP04:super_rare",
+     "number": "CH03-JPP04",
+     "rarity": "super_rare",
+     "region": "JP",
+     "scans": {
+      "standard": "https://img.yugipedia.com/0/06/MagistusWitchcrafterAruru-CH03-JP-SR.png"
+     },
+     "set": "the-chronicles-deck-dx-magistus-jp",
+     "source": "yugipedia"
+    }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24078&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#24078"
+   },
+   "subtypes": [
+    "Effect"
+   ],
+   "text": {
+    "en": {
+     "effect": "If this card is in your hand and a \"Magistus\" monster is on the field: You can Special Summon this card. You can target 1 face-up monster your opponent controls; negate its effects until the end of this turn. If this card is sent to the GY: You can banish it, then target 1 \"Magistus\" or \"Witchcrafter\" monster in your GY; Special Summon it. You can only use each effect of \"Magistus Witchcrafter Aruru\" once per turn."
+    },
+    "ja": {
+     "effect": "このカード名の①②③の効果はそれぞれ１ターンに１度しか使用できない。\n①：このカードが手札に存在し、フィールドに「マギストス」モンスターが存在する場合に発動できる。このカードを特殊召喚する。\n②：相手フィールドの表側表示モンスター１体を対象として発動できる。そのモンスターの効果をターン終了時まで無効にする。\n③：このカードが墓地へ送られた場合、このカードを除外し、自分の墓地の「マギストス」モンスターか「ウィッチクラフト」モンスター１体を対象として発動できる。そのモンスターを特殊召喚する。",
+     "source": "konami"
+    }
+   },
+   "typeline": [
+    "Spellcaster",
+    "Effect"
+   ]
+  },
+  {
+   "archetypes": [
     "djinn"
    ],
    "atk": 2200,
@@ -41929,6 +42022,7 @@
      "art": "https://images.ygoprodeck.com/images/cards_cropped/90846359.jpg",
      "card": "https://images.ygoprodeck.com/images/cards/90846359.jpg",
      "id": 90846359,
+     "konamiIllustrationId": 1,
      "small": "https://images.ygoprodeck.com/images/cards_small/90846359.jpg"
     }
    ],
@@ -41955,6 +42049,7 @@
     {
      "artworkId": 90846359,
      "id": "advanced-event-pack-2023-vol-2-version-1-kr:90846359:AE19-KR013:super_rare",
+     "konamiIllustrationId": 1,
      "number": "AE19-KR013",
      "rarity": "super_rare",
      "region": "KR",
@@ -41964,6 +42059,7 @@
     {
      "artworkId": 90846359,
      "id": "advanced-event-pack-2023-vol-2-version-2-kr:90846359:AE19-KRS13:super_rare",
+     "konamiIllustrationId": 1,
      "number": "AE19-KRS13",
      "rarity": "super_rare",
      "region": "KR",
@@ -41976,6 +42072,7 @@
      "identifiers": {
       "cardmarketProductId": 733581
      },
+     "konamiIllustrationId": 1,
      "number": "302-048",
      "rarity": "common",
      "scans": {
@@ -41993,6 +42090,7 @@
        23890
       ]
      },
+     "konamiIllustrationId": 1,
      "languages": {
       "de": {
        "editions": [
@@ -42054,6 +42152,7 @@
     {
      "artworkId": 90846359,
      "id": "deck-build-pack-spirit-warriors-jp:90846359:DBSW-JP045:common",
+     "konamiIllustrationId": 1,
      "number": "DBSW-JP045",
      "rarity": "common",
      "region": "JP",
@@ -42066,6 +42165,7 @@
     {
      "artworkId": 90846359,
      "id": "deck-build-pack-spirit-warriors-jp:90846359:DBSW-JP045:normal_parallel_rare",
+     "konamiIllustrationId": 1,
      "number": "DBSW-JP045",
      "rarity": "normal_parallel_rare",
      "region": "JP",
@@ -42078,6 +42178,7 @@
     {
      "artworkId": 90846359,
      "id": "deck-build-pack-spirit-warriors-kr:90846359:DBSW-KR045:common",
+     "konamiIllustrationId": 1,
      "number": "DBSW-KR045",
      "rarity": "common",
      "region": "KR",
@@ -42090,6 +42191,7 @@
     {
      "artworkId": 90846359,
      "id": "deck-build-pack-spirit-warriors-kr:90846359:DBSW-KR045:normal_parallel_rare",
+     "konamiIllustrationId": 1,
      "number": "DBSW-KR045",
      "rarity": "normal_parallel_rare",
      "region": "KR",
@@ -42099,6 +42201,7 @@
     {
      "artworkId": 90846359,
      "id": "deluxe-duel-set-maliss-sc:90846359:WT02-SCS21:normal_parallel_rare",
+     "konamiIllustrationId": 1,
      "number": "WT02-SCS21",
      "rarity": "normal_parallel_rare",
      "region": "SC",
@@ -42108,6 +42211,7 @@
     {
      "artworkId": 90846359,
      "id": "essential-selection-02-ae:90846359:ES02-AE110:prismatic_secret",
+     "konamiIllustrationId": 1,
      "number": "ES02-AE110",
      "rarity": "prismatic_secret",
      "region": "AE",
@@ -42117,6 +42221,7 @@
     {
      "artworkId": 90846359,
      "id": "essential-selection-02-ae:90846359:ES02-AE110:secret_rare",
+     "konamiIllustrationId": 1,
      "number": "ES02-AE110",
      "rarity": "secret_rare",
      "region": "AE",
@@ -42126,6 +42231,7 @@
     {
      "artworkId": 90846359,
      "id": "essential-selection-02-ae:90846359:ES02-AE110:ultimate_rare",
+     "konamiIllustrationId": 1,
      "number": "ES02-AE110",
      "rarity": "ultimate_rare",
      "region": "AE",
@@ -42135,6 +42241,7 @@
     {
      "artworkId": 90846359,
      "id": "essential-selection-02-ae:90846359:ES02-AE110:ultra_rare",
+     "konamiIllustrationId": 1,
      "number": "ES02-AE110",
      "rarity": "ultra_rare",
      "region": "AE",
@@ -42147,6 +42254,7 @@
      "identifiers": {
       "cardmarketProductId": 725556
      },
+     "konamiIllustrationId": 1,
      "number": "EE1-JP103",
      "rarity": "common",
      "region": "JP",
@@ -42159,6 +42267,7 @@
     {
      "artworkId": 90846359,
      "id": "expert-edition-volume-1-kr:90846359:HGP1-KR103:common",
+     "konamiIllustrationId": 1,
      "number": "HGP1-KR103",
      "rarity": "common",
      "region": "KR",
@@ -42174,6 +42283,7 @@
        32241
       ]
      },
+     "konamiIllustrationId": 1,
      "languages": {
       "de": {
        "editions": [
@@ -42234,6 +42344,7 @@
        180335
       ]
      },
+     "konamiIllustrationId": 1,
      "languages": {
       "de": {
        "editions": [
@@ -42291,6 +42402,7 @@
        243470
       ]
      },
+     "konamiIllustrationId": 1,
      "languages": {
       "de": {
        "editions": [
@@ -42348,6 +42460,7 @@
        242885
       ]
      },
+     "konamiIllustrationId": 1,
      "languages": {
       "de": {
        "editions": [
@@ -42400,6 +42513,7 @@
     {
      "artworkId": 90846359,
      "id": "limit-over-collection-the-heroes-jp:90846359:LOCH-JP079:prismatic_secret",
+     "konamiIllustrationId": 1,
      "number": "LOCH-JP079",
      "rarity": "prismatic_secret",
      "region": "JP",
@@ -42412,6 +42526,7 @@
     {
      "artworkId": 90846359,
      "id": "limit-over-collection-the-heroes-jp:90846359:LOCH-JP079:secret_rare",
+     "konamiIllustrationId": 1,
      "number": "LOCH-JP079",
      "rarity": "secret_rare",
      "region": "JP",
@@ -42424,6 +42539,7 @@
     {
      "artworkId": 90846359,
      "id": "limit-over-collection-the-heroes-jp:90846359:LOCH-JP079:super_rare",
+     "konamiIllustrationId": 1,
      "number": "LOCH-JP079",
      "rarity": "super_rare",
      "region": "JP",
@@ -42436,6 +42552,7 @@
     {
      "artworkId": 90846359,
      "id": "limit-over-collection-the-heroes-jp:90846359:LOCH-JP079:ultimate_rare",
+     "konamiIllustrationId": 1,
      "number": "LOCH-JP079",
      "rarity": "ultimate_rare",
      "region": "JP",
@@ -42448,6 +42565,7 @@
     {
      "artworkId": 90846359,
      "id": "limit-over-collection-the-heroes-kr:90846359:LOCH-KR079:prismatic_secret",
+     "konamiIllustrationId": 1,
      "number": "LOCH-KR079",
      "rarity": "prismatic_secret",
      "region": "KR",
@@ -42457,6 +42575,7 @@
     {
      "artworkId": 90846359,
      "id": "limit-over-collection-the-heroes-kr:90846359:LOCH-KR079:secret_rare",
+     "konamiIllustrationId": 1,
      "number": "LOCH-KR079",
      "rarity": "secret_rare",
      "region": "KR",
@@ -42466,6 +42585,7 @@
     {
      "artworkId": 90846359,
      "id": "limit-over-collection-the-heroes-kr:90846359:LOCH-KR079:super_rare",
+     "konamiIllustrationId": 1,
      "number": "LOCH-KR079",
      "rarity": "super_rare",
      "region": "KR",
@@ -42475,6 +42595,7 @@
     {
      "artworkId": 90846359,
      "id": "limit-over-collection-the-heroes-kr:90846359:LOCH-KR079:ultimate_rare",
+     "konamiIllustrationId": 1,
      "number": "LOCH-KR079",
      "rarity": "ultimate_rare",
      "region": "KR",
@@ -42484,6 +42605,7 @@
     {
      "artworkId": 90846359,
      "id": "magician-s-force-ae:90846359:MFC-048:common",
+     "konamiIllustrationId": 1,
      "number": "MFC-048",
      "rarity": "common",
      "set": "magician-s-force-ae",
@@ -42495,6 +42617,7 @@
      "identifiers": {
       "cardmarketProductId": 778765
      },
+     "konamiIllustrationId": 1,
      "number": "MFC-KR048",
      "rarity": "common",
      "region": "KR",
@@ -42513,6 +42636,7 @@
        22357
       ]
      },
+     "konamiIllustrationId": 1,
      "number": "MFC-048",
      "rarity": "common",
      "scans": {
@@ -42533,6 +42657,7 @@
        592696
       ]
      },
+     "konamiIllustrationId": 1,
      "languages": {
       "de": {
        "editions": [
@@ -42590,6 +42715,7 @@
        592697
       ]
      },
+     "konamiIllustrationId": 1,
      "languages": {
       "de": {
        "editions": [
@@ -42647,6 +42773,7 @@
        592698
       ]
      },
+     "konamiIllustrationId": 1,
      "languages": {
       "de": {
        "editions": [
@@ -42704,6 +42831,7 @@
        592699
       ]
      },
+     "konamiIllustrationId": 1,
      "languages": {
       "de": {
        "editions": [
@@ -42761,6 +42889,7 @@
        592700
       ]
      },
+     "konamiIllustrationId": 1,
      "languages": {
       "de": {
        "editions": [
@@ -42818,6 +42947,7 @@
        592701
       ]
      },
+     "konamiIllustrationId": 1,
      "languages": {
       "de": {
        "editions": [
@@ -42875,6 +43005,7 @@
        592702
       ]
      },
+     "konamiIllustrationId": 1,
      "languages": {
       "de": {
        "editions": [
@@ -42933,6 +43064,7 @@
        59875
       ]
      },
+     "konamiIllustrationId": 1,
      "languages": {
       "de": {
        "editions": [
@@ -42991,6 +43123,7 @@
     {
      "artworkId": 90846359,
      "id": "starter-deck-2021-special-pack-sc:90846359:ST21-SCP20:super_rare",
+     "konamiIllustrationId": 1,
      "number": "ST21-SCP20",
      "rarity": "super_rare",
      "region": "SC",
@@ -43000,6 +43133,7 @@
     {
      "artworkId": 90846359,
      "id": "tactical-try-deck-eldlich-the-conqueror-jp:90846359:TT01-JPC21:common",
+     "konamiIllustrationId": 1,
      "number": "TT01-JPC21",
      "rarity": "common",
      "region": "JP",
@@ -43012,6 +43146,7 @@
     {
      "artworkId": 90846359,
      "id": "tactical-try-deck-eldlich-the-conqueror-kr:90846359:TT01-KRC21:common",
+     "konamiIllustrationId": 1,
      "number": "TT01-KRC21",
      "rarity": "common",
      "region": "KR",
@@ -43021,6 +43156,7 @@
     {
      "artworkId": 90846359,
      "id": "theme-pack-war-of-infinite-machine-sc:90846359:TM01-SC100:common",
+     "konamiIllustrationId": 1,
      "number": "TM01-SC100",
      "rarity": "common",
      "region": "SC",
@@ -43030,6 +43166,7 @@
     {
      "artworkId": 90846359,
      "id": "tournament-pack-2021-vol-4-jp:90846359:21TP-JP413:common",
+     "konamiIllustrationId": 1,
      "number": "21TP-JP413",
      "rarity": "common",
      "region": "JP",
@@ -43042,6 +43179,7 @@
     {
      "artworkId": 90846359,
      "id": "tournament-pack-2024-vol-2-ae:90846359:24AT-AE219:common",
+     "konamiIllustrationId": 1,
      "number": "24AT-AE219",
      "rarity": "common",
      "region": "AE",

@@ -12279,6 +12279,11 @@
     {
      "artworkId": 72278590,
      "id": "glorious-victors:72278590:GLVI-EN007:starlight_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735818
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -12319,11 +12324,20 @@
      "number": "GLVI-EN007",
      "rarity": "starlight_rare",
      "region": "EN",
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Zenet Per Aarkh (Starlight Rare)"
+     }
     },
     {
      "artworkId": 72278590,
      "id": "glorious-victors:72278590:GLVI-EN007:ultra_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735817
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -12367,7 +12381,11 @@
      "scans": {
       "first": "https://img.yugipedia.com/4/4c/ZenetPerAarkh-GLVI-EN-UR-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Zenet Per Aarkh"
+     }
     }
    ],
    "rulings": {
@@ -12632,7 +12650,10 @@
      "artworkId": 72283691,
      "id": "glorious-victors:72283691:GLVI-EN060:rare",
      "identifiers": {
-      "cardmarketProductId": 926747
+      "cardmarketProductId": 926747,
+      "tcgplayerProductIds": [
+       735905
+      ]
      },
      "languages": {
       "de": {
@@ -12677,7 +12698,11 @@
      "scans": {
       "first": "https://img.yugipedia.com/b/ba/GoldenCastleofStromberg-GLVI-EN-R-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Golden Castle of Stromberg"
+     }
     }
    ],
    "rulings": {
@@ -36436,6 +36461,20 @@
      "source": "yugipedia"
     },
     {
+     "id": "maze-of-machines:72664875:MZMC-EN037:starlight_rare",
+     "number": "MZMC-EN037",
+     "rarity": "starlight_rare",
+     "region": "EN",
+     "set": "maze-of-machines"
+    },
+    {
+     "id": "maze-of-machines:72664875:MZMC-EN037:ultra_rare",
+     "number": "MZMC-EN037",
+     "rarity": "ultra_rare",
+     "region": "EN",
+     "set": "maze-of-machines"
+    },
+    {
      "artworkId": 72664875,
      "id": "revolution-booster-cubic-marincess-ghostrick-jp:72664875:RV02-JP017:common",
      "konamiIllustrationId": 1,
@@ -51031,7 +51070,66 @@
     },
     {
      "artworkId": 72978038,
+     "id": "glorious-victors:72978038:GLVI-EN025:collectors_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735852
+      ]
+     },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-DE025",
+       "source": "yugipedia"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-SP025",
+       "source": "yugipedia"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-FR025",
+       "source": "yugipedia"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-IT025",
+       "source": "yugipedia"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-PT025",
+       "source": "yugipedia"
+      }
+     },
+     "number": "GLVI-EN025",
+     "rarity": "collectors_rare",
+     "region": "EN",
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Raise Moon - The City that Never Sleeps (Collector's Rare)"
+     }
+    },
+    {
+     "artworkId": 72978038,
      "id": "glorious-victors:72978038:GLVI-EN025:super_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735851
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -51075,7 +51173,11 @@
      "scans": {
       "first": "https://img.yugipedia.com/4/41/RaiseMoonTheCitythatNeverSleeps-GLVI-EN-SR-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Raise Moon - The City that Never Sleeps"
+     }
     }
    ],
    "rulings": {

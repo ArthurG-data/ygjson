@@ -6275,6 +6275,15 @@
     },
     {
      "artworkId": 83107873,
+     "id": "duel-arrival-box-heroes-edition-ae:83107873:DA01-AE079:ultra_rare",
+     "number": "DA01-AE079",
+     "rarity": "ultra_rare",
+     "region": "AE",
+     "set": "duel-arrival-box-heroes-edition-ae",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 83107873,
      "id": "maze-of-the-master:83107873:MZTM-EN076:rare",
      "identifiers": {
       "cardmarketProductId": 814629,
@@ -17088,6 +17097,15 @@
     },
     {
      "artworkId": 83289866,
+     "id": "creation-pack-14-ae:83289866:CR14-AE062:common",
+     "number": "CR14-AE062",
+     "rarity": "common",
+     "region": "AE",
+     "set": "creation-pack-14-ae",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 83289866,
      "id": "deck-build-pack-infinity-chasers-jp:83289866:DBIC-JP024:common",
      "number": "DBIC-JP024",
      "rarity": "common",
@@ -18302,6 +18320,15 @@
      "rarity": "common",
      "region": "SC",
      "set": "classic-pack-02-sc",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 83301414,
+     "id": "creation-pack-14-ae:83301414:CR14-AE060:common",
+     "number": "CR14-AE060",
+     "rarity": "common",
+     "region": "AE",
+     "set": "creation-pack-14-ae",
      "source": "yugipedia"
     },
     {
@@ -39217,6 +39244,12 @@
      }
     },
     {
+     "id": "encounter-deck-jp:83764719::common",
+     "rarity": "common",
+     "set": "encounter-deck-jp",
+     "source": "yugipedia"
+    },
+    {
      "artworkId": 83764719,
      "id": "event-pack-2024-vol-2-jp:83764719:24EP-JP210:common",
      "konamiIllustrationId": 1,
@@ -50455,6 +50488,117 @@
      "source": "konami"
     }
    }
+  },
+  {
+   "archetypes": [
+    "endymion"
+   ],
+   "atk": 1500,
+   "attribute": "fire",
+   "def": 200,
+   "frame": "effect",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "83977964",
+   "identifiers": {
+    "konamiId": 24313,
+    "ygoprodeckId": 83977964,
+    "yugipediaIds": [
+     1242338
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/83977964.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/83977964.jpg",
+     "id": 83977964,
+     "small": "https://images.ygoprodeck.com/images/cards_small/83977964.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "monster",
+   "level": 3,
+   "monsterType": "Spellcaster",
+   "name": "Rogue, the Dagger of Endymion",
+   "names": {
+    "en": "Rogue, the Dagger of Endymion",
+    "ja": "エンディミオンの懐剣ローグ"
+   },
+   "ocgDate": "2026-12-19",
+   "passcode": 83977964,
+   "prints": [
+    {
+     "artworkId": 83977964,
+     "id": "premium-pack-2027-jp:83977964:27PP-JP019:common",
+     "number": "27PP-JP019",
+     "rarity": "common",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 83977964,
+     "id": "premium-pack-2027-jp:83977964:27PP-JP019:normal_parallel_rare",
+     "number": "27PP-JP019",
+     "rarity": "normal_parallel_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 83977964,
+     "id": "premium-pack-2027-jp:83977964:27PP-JP019:secret_rare",
+     "number": "27PP-JP019",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 83977964,
+     "id": "premium-pack-2027-jp:83977964:27PP-JP019:secret_rare:red",
+     "number": "27PP-JP019",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia",
+     "variant": "red"
+    },
+    {
+     "artworkId": 83977964,
+     "id": "premium-pack-2027-jp:83977964:27PP-JP019:super_rare",
+     "number": "27PP-JP019",
+     "rarity": "super_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24313&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#24313"
+   },
+   "subtypes": [
+    "Effect"
+   ],
+   "text": {
+    "en": {
+     "effect": "If this card is Normal or Special Summoned: You can add 1 card that mentions \"Spell Counter\" in its effect  or 1 \"Endymion\" card from your Deck to your hand, except \"Rogue, the Dagger of Endymion\". During the Main Phase, if you have \"Regulus, the Prince of Endymion\" in your field or GY (Quick Effect): You can target 1 card your opponent controls; give control of this card to your opponent, and if you do, destroy that card. You can only use 1 \"Rogue, the Dagger of Endymion\" effect per turn, and only once that turn."
+    },
+    "ja": {
+     "effect": "このカード名の①②の効果は１ターンに１度、いずれか１つしか使用できない。\n①：このカードが召喚・特殊召喚した場合に発動できる。「エンディミオンの懐剣ローグ」を除く、「エンディミオン」カードまたは効果テキストに「魔力カウンター」と記されたカード１枚をデッキから手札に加える。\n②：自分・相手のメインフェイズに、自分のフィールドか墓地に「聖月の皇太子レグルス」が存在する場合、相手フィールドのカード１枚を対象として発動できる。このカードのコントロールを相手に移し、対象のカードを破壊する。",
+     "source": "konami"
+    }
+   },
+   "typeline": [
+    "Spellcaster",
+    "Effect"
+   ]
   },
   {
    "atk": 500,

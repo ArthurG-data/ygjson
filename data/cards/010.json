@@ -7180,6 +7180,14 @@
    "passcode": 10000090,
    "prints": [
     {
+     "id": "creation-pack-14-1-bonus-pack-ae:10000090:CR14-AES02:prismatic_secret",
+     "number": "CR14-AES02",
+     "rarity": "prismatic_secret",
+     "region": "AE",
+     "set": "creation-pack-14-1-bonus-pack-ae",
+     "source": "yugipedia"
+    },
+    {
      "id": "creation-pack-14-ae:10000090:CR14-AE008:ultimate_rare",
      "number": "CR14-AE008",
      "rarity": "ultimate_rare",
@@ -7952,6 +7960,13 @@
      "rarity": "common",
      "region": "SC",
      "set": "classic-times-deck-sc",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 10002346,
+     "id": "encounter-deck-jp:10002346::common",
+     "rarity": "common",
+     "set": "encounter-deck-jp",
      "source": "yugipedia"
     },
     {
@@ -8880,6 +8895,11 @@
     {
      "artworkId": 10007434,
      "id": "glorious-victors:10007434:GLVI-EN002:rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735806
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -8923,7 +8943,65 @@
      "scans": {
       "first": "https://img.yugipedia.com/7/70/ZenetRevelatorAmenhotep-GLVI-EN-R-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Zenet Revelator Amenhotep"
+     }
+    },
+    {
+     "artworkId": 10007434,
+     "id": "glorious-victors:10007434:GLVI-EN002:super_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735807
+      ]
+     },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-DE002",
+       "source": "yugipedia"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-SP002",
+       "source": "yugipedia"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-FR002",
+       "source": "yugipedia"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-IT002",
+       "source": "yugipedia"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-PT002",
+       "source": "yugipedia"
+      }
+     },
+     "number": "GLVI-EN002",
+     "rarity": "super_rare",
+     "region": "EN",
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Zenet Revelator Amenhotep (Super Rare)"
+     }
     }
    ],
    "rulings": {
@@ -14468,6 +14546,15 @@
       "standard": "https://img.yugipedia.com/d/d9/InfiniteImpermanence-CH03-JP-C.png"
      },
      "set": "the-chronicles-deck-dx-magistus-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 10045474,
+     "id": "ultimate-tournament-pack-vol-1-ae:10045474:27UP-AE003:ultimate_rare",
+     "number": "27UP-AE003",
+     "rarity": "ultimate_rare",
+     "region": "AE",
+     "set": "ultimate-tournament-pack-vol-1-ae",
      "source": "yugipedia"
     },
     {
@@ -27347,6 +27434,114 @@
    }
   },
   {
+   "atk": 2500,
+   "attribute": "light",
+   "def": 2100,
+   "frame": "effect",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "10361079",
+   "identifiers": {
+    "konamiId": 24314,
+    "ygoprodeckId": 10361079,
+    "yugipediaIds": [
+     1242340
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/10361079.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/10361079.jpg",
+     "id": 10361079,
+     "small": "https://images.ygoprodeck.com/images/cards_small/10361079.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "monster",
+   "level": 7,
+   "monsterType": "Spellcaster",
+   "name": "Protector of the Grand Tower",
+   "names": {
+    "en": "Protector of the Grand Tower",
+    "ja": "ラメイソンの守り手ジュノン"
+   },
+   "ocgDate": "2026-12-19",
+   "passcode": 10361079,
+   "prints": [
+    {
+     "artworkId": 10361079,
+     "id": "premium-pack-2027-jp:10361079:27PP-JP020:common",
+     "number": "27PP-JP020",
+     "rarity": "common",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 10361079,
+     "id": "premium-pack-2027-jp:10361079:27PP-JP020:normal_parallel_rare",
+     "number": "27PP-JP020",
+     "rarity": "normal_parallel_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 10361079,
+     "id": "premium-pack-2027-jp:10361079:27PP-JP020:secret_rare",
+     "number": "27PP-JP020",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 10361079,
+     "id": "premium-pack-2027-jp:10361079:27PP-JP020:secret_rare:red",
+     "number": "27PP-JP020",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia",
+     "variant": "red"
+    },
+    {
+     "artworkId": 10361079,
+     "id": "premium-pack-2027-jp:10361079:27PP-JP020:super_rare",
+     "number": "27PP-JP020",
+     "rarity": "super_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24314&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#24314"
+   },
+   "subtypes": [
+    "Effect"
+   ],
+   "text": {
+    "en": {
+     "effect": "If this card is in your hand and you have 3 or more Spells with different names in your GY: You can Special Summon this card. You can target 1 \"Spellbook\" card and 1 Spell in your GY; banish 1 of them, and if you do, add the other to your hand, then if it is a \"Spellbook\" card, you can destroy 1 card on the field. You can only use each effect of \"Protector of the Grand Tower\" once per turn."
+    },
+    "ja": {
+     "effect": "このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。\n①：このカードが手札に存在し、自分の墓地の魔法カードが３種類以上の場合に発動できる。このカードを特殊召喚する。\n②：自分の墓地の「魔導書」カード１枚と魔法カード１枚を対象として発動できる。その内の１枚を除外し、もう１枚を手札に加える。この効果で「魔導書」カードが手札に加わった場合、さらにフィールドのカード１枚を破壊できる。",
+     "source": "konami"
+    }
+   },
+   "typeline": [
+    "Spellcaster",
+    "Effect"
+   ]
+  },
+  {
    "atk": 2300,
    "attribute": "earth",
    "def": 1600,
@@ -31986,6 +32181,38 @@
       "match": "minted",
       "name": "Cyber Dragon Infinity (UR)"
      }
+    },
+    {
+     "id": "rarity-collection-climax-scene-edition-jp:10443958:RC05-JP035:prismatic_secret",
+     "number": "RC05-JP035",
+     "rarity": "prismatic_secret",
+     "region": "JP",
+     "set": "rarity-collection-climax-scene-edition-jp",
+     "source": "yugipedia"
+    },
+    {
+     "id": "rarity-collection-climax-scene-edition-jp:10443958:RC05-JP035:secret_rare",
+     "number": "RC05-JP035",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "rarity-collection-climax-scene-edition-jp",
+     "source": "yugipedia"
+    },
+    {
+     "id": "rarity-collection-climax-scene-edition-jp:10443958:RC05-JP035:super_rare",
+     "number": "RC05-JP035",
+     "rarity": "super_rare",
+     "region": "JP",
+     "set": "rarity-collection-climax-scene-edition-jp",
+     "source": "yugipedia"
+    },
+    {
+     "id": "rarity-collection-climax-scene-edition-jp:10443958:RC05-JP035:ultra_rare",
+     "number": "RC05-JP035",
+     "rarity": "ultra_rare",
+     "region": "JP",
+     "set": "rarity-collection-climax-scene-edition-jp",
+     "source": "yugipedia"
     },
     {
      "artworkId": 10443957,
@@ -39988,6 +40215,11 @@
     {
      "artworkId": 10611873,
      "id": "glorious-victors:10611873:GLVI-EN020:collectors_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735842
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -40028,11 +40260,20 @@
      "number": "GLVI-EN020",
      "rarity": "collectors_rare",
      "region": "EN",
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Kulshe, the Beacon of Raise Moon (Collector's Rare)"
+     }
     },
     {
      "artworkId": 10611873,
      "id": "glorious-victors:10611873:GLVI-EN020:rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735840
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -40076,11 +40317,20 @@
      "scans": {
       "first": "https://img.yugipedia.com/c/c5/KulshetheBeaconofRaiseMoon-GLVI-EN-R-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Kulshe, the Beacon of Raise Moon"
+     }
     },
     {
      "artworkId": 10611873,
      "id": "glorious-victors:10611873:GLVI-EN020:super_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735841
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -40121,7 +40371,11 @@
      "number": "GLVI-EN020",
      "rarity": "super_rare",
      "region": "EN",
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Kulshe, the Beacon of Raise Moon (Super Rare)"
+     }
     }
    ],
    "rulings": {
@@ -55520,7 +55774,66 @@
     },
     {
      "artworkId": 10884847,
+     "id": "glorious-victors:10884847:GLVI-EN005:collectors_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735814
+      ]
+     },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-DE005",
+       "source": "yugipedia"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-SP005",
+       "source": "yugipedia"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-FR005",
+       "source": "yugipedia"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-IT005",
+       "source": "yugipedia"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-PT005",
+       "source": "yugipedia"
+      }
+     },
+     "number": "GLVI-EN005",
+     "rarity": "collectors_rare",
+     "region": "EN",
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Zenet-Mose Nekhbet (Collector's Rare)"
+     }
+    },
+    {
+     "artworkId": 10884847,
      "id": "glorious-victors:10884847:GLVI-EN005:super_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735813
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -55564,7 +55877,11 @@
      "scans": {
       "first": "https://img.yugipedia.com/9/95/ZenetMoseNekhbet-GLVI-EN-SR-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Zenet-Mose Nekhbet"
+     }
     }
    ],
    "rulings": {

@@ -5853,6 +5853,15 @@
     },
     {
      "artworkId": 35098357,
+     "id": "creation-pack-14-ae:35098357:CR14-AE064:super_rare",
+     "number": "CR14-AE064",
+     "rarity": "super_rare",
+     "region": "AE",
+     "set": "creation-pack-14-ae",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 35098357,
      "id": "magnificent-mavens:35098357:MAMA-EN021:ultra_rare",
      "identifiers": {
       "cardmarketProductId": 681046,
@@ -10098,6 +10107,13 @@
     },
     {
      "artworkId": 35191415,
+     "id": "encounter-deck-jp:35191415::common",
+     "rarity": "common",
+     "set": "encounter-deck-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 35191415,
      "id": "legendary-duelists-magical-hero:35191415:LED6-EN006:rare",
      "identifiers": {
       "cardmarketProductId": 430659,
@@ -14329,7 +14345,10 @@
      "artworkId": 35261759,
      "id": "glorious-victors:35261759:GLVI-EN044:rare",
      "identifiers": {
-      "cardmarketProductId": 926728
+      "cardmarketProductId": 926728,
+      "tcgplayerProductIds": [
+       735881
+      ]
      },
      "languages": {
       "de": {
@@ -14374,7 +14393,11 @@
      "scans": {
       "first": "https://img.yugipedia.com/1/17/PotofDesires-GLVI-EN-R-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Pot of Desires"
+     }
     },
     {
      "artworkId": 35261759,
@@ -28884,9 +28907,6 @@
     },
     {
      "artworkId": 35539880,
-     "editions": [
-      "first"
-     ],
      "id": "strike-of-neos:35539880:STON-EN057:ultimate_rare",
      "identifiers": {
       "tcgplayerProductIds": [
@@ -28934,7 +28954,8 @@
      "rarity": "ultimate_rare",
      "region": "EN",
      "scans": {
-      "first": "https://img.yugipedia.com/1/12/Birthright-STON-EN-UtR-1E.jpg"
+      "first": "https://img.yugipedia.com/1/12/Birthright-STON-EN-UtR-1E.jpg",
+      "unlimited": "https://img.yugipedia.com/0/02/Birthright-STON-EN-UtR-UE.jpg"
      },
      "set": "strike-of-neos",
      "tcgplayer": {
@@ -37788,6 +37809,15 @@
    "prints": [
     {
      "artworkId": 35761342,
+     "id": "creation-pack-14-ae:35761342:CR14-AE076:ultra_rare",
+     "number": "CR14-AE076",
+     "rarity": "ultra_rare",
+     "region": "AE",
+     "set": "creation-pack-14-ae",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 35761342,
      "id": "deck-build-pack-glorious-victors-jp:35761342:DBGV-JP031:super_rare",
      "number": "DBGV-JP031",
      "rarity": "super_rare",
@@ -37820,7 +37850,10 @@
      "artworkId": 35761342,
      "id": "glorious-victors:35761342:GLVI-EN031:ultra_rare",
      "identifiers": {
-      "cardmarketProductId": 926713
+      "cardmarketProductId": 926713,
+      "tcgplayerProductIds": [
+       735860
+      ]
      },
      "languages": {
       "de": {
@@ -37865,7 +37898,11 @@
      "scans": {
       "first": "https://img.yugipedia.com/b/be/TrirealmRiftHollows-GLVI-EN-UR-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Trirealm Rift Hollows"
+     }
     }
    ],
    "rulings": {
@@ -44888,6 +44925,87 @@
    }
   },
   {
+   "archetypes": [
+    "cubic"
+   ],
+   "frame": "spell",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "35848331",
+   "identifiers": {
+    "konamiId": 24061,
+    "ygoprodeckId": 35848331,
+    "yugipediaIds": [
+     1242827
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/35848331.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/35848331.jpg",
+     "id": 35848331,
+     "konamiIllustrationId": 1,
+     "small": "https://images.ygoprodeck.com/images/cards_small/35848331.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "spell",
+   "name": "Cubic Vajra",
+   "names": {
+    "en": "Cubic Vajra",
+    "ja": "方界雷霆"
+   },
+   "ocgDate": "2026-12-19",
+   "passcode": 35848331,
+   "prints": [
+    {
+     "id": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp:35848331:MVB1-JP004:prismatic_secret",
+     "konamiIllustrationId": 2,
+     "number": "MVB1-JP004",
+     "rarity": "prismatic_secret",
+     "region": "JP",
+     "set": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp",
+     "source": "yugipedia"
+    },
+    {
+     "id": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp:35848331:MVB1-JP004:ultra_rare",
+     "number": "MVB1-JP004",
+     "rarity": "ultra_rare",
+     "region": "JP",
+     "set": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp",
+     "source": "yugipedia"
+    },
+    {
+     "id": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp:35848331:MVB1-JP004:ultra_rare:extended-art",
+     "number": "MVB1-JP004",
+     "rarity": "ultra_rare",
+     "region": "JP",
+     "set": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp",
+     "source": "yugipedia",
+     "variant": "extended-art"
+    }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24061&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#24061"
+   },
+   "spellTrapSubtype": "Normal",
+   "text": {
+    "en": {
+     "effect": "Add 1 card from your Deck to your hand that has an effect that places Cubic Counter(s), then if you added a monster, inflict 800 damage to your opponent. You can banish this card from your GY; Special Summon 1 \"Vijam the Cubic Seed\" from your GY, then you can Fusion Summon 1 \"Cubic\" Fusion Monster from your Extra Deck, using monsters from your hand or field. You can only use each effect of \"Cubic Vajra\" once per turn."
+    },
+    "ja": {
+     "effect": "このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。\n①：方界カウンターを置く効果を持つカード１枚をデッキから手札に加える。この効果でモンスターを手札に加えた場合、さらに相手に８００ダメージを与える。\n②：墓地のこのカードを除外して発動できる。自分の墓地から「方界胤ヴィジャム」１体を特殊召喚する。その後、自分の手札・フィールドのモンスターを融合素材とし、「方界」融合モンスター１体を融合召喚できる。",
+     "source": "konami"
+    }
+   }
+  },
+  {
    "atk": 0,
    "attribute": "earth",
    "def": 1400,
@@ -45596,6 +45714,20 @@
       "match": "number+rarity",
       "name": "Ghostrick Festival"
      }
+    },
+    {
+     "id": "maze-of-machines:35871958:MZMC-EN086:starlight_rare",
+     "number": "MZMC-EN086",
+     "rarity": "starlight_rare",
+     "region": "EN",
+     "set": "maze-of-machines"
+    },
+    {
+     "id": "maze-of-machines:35871958:MZMC-EN086:ultra_rare",
+     "number": "MZMC-EN086",
+     "rarity": "ultra_rare",
+     "region": "EN",
+     "set": "maze-of-machines"
     },
     {
      "id": "mega-pack-07-sc:35871958:MGP7-SC034:super_rare",

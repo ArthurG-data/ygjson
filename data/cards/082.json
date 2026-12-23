@@ -3188,6 +3188,15 @@
     },
     {
      "artworkId": 82045034,
+     "id": "duel-arrival-box-heroes-edition-ae:82045034:DA01-AE087:ultra_rare",
+     "number": "DA01-AE087",
+     "rarity": "ultra_rare",
+     "region": "AE",
+     "set": "duel-arrival-box-heroes-edition-ae",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 82045034,
      "id": "mega-pack-02-sc:82045034:MGP2-SC152:common",
      "number": "MGP2-SC152",
      "rarity": "common",
@@ -16462,6 +16471,11 @@
     {
      "artworkId": 82308875,
      "id": "glorious-victors:82308875:GLVI-EN054:rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735895
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -16505,7 +16519,65 @@
      "scans": {
       "first": "https://img.yugipedia.com/e/e5/Number7LuckyStraight-GLVI-EN-R-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Number 7: Lucky Straight"
+     }
+    },
+    {
+     "artworkId": 82308875,
+     "id": "glorious-victors:82308875:GLVI-EN054:super_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735896
+      ]
+     },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-DE054",
+       "source": "yugipedia"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-SP054",
+       "source": "yugipedia"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-FR054",
+       "source": "yugipedia"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-IT054",
+       "source": "yugipedia"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-PT054",
+       "source": "yugipedia"
+      }
+     },
+     "number": "GLVI-EN054",
+     "rarity": "super_rare",
+     "region": "EN",
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Number 7: Lucky Straight (Super Rare)"
+     }
     },
     {
      "artworkId": 82308875,
@@ -16689,6 +16761,15 @@
       "match": "number+rarity",
       "name": "Number 7: Lucky Straight (Starfoil)"
      }
+    },
+    {
+     "artworkId": 82308875,
+     "id": "tournament-pack-2026-vol-4-jp:82308875:26TP-JP408:normal_parallel_rare",
+     "number": "26TP-JP408",
+     "rarity": "normal_parallel_rare",
+     "region": "JP",
+     "set": "tournament-pack-2026-vol-4-jp",
+     "source": "yugipedia"
     },
     {
      "artworkId": 82308875,
@@ -22781,7 +22862,7 @@
      "source": "konami"
     },
     "ja": {
-     "effect": "①：１０００LPを払って発動できる。自分の手札・墓地から魔法使い族・闇属性モンスター１体を選んで特殊召喚する。",
+     "effect": "①：１０００LPを払って発動できる。自分の手札・墓地から魔法使い族・闇属性モンスター１体を特殊召喚する。",
      "source": "konami"
     },
     "ko": {
@@ -29686,6 +29767,15 @@
     },
     {
      "artworkId": 82627406,
+     "id": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp:82627406:MVB1-JP041:secret_rare",
+     "number": "MVB1-JP041",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 82627406,
      "id": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp:82627406:MVB1-JP041:ultra_rare",
      "number": "MVB1-JP041",
      "rarity": "ultra_rare",
@@ -29966,7 +30056,7 @@
      "source": "konami"
     },
     "ja": {
-     "effect": "①：このカードを手札から捨てて発動できる。自分フィールドの「マジシャン・ガール」モンスターの攻撃力・守備力はターン終了時まで、お互いのフィールド・墓地の「マジシャン・ガール」モンスターの種類×３００アップする。この効果は相手ターンでも発動できる。②：このカードがモンスターゾーンに存在する限り、自分フィールドの魔法使い族モンスターは効果では破壊されず、相手の効果の対象にならない。",
+     "effect": "①：自分・相手ターンに、このカードを手札から捨てて発動できる。自分フィールドの全ての「マジシャン・ガール」モンスターの攻撃力・守備力はターン終了時まで、お互いのフィールド・墓地の「マジシャン・ガール」モンスターの種類×３００アップする。\n②：このカードがモンスターゾーンに存在する限り、自分フィールドの魔法使い族モンスターは効果では破壊されず、相手はそれらを効果の対象にできない。",
      "source": "konami"
     },
     "ko": {

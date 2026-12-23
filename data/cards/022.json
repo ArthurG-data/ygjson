@@ -6706,7 +6706,10 @@
      "artworkId": 22110647,
      "id": "glorious-victors:22110647:GLVI-EN055:rare",
      "identifiers": {
-      "cardmarketProductId": 926741
+      "cardmarketProductId": 926741,
+      "tcgplayerProductIds": [
+       735897
+      ]
      },
      "languages": {
       "de": {
@@ -6751,7 +6754,11 @@
      "scans": {
       "first": "https://img.yugipedia.com/b/b9/MechaPhantomBeastDracossack-GLVI-EN-R-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Mecha Phantom Beast Dracossack"
+     }
     },
     {
      "artworkId": 22110647,
@@ -13264,6 +13271,13 @@
      "rarity": "ultra_rare",
      "region": "AE",
      "set": "creation-pack-13-ae",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 22283204,
+     "id": "encounter-deck-jp:22283204::common",
+     "rarity": "common",
+     "set": "encounter-deck-jp",
      "source": "yugipedia"
     },
     {
@@ -19824,6 +19838,106 @@
     "Link",
     "Effect"
    ]
+  },
+  {
+   "archetypes": [
+    "void"
+   ],
+   "frame": "trap",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "22428796",
+   "identifiers": {
+    "konamiId": 24305,
+    "ygoprodeckId": 22428796,
+    "yugipediaIds": [
+     1242306
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/22428796.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/22428796.jpg",
+     "id": 22428796,
+     "small": "https://images.ygoprodeck.com/images/cards_small/22428796.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "trap",
+   "name": "Zero Gate of the Void",
+   "names": {
+    "en": "Zero Gate of the Void",
+    "ja": "煉獄の零門"
+   },
+   "ocgDate": "2026-12-19",
+   "passcode": 22428796,
+   "prints": [
+    {
+     "artworkId": 22428796,
+     "id": "premium-pack-2027-jp:22428796:27PP-JP011:common",
+     "number": "27PP-JP011",
+     "rarity": "common",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 22428796,
+     "id": "premium-pack-2027-jp:22428796:27PP-JP011:normal_parallel_rare",
+     "number": "27PP-JP011",
+     "rarity": "normal_parallel_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 22428796,
+     "id": "premium-pack-2027-jp:22428796:27PP-JP011:secret_rare",
+     "number": "27PP-JP011",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 22428796,
+     "id": "premium-pack-2027-jp:22428796:27PP-JP011:secret_rare:red",
+     "number": "27PP-JP011",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia",
+     "variant": "red"
+    },
+    {
+     "artworkId": 22428796,
+     "id": "premium-pack-2027-jp:22428796:27PP-JP011:super_rare",
+     "number": "27PP-JP011",
+     "rarity": "super_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24305&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#24305"
+   },
+   "spellTrapSubtype": "Normal",
+   "text": {
+    "en": {
+     "effect": "Skip your next Draw Phase. When an opponent's monster with ATK greater than or equal to your LP declares a direct attack and you have no cards in your hand: You can banish this card from your GY; negate the attack, and if you do, Special Summon 1 \"Void Ogre Dragon\" monster from your Extra Deck (this is treated as a Synchro Summon). While it is face-up in the Monster Zone, you take no damage. When it leaves the field, take 4000 damage."
+    },
+    "ja": {
+     "effect": "①：次の自分ドローフェイズをスキップする。\n②：自分のLPの数値以上の攻撃力を持つ相手モンスターの直接攻撃宣言時に、自分の手札が０枚であれば、墓地のこのカードを除外して発動できる。その攻撃を無効にし、EXデッキから「煉獄龍 オーガ・ドラグーン」モンスター１体をS召喚扱いで特殊召喚する。この効果で特殊召喚したモンスターが表側表示で存在する限り、自分が受ける全てのダメージは０になる。この効果で特殊召喚したモンスターがフィールドから離れた時に自分は４０００ダメージを受ける。",
+     "source": "konami"
+    }
+   }
   },
   {
    "frame": "spell",
@@ -27869,6 +27983,15 @@
       "match": "number+rarity",
       "name": "Reload"
      }
+    },
+    {
+     "artworkId": 22589918,
+     "id": "winner-s-pack-2026-vol-4-jp:22589918:26WP-JP404:ultra_parallel_rare",
+     "number": "26WP-JP404",
+     "rarity": "ultra_parallel_rare",
+     "region": "JP",
+     "set": "winner-s-pack-2026-vol-4-jp",
+     "source": "yugipedia"
     }
    ],
    "rulings": {
@@ -37143,7 +37266,7 @@
      "source": "konami"
     },
     "ja": {
-     "effect": "①：自分フィールドの表側表示の「ブルーアイズ」モンスターが戦闘または相手の効果で破壊された時に発動できる。このカードを手札から特殊召喚し、自分の墓地のドラゴン族モンスターの種類×６００ダメージを相手に与える。②：このカードが召喚・特殊召喚に成功した場合、自分の墓地のドラゴン族モンスター１体を対象として発動する。このカードの攻撃力はそのモンスターの攻撃力と同じになる。③：フィールドのこのカードが効果で破壊された場合に発動する。相手フィールドのモンスターを全て破壊する。",
+     "effect": "①：自分フィールドの表側表示の「ブルーアイズ」モンスターが戦闘または相手の効果で破壊された時に発動できる。このカードを手札から特殊召喚し、自分の墓地のドラゴン族モンスターの種類×６００ダメージを相手に与える。\n②：このカードが召喚・特殊召喚した場合、自分の墓地のドラゴン族モンスター１体を対象として発動する。このカードの攻撃力はそのモンスターの攻撃力と同じになる。\n③：フィールドのこのカードが効果で破壊された場合に発動する。相手フィールドのモンスターを全て破壊する。",
      "source": "konami"
     },
     "ko": {

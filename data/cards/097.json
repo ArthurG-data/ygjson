@@ -7595,6 +7595,12 @@
      }
     },
     {
+     "id": "encounter-deck-jp:97077563::common",
+     "rarity": "common",
+     "set": "encounter-deck-jp",
+     "source": "yugipedia"
+    },
+    {
      "id": "entry-pack-volume-1-sc:97077563:SCTP-SC015:common",
      "number": "SCTP-SC015",
      "rarity": "common",
@@ -13961,6 +13967,117 @@
   },
   {
    "archetypes": [
+    "cyber"
+   ],
+   "atk": 0,
+   "attribute": "light",
+   "def": 2000,
+   "frame": "effect",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "97156239",
+   "identifiers": {
+    "konamiId": 24301,
+    "ygoprodeckId": 97156239,
+    "yugipediaIds": [
+     1242303
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/97156239.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/97156239.jpg",
+     "id": 97156239,
+     "small": "https://images.ygoprodeck.com/images/cards_small/97156239.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "monster",
+   "level": 4,
+   "monsterType": "Machine",
+   "name": "Cyber Alsafi",
+   "names": {
+    "en": "Cyber Alsafi",
+    "ja": "サイバー・アルサーフィ"
+   },
+   "ocgDate": "2026-12-19",
+   "passcode": 97156239,
+   "prints": [
+    {
+     "artworkId": 97156239,
+     "id": "premium-pack-2027-jp:97156239:27PP-JP007:common",
+     "number": "27PP-JP007",
+     "rarity": "common",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 97156239,
+     "id": "premium-pack-2027-jp:97156239:27PP-JP007:normal_parallel_rare",
+     "number": "27PP-JP007",
+     "rarity": "normal_parallel_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 97156239,
+     "id": "premium-pack-2027-jp:97156239:27PP-JP007:secret_rare",
+     "number": "27PP-JP007",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 97156239,
+     "id": "premium-pack-2027-jp:97156239:27PP-JP007:secret_rare:red",
+     "number": "27PP-JP007",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia",
+     "variant": "red"
+    },
+    {
+     "artworkId": 97156239,
+     "id": "premium-pack-2027-jp:97156239:27PP-JP007:super_rare",
+     "number": "27PP-JP007",
+     "rarity": "super_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24301&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#24301"
+   },
+   "subtypes": [
+    "Effect"
+   ],
+   "text": {
+    "en": {
+     "effect": "Cannot be Normal Summoned/Set. Must first be Special Summoned (from your hand) while you control a Machine \"Cyber\" monster. If this card is Special Summoned: You can add 1 \"Born from Draconis\" from your Deck to your hand. If this card is banished: You can activate this effect; until the end of your turn, the next battle damage your Level 10 LIGHT Machine monster inflicts to your opponent is doubled. You can only use each effect of \"Cyber Alsafi\" once per turn."
+    },
+    "ja": {
+     "effect": "このカードは通常召喚できない。\n自分フィールドに機械族の「サイバー」モンスターが存在する場合に特殊召喚できる。\nこのカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。\n①：このカードが特殊召喚した場合に発動できる。デッキから「ボーン・フロム・ドラコニス」１枚を手札に加える。\n②：このカードが除外された場合に発動できる。自分ターンの終了時までに１度だけ、自分の機械族・光属性・レベル１０モンスターが相手に与える戦闘ダメージは倍になる。",
+     "source": "konami"
+    }
+   },
+   "typeline": [
+    "Machine",
+    "Effect"
+   ]
+  },
+  {
+   "archetypes": [
     "lunalight"
    ],
    "atk": 2800,
@@ -15248,6 +15365,13 @@
     },
     {
      "artworkId": 97169186,
+     "id": "encounter-deck-jp:97169186::common",
+     "rarity": "common",
+     "set": "encounter-deck-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 97169186,
      "id": "expansion-pack-vol-3-kr:97169186:ESP3-KR035:common",
      "number": "ESP3-KR035",
      "rarity": "common",
@@ -15956,9 +16080,6 @@
     },
     {
      "artworkId": 97169186,
-     "editions": [
-      "first"
-     ],
      "id": "starter-deck-syrus-truesdale:97169186:YSDS-EN026:common",
      "identifiers": {
       "cardmarketProductId": 107831,
@@ -16005,7 +16126,8 @@
      "rarity": "common",
      "region": "EN",
      "scans": {
-      "first": "https://img.yugipedia.com/0/00/SmashingGround-YSDS-EN-C-1E.png"
+      "first": "https://img.yugipedia.com/0/00/SmashingGround-YSDS-EN-C-1E.png",
+      "unlimited": "https://img.yugipedia.com/2/23/SmashingGround-YSDS-EN-C-UE.png"
      },
      "set": "starter-deck-syrus-truesdale",
      "tcgplayer": {
@@ -25946,6 +26068,117 @@
   },
   {
    "archetypes": [
+    "cyber"
+   ],
+   "atk": 2400,
+   "attribute": "light",
+   "def": 2100,
+   "frame": "effect",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "97378827",
+   "identifiers": {
+    "konamiId": 24298,
+    "ygoprodeckId": 97378827,
+    "yugipediaIds": [
+     1235906
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/97378827.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/97378827.jpg",
+     "id": 97378827,
+     "small": "https://images.ygoprodeck.com/images/cards_small/97378827.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "monster",
+   "level": 6,
+   "monsterType": "Machine",
+   "name": "Cyber Struve",
+   "names": {
+    "en": "Cyber Struve",
+    "ja": "サイバー・シュートルーフェ"
+   },
+   "ocgDate": "2026-12-19",
+   "passcode": 97378827,
+   "prints": [
+    {
+     "artworkId": 97378827,
+     "id": "premium-pack-2027-jp:97378827:27PP-JP004:common",
+     "number": "27PP-JP004",
+     "rarity": "common",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 97378827,
+     "id": "premium-pack-2027-jp:97378827:27PP-JP004:normal_parallel_rare",
+     "number": "27PP-JP004",
+     "rarity": "normal_parallel_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 97378827,
+     "id": "premium-pack-2027-jp:97378827:27PP-JP004:secret_rare",
+     "number": "27PP-JP004",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 97378827,
+     "id": "premium-pack-2027-jp:97378827:27PP-JP004:secret_rare:red",
+     "number": "27PP-JP004",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia",
+     "variant": "red"
+    },
+    {
+     "artworkId": 97378827,
+     "id": "premium-pack-2027-jp:97378827:27PP-JP004:super_rare",
+     "number": "27PP-JP004",
+     "rarity": "super_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24298&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#24298"
+   },
+   "subtypes": [
+    "Effect"
+   ],
+   "text": {
+    "en": {
+     "effect": "Cannot be Normal Summoned/Set. Must first be Special Summoned (from your hand) by banishing 1 \"Cyber\" Spell/Trap from your GY. If this card is Special Summoned: You can add 1 of these cards from your Deck to your hand.\n● Machine \"Cyber\" monster, except a Level 6 monster\n● Spell/Trap that mentions \"Cyber Dragon\"\nYou cannot activate monster effects the turn you activate this effect, except Machine \"Cyber\" monsters'. You can only use this effect of \"Cyber Struve\" once per turn."
+    },
+    "ja": {
+     "effect": "このカードは通常召喚できない。\n自分の墓地から「サイバー」魔法・罠カードか「サイバネティック」魔法・罠カード１枚を除外した場合に特殊召喚できる。\nこのカード名の効果は１ターンに１度しか使用できず、この効果を発動するターン、自分は機械族の「サイバー」モンスター以外のモンスターの効果を発動できない。\n①：このカードが特殊召喚した場合に発動できる。デッキから以下のいずれかのカード１枚を手札に加える。\n●レベル６以外の機械族の「サイバー」モンスター\n●「サイバー・ドラゴン」のカード名が記された魔法・罠カード",
+     "source": "konami"
+    }
+   },
+   "typeline": [
+    "Machine",
+    "Effect"
+   ]
+  },
+  {
+   "archetypes": [
     "ignister"
    ],
    "atk": 2300,
@@ -30095,7 +30328,8 @@
    "def": 200,
    "frame": "effect",
    "games": [
-    "paper"
+    "paper",
+    "master_duel"
    ],
    "hasEffect": true,
    "id": "97462632",
@@ -51484,7 +51718,8 @@
    "def": 2500,
    "frame": "effect",
    "games": [
-    "paper"
+    "paper",
+    "master_duel"
    ],
    "hasEffect": true,
    "id": "97818130",

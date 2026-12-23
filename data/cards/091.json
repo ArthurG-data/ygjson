@@ -19311,6 +19311,111 @@
   },
   {
    "archetypes": [
+    "magistus"
+   ],
+   "atk": 2500,
+   "attribute": "light",
+   "frame": "link",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "91448779",
+   "identifiers": {
+    "cardmarketMetacardId": 474110,
+    "konamiId": 24075,
+    "ygoprodeckId": 91448779,
+    "yugipediaIds": [
+     1233931
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/91448779.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/91448779.jpg",
+     "id": 91448779,
+     "small": "https://images.ygoprodeck.com/images/cards_small/91448779.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "monster",
+   "linkArrows": [
+    "Top",
+    "Bottom-Left",
+    "Bottom-Right"
+   ],
+   "linkRating": 3,
+   "monsterType": "Spellcaster",
+   "name": "Trinitas Magistus",
+   "names": {
+    "en": "Trinitas Magistus",
+    "ja": "大いなる三賢者"
+   },
+   "ocgDate": "2026-12-05",
+   "passcode": 91448779,
+   "prints": [
+    {
+     "artworkId": 91448779,
+     "id": "the-chronicles-deck-dx-magistus-jp:91448779:CH03-JPP01:prismatic_secret",
+     "number": "CH03-JPP01",
+     "rarity": "prismatic_secret",
+     "region": "JP",
+     "set": "the-chronicles-deck-dx-magistus-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 91448779,
+     "id": "the-chronicles-deck-dx-magistus-jp:91448779:CH03-JPP01:secret_rare",
+     "number": "CH03-JPP01",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "scans": {
+      "standard": "https://img.yugipedia.com/1/16/TrinitasMagistus-CH03-JP-ScR.png"
+     },
+     "set": "the-chronicles-deck-dx-magistus-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 91448779,
+     "id": "the-chronicles-deck-dx-magistus-jp:91448779:CH03-JPP01:ultra_rare",
+     "number": "CH03-JPP01",
+     "rarity": "ultra_rare",
+     "region": "JP",
+     "scans": {
+      "standard": "https://img.yugipedia.com/2/23/TrinitasMagistus-CH03-JP-UR.png"
+     },
+     "set": "the-chronicles-deck-dx-magistus-jp",
+     "source": "yugipedia"
+    }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24075&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#24075"
+   },
+   "subtypes": [
+    "Link",
+    "Effect"
+   ],
+   "text": {
+    "en": {
+     "effect": "2+ Spellcaster monsters\nIf this card is Special Summoned from the Extra Deck: You can equip 1 \"Magistus\" or Spellcaster monster from your Extra Deck to this card as an Equip Spell. You can discard 1 card; return all Fusion, Synchro, Xyz, and Link Monsters from your opponent's field and GY to the Extra Deck. During your opponent's Main Phase (Quick Effect): You can add 1 \"Magistus\" card from your GY or banishment to your hand. You can only use 1 \"Trinitas Magistus\" effect per turn, and only once that turn."
+    },
+    "ja": {
+     "effect": "魔法使い族モンスター２体以上\nこのカード名の①②③の効果は１ターンに１度、いずれか１つしか使用できない。\n①：このカードがEXデッキから特殊召喚した場合に発動できる。EXデッキから「マギストス」モンスターか魔法使い族モンスター１体を装備魔法カード扱いでこのカードに装備する。\n②：手札を１枚捨てて発動できる。相手のフィールド・墓地の融合・S・X・Lモンスターを全てEXデッキに戻す。\n③：相手メインフェイズに発動できる。自分の墓地・除外状態の「マギストス」カード１枚を手札に加える。",
+     "source": "konami"
+    }
+   },
+   "typeline": [
+    "Spellcaster",
+    "Link",
+    "Effect"
+   ]
+  },
+  {
+   "archetypes": [
     "gusto"
    ],
    "atk": 1700,

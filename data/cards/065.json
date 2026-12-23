@@ -9229,6 +9229,15 @@
    "prints": [
     {
      "artworkId": 65195679,
+     "id": "creation-pack-14-ae:65195679:CR14-AE086:common",
+     "number": "CR14-AE086",
+     "rarity": "common",
+     "region": "AE",
+     "set": "creation-pack-14-ae",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 65195679,
      "id": "deck-build-pack-glorious-victors-jp:65195679:DBGV-JP041:common",
      "number": "DBGV-JP041",
      "rarity": "common",
@@ -9290,6 +9299,11 @@
     {
      "artworkId": 65195679,
      "id": "glorious-victors:65195679:GLVI-EN041:rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735877
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -9333,11 +9347,20 @@
      "scans": {
       "first": "https://img.yugipedia.com/3/38/TrirealmRiftVerdict-GLVI-EN-R-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Trirealm Rift Verdict"
+     }
     },
     {
      "artworkId": 65195679,
      "id": "glorious-victors:65195679:GLVI-EN041:super_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735878
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -9378,7 +9401,11 @@
      "number": "GLVI-EN041",
      "rarity": "super_rare",
      "region": "EN",
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Trirealm Rift Verdict (Super Rare)"
+     }
     }
    ],
    "rulings": {
@@ -16670,6 +16697,16 @@
      "region": "AE",
      "set": "selection-5-quarter-century-edition-ae",
      "source": "yugipedia"
+    },
+    {
+     "artworkId": 65330383,
+     "id": "tournament-pack-2026-vol-4-jp:65330383:26TP-JP411:secret_rare:blue",
+     "number": "26TP-JP411",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "tournament-pack-2026-vol-4-jp",
+     "source": "yugipedia",
+     "variant": "blue"
     }
    ],
    "rulings": {
@@ -35874,6 +35911,15 @@
       "match": "number+rarity",
       "name": "Silent Magician Zero"
      }
+    },
+    {
+     "artworkId": 65726770,
+     "id": "duel-arrival-box-heroes-edition-ae:65726770:DA01-AE064:ultra_rare",
+     "number": "DA01-AE064",
+     "rarity": "ultra_rare",
+     "region": "AE",
+     "set": "duel-arrival-box-heroes-edition-ae",
+     "source": "yugipedia"
     },
     {
      "artworkId": 65726770,

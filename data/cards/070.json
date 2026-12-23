@@ -365,6 +365,106 @@
   },
   {
    "archetypes": [
+    "emissary-of-darkness"
+   ],
+   "frame": "trap",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "70012519",
+   "identifiers": {
+    "konamiId": 6562,
+    "ygoprodeckId": 70012519,
+    "yugipediaIds": [
+     1242301
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/70012519.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/70012519.jpg",
+     "id": 70012519,
+     "small": "https://images.ygoprodeck.com/images/cards_small/70012519.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "trap",
+   "name": "Domain of the Dark Ruler",
+   "names": {
+    "en": "Domain of the Dark Ruler",
+    "ja": "冥王の間"
+   },
+   "ocgDate": "2026-12-19",
+   "passcode": 70012519,
+   "prints": [
+    {
+     "artworkId": 70012519,
+     "id": "premium-pack-2027-jp:70012519:27PP-JP003:common",
+     "number": "27PP-JP003",
+     "rarity": "common",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 70012519,
+     "id": "premium-pack-2027-jp:70012519:27PP-JP003:normal_parallel_rare",
+     "number": "27PP-JP003",
+     "rarity": "normal_parallel_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 70012519,
+     "id": "premium-pack-2027-jp:70012519:27PP-JP003:secret_rare",
+     "number": "27PP-JP003",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 70012519,
+     "id": "premium-pack-2027-jp:70012519:27PP-JP003:secret_rare:red",
+     "number": "27PP-JP003",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia",
+     "variant": "red"
+    },
+    {
+     "artworkId": 70012519,
+     "id": "premium-pack-2027-jp:70012519:27PP-JP003:super_rare",
+     "number": "27PP-JP003",
+     "rarity": "super_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=6562&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#6562"
+   },
+   "spellTrapSubtype": "Counter",
+   "text": {
+    "en": {
+     "effect": "If you control no monsters, you can activate this card the turn it was Set. When your opponent activates a Spell/Trap Card and you have a Level 7 or higher DARK monster with 2500 DEF in your field or GY: Negate the activation, and if you do, destroy that card, then if this card was activated during your turn, you can apply this effect.\n● Neither player can activate Spell/Trap Cards for the rest of this turn.\nYou can only activate 1 \"Domain of the Dark Ruler\" per turn."
+    },
+    "ja": {
+     "effect": "このカード名のカードは１ターンに１枚しか発動できない。\n自分フィールドにモンスターが存在しない場合、このカードはセットしたターンでも発動できる。\n①：自分のフィールドか墓地にレベル７以上で守備力２５００の闇属性モンスターが存在し、相手が魔法・罠カードを発動した時に発動できる。その発動を無効にし破壊する。このカードを自分ターンに発動した場合、さらに以下の効果を適用できる。\n●このターン、お互いは魔法・罠カードを発動できない。",
+     "source": "konami"
+    }
+   }
+  },
+  {
+   "archetypes": [
     "bujin"
    ],
    "atk": 1000,
@@ -15233,6 +15333,15 @@
     },
     {
      "artworkId": 70226289,
+     "id": "creation-pack-14-ae:70226289:CR14-AE063:common",
+     "number": "CR14-AE063",
+     "rarity": "common",
+     "region": "AE",
+     "set": "creation-pack-14-ae",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 70226289,
      "id": "eternity-code-jp:70226289:ETCO-JP067:common",
      "identifiers": {
       "cardmarketProductId": 661670
@@ -19407,6 +19516,13 @@
       "match": "number+rarity",
       "name": "Dimensional Prison"
      }
+    },
+    {
+     "artworkId": 70342110,
+     "id": "encounter-deck-jp:70342110::common",
+     "rarity": "common",
+     "set": "encounter-deck-jp",
+     "source": "yugipedia"
     },
     {
      "artworkId": 70342110,
@@ -24056,7 +24172,8 @@
    "def": 2500,
    "frame": "ritual",
    "games": [
-    "paper"
+    "paper",
+    "master_duel"
    ],
    "hasEffect": true,
    "id": "70405001",
@@ -39131,7 +39248,10 @@
      "artworkId": 70711847,
      "id": "glorious-victors:70711847:GLVI-EN053:rare",
      "identifiers": {
-      "cardmarketProductId": 926739
+      "cardmarketProductId": 926739,
+      "tcgplayerProductIds": [
+       735894
+      ]
      },
      "languages": {
       "de": {
@@ -39176,7 +39296,11 @@
      "scans": {
       "first": "https://img.yugipedia.com/c/cf/DangerNessie-GLVI-EN-R-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Danger! Nessie!"
+     }
     },
     {
      "artworkId": 70711847,
@@ -40535,6 +40659,15 @@
      "rarity": "rare",
      "region": "SC",
      "set": "theme-pack-dragon-sword-trail-sc",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 70771599,
+     "id": "winner-s-pack-2026-vol-4-jp:70771599:26WP-JP401:ultra_parallel_rare",
+     "number": "26WP-JP401",
+     "rarity": "ultra_parallel_rare",
+     "region": "JP",
+     "set": "winner-s-pack-2026-vol-4-jp",
      "source": "yugipedia"
     }
    ],
@@ -42244,6 +42377,20 @@
      },
      "set": "limited-edition-3-yugi-pack-jp",
      "source": "yugipedia"
+    },
+    {
+     "id": "maze-of-machines:70781052:MZMC-EN090:starlight_rare",
+     "number": "MZMC-EN090",
+     "rarity": "starlight_rare",
+     "region": "EN",
+     "set": "maze-of-machines"
+    },
+    {
+     "id": "maze-of-machines:70781052:MZMC-EN090:ultra_rare",
+     "number": "MZMC-EN090",
+     "rarity": "ultra_rare",
+     "region": "EN",
+     "set": "maze-of-machines"
     },
     {
      "artworkId": 70781052,

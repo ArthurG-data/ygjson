@@ -44565,6 +44565,15 @@
    "prints": [
     {
      "artworkId": 60811211,
+     "id": "creation-pack-14-ae:60811211:CR14-AE083:ultra_rare",
+     "number": "CR14-AE083",
+     "rarity": "ultra_rare",
+     "region": "AE",
+     "set": "creation-pack-14-ae",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 60811211,
      "id": "deck-build-pack-glorious-victors-jp:60811211:DBGV-JP038:prismatic_secret",
      "number": "DBGV-JP038",
      "rarity": "prismatic_secret",
@@ -44655,7 +44664,66 @@
     },
     {
      "artworkId": 60811211,
+     "id": "glorious-victors:60811211:GLVI-EN038:collectors_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735872
+      ]
+     },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-DE038",
+       "source": "yugipedia"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-SP038",
+       "source": "yugipedia"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-FR038",
+       "source": "yugipedia"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-IT038",
+       "source": "yugipedia"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-PT038",
+       "source": "yugipedia"
+      }
+     },
+     "number": "GLVI-EN038",
+     "rarity": "collectors_rare",
+     "region": "EN",
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Trirealm Rift Darkness (Collector's Rare)"
+     }
+    },
+    {
+     "artworkId": 60811211,
      "id": "glorious-victors:60811211:GLVI-EN038:starlight_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735873
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -44696,11 +44764,20 @@
      "number": "GLVI-EN038",
      "rarity": "starlight_rare",
      "region": "EN",
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Trirealm Rift Darkness (Starlight Rare)"
+     }
     },
     {
      "artworkId": 60811211,
      "id": "glorious-victors:60811211:GLVI-EN038:ultra_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735871
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -44744,7 +44821,11 @@
      "scans": {
       "first": "https://img.yugipedia.com/4/40/TrirealmRiftDarkness-GLVI-EN-UR-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Trirealm Rift Darkness"
+     }
     }
    ],
    "rulings": {

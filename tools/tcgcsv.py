@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import re
+import urllib.parse
 from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
@@ -77,10 +78,25 @@ def groups(cache: Path, refresh: bool = False) -> list[dict]:
     return _get(f"{TCGCSV}/{CATEGORY}/groups", cache, refresh)["results"]
 
 
+def _encode_uri(url: str) -> str:
+    """Percent-encode characters RFC 3986 forbids in a URI (e.g. a non-breaking space in a TCGplayer slug)."""
+    if not url:
+        return ""
+    parts = urllib.parse.urlsplit(url)
+    return urllib.parse.urlunsplit((
+        parts.scheme,
+        parts.netloc,
+        urllib.parse.quote(parts.path, safe="/:@!$&'()*+,;=-._~%"),
+        urllib.parse.quote(parts.query, safe="/?:@!$&'()*+,;=-._~%"),
+        urllib.parse.quote(parts.fragment, safe="/?:@!$&'()*+,;=-._~%"),
+    ))
+
+
 def products(group_id: int, cache: Path, refresh: bool = False) -> list[Product]:
     rows = _get(f"{TCGCSV}/{CATEGORY}/{group_id}/products", cache, refresh)["results"]
     return [Product(product_id=r["productId"], group_id=r["groupId"], name=r["name"],
-                    clean_name=r.get("cleanName") or "", image_url=r.get("imageUrl") or "", url=r.get("url") or "",
+                    clean_name=r.get("cleanName") or "", image_url=_encode_uri(r.get("imageUrl") or ""),
+                    url=_encode_uri(r.get("url") or ""),
                     extended={e["name"]: e["value"] for e in r.get("extendedData") or []},
                     released_on=((r.get("presaleInfo") or {}).get("releasedOn") or "")[:10] or None)
             for r in rows]

@@ -21498,6 +21498,13 @@
     },
     {
      "artworkId": 63391643,
+     "id": "encounter-deck-jp:63391643::common",
+     "rarity": "common",
+     "set": "encounter-deck-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 63391643,
      "id": "legendary-collection-3-yugi-s-world-mega-pack:63391643:LCYW-EN067:common",
      "identifiers": {
       "cardmarketProductId": 258915,
@@ -43094,7 +43101,10 @@
      "artworkId": 63845230,
      "id": "glorious-victors:63845230:GLVI-EN043:rare",
      "identifiers": {
-      "cardmarketProductId": 926727
+      "cardmarketProductId": 926727,
+      "tcgplayerProductIds": [
+       735880
+      ]
      },
      "languages": {
       "de": {
@@ -43139,7 +43149,11 @@
      "scans": {
       "first": "https://img.yugipedia.com/3/3f/EaterofMillions-GLVI-EN-R-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Eater of Millions"
+     }
     },
     {
      "artworkId": 63845230,

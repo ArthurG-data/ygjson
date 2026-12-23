@@ -6502,6 +6502,7 @@
     "it": "Perturbazione Angelechy",
     "pt": "Distúrbio de Anjoléquia"
    },
+   "ocgDate": "2026-12-26",
    "passcode": 54171327,
    "prints": [
     {
@@ -6564,6 +6565,15 @@
       "match": "number+rarity",
       "name": "Angelechy Disturbance"
      }
+    },
+    {
+     "artworkId": 54171327,
+     "id": "creation-pack-14-ae:54171327:CR14-AE098:common",
+     "number": "CR14-AE098",
+     "rarity": "common",
+     "region": "AE",
+     "set": "creation-pack-14-ae",
+     "source": "yugipedia"
     },
     {
      "artworkId": 54171327,
@@ -6978,7 +6988,7 @@
      "source": "konami"
     },
     "ja": {
-     "effect": "自分フィールドの表側攻撃表示モンスター１体を対象としてこのカードを発動できる。①：このカードが魔法＆罠ゾーンに存在する限り、そのモンスターは戦闘・効果では破壊されない。そのモンスターがフィールドから離れた場合にこのカードは破壊される。",
+     "effect": "自分フィールドの表側攻撃表示モンスター１体を対象としてこのカードを発動できる。\n①：このカードが魔法＆罠ゾーンに存在する限り、対象のモンスターは戦闘・効果では破壊されない。対象のモンスターがフィールドから離れる時にこのカードは破壊される。",
      "source": "konami"
     },
     "ko": {
@@ -12106,7 +12116,7 @@
      "source": "konami"
     },
     "ja": {
-     "effect": "①：自分フィールドのモンスター２体を除外し、相手フィールドの表側表示モンスター１体を対象としてこのカードを発動できる。このカードは発動後、対象のモンスターの攻撃力と同じ数値の攻撃力・守備力を持つ効果モンスター（魔法使い族・闇・星４・攻／守？）となり、モンスターゾーンに攻撃表示で特殊召喚する。このカードは罠カードとしても扱う。②：このカードの効果でこのカードが特殊召喚に成功した場合に発動する。このカードの攻撃力分のダメージを相手に与える。",
+     "effect": "①：自分フィールドのモンスター２体を除外し、相手フィールドの表側表示モンスター１体を対象としてこのカードを発動できる。このカードは対象のモンスターの攻撃力と同じ数値の攻撃力・守備力を持つ効果モンスター（魔法使い族・闇・星４・攻／守？）となり、モンスターゾーンに攻撃表示で特殊召喚する（罠カードとしても扱う）。\n②：このカードの効果でこのカードが特殊召喚した場合に発動する。このカードの攻撃力分のダメージを相手に与える。",
      "source": "konami"
     },
     "ko": {
@@ -12831,6 +12841,110 @@
    "typeline": [
     "Pyro",
     "Tuner",
+    "Effect"
+   ]
+  },
+  {
+   "archetypes": [
+    "endymion"
+   ],
+   "atk": 2700,
+   "attribute": "dark",
+   "def": 1700,
+   "frame": "effect_pendulum",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "54331123",
+   "identifiers": {
+    "cardmarketMetacardId": 474112,
+    "konamiId": 24077,
+    "ygoprodeckId": 54331123,
+    "yugipediaIds": [
+     1239859
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/54331123.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/54331123.jpg",
+     "id": 54331123,
+     "small": "https://images.ygoprodeck.com/images/cards_small/54331123.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "monster",
+   "level": 7,
+   "monsterType": "Spellcaster",
+   "name": "Endymion, the Lord of Magistus",
+   "names": {
+    "en": "Endymion, the Lord of Magistus",
+    "ja": "聖魔の賢王エンディミオン"
+   },
+   "ocgDate": "2026-12-05",
+   "passcode": 54331123,
+   "prints": [
+    {
+     "artworkId": 54331123,
+     "id": "the-chronicles-deck-dx-magistus-jp:54331123:CH03-JPP03:prismatic_secret",
+     "number": "CH03-JPP03",
+     "rarity": "prismatic_secret",
+     "region": "JP",
+     "set": "the-chronicles-deck-dx-magistus-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 54331123,
+     "id": "the-chronicles-deck-dx-magistus-jp:54331123:CH03-JPP03:secret_rare",
+     "number": "CH03-JPP03",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "scans": {
+      "standard": "https://img.yugipedia.com/6/6b/EndymiontheLordofMagistus-CH03-JP-ScR.png"
+     },
+     "set": "the-chronicles-deck-dx-magistus-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 54331123,
+     "id": "the-chronicles-deck-dx-magistus-jp:54331123:CH03-JPP03:super_rare",
+     "number": "CH03-JPP03",
+     "rarity": "super_rare",
+     "region": "JP",
+     "scans": {
+      "standard": "https://img.yugipedia.com/1/1f/EndymiontheLordofMagistus-CH03-JP-SR.png"
+     },
+     "set": "the-chronicles-deck-dx-magistus-jp",
+     "source": "yugipedia"
+    }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24077&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#24077"
+   },
+   "scale": 9,
+   "subtypes": [
+    "Pendulum",
+    "Effect"
+   ],
+   "text": {
+    "en": {
+     "effect": "[ Pendulum Effect ] Each time a Spell Card is activated, place 1 Spell Counter on this card when it resolves. During your Main Phase: You can destroy this card, and if you do, add 1 \"Magistus\" or \"Endymion\" monster from your Deck to your hand, except a Level 7 monster. You can only use this effect of \"Endymion, the Lord of Magistus\" once per turn.\n[ Monster Effect ] Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand or Extra Deck) by banishing 1 face-up Spell you control. You can only Special Summon \"Endymion, the Lord of Magistus\" once per turn this way. Cannot be destroyed by battle or card effects while equipped with an Equip Card. At the end of the Damage Step, if this card attacked: You can banish 1 face-up Spell you control, or remove 3 Spell Counters from your field; this card gains 500 ATK, also it can attack again in a row.",
+     "pendulumEffect": "Each time a Spell Card is activated, place 1 Spell Counter on this card when it resolves. During your Main Phase: You can destroy this card, and if you do, add 1 \"Magistus\" or \"Endymion\" monster from your Deck to your hand, except a Level 7 monster. You can only use this effect of \"Endymion, the Lord of Magistus\" once per turn."
+    },
+    "ja": {
+     "effect": "このカードは通常召喚できない。\n「聖魔の賢王エンディミオン」は１ターンに１度、自分フィールドの表側表示の魔法カード１枚を除外した場合のみ手札・EXデッキから特殊召喚できる。\n①：装備カードを装備しているこのカードは戦闘・効果では破壊されない。\n②：このカードが攻撃したダメージステップ終了時、自分フィールドの表側表示の魔法カード１枚を除外するか、自分フィールドの魔力カウンターを３つ取り除いて発動できる。このカードの攻撃力は５００アップし、続けて攻撃できる。",
+     "pendulumEffect": "このカード名の②のP効果は１ターンに１度しか使用できない。\n①：自分か相手が魔法カードを発動する度に、このカードに魔力カウンターを１つ置く。\n②：自分メインフェイズに発動できる。このカードを破壊し、デッキからレベル７以外の、「マギストス」モンスターか「エンディミオン」モンスター１体を手札に加える。",
+     "source": "konami"
+    }
+   },
+   "typeline": [
+    "Spellcaster",
+    "Pendulum",
     "Effect"
    ]
   },
@@ -19850,6 +19964,76 @@
     },
     "pt": {
      "effect": "Escolha 1 monstro do Tipo Planta que você controla; equipe este card ao alvo. Ele ganha 500 de ATK. Se este card for destruído por um efeito de card enquanto estiver equipado: você pode escolher 1 monstro do Tipo Planta no seu Cemitério; Invoque o alvo por Invocação-Especial.",
+     "source": "konami"
+    }
+   }
+  },
+  {
+   "archetypes": [
+    "magistus"
+   ],
+   "frame": "spell",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "54453775",
+   "identifiers": {
+    "cardmarketMetacardId": 474109,
+    "konamiId": 24074,
+    "ygoprodeckId": 54453775,
+    "yugipediaIds": [
+     1239863
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/54453775.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/54453775.jpg",
+     "id": 54453775,
+     "small": "https://images.ygoprodeck.com/images/cards_small/54453775.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "spell",
+   "name": "Dunamis Magistus",
+   "names": {
+    "en": "Dunamis Magistus",
+    "ja": "神霊の来臨"
+   },
+   "ocgDate": "2026-12-05",
+   "passcode": 54453775,
+   "prints": [
+    {
+     "artworkId": 54453775,
+     "id": "the-chronicles-deck-dx-magistus-jp:54453775:CH03-JP028:normal_parallel_rare",
+     "identifiers": {
+      "cardmarketProductId": 928022
+     },
+     "number": "CH03-JP028",
+     "rarity": "normal_parallel_rare",
+     "region": "JP",
+     "scans": {
+      "standard": "https://img.yugipedia.com/1/10/DunamisMagistus-CH03-JP-NPR.png"
+     },
+     "set": "the-chronicles-deck-dx-magistus-jp",
+     "source": "yugipedia"
+    }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24074&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#24074"
+   },
+   "spellTrapSubtype": "Quick-Play",
+   "text": {
+    "en": {
+     "effect": "Target 1 Fusion, Synchro, Xyz, or Link Monster Card you control; return it to the Extra Deck, then you can Special Summon 1 \"Magistus\" monster of the same type (Fusion, Synchro, Xyz, Link) from your Extra Deck. During your Main Phase: You can banish this card from your GY, then target 1 Xyz Monster you control; attach 1 \"Magistus\" monster from your Deck to it. You can only use each effect of \"Dunamis Magistus\" once per turn."
+    },
+    "ja": {
+     "effect": "このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。\n①：自分フィールドの融合・S・X・Lモンスターカード１枚を対象として発動できる。そのカードをEXデッキに戻す。その後、戻したカードと同じ種類（融合・S・X・L）の「マギストス」モンスター１体をEXデッキから特殊召喚できる。\n②：自分メインフェイズに墓地のこのカードを除外し、自分フィールドのXモンスター１体を対象として発動できる。デッキから「マギストス」モンスター１体を対象のモンスターのX素材にする。",
      "source": "konami"
     }
    }
@@ -32743,6 +32927,15 @@
      "region": "AE",
      "set": "tournament-pack-2026-vol-1-ae",
      "source": "yugipedia"
+    },
+    {
+     "artworkId": 54622031,
+     "id": "tournament-pack-2026-vol-4-jp:54622031:26TP-JP406:normal_parallel_rare",
+     "number": "26TP-JP406",
+     "rarity": "normal_parallel_rare",
+     "region": "JP",
+     "set": "tournament-pack-2026-vol-4-jp",
+     "source": "yugipedia"
     }
    ],
    "rulings": {
@@ -42608,7 +42801,10 @@
      "artworkId": 54752875,
      "id": "glorious-victors:54752875:GLVI-EN014:rare",
      "identifiers": {
-      "cardmarketProductId": 926694
+      "cardmarketProductId": 926694,
+      "tcgplayerProductIds": [
+       735829
+      ]
      },
      "languages": {
       "de": {
@@ -42653,7 +42849,11 @@
      "scans": {
       "first": "https://img.yugipedia.com/b/b2/TwinHeadedThunderDragon-GLVI-EN-R-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Twin-Headed Thunder Dragon"
+     }
     },
     {
      "artworkId": 54752875,

@@ -9130,6 +9130,13 @@
     },
     {
      "artworkId": 9126351,
+     "id": "encounter-deck-jp:9126351::common",
+     "rarity": "common",
+     "set": "encounter-deck-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 9126351,
      "id": "ots-tournament-pack-3:9126351:OP03-EN001:ultimate_rare",
      "identifiers": {
       "cardmarketProductId": 294209,
@@ -20973,6 +20980,11 @@
     {
      "artworkId": 9362643,
      "id": "glorious-victors:9362643:GLVI-EN026:rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735853
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -21016,11 +21028,20 @@
      "scans": {
       "first": "https://img.yugipedia.com/9/9a/TheBrightLightsofRaiseMoon-GLVI-EN-R-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "The Bright Lights of Raise Moon"
+     }
     },
     {
      "artworkId": 9362643,
      "id": "glorious-victors:9362643:GLVI-EN026:super_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735854
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -21061,7 +21082,11 @@
      "number": "GLVI-EN026",
      "rarity": "super_rare",
      "region": "EN",
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "The Bright Lights of Raise Moon (Super Rare)"
+     }
     }
    ],
    "rulings": {
@@ -27564,7 +27589,66 @@
     },
     {
      "artworkId": 9484285,
+     "id": "glorious-victors:9484285:GLVI-EN023:collectors_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735848
+      ]
+     },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-DE023",
+       "source": "yugipedia"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-SP023",
+       "source": "yugipedia"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-FR023",
+       "source": "yugipedia"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-IT023",
+       "source": "yugipedia"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-PT023",
+       "source": "yugipedia"
+      }
+     },
+     "number": "GLVI-EN023",
+     "rarity": "collectors_rare",
+     "region": "EN",
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Squeeze, the Full Moon of Raise Moon - JACKPOT! (Collector's Rare)"
+     }
+    },
+    {
+     "artworkId": 9484285,
      "id": "glorious-victors:9484285:GLVI-EN023:super_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735847
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -27608,7 +27692,11 @@
      "scans": {
       "first": "https://img.yugipedia.com/3/3c/SqueezetheFullMoonofRaiseMoonJACKPOT-GLVI-EN-SR-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Squeeze, the Full Moon of Raise Moon - JACKPOT!"
+     }
     }
    ],
    "rank": 7,
@@ -41101,6 +41189,7 @@
      "art": "https://images.ygoprodeck.com/images/cards_cropped/9748752.jpg",
      "card": "https://images.ygoprodeck.com/images/cards/9748752.jpg",
      "id": 9748752,
+     "konamiIllustrationId": 1,
      "small": "https://images.ygoprodeck.com/images/cards_small/9748752.jpg"
     }
    ],
@@ -41132,6 +41221,7 @@
      "identifiers": {
       "cardmarketProductId": 679613
      },
+     "konamiIllustrationId": 1,
      "number": "20AP-JP046",
      "rarity": "normal_parallel_rare",
      "region": "JP",
@@ -41144,6 +41234,7 @@
     {
      "artworkId": 9748752,
      "id": "20th-anniversary-pack-1st-wave-kr:9748752:20AP-KR046:normal_parallel_rare",
+     "konamiIllustrationId": 1,
      "number": "20AP-KR046",
      "rarity": "normal_parallel_rare",
      "region": "KR",
@@ -41156,6 +41247,7 @@
     {
      "artworkId": 9748752,
      "id": "advanced-tournament-pack-2014-vol-4-jp:9748752:AT08-JP002:normal_parallel_rare",
+     "konamiIllustrationId": 1,
      "number": "AT08-JP002",
      "rarity": "normal_parallel_rare",
      "region": "JP",
@@ -41173,6 +41265,7 @@
        59142
       ]
      },
+     "konamiIllustrationId": 1,
      "languages": {
       "de": {
        "editions": [
@@ -41234,6 +41327,7 @@
        69669
       ]
      },
+     "konamiIllustrationId": 1,
      "languages": {
       "de": {
        "editions": [
@@ -41287,6 +41381,7 @@
     {
      "artworkId": 9748752,
      "id": "creation-pack-08-ae:9748752:CR08-AE056:common",
+     "konamiIllustrationId": 1,
      "number": "CR08-AE056",
      "rarity": "common",
      "region": "AE",
@@ -41296,6 +41391,7 @@
     {
      "artworkId": 9748752,
      "id": "creation-pack-08-ae:9748752:CR08-AE056:secret_rare",
+     "konamiIllustrationId": 1,
      "number": "CR08-AE056",
      "rarity": "secret_rare",
      "region": "AE",
@@ -41305,6 +41401,7 @@
     {
      "artworkId": 9748752,
      "id": "duelist-advance-complement-pack-sc:9748752:25BZ-SC134:common",
+     "konamiIllustrationId": 1,
      "number": "25BZ-SC134",
      "rarity": "common",
      "region": "SC",
@@ -41314,6 +41411,7 @@
     {
      "artworkId": 9748752,
      "id": "duelist-league-15-participation-cards:9748752:DL15-EN006:rare",
+     "konamiIllustrationId": 1,
      "languages": {
       "de": {
        "editions": [
@@ -41364,6 +41462,7 @@
        122719
       ]
      },
+     "konamiIllustrationId": 1,
      "number": "DL15-EN006",
      "rarity": "rare",
      "region": "EN",
@@ -41386,6 +41485,7 @@
        122720
       ]
      },
+     "konamiIllustrationId": 1,
      "number": "DL15-EN006",
      "rarity": "rare",
      "region": "EN",
@@ -41408,6 +41508,7 @@
        122721
       ]
      },
+     "konamiIllustrationId": 1,
      "number": "DL15-EN006",
      "rarity": "rare",
      "region": "EN",
@@ -41430,6 +41531,7 @@
        122722
       ]
      },
+     "konamiIllustrationId": 1,
      "number": "DL15-EN006",
      "rarity": "rare",
      "region": "EN",
@@ -41453,6 +41555,7 @@
        111652
       ]
      },
+     "konamiIllustrationId": 1,
      "languages": {
       "de": {
        "editions": [
@@ -41520,7 +41623,24 @@
     },
     {
      "artworkId": 9748752,
+     "id": "encounter-deck-jp:9748752::common",
+     "konamiIllustrationId": 1,
+     "rarity": "common",
+     "set": "encounter-deck-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 9748752,
+     "id": "encounter-deck-jp:9748752::ultra_rare",
+     "konamiIllustrationId": 1,
+     "rarity": "ultra_rare",
+     "set": "encounter-deck-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 9748752,
      "id": "entry-pack-volume-1-sc:9748752:SCTP-SC010:common",
+     "konamiIllustrationId": 1,
      "number": "SCTP-SC010",
      "rarity": "common",
      "region": "SC",
@@ -41536,6 +41656,7 @@
        32106
       ]
      },
+     "konamiIllustrationId": 1,
      "languages": {
       "de": {
        "editions": [
@@ -41590,6 +41711,7 @@
     {
      "artworkId": 9748752,
      "id": "gold-series-2014-jp:9748752:GS06-JP008:common",
+     "konamiIllustrationId": 1,
      "number": "GS06-JP008",
      "rarity": "common",
      "region": "JP",
@@ -41602,6 +41724,7 @@
     {
      "artworkId": 9748752,
      "id": "gold-series-2014-jp:9748752:GS06-JP008:gold_rare",
+     "konamiIllustrationId": 1,
      "number": "GS06-JP008",
      "rarity": "gold_rare",
      "region": "JP",
@@ -41614,6 +41737,7 @@
     {
      "artworkId": 9748752,
      "id": "gold-series-2014-jp:9748752:GS06-JP008:gold_secret_rare",
+     "konamiIllustrationId": 1,
      "number": "GS06-JP008",
      "rarity": "gold_secret_rare",
      "region": "JP",
@@ -41626,6 +41750,7 @@
     {
      "artworkId": 9748752,
      "id": "gold-series-2014-kr:9748752:GS06-KR008:common",
+     "konamiIllustrationId": 1,
      "number": "GS06-KR008",
      "rarity": "common",
      "region": "KR",
@@ -41638,6 +41763,7 @@
     {
      "artworkId": 9748752,
      "id": "gold-series-2014-kr:9748752:GS06-KR008:gold_rare",
+     "konamiIllustrationId": 1,
      "number": "GS06-KR008",
      "rarity": "gold_rare",
      "region": "KR",
@@ -41650,6 +41776,7 @@
     {
      "artworkId": 9748752,
      "id": "gold-series-2014-kr:9748752:GS06-KR008:gold_secret_rare",
+     "konamiIllustrationId": 1,
      "number": "GS06-KR008",
      "rarity": "gold_secret_rare",
      "region": "KR",
@@ -41662,6 +41789,7 @@
     {
      "artworkId": 9748752,
      "id": "gold-series-2014-tc:9748752:GS06-TC008:common",
+     "konamiIllustrationId": 1,
      "number": "GS06-TC008",
      "rarity": "common",
      "region": "TC",
@@ -41674,6 +41802,7 @@
     {
      "artworkId": 9748752,
      "id": "gold-series-2014-tc:9748752:GS06-TC008:gold_rare",
+     "konamiIllustrationId": 1,
      "number": "GS06-TC008",
      "rarity": "gold_rare",
      "region": "TC",
@@ -41686,6 +41815,7 @@
     {
      "artworkId": 9748752,
      "id": "gold-series-2014-tc:9748752:GS06-TC008:gold_secret_rare",
+     "konamiIllustrationId": 1,
      "number": "GS06-TC008",
      "rarity": "gold_secret_rare",
      "region": "TC",
@@ -41698,6 +41828,7 @@
     {
      "artworkId": 9748752,
      "id": "jump-festa-invitational-2010-promotional-card-kr:9748752:EV10-KR012:secret_rare",
+     "konamiIllustrationId": 1,
      "number": "EV10-KR012",
      "rarity": "secret_rare",
      "region": "KR",
@@ -41716,6 +41847,7 @@
        275754
       ]
      },
+     "konamiIllustrationId": 1,
      "languages": {
       "de": {
        "editions": [
@@ -41774,6 +41906,7 @@
        81698
       ]
      },
+     "konamiIllustrationId": 1,
      "languages": {
       "de": {
        "editions": [
@@ -41837,6 +41970,7 @@
        592954
       ]
      },
+     "konamiIllustrationId": 1,
      "languages": {
       "de": {
        "editions": [
@@ -41894,6 +42028,7 @@
        592955
       ]
      },
+     "konamiIllustrationId": 1,
      "languages": {
       "de": {
        "editions": [
@@ -41946,6 +42081,7 @@
     {
      "artworkId": 9748752,
      "id": "starter-deck-2020-sc:9748752:ST20-SC011:common",
+     "konamiIllustrationId": 1,
      "number": "ST20-SC011",
      "rarity": "common",
      "region": "SC",
@@ -41961,6 +42097,7 @@
      "identifiers": {
       "cardmarketProductId": 713860
      },
+     "konamiIllustrationId": 1,
      "number": "SD14-JP001",
      "rarity": "ultra_rare",
      "region": "JP",
@@ -41973,6 +42110,7 @@
     {
      "artworkId": 9748752,
      "id": "structure-deck-advent-of-the-emperor-kr:9748752:SD14-KR001:ultra_rare",
+     "konamiIllustrationId": 1,
      "number": "SD14-KR001",
      "rarity": "ultra_rare",
      "region": "KR",
@@ -41988,6 +42126,7 @@
      "identifiers": {
       "cardmarketProductId": 692651
      },
+     "konamiIllustrationId": 1,
      "number": "SR01-JP004",
      "rarity": "normal_parallel_rare",
      "region": "JP",
@@ -42000,6 +42139,7 @@
     {
      "artworkId": 9748752,
      "id": "structure-deck-r-advent-of-the-true-monarch-kr:9748752:SR01-KR004:normal_parallel_rare",
+     "konamiIllustrationId": 1,
      "number": "SR01-KR004",
      "rarity": "normal_parallel_rare",
      "region": "KR",
@@ -42015,6 +42155,7 @@
        33003
       ]
      },
+     "konamiIllustrationId": 1,
      "languages": {
       "de": {
        "editions": [
@@ -42078,6 +42219,7 @@
        66668
       ]
      },
+     "konamiIllustrationId": 1,
      "languages": {
       "de": {
        "editions": [
@@ -42769,6 +42911,11 @@
     {
      "artworkId": 9762295,
      "id": "glorious-victors:9762295:GLVI-EN008:collectors_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735820
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -42809,11 +42956,20 @@
      "number": "GLVI-EN008",
      "rarity": "collectors_rare",
      "region": "EN",
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Return Journey to the Light \"Zenet\" (Collector's Rare)"
+     }
     },
     {
      "artworkId": 9762295,
      "id": "glorious-victors:9762295:GLVI-EN008:ultra_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735819
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -42857,7 +43013,11 @@
      "scans": {
       "first": "https://img.yugipedia.com/2/2b/ReturnJourneytotheLightZenet-GLVI-EN-UR-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Return Journey to the Light \"Zenet\""
+     }
     }
    ],
    "rulings": {
@@ -48367,6 +48527,98 @@
    "typeline": [
     "Spellcaster",
     "Link",
+    "Effect"
+   ]
+  },
+  {
+   "archetypes": [
+    "palladium"
+   ],
+   "atk": 2500,
+   "attribute": "light",
+   "def": 2100,
+   "frame": "effect",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "9843627",
+   "identifiers": {
+    "konamiId": 24060,
+    "ygoprodeckId": 9843627,
+    "yugipediaIds": [
+     1242618
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/9843627.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/9843627.jpg",
+     "id": 9843627,
+     "konamiIllustrationId": 1,
+     "small": "https://images.ygoprodeck.com/images/cards_small/9843627.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "monster",
+   "level": 7,
+   "monsterType": "Spellcaster",
+   "name": "Illusion Palladium Oracle Mahad",
+   "names": {
+    "en": "Illusion Palladium Oracle Mahad",
+    "ja": "幻想の守護神官マハード"
+   },
+   "ocgDate": "2026-12-19",
+   "passcode": 9843627,
+   "prints": [
+    {
+     "id": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp:9843627:MVB1-JP003:prismatic_secret",
+     "konamiIllustrationId": 2,
+     "number": "MVB1-JP003",
+     "rarity": "prismatic_secret",
+     "region": "JP",
+     "set": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp",
+     "source": "yugipedia"
+    },
+    {
+     "id": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp:9843627:MVB1-JP003:ultra_rare",
+     "number": "MVB1-JP003",
+     "rarity": "ultra_rare",
+     "region": "JP",
+     "set": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp",
+     "source": "yugipedia"
+    },
+    {
+     "id": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp:9843627:MVB1-JP003:ultra_rare:extended-art",
+     "number": "MVB1-JP003",
+     "rarity": "ultra_rare",
+     "region": "JP",
+     "set": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp",
+     "source": "yugipedia",
+     "variant": "extended-art"
+    }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24060&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#24060"
+   },
+   "subtypes": [
+    "Effect"
+   ],
+   "text": {
+    "en": {
+     "effect": "If you have a banished LIGHT or DARK monster, you can Special Summon this card (from your hand). You can only Special Summon \"Illusion Palladium Oracle Mahad\" once per turn this way. This card's original ATK is doubled while a DARK monster is on the field. If this card destroys a monster by battle and you have \"Dark Magician\" in your field or GY: Inflict damage to your opponent equal to the destroyed monster's original ATK."
+    },
+    "ja": {
+     "effect": "このカード名の①の方法による特殊召喚は１ターンに１度しかできない。\n①：自分の光・闇属性モンスターのいずれかが除外されている場合、このカードは手札から特殊召喚できる。\n②：フィールドに闇属性モンスターが存在する限り、このカードの元々の攻撃力は倍になる。\n③：このカードが戦闘でモンスターを破壊した場合、自分のフィールドか墓地に「ブラック・マジシャン」が存在していれば発動する。破壊したそのモンスターの元々の攻撃力分のダメージを相手に与える。",
+     "source": "konami"
+    }
+   },
+   "typeline": [
+    "Spellcaster",
     "Effect"
    ]
   },

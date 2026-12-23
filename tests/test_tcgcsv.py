@@ -48,3 +48,15 @@ def test_reads_the_cache_without_the_network(tmp_path):
     (p,) = tcgcsv.products(5, tmp_path)
     assert (p.product_id, p.number, p.rarity, p.released_on, p.url) == (9, "LOB-EN005", "Ultra Rare", "2002-03-08", "https://x/9")
     assert tcgcsv.prices(5, tmp_path) == [{"productId": 9, "subTypeName": "1st Edition"}]
+
+
+def test_products_percent_encodes_invalid_uri_chars(tmp_path):
+    bad = "https://www.tcgplayer.com/product/736403/yugioh-immortal-phoenix\xa0booster-pack"
+    (tmp_path / "2_5_products.json").write_text(json.dumps({"results": [{
+        "productId": 736403, "groupId": 5, "name": "Immortal Phoenix Booster Pack",
+        "cleanName": "Immortal Phoenix Booster Pack", "url": bad, "imageUrl": bad + ".jpg",
+    }]}))
+    (p,) = tcgcsv.products(5, tmp_path)
+    expected = "https://www.tcgplayer.com/product/736403/yugioh-immortal-phoenix%C2%A0booster-pack"
+    assert p.url == expected
+    assert p.image_url == expected + ".jpg"

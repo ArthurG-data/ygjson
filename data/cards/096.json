@@ -3485,6 +3485,119 @@
   },
   {
    "archetypes": [
+    "duel-dragon"
+   ],
+   "atk": 3000,
+   "attribute": "dark",
+   "def": 3000,
+   "frame": "synchro",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "96034682",
+   "identifiers": {
+    "konamiId": 24304,
+    "ygoprodeckId": 96034682,
+    "yugipediaIds": [
+     1242325
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/96034682.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/96034682.jpg",
+     "id": 96034682,
+     "small": "https://images.ygoprodeck.com/images/cards_small/96034682.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "monster",
+   "level": 8,
+   "monsterType": "Dragon",
+   "name": "Void Ogre Dragon Zero",
+   "names": {
+    "en": "Void Ogre Dragon Zero",
+    "ja": "煉獄龍 オーガ・ドラグーン・零式"
+   },
+   "ocgDate": "2026-12-19",
+   "passcode": 96034682,
+   "prints": [
+    {
+     "artworkId": 96034682,
+     "id": "premium-pack-2027-jp:96034682:27PP-JP010:common",
+     "number": "27PP-JP010",
+     "rarity": "common",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 96034682,
+     "id": "premium-pack-2027-jp:96034682:27PP-JP010:normal_parallel_rare",
+     "number": "27PP-JP010",
+     "rarity": "normal_parallel_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 96034682,
+     "id": "premium-pack-2027-jp:96034682:27PP-JP010:secret_rare",
+     "number": "27PP-JP010",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 96034682,
+     "id": "premium-pack-2027-jp:96034682:27PP-JP010:secret_rare:red",
+     "number": "27PP-JP010",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia",
+     "variant": "red"
+    },
+    {
+     "artworkId": 96034682,
+     "id": "premium-pack-2027-jp:96034682:27PP-JP010:super_rare",
+     "number": "27PP-JP010",
+     "rarity": "super_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24304&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#24304"
+   },
+   "subtypes": [
+    "Synchro",
+    "Effect"
+   ],
+   "text": {
+    "en": {
+     "effect": "1 DARK Tuner + 2+ non-Tuners\nCannot be destroyed by card effects while you have a DARK monster with 0 ATK or DEF in your GY. You can only use each of the following effects of \"Void Ogre Dragon Zero\" once per turn. If this card is Synchro Summoned: You can send 1 \"Infernity\" monster from your Deck to the GY. When your opponent activates a card or effect and you have no cards in your hand (Quick Effect): You can negate the activation, and if you do, destroy that card, and if you do that, this card gains 500 ATK."
+    },
+    "ja": {
+     "effect": "闇属性チューナー＋チューナー以外のモンスター２体以上\nこのカード名の①③の効果はそれぞれ１ターンに１度しか使用できない。\n①：このカードがS召喚した場合に発動できる。デッキから「インフェルニティ」モンスター１体を墓地へ送る。\n②：自分の墓地に攻撃力か守備力が０の闇属性モンスターが存在する限り、このカードは効果では破壊されない。\n③：相手が魔法・罠・モンスターの効果を発動した時、自分の手札が０枚であれば発動できる。その発動を無効にして破壊し、このカードの攻撃力を５００アップする。",
+     "source": "konami"
+    }
+   },
+   "typeline": [
+    "Dragon",
+    "Synchro",
+    "Effect"
+   ]
+  },
+  {
+   "archetypes": [
     "hazy",
     "hazy-flame"
    ],
@@ -8743,6 +8856,15 @@
    "prints": [
     {
      "artworkId": 96205925,
+     "id": "creation-pack-14-ae:96205925:CR14-AE084:super_rare",
+     "number": "CR14-AE084",
+     "rarity": "super_rare",
+     "region": "AE",
+     "set": "creation-pack-14-ae",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 96205925,
      "id": "deck-build-pack-glorious-victors-jp:96205925:DBGV-JP040:common",
      "number": "DBGV-JP040",
      "rarity": "common",
@@ -8805,7 +8927,10 @@
      "artworkId": 96205925,
      "id": "glorious-victors:96205925:GLVI-EN040:super_rare",
      "identifiers": {
-      "cardmarketProductId": 926724
+      "cardmarketProductId": 926724,
+      "tcgplayerProductIds": [
+       735876
+      ]
      },
      "languages": {
       "de": {
@@ -8850,7 +8975,11 @@
      "scans": {
       "first": "https://img.yugipedia.com/c/c1/TrirealmRiftDelectation-GLVI-EN-SR-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Trirealm Rift Delectation"
+     }
     }
    ],
    "rulings": {
@@ -14185,7 +14314,10 @@
      "artworkId": 96334243,
      "id": "glorious-victors:96334243:GLVI-EN015:rare",
      "identifiers": {
-      "cardmarketProductId": 926695
+      "cardmarketProductId": 926695,
+      "tcgplayerProductIds": [
+       735830
+      ]
      },
      "languages": {
       "de": {
@@ -14230,7 +14362,11 @@
      "scans": {
       "first": "https://img.yugipedia.com/e/e7/SeaMonsterofTheseus-GLVI-EN-R-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Sea Monster of Theseus"
+     }
     },
     {
      "artworkId": 96334243,

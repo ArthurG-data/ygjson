@@ -18647,6 +18647,106 @@
    }
   },
   {
+   "archetypes": [
+    "emissary-of-darkness"
+   ],
+   "frame": "trap",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "8341343",
+   "identifiers": {
+    "konamiId": 6557,
+    "ygoprodeckId": 8341343,
+    "yugipediaIds": [
+     1242300
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/8341343.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/8341343.jpg",
+     "id": 8341343,
+     "small": "https://images.ygoprodeck.com/images/cards_small/8341343.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "trap",
+   "name": "Stairway to the Underworld",
+   "names": {
+    "en": "Stairway to the Underworld",
+    "ja": "冥府につづく階段"
+   },
+   "ocgDate": "2026-12-19",
+   "passcode": 8341343,
+   "prints": [
+    {
+     "artworkId": 8341343,
+     "id": "premium-pack-2027-jp:8341343:27PP-JP002:common",
+     "number": "27PP-JP002",
+     "rarity": "common",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 8341343,
+     "id": "premium-pack-2027-jp:8341343:27PP-JP002:normal_parallel_rare",
+     "number": "27PP-JP002",
+     "rarity": "normal_parallel_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 8341343,
+     "id": "premium-pack-2027-jp:8341343:27PP-JP002:secret_rare",
+     "number": "27PP-JP002",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 8341343,
+     "id": "premium-pack-2027-jp:8341343:27PP-JP002:secret_rare:red",
+     "number": "27PP-JP002",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia",
+     "variant": "red"
+    },
+    {
+     "artworkId": 8341343,
+     "id": "premium-pack-2027-jp:8341343:27PP-JP002:super_rare",
+     "number": "27PP-JP002",
+     "rarity": "super_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=6557&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#6557"
+   },
+   "spellTrapSubtype": "Normal",
+   "text": {
+    "en": {
+     "effect": "When your opponent activates a monster effect, or their monster declares an attack: Add up to 2 Level 7 or higher DARK monsters with 2500 DEF from your Deck to your hand. If a face-up DARK monster(s) you control is destroyed by battle or card effect while this card is in your GY: You can banish this card, then target 1 face-up monster your opponent controls; negate its effects. You can only use each effect of \"Stairway to the Underworld\" once per turn."
+    },
+    "ja": {
+     "effect": "このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。\n①：相手がモンスターの効果を発動した時、または相手モンスターの攻撃宣言時に発動できる。デッキからレベル７以上で守備力２５００の闇属性モンスターを２体まで手札に加える。\n②：このカードが墓地に存在する状態で、自分フィールドの表側表示の闇属性モンスターが戦闘・効果で破壊された場合、このカードを除外し、相手フィールドの表側表示モンスター１体を対象として発動できる。そのモンスターの効果を無効にする。",
+     "source": "konami"
+    }
+   }
+  },
+  {
    "atk": 2100,
    "attribute": "wind",
    "def": 1600,
@@ -26814,6 +26914,15 @@
    "prints": [
     {
      "artworkId": 8540055,
+     "id": "creation-pack-14-ae:8540055:CR14-AE078:common",
+     "number": "CR14-AE078",
+     "rarity": "common",
+     "region": "AE",
+     "set": "creation-pack-14-ae",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 8540055,
      "id": "deck-build-pack-glorious-victors-jp:8540055:DBGV-JP033:common",
      "number": "DBGV-JP033",
      "rarity": "common",
@@ -26876,7 +26985,10 @@
      "artworkId": 8540055,
      "id": "glorious-victors:8540055:GLVI-EN033:rare",
      "identifiers": {
-      "cardmarketProductId": 926715
+      "cardmarketProductId": 926715,
+      "tcgplayerProductIds": [
+       735862
+      ]
      },
      "languages": {
       "de": {
@@ -26921,7 +27033,11 @@
      "scans": {
       "first": "https://img.yugipedia.com/b/bd/TrirealmRiftBlizzards-GLVI-EN-R-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Trirealm Rift Blizzards"
+     }
     }
    ],
    "rulings": {
@@ -44427,6 +44543,15 @@
     },
     {
      "artworkId": 8910971,
+     "id": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp:8910971:MVB1-JP032:secret_rare",
+     "number": "MVB1-JP032",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 8910971,
      "id": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp:8910971:MVB1-JP032:ultra_rare",
      "number": "MVB1-JP032",
      "rarity": "ultra_rare",
@@ -44713,7 +44838,7 @@
      "source": "konami"
     },
     "ja": {
-     "effect": "①：相手フィールドにのみモンスターが存在する場合、このカードは手札から特殊召喚できる。②：１ターンに１度、このカードより攻撃力が高いモンスターが相手フィールドに特殊召喚された場合に発動できる。このカードの攻撃力はターン終了時まで７００アップする。",
+     "effect": "①：相手フィールドにのみモンスターが存在する場合、このカードは手札から特殊召喚できる。\n②：１ターンに１度、このカードより攻撃力が高いモンスターが相手フィールドに特殊召喚された場合に発動できる。このカードの攻撃力はターン終了時まで７００アップする。",
      "source": "konami"
     },
     "ko": {

@@ -18957,7 +18957,7 @@
   "type": "booster"
  },
  {
-  "code": "DB",
+  "code": "DB2",
   "editions": [
    "unlimited"
   ],
@@ -34330,6 +34330,28 @@
   "type": "structure_deck"
  },
  {
+  "code": "UNKNOWN",
+  "editions": [
+   "standard"
+  ],
+  "era": "sevens",
+  "id": "encounter-deck-jp",
+  "identifiers": {
+   "yugipediaId": 1251496
+  },
+  "market": "ocg",
+  "name": "Encounter Deck (OCG-JP)",
+  "releases": [
+   {
+    "language": "ja",
+    "name": "ＥＮＣＯＵＮＴＥＲ ＤＥＣＫ",
+    "releaseDate": "2027-03-27"
+   }
+  ],
+  "source": "yugipedia",
+  "type": "starter_deck"
+ },
+ {
   "code": "EOJ",
   "counterpart": "enemy-of-justice-jp",
   "editions": [
@@ -44093,12 +44115,12 @@
   "releases": [
    {
     "keyArt": {
-     "source": "https://yugipedia.com/wiki/Immortal_Phoenix",
-     "url": "https://yugipedia.com/wiki/Special:FilePath/IMPH-BoosterEN.png"
+     "source": "https://ygoprodeck.com/sets/IMPH",
+     "url": "https://images.ygoprodeck.com/images/sets/IMPH.jpg"
     },
     "language": "en",
     "name": "Immortal Phoenix",
-    "releaseDate": "2027-01-29"
+    "releaseDate": "2027-01-28"
    }
   ],
   "series": "Core Booster",
@@ -49046,7 +49068,7 @@
     },
     "language": "en",
     "name": "Legendary Dragon Decks (2020 Date Reprint)",
-    "releaseDate": "2026-11-27"
+    "releaseDate": "2026-12-22"
    }
   ],
   "source": "tcgplayer",
@@ -54610,6 +54632,9 @@
   ],
   "series": "Maze",
   "source": "ygoprodeck",
+  "tcgplayerGroupIds": [
+   24965
+  ],
   "type": "booster"
  },
  {
@@ -63387,6 +63412,9 @@
   "era": "sevens",
   "id": "premium-pack-2027-jp",
   "identifiers": {
+   "konamiDatabaseIds": [
+    1000009646000
+   ],
    "yugipediaId": 1235907
   },
   "market": "ocg",
@@ -63398,7 +63426,7 @@
      "url": "https://yugipedia.com/wiki/Special:FilePath/27PP-BoosterJP.png"
     },
     "language": "ja",
-    "name": "ＰＲＥＭＩＵＭ ＰＡＣＫ ２０２７",
+    "name": "PREMIUM PACK 2027",
     "prefix": "27PP-JP",
     "releaseDate": "2026-12-19"
    }
@@ -64338,7 +64366,7 @@
    {
     "keyArt": {
      "source": "https://yugipedia.com/wiki/Pride_and_Soul",
-     "url": "https://yugipedia.com/wiki/Special:FilePath/PASO-BoosterJP.png"
+     "url": "https://yugipedia.com/wiki/Special:FilePath/PASO-BoosterEN.png"
     },
     "language": "ja",
     "name": "プライド・アンド・ソウル",
@@ -65432,6 +65460,9 @@
   "era": "sevens",
   "id": "promotion-pack-2027-jp",
   "identifiers": {
+   "konamiDatabaseIds": [
+    1000009652000
+   ],
    "yugipediaId": 1236972
   },
   "market": "ocg",
@@ -65443,7 +65474,7 @@
      "url": "https://yugipedia.com/wiki/Special:FilePath/27PR-BoosterJP.png"
     },
     "language": "ja",
-    "name": "プロモーションパック２０２７",
+    "name": "プロモーションパック 2027",
     "prefix": "27PR-JP",
     "releaseDate": "2026-12-19"
    }
@@ -67401,6 +67432,33 @@
   "tcgplayerGroupIds": [
    24555
   ],
+  "type": "booster"
+ },
+ {
+  "code": "RC05",
+  "editions": [
+   "standard"
+  ],
+  "era": "sevens",
+  "id": "rarity-collection-climax-scene-edition-jp",
+  "identifiers": {
+   "yugipediaId": 1232064
+  },
+  "market": "ocg",
+  "name": "Rarity Collection: Climax Scene Edition (OCG-JP)",
+  "releases": [
+   {
+    "keyArt": {
+     "source": "https://yugipedia.com/wiki/Rarity_Collection:_Climax_Scene_Edition",
+     "url": "https://yugipedia.com/wiki/Special:FilePath/RC05-BoosterJP.png"
+    },
+    "language": "ja",
+    "name": "ＲＡＲＩＴＹ ＣＯＬＬＥＣＴＩＯＮ －ＣＬＩＭＡＸ ＳＣＥＮＥ ＥＤＩＴＩＯＮ－",
+    "prefix": "RC05-JP",
+    "releaseDate": "2027-02-27"
+   }
+  ],
+  "source": "yugipedia",
   "type": "booster"
  },
  {
@@ -107622,6 +107680,37 @@
   "type": "promo"
  },
  {
+  "code": "VJMP",
+  "editions": [
+   "standard"
+  ],
+  "era": "sevens",
+  "id": "v-jump-february-2027-promotional-card-jp",
+  "identifiers": {
+   "konamiDatabaseIds": [
+    1000009643000
+   ],
+   "yugipediaId": 1242538
+  },
+  "market": "ocg",
+  "name": "V Jump February 2027 promotional card (OCG-JP)",
+  "releases": [
+   {
+    "keyArt": {
+     "source": "https://yugipedia.com/wiki/V_Jump_February_2027_promotional_card",
+     "url": "https://yugipedia.com/wiki/Special:FilePath/VJMP-2027-2-Cover.png"
+    },
+    "language": "ja",
+    "name": "Vジャンプ 2027年 2月号 付録カード",
+    "prefix": "VJMP-JP",
+    "releaseDate": "2026-12-21"
+   }
+  ],
+  "series": "V Jump promotional cards",
+  "source": "yugipedia",
+  "type": "promo"
+ },
+ {
   "code": "UNKNOWN",
   "editions": [
    "standard"
@@ -111703,6 +111792,37 @@
   "type": "promo"
  },
  {
+  "code": "VJMP",
+  "editions": [
+   "standard"
+  ],
+  "era": "sevens",
+  "id": "v-jump-september-2026-promotional-card-jp",
+  "identifiers": {
+   "konamiDatabaseIds": [
+    1000009615000
+   ],
+   "yugipediaId": 1202303
+  },
+  "market": "ocg",
+  "name": "V Jump September 2026 promotional card (OCG-JP)",
+  "releases": [
+   {
+    "keyArt": {
+     "source": "https://yugipedia.com/wiki/V_Jump_September_2026_promotional_card",
+     "url": "https://yugipedia.com/wiki/Special:FilePath/VJMP-2026-9-Cover.png"
+    },
+    "language": "ja",
+    "name": "Vジャンプ 2026年 9月号 付録カード",
+    "prefix": "VJMP-JP",
+    "releaseDate": "2026-07-21"
+   }
+  ],
+  "series": "V Jump promotional cards",
+  "source": "yugipedia",
+  "type": "promo"
+ },
+ {
   "code": "VJC",
   "editions": [
    "standard"
@@ -114918,6 +115038,33 @@
     "name": "ウィナーズパック 2026 Vol.3",
     "prefix": "26WP-JP",
     "releaseDate": "2026-10-01"
+   }
+  ],
+  "source": "yugipedia",
+  "type": "booster"
+ },
+ {
+  "code": "26WP",
+  "editions": [
+   "standard"
+  ],
+  "era": "sevens",
+  "id": "winner-s-pack-2026-vol-4-jp",
+  "identifiers": {
+   "yugipediaId": 1250484
+  },
+  "market": "ocg",
+  "name": "Winner's Pack 2026 Vol.4 (OCG-JP)",
+  "releases": [
+   {
+    "keyArt": {
+     "source": "https://yugipedia.com/wiki/Winner%27s_Pack_2026_Vol.4",
+     "url": "https://yugipedia.com/wiki/Special:FilePath/26WP-BoosterJP-Vol4.png"
+    },
+    "language": "ja",
+    "name": "ウィナーズパック ２０２６ Ｖｏｌ．４",
+    "prefix": "26WP-JP",
+    "releaseDate": "2027-01-01"
    }
   ],
   "source": "yugipedia",
@@ -124852,6 +124999,9 @@
   "era": "sevens",
   "id": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp",
   "identifiers": {
+   "konamiDatabaseIds": [
+    1000009632000
+   ],
    "yugipediaId": 1221862
   },
   "market": "ocg",
@@ -124863,7 +125013,7 @@
      "url": "https://yugipedia.com/wiki/Special:FilePath/MVB1-BoxJP.png"
     },
     "language": "ja",
-    "name": "Ｙｕ－Ｇｉ－Ｏｈ！ ＴＨＥ ＤＡＲＫ ＳＩＤＥ ＯＦ ＤＩＭＥＮＳＩＯＮＳ １０ｔｈ ＡＮＮＩＶＥＲＳＡＲＹ ＭＯＶＩＥ ＢＯＸ",
+    "name": "THE DARK SIDE OF DIMENSIONS －10th ANNIVERSARY－ MOVIE BOX",
     "prefix": "MVB1-JP",
     "releaseDate": "2026-12-19"
    }

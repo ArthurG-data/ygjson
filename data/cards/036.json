@@ -7566,6 +7566,15 @@
      "region": "SC",
      "set": "theme-pack-dragon-sword-trail-sc",
      "source": "yugipedia"
+    },
+    {
+     "artworkId": 36111775,
+     "id": "ultimate-tournament-pack-vol-1-ae:36111775:27UP-AE018:normal_parallel_rare",
+     "number": "27UP-AE018",
+     "rarity": "normal_parallel_rare",
+     "region": "AE",
+     "set": "ultimate-tournament-pack-vol-1-ae",
+     "source": "yugipedia"
     }
    ],
    "rulings": {
@@ -32041,6 +32050,11 @@
     {
      "artworkId": 36584821,
      "id": "glorious-victors:36584821:GLVI-EN057:rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735900
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -32084,7 +32098,65 @@
      "scans": {
       "first": "https://img.yugipedia.com/6/63/GrenMajuDaEiza-GLVI-EN-R-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Gren Maju Da Eiza"
+     }
+    },
+    {
+     "artworkId": 36584821,
+     "id": "glorious-victors:36584821:GLVI-EN057:super_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735901
+      ]
+     },
+     "languages": {
+      "de": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-DE057",
+       "source": "yugipedia"
+      },
+      "es": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-SP057",
+       "source": "yugipedia"
+      },
+      "fr": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-FR057",
+       "source": "yugipedia"
+      },
+      "it": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-IT057",
+       "source": "yugipedia"
+      },
+      "pt": {
+       "editions": [
+        "first"
+       ],
+       "number": "GLVI-PT057",
+       "source": "yugipedia"
+      }
+     },
+     "number": "GLVI-EN057",
+     "rarity": "super_rare",
+     "region": "EN",
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Gren Maju Da Eiza (Super Rare)"
+     }
     },
     {
      "artworkId": 36584821,

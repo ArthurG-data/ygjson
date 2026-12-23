@@ -23345,6 +23345,11 @@
     {
      "artworkId": 6387204,
      "id": "glorious-victors:6387204:GLVI-EN028:rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735856
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -23388,11 +23393,20 @@
      "scans": {
       "first": "https://img.yugipedia.com/8/8a/NumberC6ChronomalyChaosAtlandis-GLVI-EN-R-1E.png"
      },
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Number C6: Chronomaly Chaos Atlandis"
+     }
     },
     {
      "artworkId": 6387204,
      "id": "glorious-victors:6387204:GLVI-EN028:super_rare",
+     "identifiers": {
+      "tcgplayerProductIds": [
+       735857
+      ]
+     },
      "languages": {
       "de": {
        "editions": [
@@ -23433,7 +23447,11 @@
      "number": "GLVI-EN028",
      "rarity": "super_rare",
      "region": "EN",
-     "set": "glorious-victors"
+     "set": "glorious-victors",
+     "tcgplayer": {
+      "match": "number+rarity",
+      "name": "Number C6: Chronomaly Chaos Atlandis (Super Rare)"
+     }
     },
     {
      "artworkId": 6387204,
@@ -50430,6 +50448,15 @@
    "ocgDate": "2026-05-30",
    "passcode": 6958567,
    "prints": [
+    {
+     "artworkId": 6958567,
+     "id": "creation-pack-14-ae:6958567:CR14-AE065:common",
+     "number": "CR14-AE065",
+     "rarity": "common",
+     "region": "AE",
+     "set": "creation-pack-14-ae",
+     "source": "yugipedia"
+    },
     {
      "artworkId": 6958567,
      "id": "magnificent-maestros:6958567:MAMS-EN050:secret_rare",

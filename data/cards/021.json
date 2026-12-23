@@ -7361,6 +7361,15 @@
     },
     {
      "artworkId": 21082832,
+     "id": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp:21082832:MVB1-JP020:secret_rare",
+     "number": "MVB1-JP020",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 21082832,
      "id": "yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-movie-box-jp:21082832:MVB1-JP020:ultra_rare",
      "number": "MVB1-JP020",
      "rarity": "ultra_rare",
@@ -7637,7 +7646,7 @@
      "source": "konami"
     },
     "ja": {
-     "effect": "①：レベルの合計が儀式召喚するモンスターと同じになるように、自分の手札・フィールドのモンスターをリリース、またはリリースの代わりに自分の墓地から「青眼の白龍」か「ブラック・マジシャン」を除外し、手札から「カオス」儀式モンスター１体を儀式召喚する。",
+     "effect": "①：レベルの合計が儀式召喚するモンスターと同じになるように、自分の手札・フィールドのモンスターをリリース、またはリリースの代わりに自分の墓地の「青眼の白龍」か「ブラック・マジシャン」を除外し、手札から「カオス」儀式モンスター１体を儀式召喚する。",
      "source": "konami"
     },
     "ko": {
@@ -23708,7 +23717,8 @@
    "betaName": "Unchained Soul Rage Abominator",
    "frame": "link",
    "games": [
-    "paper"
+    "paper",
+    "master_duel"
    ],
    "hasEffect": true,
    "id": "21419436",
@@ -23752,6 +23762,15 @@
    "ocgDate": "2026-05-30",
    "passcode": 21419436,
    "prints": [
+    {
+     "artworkId": 21419436,
+     "id": "creation-pack-14-ae:21419436:CR14-AE073:super_rare",
+     "number": "CR14-AE073",
+     "rarity": "super_rare",
+     "region": "AE",
+     "set": "creation-pack-14-ae",
+     "source": "yugipedia"
+    },
     {
      "artworkId": 21419436,
      "id": "magnificent-maestros:21419436:MAMS-EN057:secret_rare",
@@ -35406,6 +35425,106 @@
     },
     "zh-CN": {
      "effect": "此卡的控制者在每个自己的准备阶段，支付500LP或将此卡破坏。\n①：对手怪兽攻击宣言时发动。掷1次硬币，猜正反。猜中的情况下，只要此卡存在于魔法与陷阱区域，该攻击怪兽的攻击力直至战斗阶段结束时为止变为0。",
+     "source": "konami"
+    }
+   }
+  },
+  {
+   "archetypes": [
+    "spider"
+   ],
+   "frame": "spell",
+   "games": [
+    "paper"
+   ],
+   "hasEffect": true,
+   "id": "21606108",
+   "identifiers": {
+    "konamiId": 24308,
+    "ygoprodeckId": 21606108,
+    "yugipediaIds": [
+     1242309
+    ]
+   },
+   "images": [
+    {
+     "art": "https://images.ygoprodeck.com/images/cards_cropped/21606108.jpg",
+     "card": "https://images.ygoprodeck.com/images/cards/21606108.jpg",
+     "id": 21606108,
+     "small": "https://images.ygoprodeck.com/images/cards_small/21606108.jpg"
+    }
+   ],
+   "isMatchWinner": false,
+   "isPhysical": true,
+   "isTournamentLegal": true,
+   "isTuner": false,
+   "kind": "spell",
+   "name": "Arachno-Cannibalism",
+   "names": {
+    "en": "Arachno-Cannibalism",
+    "ja": "スパイダー・イート・スパイダー"
+   },
+   "ocgDate": "2026-12-19",
+   "passcode": 21606108,
+   "prints": [
+    {
+     "artworkId": 21606108,
+     "id": "premium-pack-2027-jp:21606108:27PP-JP014:common",
+     "number": "27PP-JP014",
+     "rarity": "common",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 21606108,
+     "id": "premium-pack-2027-jp:21606108:27PP-JP014:normal_parallel_rare",
+     "number": "27PP-JP014",
+     "rarity": "normal_parallel_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 21606108,
+     "id": "premium-pack-2027-jp:21606108:27PP-JP014:secret_rare",
+     "number": "27PP-JP014",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    },
+    {
+     "artworkId": 21606108,
+     "id": "premium-pack-2027-jp:21606108:27PP-JP014:secret_rare:red",
+     "number": "27PP-JP014",
+     "rarity": "secret_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia",
+     "variant": "red"
+    },
+    {
+     "artworkId": 21606108,
+     "id": "premium-pack-2027-jp:21606108:27PP-JP014:super_rare",
+     "number": "27PP-JP014",
+     "rarity": "super_rare",
+     "region": "JP",
+     "set": "premium-pack-2027-jp",
+     "source": "yugipedia"
+    }
+   ],
+   "rulings": {
+    "konami": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=24308&request_locale=ja",
+    "ygoresources": "https://db.ygoresources.com/card#24308"
+   },
+   "spellTrapSubtype": "Normal",
+   "text": {
+    "en": {
+     "effect": "Tribute 1 Insect monster from your hand or field; increase the Levels of all Insect monsters you currently control by the Level the Tributed monster had, then you can add 1 Insect monster from your Deck to your hand with the same Level as an Insect monster you control. You can banish this card from your GY and Tribute 1 Insect monster; draw 1 card. You can only use each effect of \"Arachno-Cannibalism\" once per turn."
+    },
+    "ja": {
+     "effect": "このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。\n①：自分の手札・フィールドの昆虫族モンスター１体をリリースして発動できる。自分フィールドの全ての昆虫族モンスターのレベルは、この効果を発動するためにリリースしたモンスターのレベル分だけ上がる。その後、自分フィールドの昆虫族モンスターのいずれかと同じレベルの昆虫族モンスター１体をデッキから手札に加える事ができる。\n②：墓地のこのカードを除外し、自分フィールドの昆虫族モンスター１体をリリースして発動できる。自分は１枚ドローする。",
      "source": "konami"
     }
    }
